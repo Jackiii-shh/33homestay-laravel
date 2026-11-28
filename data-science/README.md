@@ -41,16 +41,36 @@ data-science/
 │   ├── data_quality_check.py                 # Skrip pengujian 8 parameter integritas & rekonsiliasi
 │   └── LAPORAN_DATA_QUALITY_ASSURANCE.md     # Berita acara audit kualitas data (100% Lolos Audit)
 │
-└── 4_ai_dataset_intent/                      # [TAMBAHAN/OPSIONAL] Dataset Intent AI Chatbot
-    ├── intent_dataset_full.csv               # Dataset pesan WhatsApp 5 kelas (225 baris)
-    ├── train.csv                             # Split latih (70%)
-    ├── val.csv                               # Split validasi (15%)
-    ├── test.csv                              # Split uji (15%)
-    ├── generate_intent_dataset.py            # Skrip generator dataset & stratified split
-    ├── annotation_guidelines.md              # Pedoman tertulis aturan pelabelan intent
-    ├── calculate_cohens_kappa.py             # Skrip evaluasi kesepakatan antar-anotator
-    └── cohens_kappa_report.md                # Laporan Cohen's Kappa (Skor: 0.9245 - Almost Perfect)
+├── 4_ai_dataset_intent/                      # [TAMBAHAN/OPSIONAL] Dataset Intent AI Chatbot
+│   ├── intent_dataset_full.csv               # Dataset pesan WhatsApp 5 kelas (225 baris)
+│   ├── train.csv                             # Split latih (70%)
+│   ├── val.csv                               # Split validasi (15%)
+│   ├── test.csv                              # Split uji (15%)
+│   ├── generate_intent_dataset.py            # Skrip generator dataset & stratified split
+│   ├── annotation_guidelines.md              # Pedoman tertulis aturan pelabelan intent
+│   ├── calculate_cohens_kappa.py             # Skrip evaluasi kesepakatan antar-anotator
+│   └── cohens_kappa_report.md                # Laporan Cohen's Kappa (Skor: 0.9245 - Almost Perfect)
+│
+└── database_architecture/                    # [WAJIB] Arsitektur Skema Database & ERD (PIC: Dewa)
+    └── README.md                             # Diagram ERD Mermaid, kamus 8 tabel, dan strategi indexing
 ```
+
+---
+
+## 🗄️ Arsitektur Skema Database & ERD (PIC: Dewa Bagus Pradnyana Cahyadi Putra)
+
+Sebagai pemenuhan deliverable wajib **Perancangan Arsitektur & Skema Database**, struktur basis data relasional sistem reservasi 33HomeStay dirancang secara komprehensif mencakup 8 tabel inti yang terhubung secara relasional:
+
+* **Detail Lengkap & Kamus 8 Tabel:** Silakan buka dokumen [`database_architecture/README.md`](file:///c:/Users/Lenovo/Documents/KULIAH/Asah/33homestay/33homestay-laravel/data-science/database_architecture/README.md).
+* **Ringkasan Relasi Entitas (ERD):**
+  * `room_types` (1) &rarr; (N) `rooms`: Master tipe kamar memayungi 5 unit kamar aktif (`K1`–`K5`).
+  * `rooms` (1) &rarr; (N) `reservations`: Menampung pemesanan unit, diindeks dengan *compound index* `['room_id', 'check_in', 'check_out']`.
+  * `reservations` (1) &rarr; (N) `payments`: Riwayat setoran DP, pelunasan, atau pembayaran lunas.
+  * `payments` (1) &rarr; (1) `invoices`: Setiap transaksi pembayaran menerbitkan faktur PDF dengan token verifikasi keaslian unik.
+  * `users` (1) &rarr; (N) `activity_logs` & `expenses`: Jejak audit staf dan pencatatan beban operasional bulanan (tetap/variabel).
+* **Logika Pencegahan Bentrok Kamar (Conflict Prevention):**
+  $$\text{check\_in}_A < \text{check\_out}_B \quad \land \quad \text{check\_out}_A > \text{check\_in}_B$$
+  Dijalankan di dalam transaksi database Laravel dengan *pessimistic row-locking* (`lockForUpdate`) untuk menjamin zero double-booking saat multi-admin bekerja bersamaan.
 
 ---
 
