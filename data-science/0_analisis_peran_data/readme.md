@@ -75,12 +75,12 @@ Dataset historis diekstraksi dari buku tamu operasional dan buku kas bulanan own
 |:---:|:---|:---|:---:|:---|
 | **A1** | Bagaimana tren okupansi dan omzet bulanan Januari–November 2026? | Perencanaan anggaran, jadwal promosi, dan kesiapan staf lapangan | **Bisa (Terjawab)** | Omzet rata-rata Rp 28,8 Juta/bulan. Rekor puncak terjadi di **Oktober (Rp 39,6 Juta omzet, Rp 32,6 Juta profit bersih)**. |
 | **A2** | Kamar mana yang paling diminati tamu dan memberi kontribusi terbesar? | Alokasi anggaran perawatan kamar dan prioritas renovasi | **Bisa (Terjawab)** | **K1 dan K2 (Standar AC)** adalah unit paling produktif dan paling sering dipesan. TH-1 menyumbang nilai tertinggi per reservasi (Rp 800rb–1,25jt). |
-| **A3** | Seberapa besar porsi sewa transit dibanding menginap biasa? | Formulasi paket sewa fleksibel dan perputaran kamar harian (*turnover*) | **Bisa (Terjawab)** | **Sewa Transit mendominasi transaksi (57,0% / 900 pesanan)**, terutama pada unit K4 dan K1 di siang hari (tarif Rp 150rb–220rb). |
+| **A3** | Seberapa besar porsi sewa transit dibanding menginap biasa? | Formulasi paket sewa fleksibel dan perputaran kamar harian (*turnover*) | **Bisa (Terjawab)** | **Sewa Menginap (Daily) sebesar 56,6% (687 pesanan)** dan **Sewa Transit sebesar 43,4% (527 pesanan)**, terutama pada unit K4 dan K1 di siang hari (tarif Rp 150rb–220rb). |
 | **B1** | Bagaimana disparitas permintaan antara akhir pekan (*weekend*) dan hari kerja (*weekday*)? | Strategi harga dinamis (*dynamic pricing*) dan penetapan shift staf | **Bisa (Terjawab)** | Akhir pekan mendominasi sewa menginap keluarga, sementara hari kerja didominasi sewa transit wisatawan lokal. |
 | **B2** | Apakah tarif sewa berbeda untuk tipe pemesanan yang sama? | Standardisasi katalog harga di sistem web dan materi promosi | **Bisa (Terjawab)** | Terdapat rentang harga sewa transit (Rp 150rb–220rb) dan sewa menginap (Rp 200rb–350rb) yang perlu dibakukan di master data sistem. |
 | **C1** | Berapa sebaran durasi menginap tamu homestay? | Ketentuan *minimum stay* saat musim libur panjang | **Bisa (Terjawab)** | Mayoritas tamu menginap berdurasi 1 malam (akhir pekan), sedangkan durasi >2 malam terkonsentrasi pada masa libur sekolah/lebaran. |
 | **D1** | Dari mana saja demografi kota asal tamu 33HomeStay? | Penargetan iklan media sosial (Instagram Ads, TikTok) | **Bisa (Terjawab)** | Tamu didominasi dari **Serang** (wisatawan lokal/transit), disusul oleh **Tangerang, Jakarta, dan kawasan Jabodetabek** (tamu menginap liburan). |
-| **E1** | Berapa kasus *double booking* yang terjadi pada pencatatan manual? | Evaluasi urgensi investasi sistem reservasi digital | **Bisa (Terjawab)** | Ditemukan **76 kasus bentrok jadwal fisik** pada rekap 11 bulan buku kas, membuktikan tingginya risiko tumpang tindih jika tanpa sistem validasi. |
+| **E1** | Berapa kasus *double booking* yang terjadi pada pencatatan manual? | Evaluasi urgensi investasi sistem reservasi digital | **Bisa (Terjawab)** | Ditemukan **28 kasus bentrok jadwal fisik tercatat** (hingga 60 kasus jika menghitung unit terimputasi) pada rekap buku kas, membuktikan tingginya risiko tumpang tindih jika tanpa sistem validasi. |
 | **F1** | Bagaimana struktur beban operasional bulanan homestay? | Efisiensi pengeluaran rutin dan negosiasi biaya | **Bisa (Terjawab)** | Beban tetap rata-rata Rp 2,8–3,5 Juta/bln (gaji staf, WiFi, TV, sampah), beban variabel Rp 2,4 Juta/bln (token listrik per kamar, galon, perlengkapan mandi). |
 | **F2** | Bagaimana performa kamar kemitraan (K4)? | Transparansi sistem bagi hasil dengan mitra pemilik kamar | **Bisa (Terjawab)** | K4 menjadi primadona sewa transit murah (Rp 150.000), menghasilkan perputaran kas harian yang stabil. |
 
@@ -91,7 +91,7 @@ Dataset historis diekstraksi dari buku tamu operasional dan buku kas bulanan own
 Hasil analisis data historis 11 bulan ini telah diimplementasikan langsung ke arsitektur modul sistem:
 
 1. **Modul Validasi Bentrok Tanggal & Kamar (`ReservationService.php`):**
-   * Menerapkan validasi transaksi database dan `lockForUpdate` pada kamar untuk mengeliminasi 76 potensi kasus bentrok yang sebelumnya terjadi di buku manual.
+   * Menerapkan validasi transaksi database dan `lockForUpdate` pada kamar untuk mengeliminasi potensi kasus bentrok (28–60 kasus tumpang tindih yang sebelumnya terjadi di buku manual).
 2. **Fleksibilitas Sewa Menginap vs Transit (`RoomType` & Pemilih Kamar):**
    * Mengakomodasi paket sewa transit (Day-Use) dan menginap tanpa menyebabkan tabrakan jadwal antar-tamu di hari yang sama.
 3. **Pencatatan Keuangan & Beban Operasional Terintegrasi:**
