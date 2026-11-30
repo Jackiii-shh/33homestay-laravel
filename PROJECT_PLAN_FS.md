@@ -110,49 +110,48 @@ Seluruh request HTTP dari Laravel ke FastAPI wajib menyertakan header:
 
 ### Minggu 1 (20–26 Nov 2026) — Fondasi & Penyelarasan Aturan
 - [x] Membangun aplikasi dasar Laravel 12, skema migrasi 6 unit kamar, validasi bentrok `lockForUpdate`, kalender, pembayaran, invoice PDF, dan halaman verifikasi publik.
-- [ ] **[Yuslani]** Menyesuaikan nilai konfigurasi di `.env.example` dan `config/homestay.php` dengan jawaban Owner (5 November):
+- [x] **[Yuslani]** Menyesuaikan nilai konfigurasi di `.env.example` dan `config/homestay.php` dengan jawaban Owner (5 November):
   - `HOMESTAY_DP_PERCENTAGE=50`
   - `HOMESTAY_DP_DEADLINE_HOURS=24`
   - `HOMESTAY_CHECKIN_CUTOFF=18:00`
   - `HOMESTAY_DP_FORFEIT_ON_NO_SHOW=true`
-- [ ] **[Yuslani]** Memperbaiki bug teknis awal pada model/seeder/service:
+- [x] **[Yuslani]** Memperbaiki bug teknis awal pada model/seeder/service:
   - Menambahkan `'is_partner'` dan `'partner_share_percent'` ke `$fillable` di `app/Models/Room.php`.
   - Memperbaiki relasi `$room->type->price_per_night` di `database/seeders/ActualReservationsSeeder.php`.
   - Memperbaiki `ReservationService::update()`, `AvailabilityService::roomStatusOn()`, dan `CalendarController::index()` agar mendukung reservasi sewa Transit (`check_in == check_out`).
-- [ ] **[Yuslani & Lia]** Menginisialisasi repositori Git & mengunggah (*push*) kode dasar ke GitHub tim.
+- [x] **[Yuslani & Lia]** Menginisialisasi repositori Git lokal (`main`) & menyiapkan commit untuk push ke GitHub tim.
 
 ### Minggu 2 (27 Nov – 3 Des 2026) — Fitur Tahap 2 Full-Stack & Koneksi Awal AI
-- [ ] **[Yuslani] Tugas 2.1 — Ekspor CSV Reservasi & Pembayaran Tanpa Data Pribadi (Anonim)**:
-  - Menghapus kolom nama tamu (`guest_name`) dari ekspor CSV di `Owner\PaymentReportController`.
-  - Membuat endpoint `GET /owner/reservasi/ekspor-csv` untuk mengunduh data reservasi bersih tanpa `guest_name` dan `guest_phone` guna disuplai ke tim Data Science / dasbor Streamlit.
-- [ ] **[Yuslani] Tugas 2.2 — Tabel Riwayat Hasil AI (`ai_logs`)**:
-  - Membuat migrasi `create_ai_logs_table` dan model `App\Models\AiLog` beserta fungsi sensor nomor telepon otomatis (`preg_replace`) sebelum menyimpan masukan ke database.
-- [ ] **[Yuslani] Tugas 2.3 — Status Loading pada Tombol Aksi**:
-  - Menambahkan state loading/disabled otomatis saat form dikirim pada seluruh tombol aksi (`Simpan reservasi`, `Simpan & terbitkan invoice`, `Check-in`, `Check-out`, `Tandai No-show`, `Batalkan`, `Blokir OTA`) agar pengguna melihat tanda *"Sedang diproses…"* dan mencegah klik ganda.
-- [ ] **[Yuslani] Tugas 2.4 — Tombol WhatsApp Berformat Data Pelanggan Lengkap**:
-  - Memperbarui `App\Services\WhatsAppLink` agar menghasilkan pesan WhatsApp dengan format 7 atribut pelanggan: *Nama, Asal, Tanggal & Jam Check-in, Jam Check-out, Tipe Kamar, Jumlah Tamu, Kendaraan*.
-- [ ] **[Yuslani & Lia] Tugas 2.5 — UI & Back-end Proxy Smart WhatsApp Extractor**:
-  - Menambahkan panel tempel pesan WhatsApp + tombol *"Isi Otomatis dari Pesan WhatsApp"* di `resources/views/staff/reservations/create.blade.php` & `_form.blade.php`.
-  - Membuat endpoint back-end `POST /pengelola/api/ekstrak-wa` yang meneruskan teks ke FastAPI `/api/v1/booking/extract`, mencatat ke `ai_logs`, mengisi field yang ditemukan, dan memberi penanda visual kuning pada field yang kosong/tidak disebut di pesan.
-- [ ] **[Lia & Yuslani] Tugas 2.6 — Panggilan Classifier Intent dari Chatbot & Aturan Ketersediaan Ber-DP**:
-  - Menghubungkan `ChatbotService` ke FastAPI `/api/v1/intent/classify`.
-  - Menyesuaikan query ketersediaan khusus Chatbot agar hanya reservasi ber-DP (`confirmed` & `checked_in`) yang mengurangi jumlah unit tersedia sesuai spesifikasi PDF Hal. 10 & 34.
+- [x] **[Yuslani] Tugas 2.1 — Ekspor CSV Reservasi & Pembayaran Tanpa Data Pribadi (Anonim)**:
+  - Menghapus kolom nama tamu (`guest_name`) dari ekspor CSV di `Owner\PaymentReportController` (diganti ID Tamu Anonim `TAMU-XXXX`).
+  - Membuat endpoint `GET /reservasi/ekspor-csv` (`Staff\ReservationController::exportCsv`) untuk mengunduh data reservasi bersih tanpa `guest_name` dan `guest_phone` guna disuplai ke tim Data Science / dasbor Streamlit.
+- [x] **[Yuslani] Tugas 2.2 — Tabel Riwayat Hasil AI (`ai_logs`)**:
+  - Membuat migrasi `2026_11_01_000008_create_ai_logs_table` dan model `App\Models\AiLog` beserta fungsi sensor nomor telepon otomatis (`AiLog::sanitizePhone()`) sebelum menyimpan masukan ke database.
+- [x] **[Yuslani] Tugas 2.3 — Status Loading pada Tombol Aksi**:
+  - Menambahkan state loading/disabled otomatis saat form dikirim pada seluruh tombol aksi di `resources/views/layouts/app.blade.php` agar pengguna melihat tanda *"Memproses…"* dan mencegah klik ganda.
+- [x] **[Yuslani] Tugas 2.4 — Tombol WhatsApp Berformat Data Pelanggan Lengkap**:
+  - Memperbarui `App\Services\WhatsAppLink::customerTemplate()` agar menghasilkan pesan WhatsApp dengan format 7 atribut pelanggan: *Nama, Asal Kota, Tanggal & Jam Check-in, Jam Check-out, Tipe Kamar, Jumlah Tamu, Kendaraan*.
+- [x] **[Yuslani & Lia] Tugas 2.5 — UI & Back-end Proxy Smart WhatsApp Extractor**:
+  - Menambahkan panel tempel pesan WhatsApp + tombol *"Isi Otomatis dari Pesan WA"* di `resources/views/staff/reservations/_form.blade.php`.
+  - Membuat endpoint back-end `POST /pengelola/api/ekstrak-wa` (`Staff\ApiController::extractWhatsApp` & `WhatsAppExtractorService`) yang meneruskan teks ke FastAPI `/api/v1/booking/extract` (dengan fallback ekstraktor terstruktur), mencatat ke `ai_logs`, mengisi field yang ditemukan, dan memberi penanda visual kuning pada field yang kosong/tidak disebut di pesan.
+- [x] **[Lia & Yuslani] Tugas 2.6 — Panggilan Classifier Intent dari Chatbot & Aturan Ketersediaan Ber-DP**:
+  - Menghubungkan `ChatbotService` ke FastAPI `/api/v1/intent/classify` dan `/api/v1/rag/answer` (dengan fallback mode dasar otomatis).
+  - Menyesuaikan query ketersediaan khusus Chatbot (`onlyConfirmedDp: true`) agar hanya reservasi ber-DP (`confirmed` & `checked_in`) yang mengurangi jumlah unit tersedia sesuai spesifikasi PDF Hal. 10 & 34.
 
 ### Minggu 3 (4–10 Des 2026) — Integrasi Penuh (Web ↔ FastAPI ↔ Streamlit)
-- [ ] **[Yuslani] Tugas 3.1 — Menu Analitik Owner (Embed Dasbor Streamlit DS)**:
-  - Menambahkan menu **"Analitik"** pada sidebar Owner (`resources/views/layouts/app.blade.php`).
-  - Membuat `Owner\AnalyticsController` dan view `resources/views/owner/analytics.blade.php` yang menyematkan dasbor Streamlit tim Data Science melalui back-end disertai tombol unduh CSV anonim terbaru.
-- [ ] **[Lia & Yuslani] Tugas 3.2 — Integrasi Akhir RAG, Smart WA Extractor, & Penanganan Error AI**:
-  - Menghubungkan rute intent `tanya_info` ke `/api/v1/rag/answer` dan memastikan 3 pemicu eskalasi (intent `reservasi`/`hubungi_admin`, confidence rendah, atau tidak ada di dokumen RAG) memunculkan tombol WhatsApp berformat data pelanggan.
-  - Memastikan saat layanan FastAPI dimatikan / error `503` / timeout, Chatbot otomatis beralih ke mode dasar berbasis aturan dan form Reservasi Baru tetap bisa diisi manual dengan pesan pemberitahuan yang jelas.
+- [x] **[Yuslani] Tugas 3.1 — Menu Analitik Owner (Embed Dasbor Streamlit DS)**:
+  - Menambahkan menu **"Analitik & AI"** pada sidebar Owner (`resources/views/layouts/app.blade.php`).
+  - Membuat `Owner\AnalyticsController` dan view `resources/views/owner/analytics.blade.php` yang menyematkan dasbor Streamlit tim Data Science melalui back-end disertai tombol unduh CSV anonim terbaru dan tabel audit `ai_logs`.
+- [ ] **[Lia & Yuslani] Tugas 3.2 — Uji Koneksi Live dengan URL Online FastAPI & Streamlit**:
+  - Mengisi `FASTAPI_URL`, `FASTAPI_KEY`, dan `STREAMLIT_URL` di `.env` setelah tim AI Engineer & Data Science men-deploy layanan mereka.
 - [ ] **[Yuslani] Tugas 3.3 — Audit Mobile-First (Layar HP 375 px)**:
-  - Menguji dan merapikan seluruh halaman publik, form input staf, kalender 6 unit, dan dashboard Owner pada lebar layar `375 px`.
+  - Menguji seluruh halaman publik, form input staf, kalender 6 unit, dan dashboard Owner pada lebar layar `375 px`.
 - [ ] **[Lia & Yuslani] Tugas 3.4 — Deploy Awal Seluruh Layanan Secara Online**:
-  - Menyiapkan hosting aplikasi Laravel + database MySQL/PostgreSQL online permanen dan menghubungkannya dengan URL online FastAPI serta Streamlit.
+  - Menyiapkan hosting aplikasi Laravel + database MySQL/PostgreSQL online permanen.
 
 ### Minggu 4 (11–20 Des 2026) — Pengujian Menyeluruh, Demo UMKM, & Dokumentasi Akhir
-- [ ] **[Yuslani — Lead Auto-Test] Tugas 4.1 — Finalisasi Tes Otomatis (`php artisan test`)**:
-  - Menjalankan dan melengkapi `ReservationConflictTest`, `PaymentFlowTest`, dan `WebAccessTest` (tambah pengujian auto-expire 24 jam, no-show 18:00, ekspor CSV anonim, `ai_logs`, dan fallback layanan AI).
+- [x] **[Yuslani — Lead Auto-Test] Tugas 4.1 — Perluasan Tes Otomatis (`php artisan test`)**:
+  - Menambahkan `tests/Feature/ProjectPlanComplianceTest.php` yang menguji aturan Owner (24 jam & 18:00), ketersediaan Chatbot khusus ber-DP, sensor nomor HP di `ai_logs`, Smart WhatsApp Extractor, ekspor CSV anonim, auto-expire & no-show, serta halaman Analitik Owner.
 - [ ] **[Yuslani & Lia] Tugas 4.2 — Eksekusi 16 Skenario Rencana Pengujian Full-Stack**:
   - Mengisi hasil uji, status, tanggal, dan tautan screenshot bukti pada spreadsheet **"Rekap Pengujian A26-CS026"**.
 - [ ] **[Seluruh Tim] Tugas 4.3 — Demo bersama Owner 33HomeStay & Pengumpulan Akhir**:

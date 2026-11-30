@@ -39,11 +39,7 @@ class ReservationService
                 $isOta = in_array($channel, Reservation::OTA_CHANNELS, true);
 
                 if ($rentalType === Reservation::RENTAL_TYPE_TRANSIT) {
-                    $defaultTransitRate = match ($room->type->slug ?? '') {
-                        'standard-room-kipas' => 170000,
-                        'mezanin' => 220000,
-                        default => 200000,
-                    };
+                    $defaultTransitRate = self::transitRate($room->type->slug ?? '');
                     $totalPrice = (int) ($data['total_price'] ?? $defaultTransitRate);
                     $price = $totalPrice;
                 } else {
@@ -128,13 +124,21 @@ class ReservationService
 
                 $room = $this->lockRoom($roomId, checkUsable: $roomId !== (int) $r->room_id);
                 $guests = (int) ($data['guest_count'] ?? $r->guest_count);
-                $nights = $this->validateStay($room, $in, $out, $guests);
+                $rentalType = $data['rental_type'] ?? ($in === $out ? Reservation::RENTAL_TYPE_TRANSIT : ($r->rental_type ?? Reservation::RENTAL_TYPE_HARIAN));
+                $nights = $this->validateStay($room, $in, $out, $guests, $rentalType);
                 $this->assertNoConflict($room, $in, $out, $r->id);
 
-                $price = (int) $room->room_type_id === (int) $r->room->room_type_id
-                    ? (int) $r->price_per_night
-                    : (int) $room->type->price_per_night;
-                $total = $price * $nights;
+                if ($rentalType === Reservation::RENTAL_TYPE_TRANSIT) {
+                    $price = (int) $room->room_type_id === (int) $r->room->room_type_id && $r->rental_type === Reservation::RENTAL_TYPE_TRANSIT
+                        ? (int) $r->total_price
+                        : self::transitRate($room->type->slug ?? '');
+                    $total = (int) ($data['total_price'] ?? $price);
+                } else {
+                    $price = (int) $room->room_type_id === (int) $r->room->room_type_id && $r->rental_type !== Reservation::RENTAL_TYPE_TRANSIT
+                        ? (int) $r->price_per_night
+                        : (int) $room->type->price_per_night;
+                    $total = $price * $nights;
+                }
                 $paid = (int) $r->payments()->sum('amount');
 
                 if ($paid > $total) {
@@ -162,6 +166,7 @@ class ReservationService
                     'check_in' => $in,
                     'check_out' => $out,
                     'nights' => $nights,
+                    'rental_type' => $rentalType,
                     'price_per_night' => $price,
                     'total_price' => $total,
                     'notes' => array_key_exists('notes', $data) ? $data['notes'] : $r->notes,
@@ -380,6 +385,16 @@ class ReservationService
     {
         $reservation->update(['ota_unblocked_at' => now()]);
         ActivityLog::record('ota_unblocked', $reservation, sprintf('Tanggal reservasi %s ditandai sudah DIBUKA kembali di OTA.', $reservation->code), [], $user?->id);
+    }
+
+    public static function transitRate(?string $slug): int
+    {
+        return match ($slug) {
+            'standard-room-kipas' => 170000,
+            'mezanin' => 220000,
+            'tera-house' => 450000,
+            default => 200000,
+        };
     }
 
     // ------------------------------------------------------------- internal

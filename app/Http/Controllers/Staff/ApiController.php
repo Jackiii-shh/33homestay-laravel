@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Staff;
 use App\Http\Controllers\Controller;
 use App\Models\Room;
 use App\Services\AvailabilityService;
+use App\Services\ReservationService;
+use App\Services\WhatsAppExtractorService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -28,11 +30,7 @@ class ApiController extends Controller
             ->filter(fn (Room $r) => empty($data['guests']) || $r->type->capacity >= (int) $data['guests'])
             ->map(function (Room $r) use ($nights, $isTransit) {
                 if ($isTransit) {
-                    $rate = match ($r->type->slug ?? '') {
-                        'standard-room-kipas' => 170000,
-                        'mezanin' => 220000,
-                        default => 200000,
-                    };
+                    $rate = ReservationService::transitRate($r->type->slug ?? '');
                     $label = $r->code.' - '.$r->type->name.' (TRANSIT Day-Use) - '.rupiah($rate);
                 } else {
                     $rate = $r->type->price_per_night * $nights;
@@ -43,6 +41,7 @@ class ApiController extends Controller
                     'id' => $r->id,
                     'code' => $r->code,
                     'type' => $r->type->name,
+                    'type_slug' => $r->type->slug,
                     'capacity' => $r->type->capacity,
                     'price_per_night' => $r->type->price_per_night,
                     'total' => $rate,
@@ -52,5 +51,20 @@ class ApiController extends Controller
             })->values();
 
         return response()->json(['nights' => $nights, 'is_transit' => $isTransit, 'rooms' => $rooms]);
+    }
+
+    /**
+     * Smart WhatsApp Extractor: ekstrak pesan WhatsApp tamu menjadi kolom form reservasi.
+     */
+    public function extractWhatsApp(Request $request, WhatsAppExtractorService $extractor): JsonResponse
+    {
+        $data = $request->validate([
+            'message' => ['required', 'string', 'min:3', 'max:2000'],
+        ], [
+            'message.required' => 'Silakan tempel pesan WhatsApp pelanggan terlebih dahulu.',
+            'message.min' => 'Pesan WhatsApp terlalu pendek untuk diekstrak.',
+        ]);
+
+        return response()->json($extractor->extract($data['message']));
     }
 }

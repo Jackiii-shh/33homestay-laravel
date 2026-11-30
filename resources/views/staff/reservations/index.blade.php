@@ -21,9 +21,13 @@
     </select>
     <input type="date" name="from" value="{{ request('from') }}" title="Menginap setelah tanggal" class="{{ $inp }}">
     <input type="date" name="to" value="{{ request('to') }}" title="Check-in sampai tanggal" class="{{ $inp }}">
-    <div class="flex gap-2 sm:col-span-2 lg:col-span-6">
+    <div class="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-6">
         <button class="rounded-xl bg-brand-600 px-5 py-2 text-sm font-bold text-white hover:bg-brand-700">Filter</button>
         <a href="{{ route('reservations.index') }}" class="rounded-xl bg-slate-100 px-5 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200">Reset</a>
+        <a href="{{ route('reservations.export.csv', request()->only(['status', 'channel', 'from', 'to'])) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50 transition">
+            <x-icon name="file-check" class="h-4 w-4 text-forest-700" />
+            <span>Ekspor CSV Anonim</span>
+        </a>
         @if ($isStaff)<a href="{{ route('reservations.create') }}" class="ml-auto inline-flex items-center gap-2 rounded-xl bg-forest-800 px-5 py-2 text-sm font-bold text-white shadow hover:bg-forest-900 transition"><x-icon name="plus" class="h-4 w-4" /> <span>Reservasi Baru</span></a>@endif
     </div>
 </form>

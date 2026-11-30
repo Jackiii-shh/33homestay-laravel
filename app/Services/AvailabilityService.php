@@ -29,11 +29,19 @@ class AvailabilityService
         return (int) round(($b - $a) / 86400);
     }
 
-    /** Query reservasi aktif yang beririsan dengan rentang [in, out). */
-    public function overlapQuery(string $in, string $out, ?int $ignoreReservationId = null): Builder
+    /**
+     * Query reservasi aktif yang beririsan dengan rentang [in, out).
+     *
+     * @param  bool  $onlyConfirmedDp  Jika true (khusus Chatbot sesuai Project Plan), hanya reservasi yang sudah ber-DP (confirmed/checked_in) yang menahan kamar.
+     */
+    public function overlapQuery(string $in, string $out, ?int $ignoreReservationId = null, bool $onlyConfirmedDp = false): Builder
     {
+        $statuses = $onlyConfirmedDp
+            ? [Reservation::STATUS_CONFIRMED, Reservation::STATUS_CHECKED_IN]
+            : Reservation::ACTIVE_STATUSES;
+
         return Reservation::query()
-            ->whereIn('status', Reservation::ACTIVE_STATUSES)
+            ->whereIn('status', $statuses)
             ->where(function (Builder $q) use ($in, $out) {
                 if ($in === $out) {
                     // Kasus cek sewa Transit di hari yang sama:
@@ -81,10 +89,10 @@ class AvailabilityService
      *
      * @return Collection<int, array<string, mixed>>
      */
-    public function summaryByType(string $in, string $out, ?int $guests = null, ?int $roomTypeId = null): Collection
+    public function summaryByType(string $in, string $out, ?int $guests = null, ?int $roomTypeId = null, bool $onlyConfirmedDp = false): Collection
     {
         $nights = max(1, self::nights($in, $out));
-        $busyRoomIds = $this->overlapQuery($in, $out)->pluck('room_id')->unique()->all();
+        $busyRoomIds = $this->overlapQuery($in, $out, null, $onlyConfirmedDp)->pluck('room_id')->unique()->all();
 
         return RoomType::query()
             ->where('is_active', true)
@@ -151,8 +159,13 @@ class AvailabilityService
 
         $reservations = Reservation::query()
             ->whereIn('status', Reservation::ACTIVE_STATUSES)
-            ->where('check_in', '<=', $d)
-            ->where('check_out', '>', $d)
+            ->where(function (Builder $q) use ($d) {
+                $q->where(function (Builder $sub) use ($d) {
+                    $sub->where('check_in', '<=', $d)->where('check_out', '>', $d);
+                })->orWhere(function (Builder $sub) use ($d) {
+                    $sub->where('rental_type', 'transit')->whereDate('check_in', $d);
+                });
+            })
             ->get()
             ->keyBy('room_id');
 
