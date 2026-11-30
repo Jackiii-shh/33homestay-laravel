@@ -25,7 +25,7 @@ Validasi bentrok kamar pada sistem web Laravel adalah **logika deterministik ber
 |---|---|---|---|---|
 | 1 | **Dasar Bukti Empiris** | Menganalisis pola riil operasional: hari puncak, durasi inap, kontribusi tipe kamar, serta demografi tamu | EDA (*Exploratory Data Analysis*), grafik visualisasi, laporan rekomendasi bisnis | Owner (Kak Taufiq), Tim Proyek |
 | 2 | **Spesifikasi Aturan Bisnis** | Menurunkan aturan sistem dari kebiasaan riil (paket sewa transit Day-Use 0 malam, jeda waktu bersih 1 jam, tarif dinamis weekend, dan kamar mitra K4) | Matriks aturan bentrok dan perancangan skema database (`rooms`, `room_types`, `reservations`) | Tim Full-Stack Web |
-| 3 | **Bahan Uji Presisi (QA)** | Menyiapkan dataset sintetis terkalibrasi dan skenario uji untuk memverifikasi keandalan validasi bentrok sistem | Dataset `clean_reservations.csv`, Laporan Data Quality Assurance (DQA 100% Lolos) | Tim QA, Tim Full-Stack |
+| 3 | **Bahan Uji Presisi (QA)** | Menyiapkan dataset sintetis terkalibrasi dan skenario uji untuk memverifikasi keandalan validasi bentrok sistem | Dataset `synthetic_reservations.csv`, Laporan Data Quality Assurance (DQA 100% Lolos) | Tim QA, Tim Full-Stack |
 | 4 | **Alat Pantau Finansial** | Mengubah rekap buku kas manual menjadi indikator kinerja otomatis (*occupancy rate*, estimasi omzet, tren laba bersih) | Laporan P&L Bulanan, Dasbor Pantau Owner | Owner |
 | 5 | **Pendukung Kecerdasan Buatan (AI)** | Menyediakan dataset intent pesan pelanggan untuk melatih chatbot WhatsApp | Dataset 5 kelas intent (`intent_dataset_full.csv`) dengan evaluasi Cohen's Kappa | Tim AI Engineer |
 
@@ -104,7 +104,7 @@ Hasil analisis data historis 11 bulan ini telah diimplementasikan langsung ke ar
 ## 7. Rangkuman Artefak Terkait
 
 Dokumen analisis ini didukung oleh artefak teknis lengkap pada direktori `data-science/`:
-* 📁 `1_data_cleaning/`: Dataset sintetis terkalibrasi `clean_reservations.csv` (1.214 baris), `generate_synthetic_dataset.py`, & rekap kas `owner_monthly_pnl_clean.csv`.
+* 📁 `1_data_cleaning/`: Dataset sintetis terkalibrasi `synthetic_reservations.csv` (1.214 baris), `generate_synthetic_dataset.py`, & rekap kas `owner_monthly_pnl_clean.csv`.
 * 📁 `2_business_insights/`: Script visualisasi `eda_analysis.py`, 5 bagan visualisasi grafik PNG resolusi tinggi, dan `LAPORAN_TEMUAN_DAN_REKOMENDASI_BISNIS.md`.
 * 📁 `3_data_quality_check/`: Script audit `data_quality_check.py` & `LAPORAN_DATA_QUALITY_ASSURANCE.md` (100% Lolos Uji).
 * 📁 `4_ai_dataset_intent/`: Dataset 225 pesan intent AI chatbot dengan evaluasi inter-annotator Cohen's Kappa ($\kappa = 0.9245$).

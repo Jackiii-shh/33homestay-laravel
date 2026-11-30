@@ -8,16 +8,16 @@
   2. **Dzakwan Muzakki (DS014B6Y0494)** — *Data Science Collaborator*
 * **Kategori:** Wajib (Deliverable Data Science)
 * **Status:** Terverifikasi, Lengkap 100%, & Terkalibrasi (Siap Analisis & Integrasi Web)
-* **Dataset Terkait:** `clean_reservations.csv` (1.214 baris), `synthetic_reservations.csv` (1.214 baris), `raw_reservations_manual.csv`
+* **Dataset Terkait:** `synthetic_reservations.csv` (1.214 baris)
 
 ---
 
 ## 1. Deskripsi Umum
-Kamus data ini mendeskripsikan spesifikasi skema tabel reservasi sintetis (`clean_reservations.csv`) yang dibangkitkan oleh `generate_synthetic_dataset.py` berdasarkan distribusi statistik dan pola finansial aktual buku kas `Data_tamu.pdf`. Seluruh kolom terisi penuh tanpa nilai kosong (`NaN`), tanpa `Unassigned`, tanpa `"Tidak tercatat"`, dan tanpa mengekspos data pribadi tamu asli.
+Kamus data ini mendeskripsikan spesifikasi skema tabel reservasi sintetis (`synthetic_reservations.csv`) yang dibangkitkan oleh `generate_synthetic_dataset.py` berdasarkan distribusi statistik dan pola finansial aktual buku kas `Data_tamu.pdf`. Seluruh kolom terisi penuh tanpa nilai kosong (`NaN`), tanpa `Unassigned`, tanpa `"Tidak tercatat"`, dan tanpa mengekspos data pribadi tamu asli.
 
 ---
 
-## 2. Struktur Kolom Dataset (`clean_reservations.csv`)
+## 2. Struktur Kolom Dataset (`synthetic_reservations.csv`)
 
 | Nama Kolom | Tipe Data | Format / Contoh | Wajib Diisi | Keterangan & Aturan |
 |:---|:---|:---|:---:|:---|

@@ -25,9 +25,9 @@ class ActualReservationsSeeder extends Seeder
      */
     public function run(): void
     {
-        $csvPath = base_path('data-science/1_data_cleaning/clean_reservations.csv');
+        $csvPath = base_path('data-science/1_data_cleaning/synthetic_reservations.csv');
         if (!file_exists($csvPath)) {
-            $this->command?->warn("File clean_reservations.csv tidak ditemukan di {$csvPath}");
+            $this->command?->warn("File synthetic_reservations.csv tidak ditemukan di {$csvPath}");
             return;
         }
 
