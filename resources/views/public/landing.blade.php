@@ -161,12 +161,18 @@
         <form method="GET" action="{{ route('home') }}#ketersediaan"
               x-data="{ ci: @js($input['check_in'] ?? ''), co: @js($input['check_out'] ?? ''),
                         sync() { if (this.ci && (!this.co || this.co <= this.ci)) { const d = new Date(this.ci + 'T00:00:00'); d.setDate(d.getDate() + 1); const p = n => String(n).padStart(2, '0'); this.co = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); } } }"
-              class="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200">
-            <div class="grid grid-cols-1 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 sm:grid-cols-2 lg:grid-cols-5">
+              class="mx-auto mt-8 max-w-5xl overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200">
+            <div class="grid grid-cols-1 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 sm:grid-cols-2 lg:grid-cols-6">
                 <label class="flex flex-col bg-white px-5 py-3.5 text-sm">
                     <span class="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Check-in</span>
                     <input type="date" name="check_in" x-model="ci" @change="sync()" min="{{ today()->toDateString() }}" required
                            class="w-full border-0 p-0 text-sm font-semibold text-slate-900 focus:ring-0">
+                </label>
+                <label class="flex flex-col bg-white px-5 py-3.5 text-sm">
+                    <span class="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Jam Check-in *</span>
+                    <input type="time" name="check_in_time" value="{{ $input['check_in_time'] ?? config('homestay.checkin_time', '14:00') }}" required
+                           class="w-full border-0 p-0 text-sm font-semibold text-slate-900 focus:ring-0">
+                    <span class="mt-0.5 text-[10px] text-slate-400">Perkiraan jam tiba (WIB)</span>
                 </label>
                 <label class="flex flex-col bg-white px-5 py-3.5 text-sm">
                     <span class="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Check-out</span>
@@ -210,7 +216,7 @@
             @endphp
             <div class="mx-auto mt-8 max-w-4xl">
                 <p class="mb-5 text-center text-sm text-slate-600">
-                    Hasil untuk <span class="font-bold text-forest-800">{{ $in->translatedFormat('d M Y') }} – {{ $out->translatedFormat('d M Y') }}</span>
+                    Hasil untuk <span class="font-bold text-forest-800">{{ $in->translatedFormat('d M Y') }}@if (!empty($input['check_in_time'])) (tiba {{ $input['check_in_time'] }} WIB)@endif – {{ $out->translatedFormat('d M Y') }}</span>
                     ({{ $results->first()['nights'] ?? 1 }} malam)
                 </p>
                 <div class="grid gap-5 md:grid-cols-2">
@@ -233,7 +239,7 @@
                                 <x-icon name="users" class="h-3.5 w-3.5 text-forest-600" /> Maks. {{ $row['type']->capacity }} orang
                             </p>
                             <p class="mt-4 font-serif text-2xl font-bold text-slate-900">{{ rupiah($row['total_price']) }}</p>
-                            <p class="text-xs text-slate-500">{{ rupiah($row['price_per_night']) }} / malam × {{ $row['nights'] }} malam</p>
+                            <p class="text-xs text-slate-500">{{ $row['price_breakdown'] }}</p>
 
                             @unless ($row['fits_guests'])
                                 <p class="mt-3 flex items-center gap-2 rounded-lg bg-amber-50 p-2.5 text-xs text-amber-800">
@@ -355,8 +361,21 @@
                         @endif
 
                         <div class="mt-auto pt-5 border-t border-slate-100">
-                            <p class="text-[11px] text-slate-400">Mulai dari</p>
-                            <p class="font-serif text-xl font-bold text-slate-900">{{ rupiah($t->price_per_night) }}<span class="text-xs font-normal text-slate-400"> /malam</span></p>
+                            @if ($t->hasDifferentWeekendPrice())
+                                <div class="space-y-1">
+                                    <div class="flex items-baseline justify-between gap-2">
+                                        <span class="text-[11px] font-medium text-slate-500">Weekday <span class="text-slate-400">(Sen–Jum)</span></span>
+                                        <span class="font-serif text-lg font-bold text-slate-900">{{ rupiah($t->price_per_night) }}<span class="text-[11px] font-normal text-slate-400"> /malam</span></span>
+                                    </div>
+                                    <div class="flex items-baseline justify-between gap-2">
+                                        <span class="text-[11px] font-medium text-amber-700">Weekend <span class="text-amber-600/80">(Sab–Min)</span></span>
+                                        <span class="font-serif text-base font-bold text-amber-700">{{ rupiah($t->effectiveWeekendPrice()) }}<span class="text-[11px] font-normal text-amber-600/80"> /malam</span></span>
+                                    </div>
+                                </div>
+                            @else
+                                <p class="text-[11px] text-slate-400">Weekday &amp; Weekend (Sen–Min)</p>
+                                <p class="font-serif text-xl font-bold text-slate-900">{{ rupiah($t->price_per_night) }}<span class="text-xs font-normal text-slate-400"> /malam</span></p>
+                            @endif
 
                             <a href="{{ \App\Services\WhatsAppLink::inquiry(['room_type' => $t->name]) }}" target="_blank" rel="noopener"
                                class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-800 py-2.5 text-xs sm:text-sm font-bold text-white shadow transition hover:bg-forest-900">

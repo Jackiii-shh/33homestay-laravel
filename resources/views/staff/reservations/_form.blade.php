@@ -3,6 +3,7 @@
     $locked = $editing && $reservation->status === \App\Models\Reservation::STATUS_CHECKED_IN;
     $inp = 'mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500 disabled:bg-slate-100 disabled:text-slate-500';
     $ci = old('check_in', $editing ? $reservation->check_in->toDateString() : ($prefill['check_in'] ?? today()->toDateString()));
+    $ciTime = old('check_in_time', $editing ? ($reservation->checkInTimeInput() ?: config('homestay.checkin_time', '14:00')) : ($prefill['check_in_time'] ?? config('homestay.checkin_time', '14:00')));
     $co = old('check_out', $editing ? $reservation->check_out->toDateString() : ($prefill['check_out'] ?? today()->addDay()->toDateString()));
     $guests = old('guest_count', $editing ? $reservation->guest_count : ($prefill['guest_count'] ?? 2));
     $roomId = old('room_id', $editing ? $reservation->room_id : ($prefill['room_id'] ?? ''));
@@ -10,7 +11,7 @@
 
 <form method="POST" action="{{ $editing ? route('reservations.update', $reservation) : route('reservations.store') }}"
       x-data="roomPicker({
-          ci: @js($ci), co: @js($co), guests: @js((int) $guests), room: @js((string) $roomId),
+          ci: @js($ci), checkInTime: @js($ciTime), co: @js($co), guests: @js((int) $guests), room: @js((string) $roomId),
           guestName: @js(old('guest_name', $reservation->guest_name ?? '')),
           guestCity: @js(old('guest_city', $reservation->guest_city ?? '')),
           guestPhone: @js(old('guest_phone', $reservation->guest_phone ?? '')),
@@ -101,7 +102,7 @@
                 </label>
             </div>
         </div>
-        <div class="grid gap-4 sm:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <label class="block text-sm font-semibold text-slate-700">
                 <div class="flex items-center justify-between">
                     <span>Check-in *</span>
@@ -110,6 +111,16 @@
                 <input type="date" name="check_in" x-model="ci" @change="syncOut()" required {{ $editing ? '' : 'min='.today()->toDateString() }} @if ($locked) readonly @endif
                        :class="isMissing('check_in') ? 'ring-2 ring-amber-400 bg-amber-50/40' : ''"
                        class="{{ $inp }}">
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+                <div class="flex items-center justify-between">
+                    <span>Jam Check-in *</span>
+                    <span x-show="isMissing('check_in_time')" x-cloak class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">Belum disebut</span>
+                </div>
+                <input type="time" name="check_in_time" x-model="checkInTime" required @if ($locked) readonly @endif
+                       :class="isMissing('check_in_time') ? 'ring-2 ring-amber-400 bg-amber-50/40' : ''"
+                       class="{{ $inp }}">
+                <span class="mt-1 block text-xs font-normal text-slate-400">Perkiraan jam tiba tamu (WIB).</span>
             </label>
             <label class="block text-sm font-semibold text-slate-700">
                 <div class="flex items-center justify-between">
@@ -170,8 +181,12 @@
     <aside class="space-y-4">
         <div class="rounded-2xl bg-brand-900 p-6 text-white shadow-sm">
             <p class="text-xs font-semibold uppercase tracking-wider text-brand-200">Ringkasan</p>
-            <p class="mt-3 text-sm text-brand-100"><span x-text="nights || '-'"></span> malam</p>
+            <p class="mt-3 text-sm text-brand-100">
+                <span x-text="rentalType === 'transit' ? 'Transit (Day-Use)' : ((nights || '-') + ' malam')"></span>
+                <span x-show="checkInTime" x-cloak> · Tiba <strong x-text="checkInTime + ' WIB'"></strong></span>
+            </p>
             <p class="mt-1 text-3xl font-extrabold" x-text="total !== null ? rp(total) : (room ? 'Dihitung saat disimpan' : '—')"></p>
+            <p class="mt-1.5 text-xs text-brand-200" x-show="breakdown" x-text="breakdown" x-cloak></p>
             @unless ($editing)
                 <p class="mt-3 text-xs text-brand-200">Setelah disimpan, tanggal kamar langsung <strong>terblokir</strong> di kalender. DP minimal {{ config('homestay.dp_percentage') }}% dalam {{ config('homestay.dp_deadline_hours') }} jam, bila terlambat reservasi batal otomatis.</p>
             @endunless
@@ -186,13 +201,17 @@
 <script>
 function roomPicker(cfg) {
     return {
-        ci: cfg.ci, co: cfg.co, guests: cfg.guests, room: cfg.room, locked: cfg.locked,
+        ci: cfg.ci, checkInTime: cfg.checkInTime || '', co: cfg.co, guests: cfg.guests, room: cfg.room, locked: cfg.locked,
         guestName: cfg.guestName || '', guestCity: cfg.guestCity || '', guestPhone: cfg.guestPhone || '', notes: cfg.notes || '',
         options: cfg.fallback, nights: 0, loading: false, info: '', rentalType: cfg.rentalType || 'harian',
         waRaw: '', extracting: false, extractError: '', extractNotice: '', missingFields: [], missingLabels: [], preferredTypeSlug: null,
         get total() {
             const o = this.options.find(x => String(x.id) === String(this.room));
             return o && o.total !== null && o.total !== undefined ? o.total : null;
+        },
+        get breakdown() {
+            const o = this.options.find(x => String(x.id) === String(this.room));
+            return o && o.breakdown ? o.breakdown : '';
         },
         isMissing(field) {
             return this.missingFields.includes(field);
@@ -288,11 +307,11 @@ function roomPicker(cfg) {
                 if (ex.guest_count) this.guests = ex.guest_count;
                 if (ex.rental_type) this.rentalType = ex.rental_type;
                 if (ex.check_in) this.ci = ex.check_in;
+                this.checkInTime = ex.check_in_time || '';
                 if (ex.check_out) this.co = ex.check_out;
                 this.preferredTypeSlug = ex.room_type || null;
 
                 const noteParts = [];
-                if (ex.check_in_time) noteParts.push('Jam Check-in: ' + ex.check_in_time);
                 if (ex.check_out_time) noteParts.push('Jam Check-out: ' + ex.check_out_time);
                 if (ex.vehicle) noteParts.push('Kendaraan: ' + ex.vehicle);
                 if (noteParts.length) {

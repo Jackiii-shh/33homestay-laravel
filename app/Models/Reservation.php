@@ -50,7 +50,8 @@ class Reservation extends Model
 
     protected $fillable = [
         'code', 'room_id', 'guest_name', 'guest_city', 'guest_phone', 'guest_count',
-        'check_in', 'check_out', 'nights', 'price_per_night', 'total_price',
+        'check_in', 'check_out', 'check_in_time', 'check_out_time', 'nights', 'weekday_nights', 'weekend_nights',
+        'price_per_night', 'weekday_rate', 'weekend_rate', 'total_price',
         'status', 'channel', 'rental_type', 'cash_flow_status', 'dp_deadline', 'ota_blocked_at', 'ota_unblocked_at',
         'notes', 'cancel_reason', 'refund_amount', 'dp_forfeited',
         'checked_in_at', 'checked_out_at', 'cancelled_at', 'created_by', 'updated_by',
@@ -70,7 +71,11 @@ class Reservation extends Model
             'dp_forfeited' => 'boolean',
             'guest_count' => 'integer',
             'nights' => 'integer',
+            'weekday_nights' => 'integer',
+            'weekend_nights' => 'integer',
             'price_per_night' => 'integer',
+            'weekday_rate' => 'integer',
+            'weekend_rate' => 'integer',
             'total_price' => 'integer',
             'refund_amount' => 'integer',
         ];
@@ -207,5 +212,55 @@ class Reservation extends Model
             && $this->ota_blocked_at !== null
             && $this->ota_unblocked_at === null
             && $this->check_out->gte(today());
+    }
+
+    /** Apakah reservasi ini memiliki kombinasi malam weekday dan weekend dengan tarif berbeda. */
+    public function hasMixedWeekdayWeekendRates(): bool
+    {
+        return $this->rental_type !== self::RENTAL_TYPE_TRANSIT
+            && $this->weekday_nights > 0
+            && $this->weekend_nights > 0
+            && $this->weekday_rate !== null
+            && $this->weekend_rate !== null
+            && $this->weekday_rate !== $this->weekend_rate;
+    }
+
+    /** Ringkasan rincian tarif per malam (weekday/weekend atau transit). */
+    public function priceBreakdownLabel(): string
+    {
+        if ($this->rental_type === self::RENTAL_TYPE_TRANSIT || (int) $this->nights === 0) {
+            return 'Transit (Day-Use) · '.rupiah($this->total_price);
+        }
+
+        if ($this->weekday_nights !== null && $this->weekend_nights !== null
+            && $this->weekday_rate !== null && $this->weekend_rate !== null
+            && ($this->weekday_nights * $this->weekday_rate + $this->weekend_nights * $this->weekend_rate) === (int) $this->total_price) {
+            return RoomType::formatPriceBreakdown(
+                $this->weekday_nights,
+                $this->weekend_nights,
+                $this->weekday_rate,
+                $this->weekend_rate,
+            );
+        }
+
+        return $this->nights.' malam × '.rupiah($this->price_per_night);
+    }
+
+    /** Jam check-in berformat HH:MM untuk input HTML time. */
+    public function checkInTimeInput(): string
+    {
+        if (! $this->check_in_time) {
+            return '';
+        }
+
+        return substr((string) $this->check_in_time, 0, 5);
+    }
+
+    /** Jam check-in berformat "HH:MM WIB" untuk tampilan pengelola/invoice. */
+    public function formattedCheckInTime(): ?string
+    {
+        $hhmm = $this->checkInTimeInput();
+
+        return $hhmm !== '' ? $hhmm.' WIB' : null;
     }
 }

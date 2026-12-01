@@ -62,7 +62,7 @@
                 <div class="label">Reservasi</div>
                 <strong>{{ $r->code }}</strong><br>
                 {{ $r->room->type->name }} ({{ $r->room->code }}) · {{ $r->guest_count }} tamu<br>
-                {{ $r->check_in->translatedFormat('d M Y') }} – {{ $r->check_out->translatedFormat('d M Y') }} ({{ $r->nights }} malam)
+                {{ $r->check_in->translatedFormat('d M Y') }}@if ($r->formattedCheckInTime()) ({{ $r->formattedCheckInTime() }})@endif – {{ $r->check_out->translatedFormat('d M Y') }} ({{ $r->nights }} malam)
             </td>
         </tr>
     </table>
@@ -70,12 +70,27 @@
     <table class="items" style="margin-top:14px">
         <thead><tr><th>Deskripsi</th><th class="right">Harga</th><th class="right">Qty</th><th class="right">Jumlah</th></tr></thead>
         <tbody>
-            <tr>
-                <td>Menginap {{ $r->room->type->name }}</td>
-                <td class="right">{{ rupiah($r->price_per_night) }}</td>
-                <td class="right">{{ $r->nights }} malam</td>
-                <td class="right">{{ rupiah($r->total_price) }}</td>
-            </tr>
+            @if ($r->hasMixedWeekdayWeekendRates() && ($r->weekday_nights * $r->weekday_rate + $r->weekend_nights * $r->weekend_rate) === (int) $r->total_price)
+                <tr>
+                    <td>Menginap {{ $r->room->type->name }} (Weekday · Sen–Jum)</td>
+                    <td class="right">{{ rupiah($r->weekday_rate) }}</td>
+                    <td class="right">{{ $r->weekday_nights }} malam</td>
+                    <td class="right">{{ rupiah($r->weekday_nights * $r->weekday_rate) }}</td>
+                </tr>
+                <tr>
+                    <td>Menginap {{ $r->room->type->name }} (Weekend · Sab–Min)</td>
+                    <td class="right">{{ rupiah($r->weekend_rate) }}</td>
+                    <td class="right">{{ $r->weekend_nights }} malam</td>
+                    <td class="right">{{ rupiah($r->weekend_nights * $r->weekend_rate) }}</td>
+                </tr>
+            @else
+                <tr>
+                    <td>Menginap {{ $r->room->type->name }}</td>
+                    <td class="right">{{ rupiah($r->price_per_night) }}</td>
+                    <td class="right">{{ $r->nights }} malam</td>
+                    <td class="right">{{ rupiah($r->total_price) }}</td>
+                </tr>
+            @endif
         </tbody>
     </table>
 

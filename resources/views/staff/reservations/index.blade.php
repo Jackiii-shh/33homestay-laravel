@@ -49,6 +49,9 @@
                     <td class="whitespace-nowrap px-4 py-3">{{ $r->room?->code ?? '—' }}<p class="text-xs text-slate-400">{{ $r->room?->type?->name ?? 'Belum ditentukan' }}</p></td>
                     <td class="whitespace-nowrap px-4 py-3">
                         {{ $r->check_in->translatedFormat('d M Y') }}
+                        @if ($r->formattedCheckInTime())
+                            <span class="ml-1 rounded-md bg-sky-50 px-1.5 py-0.5 text-[11px] font-bold text-sky-700">{{ $r->formattedCheckInTime() }}</span>
+                        @endif
                         @if ($r->rental_type === 'transit' || $r->check_in->isSameDay($r->check_out))
                             <p class="text-xs font-semibold text-emerald-600">Transit (Day-Use)</p>
                         @else

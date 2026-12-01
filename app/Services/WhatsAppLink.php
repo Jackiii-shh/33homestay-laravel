@@ -21,8 +21,11 @@ class WhatsAppLink
             $parts[] = 'untuk '.(int) $inquiry['guests'].' orang';
         }
         if (! empty($inquiry['check_in']) && ! empty($inquiry['check_out'])) {
-            $parts[] = 'check-in '.Carbon::parse($inquiry['check_in'])->translatedFormat('d F Y')
-                .', check-out '.Carbon::parse($inquiry['check_out'])->translatedFormat('d F Y');
+            $ciText = 'check-in '.Carbon::parse($inquiry['check_in'])->translatedFormat('d F Y');
+            if (! empty($inquiry['check_in_time'])) {
+                $ciText .= ' pukul '.substr((string) $inquiry['check_in_time'], 0, 5).' WIB';
+            }
+            $parts[] = $ciText.', check-out '.Carbon::parse($inquiry['check_out'])->translatedFormat('d F Y');
         }
 
         $text = implode(', ', $parts).'. Mohon info ketersediaan dan prosedur DP. Terima kasih.';

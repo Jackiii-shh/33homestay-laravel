@@ -281,8 +281,14 @@ class ChatbotService
     {
         $types = RoomType::where('is_active', true)->orderBy('sort_order')->get()->map(
             fn (RoomType $t) => sprintf(
-                '- %s (slug: %s): kapasitas %d orang, %s/malam. %s',
-                $t->name, $t->slug, $t->capacity, rupiah($t->price_per_night), $t->description ?? ''
+                '- %s (slug: %s): kapasitas %d orang, %s. %s',
+                $t->name,
+                $t->slug,
+                $t->capacity,
+                $t->hasDifferentWeekendPrice()
+                    ? 'weekday (Sen–Jum) '.rupiah($t->price_per_night).'/malam, weekend (Sab–Min) '.rupiah($t->effectiveWeekendPrice()).'/malam'
+                    : rupiah($t->price_per_night).'/malam (weekday & weekend sama)',
+                $t->description ?? ''
             )
         )->implode("\n");
 
@@ -401,7 +407,9 @@ PROMPT;
                 'nama' => $s['type']->name,
                 'slug' => $s['type']->slug,
                 'kapasitas' => $s['type']->capacity,
-                'harga_per_malam' => rupiah($s['price_per_night']),
+                'harga_weekday_per_malam' => rupiah($s['weekday_rate']),
+                'harga_weekend_per_malam' => rupiah($s['weekend_rate']),
+                'rincian_harga' => $s['price_breakdown'],
                 'total_harga' => rupiah($s['total_price']),
                 'unit_tersedia' => $s['available_units'],
                 'muat_untuk_jumlah_tamu' => $s['fits_guests'],
@@ -500,11 +508,11 @@ PROMPT;
         $summary = $this->availability->summaryByType($in, $out, onlyConfirmedDp: true);
         $lines = $summary->map(
             fn (array $s) => sprintf(
-                '- %s: %s (%s untuk %d malam)',
+                '- %s: %s (%s — %s)',
                 $s['type']->name,
                 $s['available_units'] > 0 ? $s['available_units'].' unit tersedia' : 'penuh',
                 rupiah($s['total_price']),
-                $s['nights']
+                $s['price_breakdown']
             )
         )->implode("\n");
 
@@ -564,7 +572,11 @@ PROMPT;
             $reply = "Untuk pemesanan kamar atau urusan yang ditangani admin (ubah/batal jadwal, pembayaran, keluhan), silakan klik tombol WhatsApp di bawah ini (pesan sudah dilengkapi format data pelanggan). Alurnya: (1) pengelola cek ketersediaan, (2) bayar DP {$this->dp()}% dalam {$this->deadline()} jam, (3) terima invoice PDF, (4) pelunasan saat check-in.";
         } elseif (Str::contains($text, ['harga', 'tarif', 'biaya', 'berapa'])) {
             $reply = "Harga per malam:\n".RoomType::where('is_active', true)->orderBy('sort_order')->get()
-                ->map(fn (RoomType $t) => '- '.$t->name.': '.rupiah($t->price_per_night).' (maks. '.$t->capacity.' orang)')->implode("\n");
+                ->map(fn (RoomType $t) => $t->hasDifferentWeekendPrice()
+                    ? '- '.$t->name.': Weekday '.rupiah($t->price_per_night).' | Weekend '.rupiah($t->effectiveWeekendPrice()).' (maks. '.$t->capacity.' orang)'
+                    : '- '.$t->name.': '.rupiah($t->price_per_night).' (Weekday & Weekend, maks. '.$t->capacity.' orang)'
+                )->implode("\n")
+                ."\n\n*Weekday: Senin–Jumat malam · Weekend: Sabtu & Minggu malam.*";
         } elseif (Str::contains($text, ['kamar', 'tipe', 'fasilitas', 'ac', 'kipas', 'mezanin', 'tera', 'kapasitas'])) {
             $reply = "Kami punya:\n".RoomType::where('is_active', true)->orderBy('sort_order')->get()
                 ->map(fn (RoomType $t) => '- '.$t->name.' (maks. '.$t->capacity.' orang)'.($t->description ? ': '.$t->description : ''))->implode("\n");

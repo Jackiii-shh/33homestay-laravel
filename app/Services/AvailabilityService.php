@@ -99,17 +99,23 @@ class AvailabilityService
             ->when($roomTypeId, fn (Builder $q) => $q->where('id', $roomTypeId))
             ->orderBy('sort_order')
             ->get()
-            ->map(function (RoomType $type) use ($busyRoomIds, $nights, $guests) {
+            ->map(function (RoomType $type) use ($busyRoomIds, $nights, $guests, $in, $out) {
                 $bookable = Room::query()->bookable()->where('room_type_id', $type->id)->pluck('id');
                 $available = $bookable->diff($busyRoomIds)->count();
+                $pricing = $type->calculateStayPricing($in, $out);
 
                 return [
                     'type' => $type,
                     'total_units' => $bookable->count(),
                     'available_units' => $available,
-                    'nights' => $nights,
-                    'price_per_night' => $type->price_per_night,
-                    'total_price' => $type->price_per_night * $nights,
+                    'nights' => $pricing['nights'] ?: $nights,
+                    'weekday_nights' => $pricing['weekday_nights'],
+                    'weekend_nights' => $pricing['weekend_nights'],
+                    'weekday_rate' => $pricing['weekday_rate'],
+                    'weekend_rate' => $pricing['weekend_rate'],
+                    'price_per_night' => $pricing['average_price_per_night'],
+                    'total_price' => $pricing['total_price'],
+                    'price_breakdown' => $pricing['breakdown_text'],
                     'fits_guests' => $guests === null || $guests <= $type->capacity,
                 ];
             });

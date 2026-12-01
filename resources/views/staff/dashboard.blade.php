@@ -60,6 +60,9 @@
                         <div>
                             <a href="{{ route('reservations.show', $r) }}" class="font-bold text-slate-900 hover:text-forest-700">{{ $r->guest_name }}</a>
                             <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room?->code ?? '—' }} · {{ $r->check_in->translatedFormat('d M') }} → {{ $r->check_out->translatedFormat('d M') }}
+                                @if ($r->formattedCheckInTime())
+                                    <span class="ml-1 inline-flex items-center rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-bold text-sky-700 ring-1 ring-sky-200">Tiba {{ $r->formattedCheckInTime() }}</span>
+                                @endif
                                 @if ($late)<span class="font-bold text-rose-600">· terlambat</span>@endif</p>
                             <p class="mt-1 text-xs">
                                 <span class="rounded-full px-2 py-0.5 font-semibold ring-1 {{ $r->paymentStatusClasses() }}">{{ $r->paymentStatusLabel() }}</span>
@@ -128,7 +131,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 py-3">
                         <div>
                             <a href="{{ route('reservations.show', $r) }}" class="font-bold text-slate-900 hover:text-forest-700">{{ $r->guest_name }}</a>
-                            <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room?->code ?? '—' }} · {{ $r->check_in->translatedFormat('d M') }} → {{ $r->check_out->translatedFormat('d M') }} · DP min {{ rupiah($r->minimumDp()) }}</p>
+                            <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room?->code ?? '—' }} · {{ $r->check_in->translatedFormat('d M') }}@if ($r->formattedCheckInTime()) ({{ $r->formattedCheckInTime() }})@endif → {{ $r->check_out->translatedFormat('d M') }} · DP min {{ rupiah($r->minimumDp()) }}</p>
                         </div>
                         <div class="text-right text-xs">
                             @if ($r->dp_deadline)

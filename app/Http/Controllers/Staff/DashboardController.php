@@ -16,7 +16,9 @@ class DashboardController extends Controller
         $arrivals = Reservation::with($with)->withSum('payments', 'amount')
             ->where('status', Reservation::STATUS_CONFIRMED)
             ->where('check_in', '<=', $today->toDateString())
-            ->orderBy('check_in')->get();
+            ->orderBy('check_in')
+            ->orderBy('check_in_time')
+            ->get();
 
         $inHouse = Reservation::with($with)->withSum('payments', 'amount')
             ->where('status', Reservation::STATUS_CHECKED_IN)

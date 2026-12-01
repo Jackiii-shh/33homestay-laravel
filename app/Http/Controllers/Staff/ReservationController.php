@@ -99,6 +99,7 @@ class ReservationController extends Controller
                 'room_code',
                 'room_type',
                 'check_in',
+                'check_in_time',
                 'check_out',
                 'nights',
                 'rental_type',
@@ -119,6 +120,7 @@ class ReservationController extends Controller
                     $r->room?->code ?? '-',
                     $r->room?->type?->name ?? '-',
                     $r->check_in->toDateString(),
+                    $r->checkInTimeInput() ?: '',
                     $r->check_out->toDateString(),
                     $r->nights,
                     $r->rental_type ?? 'harian',
@@ -153,7 +155,7 @@ class ReservationController extends Controller
 
         return view('staff.reservations.create', [
             'rooms' => $rooms,
-            'prefill' => $request->only(['room_id', 'check_in', 'check_out', 'guest_count']),
+            'prefill' => $request->only(['room_id', 'check_in', 'check_in_time', 'check_out', 'guest_count']),
         ]);
     }
 
@@ -168,11 +170,15 @@ class ReservationController extends Controller
             'guest_count' => ['required', 'integer', 'min:1', 'max:10'],
             'room_id' => ['required', 'integer', 'exists:rooms,id'],
             'check_in' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'check_in_time' => ['required', 'date_format:H:i'],
             'check_out' => ['required', 'date_format:Y-m-d', $isTransit ? 'same:check_in' : 'after:check_in'],
             'channel' => ['required', Rule::in(array_keys(Reservation::CHANNELS))],
             'rental_type' => ['nullable', 'in:harian,transit'],
             'total_price' => ['nullable', 'integer', 'min:50000'],
             'notes' => ['nullable', 'string', 'max:500'],
+        ], [
+            'check_in_time.required' => 'Jam check-in wajib diisi agar pengelola mengetahui perkiraan waktu kedatangan tamu.',
+            'check_in_time.date_format' => 'Format jam check-in harus HH:MM (contoh: 14:00).',
         ]);
 
         try {
@@ -220,9 +226,13 @@ class ReservationController extends Controller
             $rules += [
                 'room_id' => ['required', 'integer', 'exists:rooms,id'],
                 'check_in' => ['required', 'date_format:Y-m-d'],
+                'check_in_time' => ['required', 'date_format:H:i'],
             ];
         }
-        $data = $request->validate($rules);
+        $data = $request->validate($rules, [
+            'check_in_time.required' => 'Jam check-in wajib diisi agar pengelola mengetahui perkiraan waktu kedatangan tamu.',
+            'check_in_time.date_format' => 'Format jam check-in harus HH:MM (contoh: 14:00).',
+        ]);
 
         try {
             $oldOta = $reservation->ota_blocked_at;
