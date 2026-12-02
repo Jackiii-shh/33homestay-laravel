@@ -31,6 +31,7 @@
     $nav = $user->isOwner()
         ? [
             ['owner.dashboard', 'Dashboard Owner', 'layout-dashboard', 'owner.dashboard'],
+            ['owner.analytics', 'Analitik & AI', 'bar-chart-3', 'owner.analytics'],
             ['calendar', 'Kalender Ketersediaan', 'calendar-days', 'calendar'],
             ['reservations.index', 'Daftar Reservasi', 'clipboard-list', 'reservations.index'],
             ['owner.payments', 'Laporan Pembayaran', 'credit-card', 'owner.payments'],
@@ -125,5 +126,19 @@
         </div>
     </div>
     @stack('scripts')
+    <script>
+        // Status loading otomatis pada setiap tombol submit form (mencegah klik ganda & memberi umpan balik proses)
+        document.addEventListener('submit', function (e) {
+            const form = e.target;
+            if (!form || form.tagName !== 'FORM' || form.dataset.noLoading) return;
+            const btn = e.submitter || form.querySelector('button[type="submit"], button:not([type])');
+            if (btn && !btn.disabled) {
+                btn.disabled = true;
+                btn.classList.add('opacity-75', 'cursor-wait');
+                btn.dataset.originalText = btn.innerHTML;
+                btn.innerHTML = '<span>Memproses…</span>';
+            }
+        });
+    </script>
 </body>
 </html>

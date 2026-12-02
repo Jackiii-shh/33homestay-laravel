@@ -25,9 +25,9 @@ class ActualReservationsSeeder extends Seeder
      */
     public function run(): void
     {
-        $csvPath = base_path('data-science/1_data_cleaning/clean_reservations.csv');
+        $csvPath = base_path('data-science/1_data_cleaning/synthetic_reservations.csv');
         if (!file_exists($csvPath)) {
-            $this->command?->warn("File clean_reservations.csv tidak ditemukan di {$csvPath}");
+            $this->command?->warn("File synthetic_reservations.csv tidak ditemukan di {$csvPath}");
             return;
         }
 
@@ -91,7 +91,7 @@ class ActualReservationsSeeder extends Seeder
                 $guestName = $row[$headerMap['guest_name']];
                 $guestCity = $row[$headerMap['guest_city']] ?? 'Serang';
                 $guestPhone = $row[$headerMap['guest_phone']] ?? '08XXXXXXXXXX';
-                $pricePerNight = (int) ($row[$headerMap['price_per_night']] ?? $room->roomType->price_per_night);
+                $pricePerNight = (int) ($row[$headerMap['price_per_night']] ?? $room->type->price_per_night);
                 $nights = (int) ($row[$headerMap['nights']] ?? 1);
                 $totalPrice = (int) $row[$headerMap['total_price']];
                 $statusRaw = $row[$headerMap['status']] ?? 'PAID_OFF';

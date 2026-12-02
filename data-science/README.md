@@ -19,9 +19,7 @@ data-science/
 │
 ├── 1_data_cleaning/                          # [WAJIB] Dataset Sintetis & Kalibrasi Keuangan
 │   ├── generate_synthetic_dataset.py         # Generator dataset sintetis terkalibrasi pola aktual (6 unit)
-│   ├── synthetic_reservations.csv            # Dataset sintetis lengkap (1.214 baris, 6 unit termasuk TH1)
-│   ├── clean_reservations.csv                # Dataset bersih siap analisis & seeder Laravel (1.214 baris)
-│   ├── raw_reservations_manual.csv           # Salinan arsip terstandardisasi (1.214 baris)
+│   ├── synthetic_reservations.csv            # Dataset sintetis lengkap siap EDA & seeder Laravel (1.214 baris, 6 unit termasuk TH1)
 │   ├── owner_monthly_pnl_clean.csv           # Rekap laba rugi bulanan bersih (Jan–Nov 2026)
 │   ├── extract_actual_all_months.py          # Pipeline historis ekstraksi PDF 11 bulan (referensi pola)
 │   └── data_dictionary.md                    # Kamus data skema reservasi, batasan, & tipe sewa

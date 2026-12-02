@@ -6,7 +6,7 @@
   1. **Dewa Bagus Pradnyana Cahyadi Putra (DS014B6Y0434)** — *Lead Data Quality Engineer*
   2. **Dzakwan Muzakki (DS014B6Y0494)** — *Data Science Collaborator*
 * **Kategori Deliverable:** Wajib (Pemeriksaan Ketepatan Data / Data Quality Check)
-* **Dataset yang Diuji:** `clean_reservations.csv` & `synthetic_reservations.csv` (1.214 baris sintetis terkalibrasi pola aktual, 6 unit kamar aktif termasuk `TH1`)
+* **Dataset yang Diuji:** `synthetic_reservations.csv` (1.214 baris sintetis terkalibrasi pola aktual, 6 unit kamar aktif termasuk `TH1`)
 * **Status Hasil Uji:** **100.0% LOLOS AUDIT (8/8 Uji Lolos)**
 
 ---

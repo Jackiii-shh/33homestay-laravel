@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:owner,pengelola')->group(function () {
         Route::get('/kalender', [Staff\CalendarController::class, 'index'])->name('calendar');
         Route::get('/reservasi', [Staff\ReservationController::class, 'index'])->name('reservations.index');
+        Route::get('/reservasi/ekspor-csv', [Staff\ReservationController::class, 'exportCsv'])->name('reservations.export.csv');
         Route::get('/reservasi/{reservation}', [Staff\ReservationController::class, 'show'])->whereNumber('reservation')->name('reservations.show');
         Route::get('/invoice/{invoice}/pdf', [Staff\InvoiceController::class, 'pdf'])->whereNumber('invoice')->name('invoices.pdf');
     });
@@ -42,6 +43,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:pengelola')->group(function () {
         Route::get('/pengelola/dashboard', [Staff\DashboardController::class, 'index'])->name('staff.dashboard');
         Route::get('/pengelola/api/kamar-tersedia', [Staff\ApiController::class, 'availableRooms'])->name('staff.api.rooms');
+        Route::post('/pengelola/api/ekstrak-wa', [Staff\ApiController::class, 'extractWhatsApp'])->name('staff.api.extract-wa');
 
         Route::get('/reservasi/buat', [Staff\ReservationController::class, 'create'])->name('reservations.create');
         Route::post('/reservasi', [Staff\ReservationController::class, 'store'])->name('reservations.store');
@@ -65,6 +67,7 @@ Route::middleware('auth')->group(function () {
     // Owner: pemantau + data master
     Route::middleware('role:owner')->prefix('owner')->name('owner.')->group(function () {
         Route::get('/dashboard', [Owner\DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/analitik', [Owner\AnalyticsController::class, 'index'])->name('analytics');
         Route::get('/pembayaran', [Owner\PaymentReportController::class, 'index'])->name('payments');
         Route::get('/pengeluaran', [Owner\ExpenseController::class, 'index'])->name('expenses.index');
         Route::post('/pengeluaran', [Owner\ExpenseController::class, 'store'])->name('expenses.store');

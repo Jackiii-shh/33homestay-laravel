@@ -19,13 +19,13 @@ return [
     'checkin_time' => '14:00',
     'checkout_time' => '12:00',
 
-    // [USULAN] persentase DP minimum dari total tagihan
+    // Persentase DP minimum dari total tagihan (konfirmasi Owner: 50%)
     'dp_percentage' => (int) env('HOMESTAY_DP_PERCENTAGE', 50),
-    // [USULAN] batas waktu DP sejak reservasi disimpan (jam). Lewat batas = batal otomatis
-    'dp_deadline_hours' => (int) env('HOMESTAY_DP_DEADLINE_HOURS', 6),
-    // [USULAN] batas jam check-in pada hari H; lewat batas Pengelola boleh menandai no-show
-    'checkin_cutoff' => env('HOMESTAY_CHECKIN_CUTOFF', '22:00'),
-    // [USULAN] DP hangus bila tamu no-show
+    // Batas waktu DP sejak reservasi disimpan (jam). Konfirmasi Owner: 1x24 jam
+    'dp_deadline_hours' => (int) env('HOMESTAY_DP_DEADLINE_HOURS', 24),
+    // Batas jam check-in pada hari H (konfirmasi Owner: 18:00); lewat batas boleh ditandai no-show
+    'checkin_cutoff' => env('HOMESTAY_CHECKIN_CUTOFF', '18:00'),
+    // DP hangus bila tamu no-show
     'dp_forfeit_on_no_show' => filter_var(env('HOMESTAY_DP_FORFEIT_ON_NO_SHOW', true), FILTER_VALIDATE_BOOLEAN),
 
     'max_stay_nights' => 14,

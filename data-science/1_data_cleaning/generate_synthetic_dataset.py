@@ -24,8 +24,6 @@ np.random.seed(SEED)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PNL_PATH = os.path.join(BASE_DIR, "owner_monthly_pnl_clean.csv")
 SYNTH_PATH = os.path.join(BASE_DIR, "synthetic_reservations.csv")
-CLEAN_PATH = os.path.join(BASE_DIR, "clean_reservations.csv")
-RAW_PATH = os.path.join(BASE_DIR, "raw_reservations_manual.csv")
 
 # Konfigurasi 6 Unit Kamar Aktif (termasuk TH1 Tera House)
 ROOMS = {
@@ -236,8 +234,6 @@ def generate_synthetic():
 
     df = pd.DataFrame(rows)
     df.to_csv(SYNTH_PATH, index=False, encoding="utf-8")
-    df.to_csv(CLEAN_PATH, index=False, encoding="utf-8")
-    df.to_csv(RAW_PATH, index=False, encoding="utf-8")
 
     n_inti = int((df["unit_scope"] == "inti").sum())
     print("=" * 68)

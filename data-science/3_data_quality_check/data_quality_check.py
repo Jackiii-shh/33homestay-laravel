@@ -13,7 +13,7 @@ from datetime import datetime
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(CURRENT_DIR, "..", "1_data_cleaning")
-CLEAN_CSV = os.path.join(DATA_DIR, "clean_reservations.csv")
+CLEAN_CSV = os.path.join(DATA_DIR, "synthetic_reservations.csv")
 PNL_CSV = os.path.join(DATA_DIR, "owner_monthly_pnl_clean.csv")
 
 VALID_ROOMS = {"K1", "K2", "K3", "K4", "K5", "TH1"}

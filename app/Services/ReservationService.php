@@ -38,18 +38,26 @@ class ReservationService
                 $channel = $data['channel'] ?? 'whatsapp';
                 $isOta = in_array($channel, Reservation::OTA_CHANNELS, true);
 
+                $weekdayNights = null;
+                $weekendNights = null;
+                $weekdayRate = null;
+                $weekendRate = null;
+
                 if ($rentalType === Reservation::RENTAL_TYPE_TRANSIT) {
-                    $defaultTransitRate = match ($room->type->slug ?? '') {
-                        'standard-room-kipas' => 170000,
-                        'mezanin' => 220000,
-                        default => 200000,
-                    };
+                    $defaultTransitRate = self::transitRate($room->type->slug ?? '');
                     $totalPrice = (int) ($data['total_price'] ?? $defaultTransitRate);
                     $price = $totalPrice;
                 } else {
-                    $price = (int) $room->type->price_per_night;
-                    $totalPrice = (int) ($data['total_price'] ?? ($price * $nights));
+                    $pricing = $room->type->calculateStayPricing($in, $out);
+                    $weekdayNights = $pricing['weekday_nights'];
+                    $weekendNights = $pricing['weekend_nights'];
+                    $weekdayRate = $pricing['weekday_rate'];
+                    $weekendRate = $pricing['weekend_rate'];
+                    $totalPrice = (int) ($data['total_price'] ?? $pricing['total_price']);
+                    $price = $nights > 0 ? (int) round($totalPrice / $nights) : $weekdayRate;
                 }
+
+                $checkInTime = $this->normalizeTime($data['check_in_time'] ?? null);
 
                 $reservation = Reservation::create([
                     'code' => Reservation::generateCode(),
@@ -60,8 +68,13 @@ class ReservationService
                     'guest_count' => (int) $data['guest_count'],
                     'check_in' => $in,
                     'check_out' => $out,
+                    'check_in_time' => $checkInTime,
                     'nights' => $nights,
+                    'weekday_nights' => $weekdayNights,
+                    'weekend_nights' => $weekendNights,
                     'price_per_night' => $price,
+                    'weekday_rate' => $weekdayRate,
+                    'weekend_rate' => $weekendRate,
                     'total_price' => $totalPrice,
                     'rental_type' => $rentalType,
                     'cash_flow_status' => $data['cash_flow_status'] ?? 'settled',
@@ -73,13 +86,15 @@ class ReservationService
                     'updated_by' => $user?->id,
                 ]);
 
+                $arrivalNote = $checkInTime ? ' (perkiraan tiba '.$checkInTime.' WIB)' : '';
+
                 ActivityLog::record(
                     'reservation_created',
                     $reservation,
                     sprintf(
-                        'Reservasi %s dibuat: %s, kamar %s, %s s.d. %s (%d malam), total %s, kanal %s.',
+                        'Reservasi %s dibuat: %s, kamar %s, %s%s s.d. %s (%d malam), total %s, kanal %s.',
                         $reservation->code, $reservation->guest_name, $room->code,
-                        $reservation->check_in->translatedFormat('d M Y'), $reservation->check_out->translatedFormat('d M Y'),
+                        $reservation->check_in->translatedFormat('d M Y'), $arrivalNote, $reservation->check_out->translatedFormat('d M Y'),
                         $nights, rupiah($reservation->total_price), $reservation->channelLabel(),
                     ),
                     [], $user?->id,
@@ -128,13 +143,43 @@ class ReservationService
 
                 $room = $this->lockRoom($roomId, checkUsable: $roomId !== (int) $r->room_id);
                 $guests = (int) ($data['guest_count'] ?? $r->guest_count);
-                $nights = $this->validateStay($room, $in, $out, $guests);
+                $rentalType = $data['rental_type'] ?? ($in === $out ? Reservation::RENTAL_TYPE_TRANSIT : ($r->rental_type ?? Reservation::RENTAL_TYPE_HARIAN));
+                $nights = $this->validateStay($room, $in, $out, $guests, $rentalType);
                 $this->assertNoConflict($room, $in, $out, $r->id);
 
-                $price = (int) $room->room_type_id === (int) $r->room->room_type_id
-                    ? (int) $r->price_per_night
-                    : (int) $room->type->price_per_night;
-                $total = $price * $nights;
+                $weekdayNights = $r->weekday_nights;
+                $weekendNights = $r->weekend_nights;
+                $weekdayRate = $r->weekday_rate;
+                $weekendRate = $r->weekend_rate;
+
+                if ($rentalType === Reservation::RENTAL_TYPE_TRANSIT) {
+                    $price = (int) $room->room_type_id === (int) $r->room->room_type_id && $r->rental_type === Reservation::RENTAL_TYPE_TRANSIT
+                        ? (int) $r->total_price
+                        : self::transitRate($room->type->slug ?? '');
+                    $total = (int) ($data['total_price'] ?? $price);
+                    $weekdayNights = null;
+                    $weekendNights = null;
+                    $weekdayRate = null;
+                    $weekendRate = null;
+                } else {
+                    $stayChanged = (int) $room->room_type_id !== (int) $r->room->room_type_id
+                        || $r->rental_type === Reservation::RENTAL_TYPE_TRANSIT
+                        || $r->check_in->toDateString() !== $in
+                        || $r->check_out->toDateString() !== $out;
+
+                    if ($stayChanged) {
+                        $pricing = $room->type->calculateStayPricing($in, $out);
+                        $weekdayNights = $pricing['weekday_nights'];
+                        $weekendNights = $pricing['weekend_nights'];
+                        $weekdayRate = $pricing['weekday_rate'];
+                        $weekendRate = $pricing['weekend_rate'];
+                        $total = (int) ($data['total_price'] ?? $pricing['total_price']);
+                        $price = $nights > 0 ? (int) round($total / $nights) : $weekdayRate;
+                    } else {
+                        $price = (int) $r->price_per_night;
+                        $total = (int) $r->total_price;
+                    }
+                }
                 $paid = (int) $r->payments()->sum('amount');
 
                 if ($paid > $total) {
@@ -153,6 +198,10 @@ class ReservationService
                     || $old['check_in'] !== $in
                     || $old['check_out'] !== $out;
 
+                $checkInTime = (! $stayLocked && array_key_exists('check_in_time', $data))
+                    ? $this->normalizeTime($data['check_in_time'])
+                    : $r->check_in_time;
+
                 $r->fill([
                     'room_id' => $roomId,
                     'guest_name' => $data['guest_name'] ?? $r->guest_name,
@@ -161,8 +210,14 @@ class ReservationService
                     'guest_count' => $guests,
                     'check_in' => $in,
                     'check_out' => $out,
+                    'check_in_time' => $checkInTime,
                     'nights' => $nights,
+                    'weekday_nights' => $weekdayNights,
+                    'weekend_nights' => $weekendNights,
+                    'rental_type' => $rentalType,
                     'price_per_night' => $price,
+                    'weekday_rate' => $weekdayRate,
+                    'weekend_rate' => $weekendRate,
                     'total_price' => $total,
                     'notes' => array_key_exists('notes', $data) ? $data['notes'] : $r->notes,
                     'updated_by' => $user?->id,
@@ -382,7 +437,27 @@ class ReservationService
         ActivityLog::record('ota_unblocked', $reservation, sprintf('Tanggal reservasi %s ditandai sudah DIBUKA kembali di OTA.', $reservation->code), [], $user?->id);
     }
 
+    public static function transitRate(?string $slug): int
+    {
+        return match ($slug) {
+            'standard-room-kipas' => 170000,
+            'mezanin' => 220000,
+            'tera-house' => 450000,
+            default => 200000,
+        };
+    }
+
     // ------------------------------------------------------------- internal
+    private function normalizeTime(?string $time): ?string
+    {
+        $clean = trim((string) ($time ?? ''));
+        if ($clean === '') {
+            return null;
+        }
+
+        return substr($clean, 0, 5);
+    }
+
     private function lockReservation(Reservation $reservation): Reservation
     {
         return Reservation::query()->whereKey($reservation->id)->lockForUpdate()->firstOrFail();

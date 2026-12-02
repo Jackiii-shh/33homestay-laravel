@@ -26,7 +26,7 @@ class CalendarController extends Controller
         $reservations = Reservation::query()
             ->whereIn('status', Reservation::ACTIVE_STATUSES)
             ->where('check_in', '<', $endExclusive->toDateString())
-            ->where('check_out', '>', $start->toDateString())
+            ->where('check_out', '>=', $start->toDateString())
             ->get()
             ->groupBy('room_id');
 
@@ -39,7 +39,8 @@ class CalendarController extends Controller
 
             while ($d < $days) {
                 $date = $start->copy()->addDays($d);
-                $res = $items->first(fn (Reservation $r) => $r->check_in->lte($date) && $r->check_out->gt($date));
+                $res = $items->first(fn (Reservation $r) => ($r->check_in->lte($date) && $r->check_out->gt($date))
+                    || ($r->rental_type === 'transit' && $r->check_in->isSameDay($date)));
 
                 if (! $res) {
                     $segments[] = ['res' => null, 'span' => 1, 'date' => $date];

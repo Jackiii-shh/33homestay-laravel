@@ -25,7 +25,8 @@ class RoomSeeder extends Seeder
         $typeAc = RoomType::updateOrCreate(['slug' => 'standard-room-ac'], [
             'name' => 'Standard Room AC',
             'capacity' => 2,
-            'price_per_night' => 300000,
+            'price_per_night' => 270000,
+            'weekend_price_per_night' => 300000,
             'description' => 'Kamar standar ber-AC untuk 2 orang (Unit: K1, K2, K5). Nyaman, sejuk, dan dekat pantai.',
             'facilities' => ['AC', 'Kamar Mandi Dalam', 'Kapasitas 2 orang', 'WiFi'],
             'is_active' => true,
@@ -36,6 +37,7 @@ class RoomSeeder extends Seeder
             'name' => 'Standard Room Kipas',
             'capacity' => 2,
             'price_per_night' => 200000,
+            'weekend_price_per_night' => 200000,
             'description' => 'Kamar standar dengan kipas angin untuk 2 orang (Unit: K4). Ekonomis dan cocok untuk transit / staycation hemat.',
             'facilities' => ['Kipas Angin', 'Kamar Mandi Dalam', 'Kapasitas 2 orang', 'WiFi'],
             'is_active' => true,
@@ -45,7 +47,8 @@ class RoomSeeder extends Seeder
         $typeMezanin = RoomType::updateOrCreate(['slug' => 'mezanin'], [
             'name' => 'Mezanin',
             'capacity' => 4,
-            'price_per_night' => 350000,
+            'price_per_night' => 300000,
+            'weekend_price_per_night' => 350000,
             'description' => 'Kamar mezanin dengan loteng bertingkat (Unit: K3), berkapasitas hingga 4 orang. Favorit keluarga dan grup kecil.',
             'facilities' => ['AC', 'Model Mezanin Bertingkat', 'Kapasitas hingga 4 orang', 'WiFi'],
             'is_active' => true,
@@ -55,7 +58,8 @@ class RoomSeeder extends Seeder
         $typeTera = RoomType::updateOrCreate(['slug' => 'tera-house'], [
             'name' => 'Tera House',
             'capacity' => 6,
-            'price_per_night' => 800000,
+            'price_per_night' => 300000,
+            'weekend_price_per_night' => 350000,
             'description' => 'Unit villa terpisah eksklusif (Unit: TH1) dengan ruang keluarga luas untuk rombongan.',
             'facilities' => ['AC Lengkap', 'Ruang Keluarga Luas', 'Dapur & Kulkas', 'Kapasitas 4-6 orang', 'Parkir Privat'],
             'is_active' => true,

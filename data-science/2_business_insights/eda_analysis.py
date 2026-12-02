@@ -13,7 +13,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_PATH = os.path.join(CURRENT_DIR, "..", "1_data_cleaning", "clean_reservations.csv")
+DATA_PATH = os.path.join(CURRENT_DIR, "..", "1_data_cleaning", "synthetic_reservations.csv")
 PNL_PATH = os.path.join(CURRENT_DIR, "..", "1_data_cleaning", "owner_monthly_pnl_clean.csv")
 CHARTS_DIR = os.path.join(CURRENT_DIR, "charts")
 os.makedirs(CHARTS_DIR, exist_ok=True)

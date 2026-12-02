@@ -25,13 +25,18 @@ class PaymentReportController extends Controller
 
             return response()->streamDownload(function () use ($rows) {
                 $out = fopen('php://output', 'w');
-                fputcsv($out, ['Waktu', 'Invoice', 'Reservasi', 'Tamu', 'Kamar', 'Jenis', 'Metode', 'Nominal', 'Dicatat oleh']);
+                // Sesuai Project Plan Hal. 19, 25, & 28: ekspor CSV wajib anonim tanpa nama & nomor telepon tamu.
+                fputcsv($out, ['Waktu', 'Invoice', 'Reservasi', 'ID Tamu (Anonim)', 'Asal Kota', 'Kamar', 'Jenis', 'Metode', 'Nominal', 'Dicatat oleh']);
                 foreach ($rows as $p) {
+                    $anonGuest = $p->reservation_id
+                        ? 'TAMU-'.str_pad((string) $p->reservation_id, 4, '0', STR_PAD_LEFT)
+                        : '-';
                     fputcsv($out, [
                         $p->paid_at->format('Y-m-d H:i'),
                         $p->invoice?->number,
                         $p->reservation?->code ?? '-',
-                        $p->reservation?->guest_name ?? '-',
+                        $anonGuest,
+                        $p->reservation?->guest_city ?? '-',
                         $p->reservation?->room?->code ?? '—',
                         $p->typeLabel(),
                         $p->methodLabel(),
@@ -40,7 +45,7 @@ class PaymentReportController extends Controller
                     ]);
                 }
                 fclose($out);
-            }, 'pembayaran-'.$from->toDateString().'_'.$to->toDateString().'.csv', ['Content-Type' => 'text/csv']);
+            }, 'pembayaran-anonim-'.$from->toDateString().'_'.$to->toDateString().'.csv', ['Content-Type' => 'text/csv']);
         }
 
         $total = (int) (clone $base)->sum('amount');

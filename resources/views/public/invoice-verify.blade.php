@@ -28,7 +28,7 @@
                     'Kode reservasi' => $r->code,
                     'Tamu' => $masked,
                     'Kamar' => $r->room->type->name,
-                    'Menginap' => $r->check_in->translatedFormat('d M Y').' - '.$r->check_out->translatedFormat('d M Y').' ('.$r->nights.' malam)',
+                    'Menginap' => $r->check_in->translatedFormat('d M Y').($r->formattedCheckInTime() ? ' ('.$r->formattedCheckInTime().')' : '').' - '.$r->check_out->translatedFormat('d M Y').' ('.$r->nights.' malam)',
                     'Nominal pada dokumen ini' => rupiah($invoice->amount),
                     'Total tagihan reservasi' => rupiah($r->total_price),
                     'Total terbayar saat ini' => rupiah($r->paid_amount),
