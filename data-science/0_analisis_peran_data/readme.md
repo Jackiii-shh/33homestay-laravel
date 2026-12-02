@@ -3,17 +3,17 @@
 **Proyek:** Sistem Reservasi Terpusat dengan Validasi Bentrok Kamar untuk Mencegah Double Booking pada 33HomeStay  
 **Tim:** ASAH ASIH ASUH (A26-CS026) | **Bagian:** Data Science  
 **Penyusun:** Dewa Bagus Pradnyana Cahyadi Putra (DS014B6Y0434) & Dzakwan Muzakki (DS014B6Y0494)  
-**Status:** **Versi 2.0 (Final - Diperbarui Berdasarkan Rekonsiliasi Data Riil 11 Bulan Januari–November 2026)**  
+**Status:** **Versi 2.1 (Final - Diselaraskan dengan EDA `01`–`05` & Dataset Sintetis Terkalibrasi Jan–Nov 2026)**  
 
 ---
 
 ## 1. Ringkasan
 
-Sebelum sistem baru dikembangkan, 33HomeStay mencatat seluruh reservasi di buku fisik/kertas, lalu merekapnya berkala ke Google Spreadsheet. Pencatatan manual tersebut tidak terhubung secara *real-time* dengan WhatsApp maupun saluran OTA (Agoda, Tiket.com), sehingga *double booking* rentan terjadi, terutama saat akhir pekan dan musim liburan. Owner memprioritaskan sebuah sistem reservasi terpusat dengan validasi bentrok kamar otomatis dan invoice digital.
+Sebelum sistem baru dikembangkan, 33HomeStay mencatat seluruh reservasi di buku fisik/kertas, lalu merekapnya berkala ke Google Spreadsheet. Pencatatan manual tersebut tidak terhubung secara *real-time* dengan WhatsApp maupun saluran OTA (Agoda, Tiket.com, Traveloka), sehingga *double booking* rentan terjadi, terutama saat akhir pekan dan musim liburan. Owner memprioritaskan sebuah sistem reservasi terpusat dengan validasi bentrok kamar otomatis dan invoice digital.
 
 Dokumen ini mendefinisikan:
-1. **Peran data** dalam arsitektur solusi sistem, batasan analisis data historis, serta peran data sintetis.
-2. **Pertanyaan bisnis** yang dirumuskan, status ketersediaan datanya, dan keputusan strategis owner yang didukung berdasarkan hasil rekonsiliasi **1.207 data transaksi fisik riil (1.214 pasca-pemecahan multi-kamar)** periode Januari hingga November 2026.
+1. **Peran data** dalam arsitektur solusi sistem, batasan analisis data historis, serta peran dataset sintetis terkalibrasi (`synthetic_reservations.csv`).
+2. **Pertanyaan bisnis** yang dirumuskan sesuai cakupan EDA (`eda_analysis.py` & Grafik `01`–`05`), status ketersediaan datanya, dan keputusan strategis owner berdasarkan dataset sintetis terkalibrasi **1.214 transaksi** (Januari–November 2026) serta rekap keuangan aktual **`owner_monthly_pnl_clean.csv`**.
 
 ---
 
@@ -69,20 +69,18 @@ Dataset historis diekstraksi dari buku tamu operasional dan buku kas bulanan own
 
 ---
 
-## 5. Matriks Pertanyaan Bisnis & Status Ketercapaian
+## 5. Matriks Pertanyaan Bisnis & Status Ketercapaian (Selaras EDA & Grafik 01–05)
 
-| ID | Pertanyaan Bisnis | Keputusan Owner yang Didukung | Status Data | Hasil Analisis / Temuan Aktual |
-|:---:|:---|:---|:---:|:---|
-| **A1** | Bagaimana tren okupansi dan omzet bulanan Januari–November 2026? | Perencanaan anggaran, jadwal promosi, dan kesiapan staf lapangan | **Bisa (Terjawab)** | Omzet rata-rata Rp 28,8 Juta/bulan. Rekor puncak terjadi di **Oktober (Rp 39,6 Juta omzet, Rp 32,6 Juta profit bersih)**. |
-| **A2** | Kamar mana yang paling diminati tamu dan memberi kontribusi terbesar? | Alokasi anggaran perawatan kamar dan prioritas renovasi | **Bisa (Terjawab)** | **K1 dan K2 (Standar AC)** adalah unit paling produktif dan paling sering dipesan. TH-1 menyumbang nilai tertinggi per reservasi (Rp 800rb–1,25jt). |
-| **A3** | Seberapa besar porsi sewa transit dibanding menginap biasa? | Formulasi paket sewa fleksibel dan perputaran kamar harian (*turnover*) | **Bisa (Terjawab)** | **Sewa Menginap (Daily) sebesar 56,6% (687 pesanan)** dan **Sewa Transit sebesar 43,4% (527 pesanan)**, terutama pada unit K4 dan K1 di siang hari (tarif Rp 150rb–220rb). |
-| **B1** | Bagaimana disparitas permintaan antara akhir pekan (*weekend*) dan hari kerja (*weekday*)? | Strategi harga dinamis (*dynamic pricing*) dan penetapan shift staf | **Bisa (Terjawab)** | Akhir pekan mendominasi sewa menginap keluarga, sementara hari kerja didominasi sewa transit wisatawan lokal. |
-| **B2** | Apakah tarif sewa berbeda untuk tipe pemesanan yang sama? | Standardisasi katalog harga di sistem web dan materi promosi | **Bisa (Terjawab)** | Terdapat rentang harga sewa transit (Rp 150rb–220rb) dan sewa menginap (Rp 200rb–350rb) yang perlu dibakukan di master data sistem. |
-| **C1** | Berapa sebaran durasi menginap tamu homestay? | Ketentuan *minimum stay* saat musim libur panjang | **Bisa (Terjawab)** | Mayoritas tamu menginap berdurasi 1 malam (akhir pekan), sedangkan durasi >2 malam terkonsentrasi pada masa libur sekolah/lebaran. |
-| **D1** | Dari mana saja demografi kota asal tamu 33HomeStay? | Penargetan iklan media sosial (Instagram Ads, TikTok) | **Bisa (Terjawab)** | Tamu didominasi dari **Serang** (wisatawan lokal/transit), disusul oleh **Tangerang, Jakarta, dan kawasan Jabodetabek** (tamu menginap liburan). |
-| **E1** | Berapa kasus *double booking* yang terjadi pada pencatatan manual? | Evaluasi urgensi investasi sistem reservasi digital | **Bisa (Terjawab)** | Ditemukan **28 kasus bentrok jadwal fisik tercatat** (hingga 60 kasus jika menghitung unit terimputasi) pada rekap buku kas, membuktikan tingginya risiko tumpang tindih jika tanpa sistem validasi. |
-| **F1** | Bagaimana struktur beban operasional bulanan homestay? | Efisiensi pengeluaran rutin dan negosiasi biaya | **Bisa (Terjawab)** | Beban tetap rata-rata Rp 2,8–3,5 Juta/bln (gaji staf, WiFi, TV, sampah), beban variabel Rp 2,4 Juta/bln (token listrik per kamar, galon, perlengkapan mandi). |
-| **F2** | Bagaimana performa kamar kemitraan (K4)? | Transparansi sistem bagi hasil dengan mitra pemilik kamar | **Bisa (Terjawab)** | K4 menjadi primadona sewa transit murah (Rp 150.000), menghasilkan perputaran kas harian yang stabil. |
+| ID | Pertanyaan Bisnis | Sumber / Grafik EDA | Keputusan Owner yang Didukung | Status Data | Hasil Analisis / Temuan Terkalibrasi |
+|:---:|:---|:---:|:---|:---:|:---|
+| **Q1** | Bagaimana tren omzet bruto, beban operasional, dan laba bersih bulanan (Jan–Nov 2026)? | **Grafik 05** (`05_actual_monthly_pnl_trend.png`) | Perencanaan anggaran, jadwal promosi, & efisiensi biaya rutin | **Bisa (Terjawab)** | Total omzet **Rp 317,16 Jt** (rata-rata Rp 28,83 Jt/bln), total beban **Rp 57,63 Jt** (tetap ~Rp 2,89 Jt/bln + variabel ~Rp 2,40 Jt/bln), laba bersih **Rp 259,53 Jt** (OER **18,17%**; margin **81,83%**). Puncak tertinggi di **Oktober** (omzet Rp 39,60 Jt; profit Rp 32,65 Jt). |
+| **Q2** | Unit dan tipe kamar mana yang paling diminati serta memberi kontribusi pendapatan terbesar? | **Grafik 02** (`02_revenue_by_room_type.png`) | Prioritas perawatan kamar, strategi harga, & pengelolaan unit mitra | **Bisa (Terjawab)** | Trio Standard Room AC menyumbang **68,1%** omzet: **K2** (Rp 79,71 Jt / 306 trx), **K1** (Rp 71,23 Jt / 286 trx), **K5** (Rp 65,09 Jt / 239 trx). Diikuti **TH1** (Rp 51,23 Jt / 230 trx / 16,2%), **K3** Mezanin (Rp 49,56 Jt / 151 trx / 15,6%), dan unit mitra **K4** (Rp 0,35 Jt / 2 trx / 0,1%). |
+| **Q3** | Bagaimana disparitas volume pemesanan antara hari kerja (Senin–Jumat) dan akhir pekan (Sabtu–Minggu)? | **Grafik 01** (`01_occupancy_weekend_vs_weekday.png`) | Penetapan tarif akhir pekan (*dynamic pricing*) & penjadwalan shift staf | **Bisa (Terjawab)** | Hari kerja mencatat **692 reservasi (57,0%)** atau rata-rata **138,4 trx/hari kerja**, sedangkan akhir pekan mencatat **522 reservasi (43,0%)** dengan kepadatan harian hampir dua kali lipat (**261,0 trx/hari akhir pekan**). |
+| **Q4** | Bagaimana pangsa saluran masuk pemesanan (WhatsApp, Walk-In, dan OTA) beserta rincian platform OTA? | **Grafik 03** (`03_booking_channel_distribution.png`) | Alokasi fokus admin sosmed, alur *Smart WA Extractor*, & checklist OTA | **Bisa (Terjawab)** | Pemesanan didominasi **WhatsApp** (**670 trx / 55,2%**) dan **Walk-In** (**529 trx / 43,6%**), sementara **OTA** menyumbang **15 trx (1,2%)** yang terdiri atas Agoda (6), Traveloka (5), dan Tiket.com (4). |
+| **Q5** | Dari mana saja demografi kota asal tamu terbanyak yang berkunjung ke 33HomeStay? | **Grafik 04** (`04_origin_city_demographics.png`) | Penargetan promosi digital (Instagram/TikTok Ads) per wilayah | **Bisa (Terjawab)** | Top 8 kota asal didominasi wilayah Banten dan Jabodetabek: **Serang (439)**, **Tangerang (235)**, **Cilegon (230)**, **Anyer (77)**, **Jakarta (55)**, **Cikande (45)**, **Bogor (37)**, dan **Bekasi (35)**. |
+| **Q6** | Berapa proporsi sewa harian (*daily*) dibanding sewa singgah (*transit*) serta sebaran durasi menginap tamu? | Dataset `synthetic_reservations.csv` | Aturan *check-in* di hari yang sama (*day-use*) & kesiapan *housekeeping* | **Bisa (Terjawab)** | Sewa harian sebesar **56,6% (687 trx)** dan sewa transit 0 malam sebesar **43,4% (527 trx)**. Sebaran durasi: **0 malam** (527 trx / 43,4%), **1 malam** (569 trx / 46,9%), **2 malam** (92 trx / 7,6%), dan **3 malam** (26 trx / 2,1%). |
+| **Q7** | Berapa potensi kasus *double booking* yang ditemukan pada audit pencatatan buku manual? | Audit DQA Historis (`Data_tamu.pdf`) | Evaluasi urgensi investasi sistem reservasi dengan validasi bentrok otomatis | **Bisa (Terjawab)** | Audit historis buku kas manual mengidentifikasi **28 kasus bentrok jadwal pada unit fisik tercatat** (hingga **60 kasus** bila mencakup unit terimputasi), membuktikan perlunya penguncian jadwal otomatis. |
+| **Q8** | Berapa frekuensi pembatalan (*cancellation*) dan tamu tidak hadir (*no-show*) setiap bulan? | Belum tersedia di data historis | Penerapan batas bayar DP 1×24 jam & aturan DP hangus pukul 18.00 | **Belum Bisa (Menunggu Sistem Web)** | Buku kas kertas hanya mencatat transaksi yang terlaksana/lunas (`PAID_OFF`); pembatalan lisan & *no-show* tidak dibukukan. Metrik ini mulai direkam otomatis lewat status `cancelled` & `no_show` di web Laravel. |
 
 ---
 
