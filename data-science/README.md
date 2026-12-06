@@ -64,7 +64,7 @@ Sebagai pemenuhan deliverable wajib **Perancangan Arsitektur & Skema Database**,
 
 * **Detail Lengkap & Kamus 8 Tabel:** Silakan buka dokumen [`database_architecture/README.md`](file:///c:/Users/Lenovo/Documents/KULIAH/Asah/33homestay/33homestay-laravel/data-science/database_architecture/README.md).
 * **Ringkasan Relasi Entitas (ERD):**
-  * `room_types` (1) &rarr; (N) `rooms`: Master tipe kamar memayungi 5 unit kamar aktif (`K1`–`K5`).
+  * `room_types` (1) &rarr; (N) `rooms`: Master tipe kamar memayungi 6 unit kamar aktif (`K1`–`K5` & `TH1`).
   * `rooms` (1) &rarr; (N) `reservations`: Menampung pemesanan unit, diindeks dengan *compound index* `['room_id', 'check_in', 'check_out']`.
   * `reservations` (1) &rarr; (N) `payments`: Riwayat setoran DP, pelunasan, atau pembayaran lunas.
   * `payments` (1) &rarr; (1) `invoices`: Setiap transaksi pembayaran menerbitkan faktur PDF dengan token verifikasi keaslian unik.

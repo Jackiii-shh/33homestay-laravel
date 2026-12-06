@@ -57,10 +57,25 @@ erDiagram
         timestamp updated_at
     }
 
+    ROOM_TYPES {
+        bigint id PK
+        string name
+        string slug UK
+        tinyint capacity
+        int price_per_night
+        int weekend_price_per_night "tarif akhir pekan (Sabtu-Minggu)"
+        text description
+        json facilities
+        boolean is_active
+        smallint sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
     ROOMS {
         bigint id PK
         bigint room_type_id FK
-        string code UK "K1, K2, K3, K4, K5"
+        string code UK "K1, K2, K3, K4, K5, TH1 (6 unit aktif)"
         string status "ready | cleaning | maintenance"
         text notes
         boolean is_active
@@ -80,10 +95,14 @@ erDiagram
         tinyint guest_count
         date check_in
         date check_out
-        time check_in_time "nullable (transit)"
-        time check_out_time "nullable (transit)"
+        time check_in_time "wajib pada reservasi baru (default 14:00 harian / 13:00 transit)"
+        time check_out_time "opsional (default 12:00 harian / 17:00 transit)"
         smallint nights
+        smallint weekday_nights "malam hari kerja (Sen-Jum)"
+        smallint weekend_nights "malam akhir pekan (Sab-Min)"
         int price_per_night
+        int weekday_rate
+        int weekend_rate
         bigint total_price
         string status "pending_dp | confirmed | checked_in | checked_out | cancelled | no_show"
         string channel "whatsapp | agoda | tiketcom | traveloka | walk_in"
@@ -190,11 +209,12 @@ Menyimpan master katalog tipe kamar, kapasitas resmi, tarif dasar standar per ma
 | `id` | BIGINT UNSIGNED (PK) | No | Auto-increment identifier unik tipe kamar. |
 | `name` | VARCHAR(255) | No | Nama tampilan resmi tipe kamar (contoh: *Standard Room AC*). |
 | `slug` | VARCHAR(255) | No | Slug unik URL dan kode identifikasi sistem (contoh: `standard-room-ac`, `mezanin`). |
-| `capacity` | TINYINT UNSIGNED | No | Kapasitas maksimal tamu per kamar (2 atau 4 orang). |
-| `price_per_night` | INT UNSIGNED | No | Tarif dasar resmi harian per malam (IDR). Contoh: Rp 300.000 (AC), Rp 350.000 (Mezanin). |
+| `capacity` | TINYINT UNSIGNED | No | Kapasitas maksimal tamu per kamar (2, 4, atau 6 orang untuk TH1). |
+| `price_per_night` | INT UNSIGNED | No | Tarif dasar resmi hari kerja per malam (IDR). Contoh: Rp 300.000 (AC), Rp 350.000 (Mezanin), Rp 800.000 (TH1). |
+| `weekend_price_per_night` | INT UNSIGNED | Yes | Tarif khusus malam akhir pekan (Sabtu–Minggu). Jika NULL, mengikuti `price_per_night`. |
 | `description` | TEXT | Yes | Penjelasan naratif keunggulan tipe kamar untuk website publik. |
 | `facilities` | JSON | Yes | Daftar fasilitas kamar dalam format JSON array (AC, WiFi, TV, dsb). |
-| `is_active` | BOOLEAN | No | Penanda aktif dalam katalog. Default: `true` (TH-1 disetel `false` karena di luar scope). |
+| `is_active` | BOOLEAN | No | Penanda aktif dalam katalog. Default: `true` (seluruh 4 tipe termasuk Tera House `TH1` aktif). |
 | `sort_order` | SMALLINT UNSIGNED| No | Urutan prioritas penayangan di website dan form. |
 
 ---
@@ -206,7 +226,7 @@ Menyimpan data fisik setiap unit kamar di homestay beserta status operasional da
 |:---|:---|:---:|:---|
 | `id` | BIGINT UNSIGNED (PK) | No | Auto-increment identifier unik unit kamar. |
 | `room_type_id` | BIGINT UNSIGNED (FK) | No | Referensi ke tabel `room_types.id` (*restrict on delete*). |
-| `code` | VARCHAR(30) | No | Kode fisik kamar unik di lapangan: `K1`, `K2`, `K3`, `K4`, `K5`. |
+| `code` | VARCHAR(30) | No | Kode fisik kamar unik: **6 unit aktif (`K1`, `K2`, `K3`, `K4`, `K5`, `TH1`)**. |
 | `status` | VARCHAR(20) | No | Status kesiapan fisik: `ready` (siap huni), `cleaning` (sedang dibersihkan), `maintenance` (perbaikan). Default: `ready`. |
 | `notes` | TEXT | Yes | Catatan fisik unit (posisi lantai, inventaris khusus). |
 | `is_active` | BOOLEAN | No | Penanda unit dapat disewa. Default: `true`. |
@@ -229,10 +249,14 @@ Tabel transaksi utama sistem yang menyimpan data tamu, waktu sewa, kalkulasi fin
 | `guest_count` | TINYINT UNSIGNED | No | Jumlah orang menginap (validasi $\le$ kapasitas kamar). Default: 1. |
 | `check_in` | DATE | No | Tanggal mulai sewa (format ISO `YYYY-MM-DD`). Indexed. |
 | `check_out` | DATE | No | Tanggal selesai sewa (eksklusif, tamu keluar tanggal ini). Indexed. |
-| `check_in_time` | TIME | Yes | Waktu check-in sewa transit (Day-Use). NULL = sewa harian (default 14:00). |
-| `check_out_time` | TIME | Yes | Waktu check-out sewa transit (Day-Use). NULL = sewa harian (default 12:00). |
+| `check_in_time` | TIME | Yes | Jam check-in tamu (wajib diisi pada form reservasi baru). Pada dataset sintetis diisi asumsi `14:00` (harian) / `13:00` (transit). |
+| `check_out_time` | TIME | Yes | Jam check-out tamu. Pada dataset sintetis diisi asumsi `12:00` (harian) / `17:00` (transit). |
 | `nights` | SMALLINT UNSIGNED| No | Durasi malam menginap ($\ge 0$). 0 = sewa transit. |
+| `weekday_nights` | SMALLINT UNSIGNED | Yes | Jumlah malam hari kerja (Senin–Jumat), null pada sewa transit. |
+| `weekend_nights` | SMALLINT UNSIGNED | Yes | Jumlah malam akhir pekan (Sabtu–Minggu), null pada sewa transit. |
 | `price_per_night` | INT UNSIGNED | No | Tarif sewa kamar per malam yang disepakati saat reservasi dibuat. |
+| `weekday_rate` | INT UNSIGNED | Yes | Tarif per malam hari kerja yang berlaku saat transaksi dibuat. |
+| `weekend_rate` | INT UNSIGNED | Yes | Tarif per malam akhir pekan yang berlaku saat transaksi dibuat. |
 | `total_price` | BIGINT UNSIGNED | No | Total kewajiban pembayaran tamu (IDR). |
 | `status` | VARCHAR(20) | No | Siklus reservasi: `pending_dp`, `confirmed`, `checked_in`, `checked_out`, `cancelled`, `no_show`. Indexed. |
 | `channel` | VARCHAR(20) | No | Kanal reservasi: `whatsapp`, `agoda`, `tiketcom`, `traveloka`, `walk_in`. Default: `whatsapp`. |

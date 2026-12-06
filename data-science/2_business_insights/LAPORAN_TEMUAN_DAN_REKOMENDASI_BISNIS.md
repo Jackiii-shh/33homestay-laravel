@@ -13,6 +13,8 @@
 ---
 
 ## 1. Ringkasan Eksekutif Finansial (Executive Summary)
+> **Catatan Metodologi & Pembingkaian Data:** Hanya total omzet, beban operasional, dan laba bersih bulanan (`owner_monthly_pnl_clean.csv`) yang berasal langsung dari rekap kas asli owner. Seluruh rincian transaksi pada `synthetic_reservations.csv` (`channel`, `guest_city`, `guest_count`, `status = PAID_OFF`, jam check-in/out) merupakan **ilustrasi terkalibrasi untuk bahan prototipe dashboard**, bukan fakta empiris tamu asli.
+
 Dataset ini dihasilkan melalui dua tahap (*Main Quest*): pembangkitan data mentah sintetis ([generate_raw_synthetic.py](file:///c:/Users/Pongo/33homestay-laravel/data-science/1_data_cleaning/generate_raw_synthetic.py)) diikuti oleh *data wrangling* ([wrangle_synthetic_data.py](file:///c:/Users/Pongo/33homestay-laravel/data-science/1_data_cleaning/wrangle_synthetic_data.py)) untuk deduplikasi, standardisasi format, resolusi bentrok (0 tumpang tindih), penambahan kolom jam (`check_in_time`, `check_out_time`) dan `weekday_nights`/`weekend_nights`, serta kalibrasi finansial:
 * **Total Omzet Terkalibrasi (11 Bulan):** **Rp 317.164.000** (Selisih **Rp 0** di seluruh 11 bulan terhadap rekap `owner_monthly_pnl_clean.csv`).
 * **Total Beban Operasional (11 Bulan):** **Rp 57.631.450** (Rata-rata Rp 5,24 Juta / bulan).

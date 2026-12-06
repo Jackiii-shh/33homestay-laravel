@@ -52,6 +52,8 @@ Untuk melindungi privasi tamu asli (*PII*) sekaligus mendokumentasikan proses *d
    * **Ringkasan Audit Wrangling:** Tersimpan di [1_data_cleaning/wrangling_report.csv](1_data_cleaning/wrangling_report.csv) dan spesifikasi 35 kolomnya di [1_data_cleaning/data_dictionary.md](1_data_cleaning/data_dictionary.md).
 
 ### 2.3. Exploratory Data Analysis (EDA) & Temuan Bisnis
+> **Pembingkaian Jujur:** Hanya angka total omzet, beban operasional, dan laba bersih bulanan (`owner_monthly_pnl_clean.csv`) yang merupakan data nyata owner. Rincian per kanal, kota asal, dan sebaran kamar pada grafik 01–04 merupakan **ilustrasi terkalibrasi / demonstrasi prototipe**, bukan temuan tentang tamu asli. Pertanyaan bisnis diturunkan dari wawancara dan *use case* owner, lalu dipertajam setelah EDA awal agar selaras dengan visualisasi yang dipilih.
+
 * **Skrip & Laporan:** [2_business_insights/eda_analysis.py](2_business_insights/eda_analysis.py) & [2_business_insights/LAPORAN_TEMUAN_DAN_REKOMENDASI_BISNIS.md](2_business_insights/LAPORAN_TEMUAN_DAN_REKOMENDASI_BISNIS.md)
 * **Ringkasan Metrik Utama (1.214 Transaksi, 6 Unit Kamar Aktif):**
   * **Keuangan (11 Bulan):** Omzet Bruto **Rp 317.164.000**, Beban Operasional **Rp 57.631.450** (*OER 18,17%*), Laba Bersih **Rp 259.532.550** (*Margin 81,83%*).

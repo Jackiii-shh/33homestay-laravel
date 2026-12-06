@@ -13,7 +13,7 @@
 ---
 
 ## 1. Deskripsi Umum
-Kamus data ini mendeskripsikan spesifikasi skema tabel reservasi sintetis (`synthetic_reservations.csv`) yang dibangkitkan oleh `generate_synthetic_dataset.py` berdasarkan distribusi statistik dan pola finansial aktual buku kas `Data_tamu.pdf`. Seluruh kolom terisi penuh tanpa nilai kosong (`NaN`), tanpa `Unassigned`, tanpa `"Tidak tercatat"`, dan tanpa mengekspos data pribadi tamu asli.
+Kamus data ini mendeskripsikan spesifikasi skema tabel reservasi sintetis (`synthetic_reservations.csv`) hasil *data wrangling* oleh `wrangle_synthetic_data.py` dari data mentah `synthetic_reservations_raw.csv` (yang dibangkitkan berbasis distribusi statistik dan pola finansial aktual buku kas `Data_tamu.pdf`). Seluruh kolom terisi penuh tanpa nilai kosong (`NaN`), tanpa `Unassigned`, tanpa `"Tidak tercatat"`, tanpa tumpang tindih jadwal, dan tanpa mengekspos data pribadi tamu asli.
 
 ---
 
