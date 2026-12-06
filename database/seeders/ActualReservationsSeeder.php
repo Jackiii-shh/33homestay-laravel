@@ -127,6 +127,12 @@ class ActualReservationsSeeder extends Seeder
 
                 $dtIn = Carbon::parse($checkIn);
                 $dtOut = Carbon::parse($checkOut);
+                $checkInTime = ($row[$headerMap['check_in_time'] ?? -1] ?? ($rentalType === 'transit' ? '13:00' : '14:00')) . ':00';
+                $checkOutTime = ($row[$headerMap['check_out_time'] ?? -1] ?? ($rentalType === 'transit' ? '17:00' : '12:00')) . ':00';
+                $weekdayNights = isset($headerMap['weekday_nights']) ? (int) $row[$headerMap['weekday_nights']] : null;
+                $weekendNights = isset($headerMap['weekend_nights']) ? (int) $row[$headerMap['weekend_nights']] : null;
+                $weekdayRate = $rentalType === 'transit' ? null : (int) ($room->type->price_per_night ?? $pricePerNight);
+                $weekendRate = $rentalType === 'transit' ? null : (int) ($room->type->weekend_price_per_night ?? $weekdayRate);
 
                 $resId = DB::table('reservations')->insertGetId([
                     'code' => $code,
@@ -137,8 +143,14 @@ class ActualReservationsSeeder extends Seeder
                     'guest_count' => max(1, $guestCount),
                     'check_in' => $checkIn,
                     'check_out' => $checkOut,
+                    'check_in_time' => substr($checkInTime, 0, 8),
+                    'check_out_time' => substr($checkOutTime, 0, 8),
                     'nights' => $nights,
+                    'weekday_nights' => $rentalType === 'transit' ? null : $weekdayNights,
+                    'weekend_nights' => $rentalType === 'transit' ? null : $weekendNights,
                     'price_per_night' => $pricePerNight,
+                    'weekday_rate' => $weekdayRate,
+                    'weekend_rate' => $weekendRate,
                     'total_price' => $totalPrice,
                     'status' => $status,
                     'channel' => $channel,

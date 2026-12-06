@@ -38,7 +38,11 @@ Kamus data ini mendeskripsikan spesifikasi skema tabel reservasi sintetis (`synt
 | `price_per_night` | Integer | `300000`, `350000`, `800000` | Ya | Tarif standar per malam unit kamar (IDR). |
 | `check_in` | String (Date) | `2026-08-15` | Ya | Tanggal check-in standar ISO-8601 (`YYYY-MM-DD`). |
 | `check_out` | String (Date) | `2026-08-16` | Ya | Tanggal check-out standar ISO-8601 (`YYYY-MM-DD`). |
-| `nights` | Integer | `0`, `1`, `2`, `3` | Ya | Durasi menginap dalam hitungan malam (`0` = Sewa Transit / Day-Use). |
+| `check_in_time` | String (Time) | `14:00`, `13:00` | Ya | Jam check-in (`14:00` untuk menginap harian, `13:00` untuk transit). |
+| `check_out_time` | String (Time) | `12:00`, `17:00` | Ya | Jam check-out (`12:00` untuk menginap harian, `17:00` untuk transit). |
+| `nights` | Integer | `0`, `1`, `2` | Ya | Durasi menginap dalam hitungan malam (`0` = Sewa Transit / Day-Use). |
+| `weekday_nights` | Integer | `0`, `1`, `2` | Ya | Jumlah malam hari kerja (Senin–Jumat) sesuai `RoomType::calculateStayPricing()`. |
+| `weekend_nights` | Integer | `0`, `1`, `2` | Ya | Jumlah malam akhir pekan (Sabtu–Minggu) sesuai `RoomType::calculateStayPricing()`. |
 | `rental_type` | String | `daily`, `transit` | Ya | `daily` ($\ge 1$ malam) vs `transit` (0 malam / day-use). |
 | `total_price` | Integer | `300000` | Ya | Nominal transaksi (IDR), terkalibrasi agar total bulanan sama persis dengan buku kas owner. |
 | `reservation_total_price` | Integer | `300000` | Ya | Total tagihan reservasi (IDR). |

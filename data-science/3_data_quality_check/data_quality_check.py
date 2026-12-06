@@ -109,6 +109,44 @@ class DataQualityChecker:
                 f"Total Sintetis: Rp {tot_synth:,} | Target Owner: Rp {tot_pnl:,} | Max selisih bulanan: Rp {max_diff:,}",
             )
 
+        # 8. Zero-Conflict / Bebas Bentrok Jadwal Antar-Kamar
+        d_d = d_t = t_t = 0
+        for _, grp in self.df.groupby("room_code"):
+            g = grp.reset_index(drop=True)
+            ins = pd.to_datetime(g["check_in"]).tolist()
+            outs = pd.to_datetime(g["check_out"]).tolist()
+            types = g["rental_type"].tolist()
+            for i in range(len(g)):
+                for j in range(i + 1, len(g)):
+                    if types[i] == "daily" and types[j] == "daily":
+                        if ins[i] < outs[j] and ins[j] < outs[i]:
+                            d_d += 1
+                    elif types[i] == "transit" and types[j] == "transit":
+                        if ins[i] == ins[j]:
+                            t_t += 1
+                    else:
+                        d_in, d_out, t_in = (ins[i], outs[i], ins[j]) if types[i] == "daily" else (ins[j], outs[j], ins[i])
+                        if d_in <= t_in < d_out:
+                            d_t += 1
+        self.log(
+            "Zero-Conflict",
+            "Tidak ada tumpang tindih jadwal kamar (daily-daily, daily-transit, transit-transit = 0)",
+            (d_d + d_t + t_t) == 0,
+            f"daily-daily: {d_d}, daily-transit: {d_t}, transit-transit: {t_t}",
+        )
+
+        # 9. Validitas Kolom Jam & Weekday/Weekend Nights
+        time_ok = bool(
+            self.df["check_in_time"].astype(str).str.match(r"^\d{2}:\d{2}$").all()
+            and self.df["check_out_time"].astype(str).str.match(r"^\d{2}:\d{2}$").all()
+        )
+        nights_split_ok = bool(((self.df["weekday_nights"] + self.df["weekend_nights"]) == self.df["nights"]).all())
+        self.log(
+            "Schema Completeness",
+            "Kolom check_in_time, check_out_time (HH:MM) dan weekday_nights + weekend_nights == nights valid",
+            time_ok and nights_split_ok,
+        )
+
         score = (self.passed_checks / self.total_checks) * 100
         print("=" * 72)
         print(f"SKOR AKHIR DQA: {score:.1f}% ({self.passed_checks}/{self.total_checks} Uji Lolos)")

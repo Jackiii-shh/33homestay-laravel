@@ -1,0 +1,7 @@
+tahap,metrik,nilai
+Input Data Mentah (Raw),Jumlah baris raw,1225
+Deduplikasi,Baris duplikat persis dibuang,11
+Standardisasi,Kota kosong/singkatan dinormalisasi,312
+Resolusi Bentrok,Transaksi dijadwalkan ulang agar 0 bentrok,599
+Output Bersih,Jumlah baris siap pakai,1214
+Output Bersih,Total omzet terkalibrasi (IDR),317164000

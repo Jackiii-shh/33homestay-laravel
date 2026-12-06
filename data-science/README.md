@@ -17,9 +17,12 @@ data-science/
 ├── 0_analisis_peran_data/                    # [WAJIB] Landasan Teoretis & Analisis Peran Data
 │   └── readme.md                             # Laporan analisis peran data & perumusan pertanyaan bisnis
 │
-├── 1_data_cleaning/                          # [WAJIB] Dataset Sintetis & Kalibrasi Keuangan
-│   ├── generate_synthetic_dataset.py         # Generator dataset sintetis terkalibrasi pola aktual (6 unit)
-│   ├── synthetic_reservations.csv            # Dataset sintetis lengkap siap EDA & seeder Laravel (1.214 baris, 6 unit termasuk TH1)
+├── 1_data_cleaning/                          # [WAJIB] Data Raw Sintetis & Data Wrangling (Main Quest)
+│   ├── generate_raw_synthetic.py             # Tahap 1: Generator data mentah kotor (1.225 baris, duplikat, format campur)
+│   ├── synthetic_reservations_raw.csv        # Dataset mentah kotor sebelum wrangling (1.225 baris)
+│   ├── wrangle_synthetic_data.py             # Tahap 2: Pipeline Data Wrangling (deduplikasi, 0 bentrok, kolom jam & weekend)
+│   ├── wrangling_report.csv                  # Laporan audit proses wrangling (sebelum vs sesudah)
+│   ├── synthetic_reservations.csv            # Output bersih siap EDA & seeder Laravel (1.214 baris, 0 bentrok)
 │   ├── owner_monthly_pnl_clean.csv           # Rekap laba rugi bulanan bersih (Jan–Nov 2026)
 │   ├── extract_actual_all_months.py          # Pipeline historis ekstraksi PDF 11 bulan (referensi pola)
 │   └── data_dictionary.md                    # Kamus data skema reservasi, batasan, & tipe sewa
@@ -77,13 +80,16 @@ Sebagai pemenuhan deliverable wajib **Perancangan Arsitektur & Skema Database**,
 Gunakan lingkungan Python 3.10+ dengan pustaka `pandas`, `numpy`, `matplotlib`:
 
 ```bash
-# 1. Membangkitkan Dataset Sintetis Terkalibrasi Pola Aktual (1.214 baris, 6 unit termasuk TH1)
-python data-science/1_data_cleaning/generate_synthetic_dataset.py
+# 1. Membangkitkan Data Mentah (Raw) Sintetis (1.225 baris kotor)
+python data-science/1_data_cleaning/generate_raw_synthetic.py
 
-# 2. Menjalankan Analisis EDA dan Regenerasi Grafik Bisnis
+# 2. Menjalankan Proses Data Wrangling (Deduplikasi, Standardisasi, 0 Bentrok, Kolom Jam & Weekend)
+python data-science/1_data_cleaning/wrangle_synthetic_data.py
+
+# 3. Menjalankan Analisis EDA dan Regenerasi Grafik Bisnis
 python data-science/2_business_insights/eda_analysis.py
 
-# 3. Menjalankan Audit Kualitas Data (DQA Suite & Rekonsiliasi Omzet)
+# 4. Menjalankan Audit Kualitas Data (DQA Suite 10/10 Uji)
 python data-science/3_data_quality_check/data_quality_check.py
 ```
 
@@ -99,7 +105,7 @@ python data-science/3_data_quality_check/data_quality_check.py
 | **Total Beban Operasional** | **Rp 57.631.450** | Biaya Tetap + Biaya Variabel selama 11 bulan. Operating Expense Ratio: **18,17%**. |
 | **Total Laba Bersih** | **Rp 259.532.550** | Margin laba bersih operasional sebesar **81,83%**. |
 | **Komposisi Sewa** | **56,6% Daily / 43,4% Transit** | 687 sewa harian ($\ge 1$ malam) dan 527 sewa transit (*day-use* 0 malam). |
-| **Pola Mingguan** | **57,0% Sen–Jum / 43,0% Sab–Min** | Hari kerja 692 trx (138,4/hari); akhir pekan 522 trx (261,0/hari — hampir 2x lebih padat). |
-| **Kelengkapan Kolom** | **100% Terisi** | `0` nilai `NaN`, `0` `"-"`, `0` `Unassigned`, dan `0` `"Tidak tercatat"`. |
+| **Pola Mingguan** | **69,4% Sen–Jum / 30,6% Sab–Min** | Hari kerja 842 trx (168,4/hari); akhir pekan 372 trx (186,0/hari — lebih padat per hari, bebas bentrok). |
+| **Kelengkapan Kolom** | **100% Terisi** | `0` nilai `NaN`, `0` `"-"`, `0` `Unassigned`, `0` `"Tidak tercatat"`, lengkap dengan kolom jam & weekday/weekend. |
 | **Kepatuhan Privasi Data (PII)** | **100% Sintetis** | Nama dan nomor telepon tamu (`0812XXXXXXXX`) sepenuhnya sintetis. |
-| **Skor Audit DQA** | **100% Lolos (8 dari 8)** | Lolos uji kelengkapan, keunikan, validitas, konsistensi, integritas unit, dan rekonsiliasi omzet. |
+| **Skor Audit DQA** | **100% Lolos (10 dari 10)** | Lolos uji kelengkapan, keunikan, validitas, konsistensi, integritas, **0 tumpang tindih**, kolom jam, & rekonsiliasi omzet. |
