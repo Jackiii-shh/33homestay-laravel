@@ -145,7 +145,10 @@ def main():
             ota_name = ota_raw.title() if ota_raw else "Agoda"
             if "tiket" in ota_name.lower():
                 ota_name = "Tiket.com"
-        elif "wa" in ch_raw or "whatsapp" in ch_raw:
+        elif "walk" in ch_raw:
+            channel = "Walk-In"
+            ota_name = "Non-OTA"
+        elif ch_raw == "wa" or "whatsapp" in ch_raw:
             channel = "WhatsApp"
             ota_name = "Non-OTA"
         else:

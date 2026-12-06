@@ -100,7 +100,7 @@ python data-science/3_data_quality_check/data_quality_check.py
 | Dimensi Metrik | Hasil Terkalibrasi | Keterangan & Catatan Validasi |
 |:---|:---:|:---|
 | **Total Baris Dataset** | **1.214 baris** | Dataset sintetis lengkap berbasis distribusi 11 bulan buku kas (`Jan–Nov 2026`). |
-| **Cakupan Unit Kamar (6 Unit)** | **K1, K2, K3, K4, K5, TH1** | `K2` (306), `K1` (286), `K5` (239), `TH1` (230), `K3` (151), `K4` (2). **0 `Unassigned`**. |
+| **Cakupan Unit Kamar (6 Unit)** | **K1, K2, K3, K4, K5, TH1** | `K1` (301), `K2` (281), `K5` (258), `TH1` (218), `K3` (137), `K4` (19). **0 `Unassigned`**. |
 | **Total Omzet Terkalibrasi** | **Rp 317.164.000** | Selisih **Rp 0** di setiap bulan terhadap rekap PnL owner (`owner_monthly_pnl_clean.csv`). |
 | **Total Beban Operasional** | **Rp 57.631.450** | Biaya Tetap + Biaya Variabel selama 11 bulan. Operating Expense Ratio: **18,17%**. |
 | **Total Laba Bersih** | **Rp 259.532.550** | Margin laba bersih operasional sebesar **81,83%**. |
