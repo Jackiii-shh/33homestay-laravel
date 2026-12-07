@@ -5,13 +5,6 @@
     $waGeneral = \App\Services\WhatsAppLink::general();
     $dp = config('homestay.dp_percentage');
     $dpHours = config('homestay.dp_deadline_hours');
-
-    $roomPhotos = [
-        'standard-room-ac' => 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80',
-        'standard-room-kipas' => 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80',
-        'mezanin' => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
-        'tera-house' => 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
-    ];
 @endphp
 
 @section('content')
@@ -335,7 +328,7 @@
         <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($types as $t)
                 @php
-                    $photoUrl = $roomPhotos[$t->slug] ?? 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80';
+                    $photoUrl = $t->photoUrl();
                 @endphp
                 <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80 transition hover:shadow-lg">
                     <div class="relative h-48 w-full overflow-hidden bg-slate-100">

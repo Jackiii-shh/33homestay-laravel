@@ -57,11 +57,11 @@ class RoomSeeder extends Seeder
 
         $typeTera = RoomType::updateOrCreate(['slug' => 'tera-house'], [
             'name' => 'Tera House',
-            'capacity' => 6,
+            'capacity' => 2,
             'price_per_night' => 300000,
             'weekend_price_per_night' => 350000,
-            'description' => 'Unit villa terpisah eksklusif (Unit: TH1) dengan ruang keluarga luas untuk rombongan.',
-            'facilities' => ['AC Lengkap', 'Ruang Keluarga Luas', 'Dapur & Kulkas', 'Kapasitas 4-6 orang', 'Parkir Privat'],
+            'description' => 'Unit villa terpisah eksklusif (Unit: TH1) untuk 2 orang dengan ruang keluarga yang nyaman.',
+            'facilities' => ['AC Lengkap', 'Ruang Keluarga Luas', 'Dapur & Kulkas', 'Kapasitas 2 orang', 'Parkir Privat'],
             'is_active' => true,
             'sort_order' => 4,
         ]);

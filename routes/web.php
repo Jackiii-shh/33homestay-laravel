@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 | Publik: hanya informasi (tidak ada pemesanan mandiri). Pemesanan lewat WhatsApp Business Pengelola.
 */
 Route::get('/', [PublicController::class, 'home'])->middleware('throttle:60,1')->name('home');
+Route::get('/foto-kamar/{roomType}', [PublicController::class, 'roomTypePhoto'])->whereNumber('roomType')->name('room-types.photo');
 Route::post('/chatbot', ChatbotController::class)->middleware('throttle:20,1')->name('chatbot');
 Route::get('/verifikasi-invoice/{number}/{token}', [PublicController::class, 'verifyInvoice'])->name('invoice.verify');
 Route::get('/invoice/{token}/unduh', [PublicController::class, 'publicInvoicePdf'])->middleware('signed')->name('invoice.public.pdf');
@@ -62,6 +63,8 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/kamar', [Staff\RoomController::class, 'index'])->name('rooms.index');
         Route::post('/kamar/{room}/status', [Staff\RoomController::class, 'updateStatus'])->whereNumber('room')->name('rooms.status');
+        Route::post('/kamar/tipe/{roomType}/foto', [Staff\RoomController::class, 'updatePhoto'])->whereNumber('roomType')->name('rooms.types.photo.update');
+        Route::delete('/kamar/tipe/{roomType}/foto', [Staff\RoomController::class, 'deletePhoto'])->whereNumber('roomType')->name('rooms.types.photo.delete');
     });
 
     // Owner: pemantau + data master

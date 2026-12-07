@@ -9,6 +9,7 @@ use App\Services\AvailabilityService;
 use App\Services\InvoicePdf;
 use App\Services\WhatsAppLink;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -102,5 +103,17 @@ class PublicController extends Controller
         $invoice = Invoice::where('token', $token)->firstOrFail();
 
         return InvoicePdf::make($invoice)->download($invoice->number.'.pdf');
+    }
+
+    /** Sajikan foto kustom tipe kamar dari storage publik tanpa bergantung pada symlink. */
+    public function roomTypePhoto(RoomType $roomType)
+    {
+        if (empty($roomType->photo_path) || ! Storage::disk('public')->exists($roomType->photo_path)) {
+            abort(404);
+        }
+
+        return Storage::disk('public')->response($roomType->photo_path, null, [
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
     }
 }

@@ -5,12 +5,22 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class RoomType extends Model
 {
+    public const DEFAULT_PHOTO_FALLBACK = 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80';
+
+    public const DEFAULT_PHOTOS = [
+        'standard-room-ac' => 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80',
+        'standard-room-kipas' => 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80',
+        'mezanin' => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+        'tera-house' => 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+    ];
+
     protected $fillable = [
         'name', 'slug', 'capacity', 'price_per_night', 'weekend_price_per_night', 'description',
-        'facilities', 'is_active', 'sort_order',
+        'facilities', 'photo_path', 'is_active', 'sort_order',
     ];
 
     protected function casts(): array
@@ -27,6 +37,25 @@ class RoomType extends Model
     public function rooms(): HasMany
     {
         return $this->hasMany(Room::class);
+    }
+
+    /** Apakah tipe kamar ini memiliki foto unggahan khusus. */
+    public function hasCustomPhoto(): bool
+    {
+        return ! empty($this->photo_path) && Storage::disk('public')->exists($this->photo_path);
+    }
+
+    /** URL foto tipe kamar untuk halaman publik maupun dashboard. */
+    public function photoUrl(): string
+    {
+        if ($this->hasCustomPhoto()) {
+            return route('room-types.photo', [
+                'roomType' => $this->id,
+                'v' => $this->updated_at?->timestamp ?? 0,
+            ]);
+        }
+
+        return self::DEFAULT_PHOTOS[$this->slug] ?? self::DEFAULT_PHOTO_FALLBACK;
     }
 
     /** Harga weekend efektif (Sabtu & Minggu malam); fallback ke harga weekday bila null. */
