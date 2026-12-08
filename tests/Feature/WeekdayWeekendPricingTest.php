@@ -101,7 +101,7 @@ class WeekdayWeekendPricingTest extends TestCase
         $teraRes = $service->create([
             'room_id' => $teraRoom->id,
             'guest_name' => 'Tamu Tera',
-            'guest_count' => 6,
+            'guest_count' => 2,
             'check_in' => '2026-12-11',
             'check_out' => '2026-12-13',
             'channel' => 'whatsapp',

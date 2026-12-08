@@ -13,7 +13,7 @@ return [
     'whatsapp' => preg_replace('/\D+/', '', (string) env('HOMESTAY_WHATSAPP', '6281234567890')),
     'instagram' => env('HOMESTAY_INSTAGRAM', 'villadianyer'),
     'tiktok' => env('HOMESTAY_TIKTOK', 'villadianyer'),
-    'address' => env('HOMESTAY_ADDRESS', 'Alamat 33HomeStay (isi alamat lengkap)'),
+    'address' => env('HOMESTAY_ADDRESS', 'Kp. Tambang Ayam, Desa Tambang Ayam, Kec. Anyar, Kab. Serang, Banten (dekat Pantai Sambolo 2 Anyer & Hotel Patra Jasa Anyer)'),
     'maps_url' => env('HOMESTAY_MAPS_URL', 'https://maps.google.com'),
 
     'checkin_time' => '14:00',

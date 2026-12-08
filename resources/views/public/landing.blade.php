@@ -289,7 +289,7 @@
             </p>
             <h2 class="mt-3 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">Hunian nyaman<br>di pesisir Anyer</h2>
             <p class="mt-4 leading-relaxed text-slate-600">
-                {{ $name }} berlokasi di Bandulu, Kecamatan Anyar — dikelilingi keindahan pantai dan suasana alam yang menenangkan.
+                {{ $name }} berlokasi di Kp. Tambang Ayam, Desa Tambang Ayam, Anyer — dekat dengan Pantai Sambolo 2 Anyer dan berdekatan dengan Hotel Patra Jasa Anyer.
                 Pilihan tepat untuk liburan keluarga, istirahat bersama pasangan, atau santai bersama grup kecil.
             </p>
             <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-4">

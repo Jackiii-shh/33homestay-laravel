@@ -49,7 +49,7 @@ class RoomSeeder extends Seeder
             'capacity' => 4,
             'price_per_night' => 300000,
             'weekend_price_per_night' => 350000,
-            'description' => 'Kamar mezanin dengan loteng bertingkat (Unit: K3), berkapasitas hingga 4 orang. Favorit keluarga dan grup kecil.',
+            'description' => 'Kamar mezanin dengan ranjang bertingkat (Unit: K3), berkapasitas hingga 4 orang. Favorit keluarga dan grup kecil.',
             'facilities' => ['AC', 'Model Mezanin Bertingkat', 'Kapasitas hingga 4 orang', 'WiFi'],
             'is_active' => true,
             'sort_order' => 3,
