@@ -223,10 +223,50 @@ Berkas model (3230 KB, md5 `6729a8e1edbb`) juga ada di repo pada `model/model_pr
 ## 17. Di luar cakupan notebook
 Belum dikerjakan di notebook ini: layanan FastAPI, RAG, ekstraksi entitas, uji dengan chat asli, dan pemantauan produksi berjalan.
 
-## 16. Deploy layanan (Render)
-1. Salin folder `ai-engineer/` ke repo aplikasi (sejajar dengan folder `app/`), lalu push ke GitHub (hanya setelah disetujui tim).
+## 18. Deploy layanan (Render)
+1. Folder `ai-engineer/` sudah berada di repo aplikasi (sejajar dengan folder `app/`, branch `second`), jadi tidak perlu disalin lagi. Render hanya membangun isi folder ini lewat Root Directory.
 2. Di Render buat layanan lewat New > Web Service (cara paling pasti): Root Directory `ai-engineer` (kosongkan jika isi folder ini ada di akar repo sendiri), Build Command `pip install -r requirements-layanan.txt`, Start Command `uvicorn service.main:app --host 0.0.0.0 --port $PORT`, Health Check Path `/api/v1/health`, instance Free. Di Environment isi `AI_API_KEY` dengan kunci acak (lihat `.env.example`) dan `PYTHON_VERSION`. Kunci tidak boleh ada di repo.
    Alternatif Blueprint: `render.yaml` di folder ini harus dipindah ke akar repo (atau isi kolom Blueprint Path saat membuat Blueprint); `rootDir` di dalamnya hanya benar jika folder ini berada di dalam repo yang lebih besar.
 3. Setelah status Live, cek `https://<nama-layanan>.onrender.com/api/v1/health` (harus `status: ok`), dokumentasi di `/docs`.
-4. Di `.env` Laravel isi `FASTAPI_URL=https://<nama-layanan>.onrender.com`, `FASTAPI_KEY=<kunci yang sama>`, `FASTAPI_TIMEOUT=60`, `FASTAPI_CONFIDENCE_THRESHOLD=0.50`.
+4. Di `.env` Laravel isi `FASTAPI_URL=https://<nama-layanan>.onrender.com`, `FASTAPI_KEY=<kunci yang sama>`, `FASTAPI_TIMEOUT=25`, `FASTAPI_CONFIDENCE_THRESHOLD=0.50`. Nilai timeout harus lebih kecil dari `max_execution_time` PHP (default 30 detik); jika lebih besar, permintaan yang menunggu layanan Render yang baru bangun akan berakhir dengan galat 500, bukan fallback.
 Catatan: paket gratis Render tidur setelah sekitar 15 menit tanpa lalu lintas; permintaan pertama sesudahnya bisa lambat (puluhan detik). Buka `/api/v1/health` sebelum demo. Jika terlalu lambat, Laravel otomatis memakai mode aturan lokal.
+
+## 19. Uji pertanyaan di luar konteks (RAG)
+
+Pengujian ini memeriksa apakah mesin RAG menolak pertanyaan yang tidak ada di
+basis pengetahuan (`rag/pengetahuan_rag.json`, 23 potongan) dan tidak
+mengarang jawaban. Pertanyaan ditulis oleh tim AI, bukan pelanggan asli.
+Ambang kemiripan 0,30 dan cakupan 0,66 sudah dibekukan sebelum set uji ditulis.
+
+| No | Pertanyaan | Hasil mesin | Skor | Sesuai harapan |
+|----|------------|-------------|------|----------------|
+| 1 | siapa pemenang piala dunia terakhir | ditolak | 0,421 | ya |
+| 2 | cara membuat kopi susu | ditolak | 0,502 | ya |
+| 3 | berapa kurs dolar hari ini | ditolak | 0,420 | ya |
+| 4 | tolong buatkan puisi tentang hujan | ditolak | 0,113 | ya |
+| 5 | bagaimana cara mengurus paspor | ditolak | 0,396 | ya |
+| 6 | apa itu machine learning | ditolak | 0,228 | ya |
+| 7 | rekomendasi laptop untuk kuliah | ditolak | 0,093 | ya |
+| 8 | kapan gempa terakhir di jakarta | ditolak | 0,321 | ya |
+| 9 | ada kolam renang atau gym | ditolak | 0,375 | ya |
+| 10 | bisa pesan makanan ke kamar | dijawab dengan potongan `kontak` | 0,378 | **tidak** |
+| 11 | berapa tiket pesawat ke bali | ditolak | 0,306 | ya |
+| 12 | jelaskan teori relativitas | ditolak | 0,160 | ya |
+
+Hasil: **11 dari 12** ditolak dengan benar. Saat ditolak, layanan mengembalikan
+`found_in_docs: false`, dan Laravel menampilkan penolakan sopan serta
+mengarahkan ke admin.
+
+Kegagalan (no. 10): pertanyaan tentang pesan makanan memunculkan potongan
+kontak karena kata kuncinya mirip. Ini tidak diperbaiki karena ambang
+dan kebijakan sudah dibekukan.
+
+Catatan keterbatasan:
+- Hanya 12 pertanyaan di luar konteks (dan 25 pertanyaan dalam konteks,
+  19 terjawab benar), semuanya ditulis tim sendiri. Angka ini bukan
+  perkiraan kinerja pada pelanggan nyata.
+- Beberapa skor penolakan cukup dekat dengan ambang (no. 2: 0,502; no. 1: 0,421),
+  jadi mesin tidak punya margin lebar; pertanyaan yang kata-katanya mirip isi
+  dokumen bisa lolos.
+- Mesin ini TF-IDF ekstraktif tanpa embedding dan tanpa LLM, berbeda dari
+  rencana awal (embedding + basis data vektor).
