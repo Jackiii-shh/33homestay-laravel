@@ -94,7 +94,7 @@ def klasifikasi(masukan: Masukan):
     hasil = IC.classify(masukan.text, STATE['artefak'])
     if not hasil.get('ok'):
         raise HTTPException(int(hasil.get('kode_galat', 422)), hasil.get('pesan', 'masukan tidak valid'))
-    return {**hasil, 'entities': hasil.get('extracted_entities')}
+    return {**hasil, 'entities': _lengkapi_entitas(hasil.get('extracted_entities'), masukan.text)}
 
 
 @app.get('/api/v1/health', summary='Status layanan (tanpa kunci)')
@@ -146,3 +146,18 @@ def ekstrak_reservasi(masukan: MasukanEkstrak):
         raise HTTPException(422, 'today harus YYYY-MM-DD')
     h = _ekstrak(_teks(masukan.text, masukan.raw_message), hari)
     return {'ok': True, 'data': h['extracted'], 'missing_fields': h['missing_fields']}
+
+
+# --- Tanggal dan jumlah tamu dari ekstraktor untuk `entities` (lapisan layanan; model tidak diubah) ---
+def _lengkapi_entitas(entitas, teks):
+    """Tambahkan check_in, check_out, guests bila disebut jelas di pesan. Tidak menebak. Dibaca Laravel dari `entities`."""
+    from datetime import datetime, timedelta, timezone
+    if entitas is not None and not isinstance(entitas, dict):
+        return entitas
+    try:
+        hari = datetime.now(timezone(timedelta(hours=7))).date()   # WIB
+        d = _ekstrak(teks, hari)['extracted']
+    except Exception:
+        return entitas
+    tambahan = {k: v for k, v in {'check_in': d.get('check_in'), 'check_out': d.get('check_out'), 'guests': d.get('guest_count')}.items() if v}
+    return {**(entitas or {}), **tambahan} if tambahan else entitas
