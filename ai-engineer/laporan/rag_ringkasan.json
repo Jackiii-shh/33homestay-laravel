@@ -1,0 +1,19 @@
+{
+ "rag_uji": {
+  "ada": [
+   19,
+   25
+  ],
+  "tahan": [
+   4,
+   4
+  ],
+  "ooc": [
+   11,
+   12
+  ]
+ },
+ "ambang": 0.3,
+ "cakupan": 0.66,
+ "catatan": "Set uji ditulis oleh tim AI setelah ambang dibekukan; hanya 41 pertanyaan, bukan pertanyaan pelanggan asli. Set uji diubah 8 Des mengikuti dokumen baru: 4 pertanyaan yang dulu ditahan (rekening, keamanan, AC Mezanin, kapasitas Teras House) kini dijawab, ditambah 1 pertanyaan transit; ambang tidak diubah."
+}

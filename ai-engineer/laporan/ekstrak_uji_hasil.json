@@ -1,0 +1,67 @@
+[
+ {
+  "teks": "Halo kak, saya Rina mau booking kamar AC tanggal 20 Desember 2 malam untuk 2 orang, bawa motor",
+  "benar": 6,
+  "total": 6,
+  "salah": [],
+  "tambahan": {}
+ },
+ {
+  "teks": "nama: Dedi asal: Jakarta mezanin 3 januari 2027 sampai 5 januari 2027 4 orang mobil",
+  "benar": 7,
+  "total": 7,
+  "salah": [],
+  "tambahan": {
+   "nights": 2
+  }
+ },
+ {
+  "teks": "mau kamar kipas tgl 15 desember 1 malam",
+  "benar": 2,
+  "total": 2,
+  "salah": [],
+  "tambahan": {
+   "check_in": "2026-12-15",
+   "check_out": "2026-12-16"
+  }
+ },
+ {
+  "teks": "booking teras house 24-25 desember check in jam 14.00 check out jam 11.00",
+  "benar": 5,
+  "total": 5,
+  "salah": [],
+  "tambahan": {
+   "nights": 1
+  }
+ },
+ {
+  "teks": "halo kak, kamar masih ready?",
+  "benar": 0,
+  "total": 0,
+  "salah": [],
+  "tambahan": {}
+ },
+ {
+  "teks": "apakah ada promo untuk langganan",
+  "benar": 0,
+  "total": 0,
+  "salah": [],
+  "tambahan": {}
+ },
+ {
+  "teks": "Standard AC 5 januari sampai 7 januari tiga orang",
+  "benar": 4,
+  "total": 4,
+  "salah": [],
+  "tambahan": {
+   "nights": 2
+  }
+ },
+ {
+  "teks": "mau nginap 28 desember dua malam, dua orang naik mobil",
+  "benar": 5,
+  "total": 5,
+  "salah": [],
+  "tambahan": {}
+ }
+]

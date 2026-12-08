@@ -1,0 +1,810 @@
+﻿id,gen,topik,kategori,intent,intent_prediksi,dialihkan,keputusan_akhir,benar
+gen1_1_01,gen1,tanya kosong Mezanin: besok malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_1_02,gen1,ucapan selamat pagi dengan emoji,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_1_03,gen1,kebijakan pembatalan secara umum,,tanya_info,tanya_info,False,tanya_info,True
+gen1_1_04,gen1,booking Teras House: pesan mendadak untuk malam ini,,reservasi,reservasi,False,reservasi,True
+gen1_1_05,gen1,tamu jatuh sakit dan minta bantuan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_06,gen1,ada layanan laundry,,tanya_info,lainnya,False,lainnya,False
+gen1_1_07,gen1,minta dokumen izin usaha untuk instansi,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_08,gen1,booking Standard Room AC: pesan mendadak untuk malam ini,,reservasi,reservasi,False,reservasi,True
+gen1_1_09,gen1,link undian berhadiah,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen1_1_10,gen1,resepsionis atau admin jaga sampai jam berapa,,tanya_info,tanya_info,True,hubungi_admin,False
+gen1_1_11,gen1,tanya apakah pesanan lewat Agoda sudah masuk,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_12,gen1,tanya cara mengurus paspor,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_1_13,gen1,tanya kosong Teras House: malam tahun baru,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_1_14,gen1,terima kasih sudah dijelaskan,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_1_15,gen1,booking Standard Room Kipas: pesan untuk long weekend tanggal merah,,reservasi,reservasi,False,reservasi,True
+gen1_1_16,gen1,ada genset kalau listrik padam,,tanya_info,tanya_info,False,tanya_info,True
+gen1_1_17,gen1,tawaran kerja sama endorse jualan,lainnya_lain,lainnya,hubungi_admin,True,hubungi_admin,False
+gen1_1_18,gen1,minta nomor telepon darurat homestay,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_19,gen1,booking Mezanin: pasangan merayakan anniversary,,reservasi,reservasi,False,reservasi,True
+gen1_1_20,gen1,batas waktu transfer DP,,tanya_info,tanya_info,False,tanya_info,True
+gen1_1_21,gen1,tanya kosong Standard Room Kipas: akhir pekan ini,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_1_22,gen1,minta nomor rekening sekaligus bicara dengan admin,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_23,gen1,tanya kosong Standard Room AC: libur sekolah satu minggu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_1_24,gen1,minta video call dengan admin untuk melihat kamar,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_25,gen1,booking Standard Room AC: pesan untuk long weekend tanggal merah,,reservasi,reservasi,False,reservasi,True
+gen1_1_26,gen1,tanya kosong Teras House: sekitar lebaran,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_1_27,gen1,ada genset kalau listrik padam,,tanya_info,tanya_info,True,hubungi_admin,False
+gen1_1_28,gen1,booking Standard Room AC: pesan mendadak untuk malam ini,,reservasi,hubungi_admin,True,hubungi_admin,False
+gen1_1_29,gen1,ucapan selamat pagi dengan emoji,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_1_30,gen1,batas waktu transfer DP,,tanya_info,tanya_info,False,tanya_info,True
+gen1_1_31,gen1,tanya apakah pesanan lewat Agoda sudah masuk,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_32,gen1,minta dokumen izin usaha untuk instansi,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_33,gen1,tanya kosong Mezanin: besok malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_1_34,gen1,booking Teras House: pesan mendadak untuk malam ini,,reservasi,hubungi_admin,True,hubungi_admin,False
+gen1_1_35,gen1,ada layanan laundry,,tanya_info,tanya_info,False,tanya_info,True
+gen1_1_36,gen1,terima kasih sudah dijelaskan,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_1_37,gen1,resepsionis atau admin jaga sampai jam berapa,,tanya_info,tanya_info,True,hubungi_admin,False
+gen1_1_38,gen1,minta nomor rekening sekaligus bicara dengan admin,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_39,gen1,tawaran kerja sama endorse jualan,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen1_1_40,gen1,tamu jatuh sakit dan minta bantuan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_41,gen1,kebijakan pembatalan secara umum,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen1_1_42,gen1,booking Mezanin: pasangan merayakan anniversary,,reservasi,reservasi,True,hubungi_admin,False
+gen1_1_43,gen1,minta nomor telepon darurat homestay,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_1_44,gen1,tanya kosong Standard Room Kipas: akhir pekan ini,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_1_46,gen1,tanya cara mengurus paspor,lainnya_luar_konteks,lainnya,tanya_info,True,hubungi_admin,False
+gen1_1_47,gen1,minta video call dengan admin untuk melihat kamar,admin_kontak_eksplisit,hubungi_admin,tanya_info,True,hubungi_admin,True
+gen1_1_48,gen1,booking Standard Room Kipas: pesan untuk long weekend tanggal merah,,reservasi,reservasi,False,reservasi,True
+gen1_1_49,gen1,tanya kosong Teras House: malam tahun baru,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_1_50,gen1,link undian berhadiah,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen1_1_51,gen1,tanya kosong Teras House: sekitar lebaran,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen1_1_52,gen1,booking Standard Room AC: pesan untuk long weekend tanggal merah,,reservasi,reservasi,False,reservasi,True
+gen1_2_01,gen1,tanya kosong Standard Room AC: tanggal merah akhir bulan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_2_02,gen1,salah mengirim pesan ke nomor ini,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_2_03,gen1,sprei kotor dan tidak diganti,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_04,gen1,ada jam malam atau jam tenang,,tanya_info,tanya_info,False,tanya_info,True
+gen1_2_05,gen1,booking Mezanin: rombongan motor touring,,reservasi,reservasi,False,reservasi,True
+gen1_2_06,gen1,ada tempat barbeque atau panggangan,,tanya_info,tanya_info,False,tanya_info,True
+gen1_2_07,gen1,ubah nama pemesan pada pesanan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_09,gen1,tanya kosong Standard Room Kipas: long weekend tanggal merah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_2_10,gen1,minta izin menginap tanpa KTP salah satu tamu,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_11,gen1,booking Teras House: pesan menjelang lebaran,,reservasi,reservasi,False,reservasi,True
+gen1_2_12,gen1,tanya nomor telepon rumah sakit di kota lain,lainnya_luar_konteks,lainnya,hubungi_admin,True,hubungi_admin,False
+gen1_2_13,gen1,ada CCTV dan satpam,,tanya_info,tanya_info,False,tanya_info,True
+gen1_2_14,gen1,minta harga khusus rombongan sekolah,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_15,gen1,tanya kosong Mezanin: malam minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_2_16,gen1,ada P3K atau kotak obat,,tanya_info,lainnya,True,hubungi_admin,False
+gen1_2_17,gen1,booking Standard Room AC: tamu luar kota yang naik kereta,,reservasi,reservasi,False,reservasi,True
+gen1_2_18,gen1,tarif tol dari Jakarta ke Merak,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_2_19,gen1,mobil terhalang kendaraan lain di parkiran,admin_urusan,hubungi_admin,tanya_info,True,hubungi_admin,True
+gen1_2_20,gen1,booking Mezanin: pesan menjelang lebaran,,reservasi,reservasi,False,reservasi,True
+gen1_2_22,gen1,minta tarif khusus untuk konten kreator,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_23,gen1,booking Mezanin: pesan untuk liburan sekolah anak,,reservasi,reservasi,False,reservasi,True
+gen1_2_24,gen1,menginformasikan sudah mengisi ulasan,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen1_2_25,gen1,bagaimana jika datang lewat jam 18.00,,tanya_info,tanya_info,False,tanya_info,True
+gen1_2_26,gen1,tanya kosong Standard Room AC: dua kamar bersebelahan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_2_27,gen1,mobil terhalang kendaraan lain di parkiran,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_28,gen1,ada tempat barbeque atau panggangan,,tanya_info,tanya_info,True,hubungi_admin,False
+gen1_2_29,gen1,booking Standard Room AC: tamu luar kota yang naik kereta,,reservasi,reservasi,False,reservasi,True
+gen1_2_30,gen1,menginformasikan sudah mengisi ulasan,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen1_2_31,gen1,tanya kosong Standard Room AC: dua kamar bersebelahan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_2_32,gen1,minta izin menginap tanpa KTP salah satu tamu,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_33,gen1,ada P3K atau kotak obat,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen1_2_34,gen1,tanya kosong Mezanin: malam minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_2_36,gen1,booking Mezanin: pesan untuk liburan sekolah anak,,reservasi,reservasi,False,reservasi,True
+gen1_2_37,gen1,minta tarif khusus untuk konten kreator,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_38,gen1,bagaimana jika datang lewat jam 18.00,,tanya_info,tanya_info,False,tanya_info,True
+gen1_2_39,gen1,salah mengirim pesan ke nomor ini,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_2_40,gen1,booking Mezanin: pesan menjelang lebaran,,reservasi,reservasi,False,reservasi,True
+gen1_2_41,gen1,tanya kosong Standard Room Kipas: long weekend tanggal merah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_2_42,gen1,minta harga khusus rombongan sekolah,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_43,gen1,tarif tol dari Jakarta ke Merak,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_2_44,gen1,sprei kotor dan tidak diganti,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_45,gen1,tanya kosong Standard Room Kipas: rentang tanggal tertentu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_2_46,gen1,ada jam malam atau jam tenang,,tanya_info,tanya_info,True,hubungi_admin,False
+gen1_2_47,gen1,booking Mezanin: rombongan motor touring,,reservasi,reservasi,False,reservasi,True
+gen1_2_48,gen1,tanya nomor telepon rumah sakit di kota lain,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen1_2_49,gen1,ubah nama pemesan pada pesanan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_2_50,gen1,tanya kosong Standard Room AC: tanggal merah akhir bulan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_2_51,gen1,ada CCTV dan satpam,,tanya_info,tanya_info,False,tanya_info,True
+gen1_2_52,gen1,booking Teras House: pesan menjelang lebaran,,reservasi,reservasi,False,reservasi,True
+gen1_3_01,gen1,tanya kosong Standard Room AC: akhir pekan ini,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_3_02,gen1,ok siap noted,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_3_03,gen1,ada kecoa atau serangga di kamar,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_04,gen1,booking Teras House: pasangan merayakan anniversary,,reservasi,reservasi,False,reservasi,True
+gen1_3_05,gen1,apakah ada invoice resmi setelah menginap,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen1_3_06,gen1,maaf baru membalas,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_3_07,gen1,tanya kosong Standard Room AC: satu tanggal bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_3_08,gen1,booking Standard Room Kipas: pesan mendadak untuk malam ini,,reservasi,reservasi,False,reservasi,True
+gen1_3_09,gen1,anak kecil dihitung bayar atau gratis,,tanya_info,tanya_info,False,tanya_info,True
+gen1_3_10,gen1,pembayaran gagal dari mobile banking dan minta jalan keluar,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_11,gen1,tanya cara daftar kartu prakerja,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_3_12,gen1,minta disambungkan langsung ke pemilik,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_13,gen1,tarif akhir pekan Mezanin,,tanya_info,tanya_info,False,tanya_info,True
+gen1_3_14,gen1,tanya kosong Teras House: libur sekolah satu minggu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_3_15,gen1,booking Mezanin: pelancong sendirian yang transit,,reservasi,reservasi,False,reservasi,True
+gen1_3_16,gen1,melaporkan barang pecah yang bukan salah tamu,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_17,gen1,minta nomor penjaga malam atau satpam,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_18,gen1,booking Standard Room Kipas: pesan setelah dapat info dari teman,,reservasi,reservasi,True,hubungi_admin,False
+gen1_3_19,gen1,kabar mobil sudah keluar dari parkiran,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen1_3_20,gen1,ukuran kasur kamar Mezanin,,tanya_info,tanya_info,False,tanya_info,True
+gen1_3_21,gen1,ganti tanggal menginap karena sakit,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_22,gen1,tanya jadwal sholat hari ini,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_3_23,gen1,tanya kosong Teras House: tanya kamar lantai bawah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_3_24,gen1,booking Teras House: tiga kamar sekaligus untuk keluarga besar,,reservasi,reservasi,False,reservasi,True
+gen1_3_25,gen1,metode pembayaran yang diterima,,tanya_info,tanya_info,False,tanya_info,True
+gen1_3_26,gen1,tanya kosong Standard Room Kipas: dua kamar bersebelahan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_3_27,gen1,ok siap noted,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_3_28,gen1,booking Standard Room Kipas: pesan mendadak untuk malam ini,,reservasi,hubungi_admin,True,hubungi_admin,False
+gen1_3_29,gen1,minta nomor penjaga malam atau satpam,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_30,gen1,tanya kosong Standard Room AC: akhir pekan ini,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_3_31,gen1,ada kecoa atau serangga di kamar,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_32,gen1,anak kecil dihitung bayar atau gratis,,tanya_info,tanya_info,False,tanya_info,True
+gen1_3_33,gen1,booking Teras House: pasangan merayakan anniversary,,reservasi,reservasi,False,reservasi,True
+gen1_3_34,gen1,maaf baru membalas,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_3_35,gen1,minta disambungkan langsung ke pemilik,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_36,gen1,tanya cara daftar kartu prakerja,lainnya_luar_konteks,lainnya,tanya_info,False,tanya_info,False
+gen1_3_37,gen1,tanya kosong Standard Room AC: satu tanggal bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_3_38,gen1,melaporkan barang pecah yang bukan salah tamu,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_39,gen1,booking Mezanin: pelancong sendirian yang transit,,reservasi,reservasi,False,reservasi,True
+gen1_3_40,gen1,apakah ada invoice resmi setelah menginap,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen1_3_41,gen1,tarif akhir pekan Mezanin,,tanya_info,tanya_info,False,tanya_info,True
+gen1_3_42,gen1,pembayaran gagal dari mobile banking dan minta jalan keluar,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_43,gen1,booking Teras House: tiga kamar sekaligus untuk keluarga besar,,reservasi,reservasi,False,reservasi,True
+gen1_3_44,gen1,kabar mobil sudah keluar dari parkiran,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen1_3_45,gen1,tanya kosong Teras House: libur sekolah satu minggu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_3_46,gen1,booking Standard Room Kipas: pesan setelah dapat info dari teman,,reservasi,reservasi,False,reservasi,True
+gen1_3_47,gen1,tanya jadwal sholat hari ini,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_3_48,gen1,tanya kosong Teras House: tanya kamar lantai bawah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_3_49,gen1,ganti tanggal menginap karena sakit,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_3_50,gen1,ukuran kasur kamar Mezanin,,tanya_info,tanya_info,False,tanya_info,True
+gen1_3_51,gen1,tanya kosong Standard Room Kipas: dua kamar bersebelahan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_3_52,gen1,metode pembayaran yang diterima,,tanya_info,tanya_info,False,tanya_info,True
+gen1_4_01,gen1,ada tempat ibadah atau mushola dekat,,tanya_info,tanya_info,False,tanya_info,True
+gen1_4_02,gen1,tanya kosong Standard Room AC: tanya sisa unit yang ada,,cek_ketersediaan,tanya_info,True,hubungi_admin,False
+gen1_4_03,gen1,TV atau remote rusak,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_4_04,gen1,booking Mezanin: pesan untuk malam tahun baru,,reservasi,reservasi,False,reservasi,True
+gen1_4_05,gen1,tanya kosong Standard Room AC: long weekend tanggal merah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_4_06,gen1,tawaran pinjaman online,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen1_4_07,gen1,laporan mobil rombongan akan parkir dua hari,admin_urusan,hubungi_admin,tanya_info,True,hubungi_admin,True
+gen1_4_08,gen1,kebijakan titip tas setelah check-out,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen1_4_09,gen1,tanya kosong Mezanin: libur sekolah satu minggu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_4_10,gen1,booking Mezanin: pesan atas nama orang tua,,reservasi,reservasi,False,reservasi,True
+gen1_4_11,gen1,skor pertandingan sepak bola tadi malam,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_4_12,gen1,ada biaya kebersihan atau deposit,,tanya_info,tanya_info,False,tanya_info,True
+gen1_4_13,gen1,minta ralat nama pada invoice,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_4_14,gen1,kekuatan sinyal dan kecepatan wifi,,tanya_info,lainnya,True,hubungi_admin,False
+gen1_4_15,gen1,booking Teras House: minta nomor rekening untuk DP,,reservasi,reservasi,False,reservasi,True
+gen1_4_16,gen1,jam buka apotek terdekat dari jalan raya,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_4_17,gen1,patokan jalan menuju homestay dari jalan raya,,tanya_info,tanya_info,False,tanya_info,True
+gen1_4_18,gen1,pindahkan pesanan ke bulan depan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_4_19,gen1,booking Standard Room AC: pesan untuk malam tahun baru,,reservasi,reservasi,False,reservasi,True
+gen1_4_20,gen1,tanya kosong Teras House: rentang tanggal tertentu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_4_21,gen1,DP lewat batas dan minta kelonggaran,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_4_22,gen1,jual beli motor bekas,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_4_23,gen1,booking Mezanin: dua malam berturut-turut,,reservasi,reservasi,False,reservasi,True
+gen1_4_24,gen1,tanya kosong Standard Room AC: malam minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_4_25,gen1,minta kirim pin lokasi sekaligus konfirmasi pesanan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_4_26,gen1,tanya hasil ujian atau nilai sekolah,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen1_4_27,gen1,ada biaya kebersihan atau deposit,,tanya_info,tanya_info,False,tanya_info,True
+gen1_4_28,gen1,TV atau remote rusak,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_4_29,gen1,ada tempat ibadah atau mushola dekat,,tanya_info,tanya_info,False,tanya_info,True
+gen1_4_30,gen1,booking Mezanin: dua malam berturut-turut,,reservasi,reservasi,False,reservasi,True
+gen1_4_31,gen1,tanya kosong Standard Room AC: long weekend tanggal merah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_4_32,gen1,kekuatan sinyal dan kecepatan wifi,,tanya_info,tanya_info,True,hubungi_admin,False
+gen1_4_33,gen1,booking Mezanin: pesan untuk malam tahun baru,,reservasi,reservasi,False,reservasi,True
+gen1_4_34,gen1,jam buka apotek terdekat dari jalan raya,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_4_35,gen1,kebijakan titip tas setelah check-out,,tanya_info,tanya_info,True,hubungi_admin,False
+gen1_4_36,gen1,tanya kosong Mezanin: libur sekolah satu minggu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_4_37,gen1,booking Teras House: minta nomor rekening untuk DP,,reservasi,reservasi,False,reservasi,True
+gen1_4_38,gen1,minta kirim pin lokasi sekaligus konfirmasi pesanan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_4_39,gen1,tanya kosong Teras House: rentang tanggal tertentu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_4_40,gen1,tanya kosong Standard Room AC: malam minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_4_41,gen1,patokan jalan menuju homestay dari jalan raya,,tanya_info,tanya_info,False,tanya_info,True
+gen1_4_42,gen1,booking Standard Room AC: pesan untuk malam tahun baru,,reservasi,reservasi,False,reservasi,True
+gen1_4_43,gen1,booking Mezanin: pesan atas nama orang tua,,reservasi,reservasi,False,reservasi,True
+gen1_4_44,gen1,jual beli motor bekas,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen1_4_45,gen1,laporan mobil rombongan akan parkir dua hari,admin_urusan,hubungi_admin,reservasi,True,hubungi_admin,True
+gen1_4_46,gen1,pindahkan pesanan ke bulan depan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_4_47,gen1,DP lewat batas dan minta kelonggaran,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_4_48,gen1,tanya kosong Standard Room AC: tanya sisa unit yang ada,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_4_49,gen1,tawaran pinjaman online,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen1_4_50,gen1,tanya hasil ujian atau nilai sekolah,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen1_4_51,gen1,minta ralat nama pada invoice,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen1_4_52,gen1,skor pertandingan sepak bola tadi malam,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen1_0_ulan_1,gen1,tanya kosong Standard Room Kipas: rentang tanggal tertentu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_0_ulan_3,gen1,tanya kosong Standard Room AC: libur sekolah satu minggu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen1_0_ulan_4,gen1,sampai jumpa dan terima kasih,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_1_01,gen2,booking Teras House: pesan untuk malam tahun baru,,reservasi,reservasi,False,reservasi,True
+gen2_1_02,gen2,tanya kosong Standard Room AC: malam tahun baru,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_1_03,gen2,pesanan lewat OTA ingin diubah langsung lewat admin,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_05,gen2,boleh bawa hewan peliharaan kecil,,tanya_info,tanya_info,False,tanya_info,True
+gen2_1_06,gen2,booking Standard Room AC: reuni teman sekolah,,reservasi,reservasi,False,reservasi,True
+gen2_1_07,gen2,tanya info bencana atau gempa terbaru,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen2_1_08,gen2,tanya penginapan di kota lain,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen2_1_09,gen2,tanya kosong Mezanin: tanya sisa unit yang ada,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_1_10,gen2,tambah satu malam pada pesanan yang sedang berjalan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_11,gen2,booking Teras House: liburan keluarga akhir pekan,,reservasi,reservasi,False,reservasi,True
+gen2_1_12,gen2,"sudah dapat info, tidak jadi bertanya",lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_1_13,gen2,apakah bisa bayar di tempat saat tiba,,tanya_info,tanya_info,False,tanya_info,True
+gen2_1_14,gen2,booking Mezanin: gathering tim kantor,,reservasi,reservasi,False,reservasi,True
+gen2_1_15,gen2,kamar yang diberikan berbeda dengan pesanan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_16,gen2,lokasi homestay di sisi laut atau sisi jalan,,tanya_info,tanya_info,False,tanya_info,True
+gen2_1_17,gen2,selamat menjalankan ibadah puasa,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_1_18,gen2,minta nomor WhatsApp lain selain bot ini,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_19,gen2,tanya kosong Teras House: tanya sisa unit yang ada,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_1_20,gen2,DP minimal berapa persen,,tanya_info,tanya_info,False,tanya_info,True
+gen2_1_21,gen2,booking Teras House: langsung transfer DP,,reservasi,reservasi,False,reservasi,True
+gen2_1_22,gen2,tanya kosong Standard Room AC: tanya apakah sudah penuh,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen2_1_23,gen2,izin membawa hewan peliharaan besar,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_24,gen2,ada spot foto di area homestay,,tanya_info,tanya_info,False,tanya_info,True
+gen2_1_25,gen2,tanya penginapan di kota lain,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen2_1_26,gen2,"sudah dapat info, tidak jadi bertanya",lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen2_1_27,gen2,pesanan lewat OTA ingin diubah langsung lewat admin,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_28,gen2,tanya kosong Standard Room AC: malam tahun baru,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_1_29,gen2,booking Teras House: pesan untuk malam tahun baru,,reservasi,reservasi,False,reservasi,True
+gen2_1_30,gen2,boleh bawa hewan peliharaan kecil,,tanya_info,tanya_info,False,tanya_info,True
+gen2_1_31,gen2,alihkan pesanan ke teman sebagai tamu pengganti,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_32,gen2,tanya kosong Mezanin: malam tahun baru,,cek_ketersediaan,tanya_info,False,tanya_info,False
+gen2_1_33,gen2,booking Standard Room AC: reuni teman sekolah,,reservasi,reservasi,False,reservasi,True
+gen2_1_34,gen2,tanya info bencana atau gempa terbaru,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen2_1_35,gen2,DP minimal berapa persen,,tanya_info,tanya_info,False,tanya_info,True
+gen2_1_36,gen2,tambah satu malam pada pesanan yang sedang berjalan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_37,gen2,lokasi homestay di sisi laut atau sisi jalan,,tanya_info,tanya_info,False,tanya_info,True
+gen2_1_38,gen2,apakah bisa bayar di tempat saat tiba,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen2_1_39,gen2,minta nomor WhatsApp lain selain bot ini,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_40,gen2,tanya penginapan di kota lain,lainnya_luar_konteks,lainnya,tanya_info,True,hubungi_admin,False
+gen2_1_41,gen2,kamar yang diberikan berbeda dengan pesanan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_42,gen2,booking Mezanin: gathering tim kantor,,reservasi,reservasi,True,hubungi_admin,False
+gen2_1_43,gen2,tanya kosong Teras House: tanya sisa unit yang ada,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_1_44,gen2,ada spot foto di area homestay,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_1_45,gen2,izin membawa hewan peliharaan besar,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_1_46,gen2,tanya kosong Mezanin: tanya sisa unit yang ada,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_1_47,gen2,selamat menjalankan ibadah puasa,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_1_48,gen2,booking Teras House: liburan keluarga akhir pekan,,reservasi,reservasi,False,reservasi,True
+gen2_1_49,gen2,apakah bisa bayar di tempat saat tiba,,tanya_info,tanya_info,False,tanya_info,True
+gen2_1_50,gen2,lokasi homestay di sisi laut atau sisi jalan,,tanya_info,lainnya,True,hubungi_admin,False
+gen2_1_51,gen2,tanya kosong Mezanin: malam tahun baru,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_1_52,gen2,minta nomor WhatsApp lain selain bot ini,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_01,gen2,tanya kosong Teras House: malam minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_2_02,gen2,resep masakan rumahan,lainnya_luar_konteks,lainnya,tanya_info,True,hubungi_admin,False
+gen2_2_03,gen2,aturan membawa tamu dari luar,,tanya_info,tanya_info,False,tanya_info,True
+gen2_2_04,gen2,akses jalan mudah atau menanjak untuk mobil sedan,,tanya_info,tanya_info,False,tanya_info,True
+gen2_2_05,gen2,tarif untuk menginap lebih dari 3 malam,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_2_06,gen2,booking Teras House: pesan untuk liburan sekolah anak,,reservasi,reservasi,False,reservasi,True
+gen2_2_07,gen2,konfirmasi pesanan lewat Tiket.com,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_08,gen2,lowongan pekerjaan,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen2_2_09,gen2,tanya kosong Standard Room AC: untuk rombongan 6 orang,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_2_10,gen2,booking Standard Room AC: pesan setelah dapat info dari teman,,reservasi,reservasi,False,reservasi,True
+gen2_2_11,gen2,salah transfer nominal dan minta dikoreksi,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_12,gen2,boleh masak sendiri di area homestay,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_2_13,gen2,tanya kosong Mezanin: Sabtu dan Minggu bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_2_14,gen2,minta kirim ulang invoice yang hilang,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_15,gen2,tanya kosong Teras House: dua kamar bersebelahan,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen2_2_16,gen2,booking Standard Room Kipas: pesan untuk liburan sekolah anak,,reservasi,reservasi,False,reservasi,True
+gen2_2_17,gen2,semoga usahanya lancar,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_2_18,gen2,pindah dari kamar AC ke Mezanin pada pesanan saya,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_19,gen2,ada dapur bersama atau tempat masak,,tanya_info,tanya_info,False,tanya_info,True
+gen2_2_20,gen2,booking Teras House: reuni teman sekolah,,reservasi,reservasi,True,hubungi_admin,False
+gen2_2_21,gen2,minta bantu menulis surat lamaran,lainnya_luar_konteks,lainnya,hubungi_admin,True,hubungi_admin,False
+gen2_2_22,gen2,tanya kosong Mezanin: tanggal merah akhir bulan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_2_23,gen2,tanya cara menanam cabai,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen2_2_24,gen2,tanya apakah ada admin yang online sekarang,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_25,gen2,booking Standard Room AC: gathering tim kantor,,reservasi,reservasi,True,hubungi_admin,False
+gen2_2_26,gen2,minta kontak resepsionis atau customer service,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_27,gen2,tanya kosong Teras House: malam minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_2_29,gen2,aturan membawa tamu dari luar,,tanya_info,tanya_info,False,tanya_info,True
+gen2_2_30,gen2,resep masakan rumahan,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen2_2_31,gen2,konfirmasi pesanan lewat Tiket.com,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_33,gen2,lowongan pekerjaan,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen2_2_34,gen2,tanya kosong Standard Room AC: untuk rombongan 6 orang,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_2_35,gen2,pindah dari kamar AC ke Mezanin pada pesanan saya,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_36,gen2,tanya apakah ada admin yang online sekarang,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_37,gen2,akses jalan mudah atau menanjak untuk mobil sedan,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_2_38,gen2,minta kirim ulang invoice yang hilang,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_39,gen2,booking Standard Room AC: pesan setelah dapat info dari teman,,reservasi,reservasi,False,reservasi,True
+gen2_2_40,gen2,tanya kosong Mezanin: tanggal merah akhir bulan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_2_41,gen2,semoga usahanya lancar,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_2_42,gen2,tanya kosong Teras House: dua kamar bersebelahan,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen2_2_43,gen2,booking Standard Room Kipas: pesan untuk liburan sekolah anak,,reservasi,reservasi,False,reservasi,True
+gen2_2_44,gen2,minta bantu menulis surat lamaran,lainnya_luar_konteks,lainnya,hubungi_admin,True,hubungi_admin,False
+gen2_2_45,gen2,salah transfer nominal dan minta dikoreksi,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_46,gen2,tanya kosong Mezanin: Sabtu dan Minggu bulan depan,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen2_2_47,gen2,tanya kosong Standard Room AC: untuk rombongan 6 orang,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_2_48,gen2,booking Standard Room AC: gathering tim kantor,,reservasi,reservasi,True,hubungi_admin,False
+gen2_2_49,gen2,minta kontak resepsionis atau customer service,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_2_50,gen2,booking Teras House: pesan untuk liburan sekolah anak,,reservasi,reservasi,True,hubungi_admin,False
+gen2_2_51,gen2,aturan membawa tamu dari luar,,tanya_info,tanya_info,False,tanya_info,True
+gen2_2_52,gen2,minta kontak resepsionis atau customer service,admin_kontak_eksplisit,hubungi_admin,lainnya,True,hubungi_admin,True
+gen2_3_01,gen2,"booking Mezanin: kirim data format nama, kota, tanggal",,reservasi,reservasi,False,reservasi,True
+gen2_3_02,gen2,tanya kosong Standard Room Kipas: sekitar lebaran,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_3_03,gen2,kabar rombongan sudah pulang,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen2_3_04,gen2,colokan listrik di kamar cukup atau tidak,,tanya_info,tanya_info,False,tanya_info,True
+gen2_3_05,gen2,booking Standard Room AC: pasangan merayakan anniversary,,reservasi,reservasi,False,reservasi,True
+gen2_3_06,gen2,kunci kamar macet dan tidak bisa masuk,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_07,gen2,booking Standard Room Kipas: reuni teman sekolah,,reservasi,reservasi,False,reservasi,True
+gen2_3_08,gen2,apakah ada penyewaan ban atau alat pantai,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_3_09,gen2,tamu pengganti akan check-in atas nama orang lain,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_10,gen2,booking Standard Room Kipas: pesan untuk bulan madu,,reservasi,reservasi,False,reservasi,True
+gen2_3_11,gen2,sudah check out dan terima kasih,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_3_12,gen2,minta invoice atas nama perusahaan dengan NPWP,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_13,gen2,jam check-in paling awal,,tanya_info,tanya_info,False,tanya_info,True
+gen2_3_14,gen2,tanya arti sebuah kata bahasa asing,lainnya_luar_konteks,lainnya,tanya_info,False,tanya_info,False
+gen2_3_15,gen2,tanya kosong Mezanin: hari ini masih ada atau tidak,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_3_16,gen2,cara mengetahui pesanan sudah dikonfirmasi (prosedur umum),,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen2_3_17,gen2,tanya kosong Standard Room Kipas: sekitar lebaran,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_3_18,gen2,tanya kosong Standard Room AC: tanya kosong lalu booking kalau ada (bersyarat),,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_3_19,gen2,tanya kosong Standard Room Kipas: untuk lima malam,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen2_3_20,gen2,tanya kosong Mezanin: dua kamar bersebelahan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_3_21,gen2,tanya apakah pesanan atas nama saya sudah tercatat,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_22,gen2,prank atau iseng,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen2_3_23,gen2,selamat tahun baru untuk pengelola,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_3_24,gen2,booking Standard Room Kipas: minta nomor rekening untuk DP,,reservasi,reservasi,False,reservasi,True
+gen2_3_25,gen2,minimarket atau warung terdekat,,tanya_info,tanya_info,False,tanya_info,True
+gen2_3_26,gen2,ingin bicara langsung soal hal pribadi dengan pengelola,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_27,gen2,"booking Mezanin: kirim data format nama, kota, tanggal",,reservasi,reservasi,False,reservasi,True
+gen2_3_29,gen2,apakah ada penyewaan ban atau alat pantai,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_3_30,gen2,sudah check out dan terima kasih,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_3_31,gen2,minta late check-out gratis,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_32,gen2,kunci kamar macet dan tidak bisa masuk,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_33,gen2,tanya kosong Mezanin: hari ini masih ada atau tidak,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_3_34,gen2,booking Standard Room Kipas: pesan untuk bulan madu,,reservasi,reservasi,False,reservasi,True
+gen2_3_35,gen2,cara mengetahui pesanan sudah dikonfirmasi (prosedur umum),,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen2_3_36,gen2,minta invoice atas nama perusahaan dengan NPWP,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_37,gen2,minimarket atau warung terdekat,,tanya_info,tanya_info,False,tanya_info,True
+gen2_3_38,gen2,selamat tahun baru untuk pengelola,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_3_39,gen2,tanya kosong Standard Room AC: tanya kosong lalu booking kalau ada (bersyarat),,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_3_40,gen2,tamu pengganti akan check-in atas nama orang lain,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_41,gen2,booking Standard Room Kipas: minta nomor rekening untuk DP,,reservasi,reservasi,False,reservasi,True
+gen2_3_42,gen2,tanya arti sebuah kata bahasa asing,lainnya_luar_konteks,lainnya,tanya_info,False,tanya_info,False
+gen2_3_43,gen2,jam check-in paling awal,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_3_44,gen2,minta late check-out gratis,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_45,gen2,tanya kosong Standard Room Kipas: untuk lima malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_3_46,gen2,prank atau iseng,lainnya_lain,lainnya,hubungi_admin,True,hubungi_admin,False
+gen2_3_47,gen2,kabar rombongan sudah pulang,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen2_3_48,gen2,ingin bicara langsung soal hal pribadi dengan pengelola,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_49,gen2,booking Standard Room Kipas: reuni teman sekolah,,reservasi,reservasi,False,reservasi,True
+gen2_3_50,gen2,tanya kosong Mezanin: dua kamar bersebelahan,,cek_ketersediaan,reservasi,True,hubungi_admin,False
+gen2_3_51,gen2,tanya apakah pesanan atas nama saya sudah tercatat,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_3_52,gen2,minta late check-out gratis,admin_urusan,hubungi_admin,tanya_info,True,hubungi_admin,True
+gen2_4_01,gen2,pantai yang bisa dicapai jalan kaki,,tanya_info,tanya_info,False,tanya_info,True
+gen2_4_02,gen2,tanya kosong Standard Room Kipas: besok malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_4_03,gen2,booking Teras House: pesan setelah dapat info dari teman,,reservasi,reservasi,False,reservasi,True
+gen2_4_04,gen2,minta ditelepon balik oleh admin,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_4_05,gen2,tanya cara membuat KTP,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen2_4_06,gen2,bagaimana prosedur memesan lewat website,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_4_07,gen2,tanya kosong Mezanin: sekitar lebaran,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_4_08,gen2,booking Standard Room AC: pesan untuk liburan sekolah anak,,reservasi,reservasi,False,reservasi,True
+gen2_4_09,gen2,boleh mengundang fotografer sendiri,,tanya_info,tanya_info,False,tanya_info,True
+gen2_4_10,gen2,tanya kosong Standard Room Kipas: untuk rombongan 6 orang,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen2_4_11,gen2,izin mengadakan ulang tahun kecil di halaman,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_4_12,gen2,harga tiket masuk wisata di daerah lain,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen2_4_13,gen2,lupa tanggal pesanan dan minta dicek,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_4_14,gen2,waktu terbaik menikmati sunset dari homestay,,tanya_info,tanya_info,False,tanya_info,True
+gen2_4_15,gen2,booking Mezanin: pesan mendadak untuk malam ini,,reservasi,reservasi,False,reservasi,True
+gen2_4_16,gen2,kabar bahwa teman akan menyusul tanpa permintaan,lainnya_lain,lainnya,hubungi_admin,True,hubungi_admin,False
+gen2_4_17,gen2,tanya jadwal kereta dari Jakarta ke daerah lain,lainnya_luar_konteks,lainnya,tanya_info,True,hubungi_admin,False
+gen2_4_18,gen2,booking Standard Room Kipas: pesan menjelang lebaran,,reservasi,reservasi,False,reservasi,True
+gen2_4_19,gen2,minta tambahan kasur tanpa biaya,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_4_20,gen2,dari pintu tol mana paling dekat,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_4_21,gen2,kurs dolar hari ini,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen2_4_22,gen2,booking Standard Room AC: pesan menjelang lebaran,,reservasi,reservasi,False,reservasi,True
+gen2_4_23,gen2,minta early check-in sebelum jam 14.00,admin_urusan,hubungi_admin,tanya_info,False,tanya_info,False
+gen2_4_24,gen2,tanya kosong Mezanin: satu tanggal bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_4_25,gen2,booking Standard Room AC: pesan untuk liburan sekolah anak,,reservasi,reservasi,False,reservasi,True
+gen2_4_26,gen2,minta izin mencicil pelunasan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_4_27,gen2,pantai yang bisa dicapai jalan kaki,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_4_28,gen2,tanya kosong Standard Room AC: sekitar lebaran,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_4_29,gen2,minta ditelepon balik oleh admin,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_4_30,gen2,booking Teras House: pesan setelah dapat info dari teman,,reservasi,reservasi,False,reservasi,True
+gen2_4_31,gen2,boleh mengundang fotografer sendiri,,tanya_info,tanya_info,False,tanya_info,True
+gen2_4_32,gen2,tanya kosong Standard Room Kipas: besok malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_4_33,gen2,izin mengadakan ulang tahun kecil di halaman,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_4_34,gen2,tanya cara membuat KTP,lainnya_luar_konteks,lainnya,tanya_info,False,tanya_info,False
+gen2_4_35,gen2,tanya jadwal kereta dari Jakarta ke daerah lain,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen2_4_36,gen2,tanya kosong Standard Room Kipas: untuk rombongan 6 orang,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen2_4_38,gen2,minta izin mencicil pelunasan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_4_39,gen2,harga tiket masuk wisata di daerah lain,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen2_4_40,gen2,bagaimana prosedur memesan lewat website,,tanya_info,tanya_info,True,hubungi_admin,False
+gen2_4_41,gen2,lupa tanggal pesanan dan minta dicek,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_4_42,gen2,waktu terbaik menikmati sunset dari homestay,,tanya_info,tanya_info,False,tanya_info,True
+gen2_4_43,gen2,tanya kosong Mezanin: sekitar lebaran,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_4_44,gen2,minta tambahan kasur tanpa biaya,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_4_45,gen2,dari pintu tol mana paling dekat,,tanya_info,tanya_info,False,tanya_info,True
+gen2_4_46,gen2,booking Standard Room Kipas: pesan menjelang lebaran,,reservasi,reservasi,False,reservasi,True
+gen2_4_47,gen2,kurs dolar hari ini,lainnya_luar_konteks,lainnya,tanya_info,True,hubungi_admin,False
+gen2_4_48,gen2,kabar bahwa teman akan menyusul tanpa permintaan,lainnya_lain,lainnya,reservasi,True,hubungi_admin,False
+gen2_4_50,gen2,booking Teras House: pesan setelah dapat info dari teman,,reservasi,reservasi,True,hubungi_admin,False
+gen2_4_51,gen2,tanya kosong Standard Room AC: sekitar lebaran,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_4_52,gen2,booking Standard Room AC: pesan untuk liburan sekolah anak,,reservasi,reservasi,False,reservasi,True
+gen2_0_ulan_2,gen2,tanya kosong Standard Room AC: tanya apakah sudah penuh,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen2_0_ulan_5,gen2,alihkan pesanan ke teman sebagai tamu pengganti,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen2_0_ulan_6,gen2,tarif untuk menginap lebih dari 3 malam,,tanya_info,tanya_info,False,tanya_info,True
+gen2_0_ulan_7,gen2,boleh masak sendiri di area homestay,,tanya_info,tanya_info,False,tanya_info,True
+gen2_0_ulan_8,gen2,ada dapur bersama atau tempat masak,,tanya_info,tanya_info,False,tanya_info,True
+gen2_0_ulan_9,gen2,booking Teras House: reuni teman sekolah,,reservasi,reservasi,False,reservasi,True
+gen2_0_ulan_10,gen2,tanya cara menanam cabai,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen2_0_ulan_11,gen2,booking Standard Room AC: pasangan merayakan anniversary,,reservasi,reservasi,True,hubungi_admin,False
+gen2_0_ulan_12,gen2,colokan listrik di kamar cukup atau tidak,,tanya_info,tanya_info,False,tanya_info,True
+gen2_0_ulan_13,gen2,minta early check-in sebelum jam 14.00,admin_urusan,hubungi_admin,tanya_info,True,hubungi_admin,True
+gen2_0_ulan_14,gen2,booking Standard Room AC: pesan menjelang lebaran,,reservasi,reservasi,True,hubungi_admin,False
+gen2_0_ulan_16,gen2,booking Mezanin: pesan mendadak untuk malam ini,,reservasi,cek_ketersediaan,False,cek_ketersediaan,False
+gen3_1_01,gen3,tanya kosong Teras House: untuk rombongan 6 orang,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_1_02,gen3,DP sudah ditransfer tapi belum ada konfirmasi,admin_urusan,hubungi_admin,lainnya,True,hubungi_admin,True
+gen3_1_03,gen3,baik kak mengerti,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_1_04,gen3,tanya apakah ini nomor toko tertentu,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_1_05,gen3,booking Standard Room Kipas: pasangan merayakan anniversary,,reservasi,reservasi,False,reservasi,True
+gen3_1_06,gen3,akan tiba lewat tengah malam dan minta ditunggu,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_07,gen3,handuk dan sabun disediakan atau bawa sendiri,,tanya_info,tanya_info,False,tanya_info,True
+gen3_1_08,gen3,"booking Standard Room Kipas: kirim data format nama, kota, tanggal",,reservasi,reservasi,False,reservasi,True
+gen3_1_09,gen3,wah keren tempatnya (komentar tanpa pertanyaan),lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_1_10,gen3,tanya kosong Standard Room Kipas: satu tanggal bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_1_11,gen3,ada petugas kebersihan setiap hari,,tanya_info,tanya_info,True,hubungi_admin,False
+gen3_1_12,gen3,listrik padam di kamar saat ini,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_13,gen3,tanya kosong Mezanin: rentang tanggal tertentu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_1_14,gen3,tanya rekomendasi laptop murah,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen3_1_15,gen3,minta nomor orang yang bisa menjemput di stasiun,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_16,gen3,booking Standard Room AC: rombongan motor touring,,reservasi,reservasi,False,reservasi,True
+gen3_1_17,gen3,biaya tambahan kasur untuk satu orang,,tanya_info,tanya_info,False,tanya_info,True
+gen3_1_18,gen3,kirim stiker tertawa,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen3_1_19,gen3,majukan tanggal check-in pesanan saya,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_20,gen3,minta email atau kontak resmi untuk keperluan kantor,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_21,gen3,booking Standard Room Kipas: dua malam berturut-turut,,reservasi,reservasi,False,reservasi,True
+gen3_1_22,gen3,ada sarapan atau tidak,,tanya_info,tanya_info,True,hubungi_admin,False
+gen3_1_23,gen3,tanya kosong Standard Room AC: hari biasa minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_1_24,gen3,ada water heater atau air hangat,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen3_1_25,gen3,tanya kosong Standard Room Kipas: tanya kamar lantai bawah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_1_26,gen3,DP sudah ditransfer tapi belum ada konfirmasi,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_27,gen3,booking Standard Room AC: pesan untuk bulan madu,,reservasi,reservasi,False,reservasi,True
+gen3_1_28,gen3,kirim stiker tertawa,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen3_1_29,gen3,"booking Standard Room Kipas: kirim data format nama, kota, tanggal",,reservasi,reservasi,False,reservasi,True
+gen3_1_30,gen3,tanya apakah ini nomor toko tertentu,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_1_31,gen3,booking Standard Room Kipas: pasangan merayakan anniversary,,reservasi,reservasi,False,reservasi,True
+gen3_1_32,gen3,listrik padam di kamar saat ini,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_33,gen3,tanya rekomendasi laptop murah,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen3_1_34,gen3,tanya kosong Teras House: untuk rombongan 6 orang,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_1_35,gen3,ada water heater atau air hangat,,tanya_info,tanya_info,False,tanya_info,True
+gen3_1_37,gen3,ada petugas kebersihan setiap hari,,tanya_info,tanya_info,False,tanya_info,True
+gen3_1_38,gen3,minta nomor orang yang bisa menjemput di stasiun,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_39,gen3,majukan tanggal check-in pesanan saya,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_40,gen3,baik kak mengerti,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_1_41,gen3,booking Standard Room Kipas: dua malam berturut-turut,,reservasi,reservasi,False,reservasi,True
+gen3_1_42,gen3,handuk dan sabun disediakan atau bawa sendiri,,tanya_info,tanya_info,False,tanya_info,True
+gen3_1_43,gen3,akan tiba lewat tengah malam dan minta ditunggu,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_45,gen3,biaya tambahan kasur untuk satu orang,,tanya_info,tanya_info,False,tanya_info,True
+gen3_1_46,gen3,booking Standard Room AC: pesan untuk bulan madu,,reservasi,reservasi,False,reservasi,True
+gen3_1_47,gen3,wah keren tempatnya (komentar tanpa pertanyaan),lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_1_48,gen3,minta email atau kontak resmi untuk keperluan kantor,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_1_49,gen3,tanya kosong Standard Room AC: hari biasa minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_1_50,gen3,tanya kosong Standard Room Kipas: tanya kamar lantai bawah,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen3_1_51,gen3,booking Standard Room AC: rombongan motor touring,,reservasi,reservasi,False,reservasi,True
+gen3_1_52,gen3,ada sarapan atau tidak,,tanya_info,tanya_info,False,tanya_info,True
+gen3_2_02,gen3,tanya siapa dan nomor orang yang memegang kunci,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_2_03,gen3,booking Teras House: pesan untuk bulan madu,,reservasi,reservasi,False,reservasi,True
+gen3_2_04,gen3,sudah dekat lokasi dan minta dibukakan gerbang,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_2_05,gen3,tanya kosong Mezanin: long weekend tanggal merah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_2_07,gen3,minta admin menghubungi anggota rombongan lain,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_2_08,gen3,jumlah bantal dan selimut per kamar,,tanya_info,tanya_info,False,tanya_info,True
+gen3_2_09,gen3,booking Standard Room Kipas: pelancong sendirian yang transit,,reservasi,reservasi,False,reservasi,True
+gen3_2_10,gen3,tanya harga sembako di pasar,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen3_2_11,gen3,kebijakan refund secara umum,,tanya_info,tanya_info,False,tanya_info,True
+gen3_2_12,gen3,tanya kosong Mezanin: untuk rombongan 6 orang,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_2_13,gen3,booking Standard Room Kipas: langsung transfer DP,,reservasi,reservasi,False,reservasi,True
+gen3_2_15,gen3,tanya kosong Mezanin: tanya apakah sudah penuh,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_2_16,gen3,minta dihubungi lewat telepon karena chat tidak dibalas,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_2_17,gen3,ada tempat jemur pakaian,,tanya_info,tanya_info,False,tanya_info,True
+gen3_2_18,gen3,ada tempat jemur pakaian,,tanya_info,lainnya,True,hubungi_admin,False
+gen3_2_19,gen3,booking Mezanin: pesan untuk long weekend tanggal merah,,reservasi,reservasi,False,reservasi,True
+gen3_2_20,gen3,transfer bank mana yang tersedia,,tanya_info,tanya_info,False,tanya_info,True
+gen3_2_21,gen3,tanya kosong Mezanin: long weekend tanggal merah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_2_22,gen3,kurangi jumlah kamar pada pesanan rombongan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_2_23,gen3,tanya kosong Teras House: untuk lima malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_2_24,gen3,jumlah bantal dan selimut per kamar,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen3_2_25,gen3,tanya siapa dan nomor orang yang memegang kunci,admin_kontak_eksplisit,hubungi_admin,lainnya,True,hubungi_admin,True
+gen3_2_26,gen3,tanya diskon belanja di toko online,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen3_2_27,gen3,ada promo atau paket yang sedang berlaku,,tanya_info,tanya_info,False,tanya_info,True
+gen3_2_28,gen3,sudah dekat lokasi dan minta dibukakan gerbang,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_2_29,gen3,transfer bank mana yang tersedia,,tanya_info,tanya_info,False,tanya_info,True
+gen3_2_30,gen3,ada promo atau paket yang sedang berlaku,,tanya_info,tanya_info,False,tanya_info,True
+gen3_2_31,gen3,tanya kosong Teras House: tanya apakah sudah penuh,,cek_ketersediaan,tanya_info,True,hubungi_admin,False
+gen3_2_32,gen3,tanya kosong Mezanin: tanya apakah sudah penuh,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_2_33,gen3,minta dihubungi lewat telepon karena chat tidak dibalas,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_2_34,gen3,minta admin menghubungi anggota rombongan lain,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_2_35,gen3,booking Standard Room AC: pelancong sendirian yang transit,,reservasi,tanya_info,True,hubungi_admin,False
+gen3_2_36,gen3,booking Teras House: pesan untuk bulan madu,,reservasi,reservasi,False,reservasi,True
+gen3_2_37,gen3,minta nomor WhatsApp pengelola yang aktif 24 jam,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_2_38,gen3,minta nomor WhatsApp pengelola yang aktif 24 jam,admin_kontak_eksplisit,hubungi_admin,tanya_info,True,hubungi_admin,True
+gen3_2_39,gen3,kurangi jumlah kamar pada pesanan rombongan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_2_40,gen3,tanya harga sembako di pasar,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen3_2_41,gen3,liburan kemarin menyenangkan,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_2_42,gen3,mantap kak (komentar singkat),lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_2_43,gen3,kebijakan refund secara umum,,tanya_info,tanya_info,False,tanya_info,True
+gen3_2_44,gen3,tanya kosong Teras House: untuk lima malam,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen3_2_45,gen3,booking Standard Room AC: pelancong sendirian yang transit,,reservasi,reservasi,True,hubungi_admin,False
+gen3_2_46,gen3,booking Standard Room AC: pelancong sendirian yang transit,,reservasi,reservasi,False,reservasi,True
+gen3_2_47,gen3,booking Standard Room Kipas: pelancong sendirian yang transit,,reservasi,reservasi,True,hubungi_admin,False
+gen3_2_48,gen3,tanya kosong Mezanin: untuk rombongan 6 orang,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_2_49,gen3,booking Standard Room Kipas: langsung transfer DP,,reservasi,reservasi,False,reservasi,True
+gen3_2_50,gen3,booking Mezanin: pesan untuk long weekend tanggal merah,,reservasi,reservasi,False,reservasi,True
+gen3_2_51,gen3,liburan kemarin menyenangkan,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen3_2_52,gen3,tanya kosong Teras House: tanya apakah sudah penuh,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_01,gen3,ada kursi atau meja kerja di kamar,,tanya_info,tanya_info,True,hubungi_admin,False
+gen3_3_02,gen3,dompet hilang di area homestay,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_04,gen3,tanya kosong Standard Room AC: untuk lima malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_05,gen3,tanya bengkel motor yang buka malam,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen3_3_06,gen3,titip barang sebelum waktu check-in,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_07,gen3,booking Standard Room Kipas: gathering tim kantor,,reservasi,reservasi,False,reservasi,True
+gen3_3_08,gen3,tanya kosong Standard Room Kipas: tanya kosong lalu booking kalau ada (bersyarat),,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_09,gen3,air panas tidak keluar saat menginap,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_10,gen3,jarak ke stasiun atau terminal terdekat,,tanya_info,tanya_info,False,tanya_info,True
+gen3_3_11,gen3,booking Teras House: dua malam berturut-turut,,reservasi,reservasi,False,reservasi,True
+gen3_3_12,gen3,minta nomor pengelola untuk orang tua yang kurang paham chat,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_13,gen3,pesanan tercatat dobel dan minta satu dibatalkan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_14,gen3,syarat reschedule secara umum,,tanya_info,tanya_info,True,hubungi_admin,False
+gen3_3_15,gen3,tanya kosong Standard Room Kipas: tanya apakah sudah penuh,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen3_3_16,gen3,boleh merokok di kamar atau tidak,,tanya_info,tanya_info,False,tanya_info,True
+gen3_3_17,gen3,booking Mezanin: tamu luar kota yang naik kereta,,reservasi,reservasi,False,reservasi,True
+gen3_3_18,gen3,tanya kosong Standard Room Kipas: malam tahun baru,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_19,gen3,ada biaya tambahan jika bayar pakai e-wallet,,tanya_info,tanya_info,False,tanya_info,True
+gen3_3_20,gen3,ada biaya tambahan jika bayar pakai e-wallet,,tanya_info,tanya_info,False,tanya_info,True
+gen3_3_21,gen3,booking Standard Room Kipas: rombongan motor touring,,reservasi,reservasi,False,reservasi,True
+gen3_3_22,gen3,oke nanti kabari lagi,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_3_23,gen3,booking Standard Room AC: tiga kamar sekaligus untuk keluarga besar,,reservasi,reservasi,False,reservasi,True
+gen3_3_24,gen3,tanya jadwal film di bioskop,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen3_3_25,gen3,tanya kosong Standard Room AC: Sabtu dan Minggu bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_26,gen3,minta nomor admin lapangan untuk koordinasi kedatangan,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_27,gen3,minta nomor admin lapangan untuk koordinasi kedatangan,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_28,gen3,minta cerita lucu,lainnya_luar_konteks,lainnya,hubungi_admin,True,hubungi_admin,False
+gen3_3_29,gen3,minta cerita lucu,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen3_3_30,gen3,tanya bengkel motor yang buka malam,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen3_3_31,gen3,syarat reschedule secara umum,,tanya_info,tanya_info,False,tanya_info,True
+gen3_3_32,gen3,tanya kosong Standard Room Kipas: tanya kosong lalu booking kalau ada (bersyarat),,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_33,gen3,jarak ke stasiun atau terminal terdekat,,tanya_info,tanya_info,False,tanya_info,True
+gen3_3_34,gen3,booking Teras House: dua malam berturut-turut,,reservasi,reservasi,False,reservasi,True
+gen3_3_35,gen3,ada kursi atau meja kerja di kamar,,tanya_info,lainnya,True,hubungi_admin,False
+gen3_3_36,gen3,titip barang sebelum waktu check-in,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_38,gen3,permisi saja tanpa isi,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_3_39,gen3,tanya kosong Standard Room AC: untuk lima malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_40,gen3,dompet hilang di area homestay,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_41,gen3,pesanan tercatat dobel dan minta satu dibatalkan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_42,gen3,booking Mezanin: tamu luar kota yang naik kereta,,reservasi,reservasi,False,reservasi,True
+gen3_3_43,gen3,tanya kosong Standard Room Kipas: malam tahun baru,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_44,gen3,boleh merokok di kamar atau tidak,,tanya_info,tanya_info,False,tanya_info,True
+gen3_3_45,gen3,tanya kosong Standard Room AC: Sabtu dan Minggu bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_46,gen3,air panas tidak keluar saat menginap,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_3_47,gen3,jarak ke stasiun atau terminal terdekat,,tanya_info,tanya_info,False,tanya_info,True
+gen3_3_48,gen3,booking Standard Room AC: tiga kamar sekaligus untuk keluarga besar,,reservasi,reservasi,False,reservasi,True
+gen3_3_49,gen3,tanya kosong Standard Room Kipas: tanya apakah sudah penuh,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_50,gen3,ada biaya tambahan jika bayar pakai e-wallet,,tanya_info,tanya_info,False,tanya_info,True
+gen3_3_51,gen3,tanya kosong Standard Room Kipas: malam tahun baru,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_3_52,gen3,minta nomor pengelola untuk orang tua yang kurang paham chat,admin_kontak_eksplisit,hubungi_admin,lainnya,True,hubungi_admin,True
+gen3_4_01,gen3,ada tempat parkir bus kecil atau elf,,tanya_info,tanya_info,False,tanya_info,True
+gen3_4_02,gen3,ada tempat parkir bus kecil atau elf,,tanya_info,tanya_info,False,tanya_info,True
+gen3_4_03,gen3,booking Mezanin: pesan untuk bulan madu,,reservasi,reservasi,False,reservasi,True
+gen3_4_04,gen3,booking Mezanin: pesan untuk bulan madu,,reservasi,reservasi,False,reservasi,True
+gen3_4_05,gen3,tanya kosong Mezanin: akhir pekan ini,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_4_06,gen3,tanya kosong Mezanin: akhir pekan ini,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_4_07,gen3,tanya kosong Teras House: hari biasa minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_4_08,gen3,tanya kosong Teras House: hari biasa minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_4_09,gen3,ada toilet umum untuk tamu yang hanya berkunjung,,tanya_info,tanya_info,False,tanya_info,True
+gen3_4_10,gen3,ada toilet umum untuk tamu yang hanya berkunjung,,tanya_info,tanya_info,False,tanya_info,True
+gen3_4_11,gen3,tanya sewa gedung pernikahan di kota lain,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen3_4_12,gen3,tanya sewa gedung pernikahan di kota lain,lainnya_luar_konteks,lainnya,hubungi_admin,True,hubungi_admin,False
+gen3_4_13,gen3,booking Mezanin: reuni teman sekolah,,reservasi,reservasi,False,reservasi,True
+gen3_4_14,gen3,booking Mezanin: reuni teman sekolah,,reservasi,reservasi,False,reservasi,True
+gen3_4_15,gen3,minta penawaran resmi tertulis untuk kantor,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_4_16,gen3,minta penawaran resmi tertulis untuk kantor,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_4_17,gen3,booking Standard Room Kipas: tamu luar kota yang naik kereta,,reservasi,reservasi,False,reservasi,True
+gen3_4_18,gen3,booking Standard Room Kipas: tamu luar kota yang naik kereta,,reservasi,reservasi,True,hubungi_admin,False
+gen3_4_19,gen3,apakah kamar kedap suara,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen3_4_20,gen3,apakah kamar kedap suara,,tanya_info,tanya_info,True,hubungi_admin,False
+gen3_4_21,gen3,tawaran investasi,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen3_4_22,gen3,tawaran investasi,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_4_23,gen3,booking Standard Room Kipas: liburan keluarga akhir pekan,,reservasi,reservasi,False,reservasi,True
+gen3_4_24,gen3,booking Standard Room Kipas: liburan keluarga akhir pekan,,reservasi,reservasi,False,reservasi,True
+gen3_4_25,gen3,booking Mezanin: pesan setelah dapat info dari teman,,reservasi,reservasi,False,reservasi,True
+gen3_4_26,gen3,booking Mezanin: pesan setelah dapat info dari teman,,reservasi,reservasi,False,reservasi,True
+gen3_4_27,gen3,tanya kosong Teras House: satu tanggal bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_4_28,gen3,tanya kosong Teras House: satu tanggal bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_4_29,gen3,tes apakah bot aktif,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_4_30,gen3,tes apakah bot aktif,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_4_31,gen3,tanya kosong Mezanin: untuk lima malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_4_32,gen3,tanya kosong Mezanin: untuk lima malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_4_34,gen3,jempol atau tanda ok saja,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_4_35,gen3,izin memasang dekorasi lamaran di kamar,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_4_36,gen3,izin memasang dekorasi lamaran di kamar,admin_urusan,hubungi_admin,tanya_info,True,hubungi_admin,True
+gen3_4_37,gen3,harga kamar Kipas dan perbedaannya dengan AC,,tanya_info,tanya_info,False,tanya_info,True
+gen3_4_38,gen3,harga kamar Kipas dan perbedaannya dengan AC,,tanya_info,tanya_info,False,tanya_info,True
+gen3_4_39,gen3,pindah kamar karena ada anak sakit,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_4_40,gen3,pindah kamar karena ada anak sakit,admin_urusan,hubungi_admin,cek_ketersediaan,True,hubungi_admin,True
+gen3_4_41,gen3,harga Teras House per malam,,tanya_info,tanya_info,False,tanya_info,True
+gen3_4_42,gen3,harga Teras House per malam,,tanya_info,tanya_info,True,hubungi_admin,False
+gen3_4_43,gen3,atap bocor saat hujan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_4_44,gen3,atap bocor saat hujan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_4_45,gen3,tanya kosong Standard Room Kipas: hari biasa minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_4_46,gen3,tanya kosong Standard Room Kipas: hari biasa minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen3_4_47,gen3,minta data pesanan untuk klaim kantor,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_4_48,gen3,minta data pesanan untuk klaim kantor,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_4_49,gen3,terima kasih untuk bantuan kemarin,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_4_50,gen3,terima kasih untuk bantuan kemarin,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_4_51,gen3,kirim bukti pelunasan dan minta konfirmasi,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_4_52,gen3,kirim bukti pelunasan dan minta konfirmasi,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen3_0_ulan_1,gen3,mantap kak (komentar singkat),lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen3_0_ulan_2,gen3,tanya diskon belanja di toko online,lainnya_luar_konteks,lainnya,tanya_info,False,tanya_info,False
+gen3_0_ulan_5,gen3,booking Standard Room Kipas: gathering tim kantor,,reservasi,reservasi,False,reservasi,True
+gen3_0_ulan_6,gen3,booking Standard Room Kipas: rombongan motor touring,,reservasi,reservasi,False,reservasi,True
+gen3_0_ulan_8,gen3,tanya jadwal film di bioskop,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_1_01,gen4,tanya kosong Standard Room AC: hari ini masih ada atau tidak,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_1_02,gen4,tarif Standard Room AC hari biasa,,tanya_info,tanya_info,False,tanya_info,True
+gen4_1_03,gen4,apakah pemesanan harus lewat WhatsApp,,tanya_info,tanya_info,True,hubungi_admin,False
+gen4_1_04,gen4,ucapan selamat ulang tahun untuk homestay,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_1_05,gen4,tanya jam operasional kantor pos,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen4_1_06,gen4,ya sudah makasih,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_1_07,gen4,booking Mezanin: langsung transfer DP,,reservasi,reservasi,False,reservasi,True
+gen4_1_08,gen4,ada layanan pijat atau spa,,tanya_info,tanya_info,False,tanya_info,True
+gen4_1_09,gen4,apakah pemesanan harus lewat WhatsApp,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen4_1_10,gen4,ya sudah makasih,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_1_11,gen4,tanya kosong Standard Room Kipas: malam minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_1_12,gen4,keluhan tidak ada yang melayani saat menginap,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_1_13,gen4,tanya biaya kursus bahasa Inggris,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_1_14,gen4,tarif Standard Room AC hari biasa,,tanya_info,tanya_info,False,tanya_info,True
+gen4_1_15,gen4,tanya kosong Standard Room AC: besok malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_1_16,gen4,booking Standard Room Kipas: tiga kamar sekaligus untuk keluarga besar,,reservasi,reservasi,False,reservasi,True
+gen4_1_17,gen4,perbedaan lokasi Teras House dengan bangunan utama,,tanya_info,tanya_info,False,tanya_info,True
+gen4_1_18,gen4,tanya kosong Standard Room AC: hari ini masih ada atau tidak,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_1_19,gen4,booking Teras House: pesan untuk long weekend tanggal merah,,reservasi,reservasi,False,reservasi,True
+gen4_1_20,gen4,pelunasan dilakukan kapan,,tanya_info,tanya_info,False,tanya_info,True
+gen4_1_21,gen4,tanya jam operasional kantor pos,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_1_22,gen4,booking Standard Room AC: langsung transfer DP,,reservasi,reservasi,False,reservasi,True
+gen4_1_23,gen4,tanya kosong Standard Room Kipas: tanya sisa unit yang ada,,cek_ketersediaan,tanya_info,True,hubungi_admin,False
+gen4_1_24,gen4,ucapan selamat ulang tahun untuk homestay,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_1_25,gen4,apakah pemesanan harus lewat WhatsApp,,tanya_info,tanya_info,True,hubungi_admin,False
+gen4_1_26,gen4,"booking Teras House: kirim data format nama, kota, tanggal",,reservasi,reservasi,False,reservasi,True
+gen4_1_27,gen4,minta admin menelepon biro perjalanan saya,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_1_28,gen4,minta DP dialihkan ke tanggal lain untuk pesanan saya,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_1_29,gen4,tanya kosong Standard Room AC: rentang tanggal tertentu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_1_30,gen4,tarif Standard Room AC hari biasa,,tanya_info,tanya_info,False,tanya_info,True
+gen4_1_31,gen4,minta admin menelepon biro perjalanan saya,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_1_32,gen4,tanya biaya kursus bahasa Inggris,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_1_33,gen4,perbedaan lokasi Teras House dengan bangunan utama,,tanya_info,tanya_info,False,tanya_info,True
+gen4_1_34,gen4,tanya kosong Standard Room Kipas: malam minggu depan,,cek_ketersediaan,reservasi,False,reservasi,False
+gen4_1_35,gen4,apakah pemesanan harus lewat WhatsApp,,tanya_info,tanya_info,True,hubungi_admin,False
+gen4_1_36,gen4,tanya kosong Standard Room Kipas: tanya sisa unit yang ada,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_1_37,gen4,pelunasan dilakukan kapan,,tanya_info,tanya_info,False,tanya_info,True
+gen4_1_38,gen4,booking Mezanin: langsung transfer DP,,reservasi,reservasi,False,reservasi,True
+gen4_1_39,gen4,booking Teras House: pesan untuk long weekend tanggal merah,,reservasi,cek_ketersediaan,False,cek_ketersediaan,False
+gen4_1_40,gen4,booking Standard Room Kipas: tiga kamar sekaligus untuk keluarga besar,,reservasi,reservasi,False,reservasi,True
+gen4_1_41,gen4,tarif Standard Room AC hari biasa,,tanya_info,tanya_info,False,tanya_info,True
+gen4_1_42,gen4,"booking Teras House: kirim data format nama, kota, tanggal",,reservasi,reservasi,False,reservasi,True
+gen4_1_43,gen4,tanya biaya kursus bahasa Inggris,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_1_44,gen4,tanya kosong Standard Room AC: rentang tanggal tertentu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_1_45,gen4,minta rincian tagihan karena total terasa berbeda,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_1_46,gen4,ucapan selamat ulang tahun untuk homestay,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_1_47,gen4,pelunasan dilakukan kapan,,tanya_info,tanya_info,False,tanya_info,True
+gen4_1_48,gen4,keluhan tidak ada yang melayani saat menginap,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_1_49,gen4,ada layanan pijat atau spa,,tanya_info,lainnya,True,hubungi_admin,False
+gen4_1_50,gen4,minta dicatat permintaan khusus lantai bawah dan anak kecil,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_1_51,gen4,rekomendasi saham yang bagus,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_1_52,gen4,minta kompensasi karena fasilitas tidak sesuai foto,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_2_01,gen4,terima kasih atas balasannya,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_2_02,gen4,booking Standard Room AC: pesan atas nama orang tua,,reservasi,reservasi,False,reservasi,True
+gen4_2_03,gen4,tanya kosong Teras House: long weekend tanggal merah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_2_04,gen4,DP hangus jika tidak datang sampai jam berapa,,tanya_info,tanya_info,False,tanya_info,True
+gen4_2_05,gen4,ada kamar ramah lansia tanpa tangga,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen4_2_06,gen4,tanya harga tiket pesawat,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_2_07,gen4,booking Mezanin: tiga kamar sekaligus untuk keluarga besar,,reservasi,reservasi,False,reservasi,True
+gen4_2_08,gen4,ada halaman atau gazebo untuk bersantai,,tanya_info,tanya_info,False,tanya_info,True
+gen4_2_09,gen4,tanya nomor ojek online langganan,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen4_2_10,gen4,booking Standard Room AC: liburan keluarga akhir pekan,,reservasi,reservasi,False,reservasi,True
+gen4_2_11,gen4,minta harga paket untuk tiga kamar,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_2_12,gen4,terima kasih atas balasannya,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_2_13,gen4,tanya kosong Teras House: Sabtu dan Minggu bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_2_14,gen4,rombongan datang bertahap dan minta dicatat,admin_urusan,hubungi_admin,reservasi,False,reservasi,False
+gen4_2_15,gen4,aturan membawa speaker atau karaoke,,tanya_info,tanya_info,False,tanya_info,True
+gen4_2_16,gen4,"booking Standard Room AC: kirim data format nama, kota, tanggal",,reservasi,reservasi,False,reservasi,True
+gen4_2_17,gen4,tanya kosong Mezanin: tanya kamar lantai bawah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_2_18,gen4,booking Standard Room Kipas: pesan atas nama orang tua,,reservasi,reservasi,False,reservasi,True
+gen4_2_19,gen4,jam check-out paling akhir,,tanya_info,tanya_info,True,hubungi_admin,False
+gen4_2_20,gen4,pesan berantai atau broadcast,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_2_21,gen4,sudah transfer dua kali dan minta kelebihan dikembalikan,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_2_22,gen4,tanya kosong Teras House: tanggal merah akhir bulan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_2_23,gen4,tanya kosong Standard Room Kipas: libur sekolah satu minggu,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_2_24,gen4,batal datang hari ini karena macet,admin_urusan,hubungi_admin,lainnya,True,hubungi_admin,True
+gen4_2_25,gen4,ada kamar ramah lansia tanpa tangga,,tanya_info,cek_ketersediaan,True,hubungi_admin,False
+gen4_2_26,gen4,booking Standard Room AC: liburan keluarga akhir pekan,,reservasi,reservasi,False,reservasi,True
+gen4_2_27,gen4,ingin bicara langsung dengan Pak Taufiq,admin_kontak_eksplisit,hubungi_admin,lainnya,True,hubungi_admin,True
+gen4_2_28,gen4,kamar berbau apek dan minta diganti,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_2_29,gen4,tanya harga tiket pesawat,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_2_30,gen4,booking Mezanin: tiga kamar sekaligus untuk keluarga besar,,reservasi,reservasi,False,reservasi,True
+gen4_2_31,gen4,ada halaman atau gazebo untuk bersantai,,tanya_info,lainnya,True,hubungi_admin,False
+gen4_2_32,gen4,rombongan datang bertahap dan minta dicatat,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_2_33,gen4,jam check-out paling akhir,,tanya_info,tanya_info,True,hubungi_admin,False
+gen4_2_34,gen4,booking Standard Room Kipas: pesan atas nama orang tua,,reservasi,reservasi,False,reservasi,True
+gen4_2_35,gen4,DP hangus jika tidak datang sampai jam berapa,,tanya_info,tanya_info,False,tanya_info,True
+gen4_2_36,gen4,tanya kosong Teras House: Sabtu dan Minggu bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_2_37,gen4,tanya kosong Mezanin: tanya kamar lantai bawah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_2_38,gen4,minta harga paket untuk tiga kamar,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_2_39,gen4,terima kasih atas balasannya,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_2_40,gen4,aturan membawa speaker atau karaoke,,tanya_info,tanya_info,False,tanya_info,True
+gen4_2_41,gen4,ingin bicara langsung dengan Pak Taufiq,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_2_42,gen4,booking Standard Room AC: pesan atas nama orang tua,,reservasi,reservasi,False,reservasi,True
+gen4_2_43,gen4,tanya kosong Teras House: long weekend tanggal merah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_3_01,gen4,booking Teras House: gathering tim kantor,,reservasi,reservasi,True,hubungi_admin,False
+gen4_3_02,gen4,aman untuk anak kecil atau ada kolam,,tanya_info,tanya_info,False,tanya_info,True
+gen4_3_03,gen4,tanya kosong Teras House: hari ini masih ada atau tidak,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_3_04,gen4,tanya kosong Standard Room Kipas: Sabtu dan Minggu bulan depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_3_05,gen4,tanya cara memperbaiki laptop,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen4_3_06,gen4,booking Mezanin: minta nomor rekening untuk DP,,reservasi,reservasi,False,reservasi,True
+gen4_3_07,gen4,minta dicarikan nomor kamar pesanan saya,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_3_08,gen4,aturan untuk tamu belum menikah,,tanya_info,tanya_info,False,tanya_info,True
+gen4_3_09,gen4,kapasitas maksimal orang tiap tipe kamar,,tanya_info,tanya_info,True,hubungi_admin,False
+gen4_3_10,gen4,batalkan pesanan karena salah tanggal,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_3_11,gen4,jarak ke pantai terdekat dari homestay,,tanya_info,tanya_info,False,tanya_info,True
+gen4_3_12,gen4,tetangga kamar berisik tengah malam,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_3_13,gen4,sudah sampai rumah dengan selamat,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_3_14,gen4,tanya kosong Standard Room Kipas: Sabtu dan Minggu bulan depan,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen4_3_15,gen4,booking Teras House: tamu luar kota yang naik kereta,,reservasi,reservasi,False,reservasi,True
+gen4_3_17,gen4,foto liburan dikirim tanpa pertanyaan,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen4_3_18,gen4,aktivitas yang bisa dilakukan di area homestay,,tanya_info,tanya_info,False,tanya_info,True
+gen4_3_19,gen4,booking Standard Room Kipas: pesan untuk malam tahun baru,,reservasi,reservasi,False,reservasi,True
+gen4_3_20,gen4,harga emas hari ini,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_3_21,gen4,tanya kosong Teras House: tanya kosong lalu booking kalau ada (bersyarat),,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_3_22,gen4,minta nomor bagian keuangan untuk tagihan,admin_kontak_eksplisit,hubungi_admin,lainnya,False,lainnya,False
+gen4_3_23,gen4,minta konfirmasi bahwa transfer lewat e-wallet sudah masuk,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_3_25,gen4,tanya kosong Standard Room Kipas: tanggal merah akhir bulan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_3_28,gen4,booking Teras House: pesan atas nama orang tua,,reservasi,reservasi,False,reservasi,True
+gen4_4_01,gen4,kondisi saat musim hujan,,tanya_info,lainnya,False,lainnya,False
+gen4_4_03,gen4,ada layanan antar jemput atau tidak,,tanya_info,tanya_info,False,tanya_info,True
+gen4_4_04,gen4,minta potongan harga sebagai pelanggan lama,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_05,gen4,konfirmasi pesanan untuk besok pagi,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_06,gen4,suasana tenang atau ramai saat akhir pekan,,tanya_info,tanya_info,False,tanya_info,True
+gen4_4_07,gen4,batal karena cuaca buruk dan minta DP kembali,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_08,gen4,booking Teras House: pelancong sendirian yang transit,,reservasi,reservasi,False,reservasi,True
+gen4_4_09,gen4,tanya kosong Mezanin: hari biasa minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_4_10,gen4,tanya kosong Standard Room AC: tanya kamar lantai bawah,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_4_11,gen4,minta maaf salah ketik lalu menutup,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_4_12,gen4,nego tarif malam tahun baru,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_13,gen4,pindah dari chat web ke WhatsApp pengelola,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_14,gen4,tanya kosong Standard Room Kipas: hari ini masih ada atau tidak,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_4_15,gen4,booking Mezanin: liburan keluarga akhir pekan,,reservasi,reservasi,False,reservasi,True
+gen4_4_16,gen4,tanya kosong Teras House: akhir pekan ini,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_4_17,gen4,booking Standard Room AC: minta nomor rekening untuk DP,,reservasi,reservasi,False,reservasi,True
+gen4_4_18,gen4,minta admin segera membalas nomor saya,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_19,gen4,ada kulkas atau dispenser di kamar,,tanya_info,hubungi_admin,True,hubungi_admin,False
+gen4_4_20,gen4,tawaran jasa SEO dan iklan,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen4_4_21,gen4,salam dari teman yang pernah menginap,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen4_4_22,gen4,booking Teras House: rombongan motor touring,,reservasi,reservasi,False,reservasi,True
+gen4_4_23,gen4,minta dibantu mengerjakan PR matematika,lainnya_luar_konteks,lainnya,lainnya,True,hubungi_admin,False
+gen4_4_24,gen4,tanya kosong Teras House: besok malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_4_25,gen4,syarat identitas saat check-in,,tanya_info,tanya_info,False,tanya_info,True
+gen4_4_26,gen4,booking Standard Room AC: dua malam berturut-turut,,reservasi,reservasi,False,reservasi,True
+gen4_4_27,gen4,kondisi saat musim hujan,,tanya_info,lainnya,False,lainnya,False
+gen4_4_29,gen4,ada layanan antar jemput atau tidak,,tanya_info,tanya_info,False,tanya_info,True
+gen4_4_30,gen4,minta potongan harga sebagai pelanggan lama,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_31,gen4,konfirmasi pesanan untuk besok pagi,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_32,gen4,suasana tenang atau ramai saat akhir pekan,,tanya_info,lainnya,False,lainnya,False
+gen4_4_33,gen4,batal karena cuaca buruk dan minta DP kembali,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_34,gen4,booking Teras House: pelancong sendirian yang transit,,reservasi,reservasi,True,hubungi_admin,False
+gen4_4_35,gen4,tanya kosong Mezanin: hari biasa minggu depan,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_4_36,gen4,tanya kosong Standard Room AC: tanya kamar lantai bawah,,cek_ketersediaan,cek_ketersediaan,True,hubungi_admin,False
+gen4_4_37,gen4,minta maaf salah ketik lalu menutup,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_4_38,gen4,nego tarif malam tahun baru,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_39,gen4,pindah dari chat web ke WhatsApp pengelola,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_40,gen4,tanya kosong Standard Room Kipas: hari ini masih ada atau tidak,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_4_41,gen4,booking Mezanin: liburan keluarga akhir pekan,,reservasi,reservasi,False,reservasi,True
+gen4_4_42,gen4,tanya kosong Teras House: akhir pekan ini,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_4_43,gen4,booking Standard Room AC: minta nomor rekening untuk DP,,reservasi,reservasi,False,reservasi,True
+gen4_4_44,gen4,minta admin segera membalas nomor saya,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_4_45,gen4,ada kulkas atau dispenser di kamar,,tanya_info,tanya_info,True,hubungi_admin,False
+gen4_4_46,gen4,tawaran jasa SEO dan iklan,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen4_4_47,gen4,salam dari teman yang pernah menginap,lainnya_lain,lainnya,lainnya,True,hubungi_admin,False
+gen4_4_48,gen4,booking Teras House: rombongan motor touring,,reservasi,reservasi,False,reservasi,True
+gen4_4_49,gen4,minta dibantu mengerjakan PR matematika,lainnya_luar_konteks,lainnya,hubungi_admin,True,hubungi_admin,False
+gen4_4_50,gen4,tanya kosong Teras House: besok malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_4_51,gen4,syarat identitas saat check-in,,tanya_info,tanya_info,False,tanya_info,True
+gen4_4_52,gen4,booking Standard Room AC: dua malam berturut-turut,,reservasi,reservasi,False,reservasi,True
+gen4_0_ulan_1,gen4,booking Standard Room AC: langsung transfer DP,,reservasi,reservasi,False,reservasi,True
+gen4_0_ulan_3,gen4,minta dicatat permintaan khusus lantai bawah dan anak kecil,admin_urusan,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_0_ulan_4,gen4,tanya kosong Standard Room AC: besok malam,,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_0_ulan_5,gen4,minta DP dialihkan ke tanggal lain untuk pesanan saya,admin_urusan,hubungi_admin,reservasi,True,hubungi_admin,True
+gen4_0_ulan_7,gen4,minta kompensasi karena fasilitas tidak sesuai foto,admin_urusan,hubungi_admin,tanya_info,True,hubungi_admin,True
+gen4_0_ulan_9,gen4,komentar positif setelah menginap,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_0_ulan_10,gen4,komentar positif setelah menginap,lainnya_lain,lainnya,lainnya,False,lainnya,True
+gen4_0_ulan_22,gen4,aman untuk anak kecil atau ada kolam,,tanya_info,tanya_info,False,tanya_info,True
+gen4_0_ulan_26,gen4,booking Teras House: gathering tim kantor,,reservasi,reservasi,False,reservasi,True
+gen4_0_ulan_30,gen4,ramalan zodiak hari ini,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_0_ulan_31,gen4,ramalan zodiak hari ini,lainnya_luar_konteks,lainnya,lainnya,False,lainnya,True
+gen4_0_ulan_38,gen4,tanya kosong Mezanin: tanya kosong lalu booking kalau ada (bersyarat),,cek_ketersediaan,cek_ketersediaan,False,cek_ketersediaan,True
+gen4_0_ulan_43,gen4,minta kontak koordinator acara di homestay,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True
+gen4_0_ulan_44,gen4,minta kontak koordinator acara di homestay,admin_kontak_eksplisit,hubungi_admin,hubungi_admin,True,hubungi_admin,True

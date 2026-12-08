@@ -1,0 +1,17 @@
+# Blueprint Render untuk layanan FastAPI 33HomeStay. Taruh di akar repo (atau isi Blueprint Path). Hapus baris rootDir jika isi folder ini sudah di akar repo.
+services:
+  - type: web
+    name: homestay33-ai
+    runtime: python
+    rootDir: ai-engineer
+    plan: free
+    buildCommand: pip install -r requirements-layanan.txt
+    startCommand: uvicorn service.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.18
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_RATE_LIMIT_PER_MENIT
+        value: "120"

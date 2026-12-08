@@ -1,0 +1,18 @@
+﻿pesan,ok,intent,confidence,escalate,alasan_dialih,margin,peringatan,kode_galat,versi_model
+"Selamat pagi kak, semoga harimu menyenangkan",True,lainnya,0.9996,False,,2.187,,,intent-percobaan5-86783451d8db
+kak bisa nego harga ga kalau nginep 4 malam?,True,hubungi_admin,0.7316,True,diprediksi hubungi_admin,0.345,,,intent-percobaan5-86783451d8db
+"kemarin charger saya ketinggalan di kamar 3, masih ada ga ya",True,hubungi_admin,0.9881,True,diprediksi hubungi_admin,1.271,,,intent-percobaan5-86783451d8db
+boleh minta nomor wa admin nya kak,True,hubungi_admin,0.9989,True,diprediksi hubungi_admin,1.9233,,,intent-percobaan5-86783451d8db
+"minta nomor telepon pemilik dong, mau tanya langsung",True,hubungi_admin,0.9973,True,diprediksi hubungi_admin,1.6803,,,intent-percobaan5-86783451d8db
+jadwal kapal ke pulau besok jam berapa ya,True,lainnya,0.8317,False,,0.5063,,,intent-percobaan5-86783451d8db
+kamar mezanin tgl 20 des masih kosong ga?,True,cek_ketersediaan,1.0,False,,4.6619,,,intent-percobaan5-86783451d8db
+mau booking kamar deluxe 2 malam atas nama Rudi,True,reservasi,0.994,False,,1.4593,,,intent-percobaan5-86783451d8db
+jam check in sama check out jam berapa kak,True,tanya_info,0.999,False,,1.9539,,,intent-percobaan5-86783451d8db
+wifi nya kenceng ga di kamar?,True,tanya_info,0.9052,True,bias admin kebijakan,0.6849,,,intent-percobaan5-86783451d8db
+"makasih ya kak, sampai ketemu",True,lainnya,0.9992,False,,1.9919,,,intent-percobaan5-86783451d8db
+tolong batalkan pesanan saya yang tanggal 5,True,hubungi_admin,0.9997,True,diprediksi hubungi_admin,2.2767,,,intent-percobaan5-86783451d8db
+,False,,,,,,,422.0,
+   ,False,,,,,,,422.0,
+None,False,,,,,,,422.0,
+123,False,,,,,,,422.0,
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,False,,,,,,,422.0,

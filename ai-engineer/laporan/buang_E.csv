@@ -1,0 +1,6 @@
+﻿id,berkas,no,intent,intent_sekunder,jenis_pesan,alasan_buang,text
+v3_E_claude_3_29,spec_E_gen3_3.txt,29,tanya_info,-,multi_maksud,multi_maksud tanpa intent sekunder,"Mau tanya ya, apakah ada kebijakan harga khusus untuk pelanggan tetap? Sekalian, tarif extra bed itu terpisah atau sudah termasuk?"
+v3_E_claude_4_19,spec_E_gen3_4.txt,19,tanya_info,-,multi_maksud,multi_maksud tanpa intent sekunder,"Mau tanya, bisa bayar tunai langsung di tempat atau QRIS? Dan tarif tamu tambahan per orang berapa?"
+v3_E_claude_4_24,spec_E_gen3_4.txt,24,tanya_info,-,multi_maksud,multi_maksud tanpa intent sekunder,"Mohon info, dapur ada di kamar atau umum? Selain itu, apakah tersedia kulkas dan dispenser?"
+v3_E_claude_4_29,spec_E_gen3_4.txt,29,tanya_info,-,multi_maksud,multi_maksud tanpa intent sekunder,"Assalamualaikum, mau tanya musim ramainya bulan berapa saja ya Bu? Kalau ramai biasanya harga ikut naik gak?"
+v3_E_claude_4_45,spec_E_gen3_4.txt,45,reservasi,cek_ketersediaan,multi_maksud,intent sekunder berprioritas lebih tinggi atau sama,"hi min, ini data booking nya: Kevin, from Jakarta, check-in jam 2, check-out jam 11, pakai 1 mobil, 4 pax. Dan kamar 3 masih bisa kan?"

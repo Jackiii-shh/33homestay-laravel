@@ -1,0 +1,41 @@
+﻿id,versi,penulis,intent,intent_sekunder,prediksi,skor_label,skor_prediksi,margin_salah,curiga,sama_dengan_sekunder,kelompok_label_campur,jenis_pesan,text
+v2_C_grok_1_03,v2,grok,hubungi_admin,reservasi,tanya_info,-1.475,0.462,1.937,True,False,False,multi_maksud,kak air panas di standard kipas gak keluar terus mau tanya jam cekin besok jam brp?
+v2_C_chatgpt_1_15,v2,chatgpt,cek_ketersediaan,-,reservasi,-0.935,0.787,1.722,True,False,False,biasa,saya mau ambil kamar untuk malam ini kak
+v3_E_claude_3_27,v3,claude,tanya_info,-,hubungi_admin,-1.172,0.444,1.616,True,False,False,biasa,ada diskon buat langganan gak kak? aku udh 3x nginep 😊
+v3_E_claude_3_30,v3,claude,tanya_info,-,hubungi_admin,-1.044,0.528,1.573,True,False,False,typo_singkatan,diskon langganan ada gk
+v2_B_grok_1_07,v2,grok,cek_ketersediaan,-,hubungi_admin,-0.72,0.754,1.474,True,False,False,biasa,kak mau cek masih bisa nambah malam gak ya pesanan saya
+v1_A_grok_1_10,v1,grok,lainnya,-,tanya_info,-0.539,0.698,1.236,True,False,False,typo_singkatan,jam buka bank brp ya? bs transfer sore gak
+v2_C_claude_1_17,v2,claude,hubungi_admin,-,tanya_info,-1.196,0.03,1.226,True,False,False,typo_singkatan,kak kmi bakal telat dtg sktr jam 9 mlm ya
+v3_E_gemini_4_31,v3,gemini,lainnya,-,tanya_info,-0.504,0.694,1.197,True,False,False,typo_singkatan,rute sm tarif travel k bndara
+v3_E_claude_3_26,v3,claude,tanya_info,-,hubungi_admin,-0.649,0.538,1.188,True,False,False,biasa,"Selamat pagi, kalau pelanggan yang sudah sering menginap, apakah ada harga khusus atau diskon langganan secara umum?"
+v3_E_claude_4_26,v3,claude,tanya_info,-,lainnya,-0.722,0.44,1.163,True,False,False,biasa,"Selamat siang, kira-kira kapan musim ramai di daerah Sambolo dalam setahun, supaya kami bisa menyesuaikan jadwal liburan?"
+v2_B_claude_2_19,v2,claude,hubungi_admin,-,tanya_info,-0.795,0.352,1.148,True,False,False,biasa,"min Yoga telat datang, kira2 jam 9 malam"
+v3_E_gemini_3_11,v3,gemini,hubungi_admin,-,tanya_info,-0.64,0.496,1.136,True,False,False,biasa,"Permisi, kami membawa ibu yang sudah lansia, apa bisa diaturkan kamar yang paling dekat dengan area parkiran?"
+v3_E_claude_4_33,v3,claude,lainnya,-,tanya_info,-0.799,0.334,1.133,True,False,False,biasa,"Assalamualaikum, mohon maaf Bu, kalau beli token listrik yang 50 ribu lewat mana ya biar gak kena biaya admin?"
+v3_E_claude_2_12,v3,claude,hubungi_admin,-,tanya_info,-0.466,0.645,1.111,True,False,False,singkat,Sudah di lokasi alamat tidak ketemu.
+v2_B_claude_1_46,v2,claude,lainnya,-,tanya_info,-0.452,0.644,1.097,True,False,False,biasa,"kak, ada info rental mobil atau ojek di luar homestay gak? need transport buat ke Pantai Sambolo"
+v3_E_gemini_1_40,v3,gemini,lainnya,-,tanya_info,-1.018,0.075,1.093,True,False,False,biasa,Boleh minta rekomendasi film dokumenter atau drama sejarah yang berkualitas untuk ditonton pada hari libur nanti?
+v2_C_grok_1_40,v2,grok,tanya_info,-,hubungi_admin,-0.96,0.105,1.065,True,False,False,biasa,bisa ubah tanggal gak kak buat standard ac lusa?
+v3_E_gemini_1_38,v3,gemini,lainnya,-,tanya_info,-0.489,0.552,1.041,True,False,False,biasa,Apakah ada rekomendasi drama seri bertema detektif atau misteri yang alurnya rapi dan layak ditonton saat waktu luang?
+v2_C_gemini_1_23,v2,gemini,hubungi_admin,-,reservasi,-0.892,0.13,1.022,True,False,False,biasa,"Halo min, mau reconfirm bookingan atas nama Raka buat check in besok siang ya, aman kan?"
+v2_B_chatgpt_2_04,v2,chatgpt,tanya_info,-,cek_ketersediaan,-1.144,-0.15,0.994,False,False,False,biasa,"kak saya sudah pesan Standard AC untuk enam orang, wifi tersedia juga tidak untuk dipakai bersama"
+v3_E_claude_3_24,v3,claude,tanya_info,lainnya,hubungi_admin,-0.588,0.404,0.992,True,False,False,multi_maksud,"Kamar mandi dalam semua? Kami keluarga, ada lansia, dan apakah ada air panas? Terakhir, ada kolam renang di dekat sana gak?"
+v3_E_claude_3_25,v3,claude,tanya_info,-,hubungi_admin,-0.777,0.21,0.988,True,False,False,singkat,Kamar 4 kamar mandi dalam?
+v1_C_gemini_2_19,v1,gemini,hubungi_admin,-,lainnya,-0.622,0.365,0.987,True,False,False,singkat,bisa kirim izin usaha?
+v3_E_claude_3_45,v3,claude,reservasi,-,hubungi_admin,-0.381,0.599,0.98,True,False,False,biasa,"Rombongan kami 9 orang, pesan 2 kamar untuk malam tahun baru. Mohon dikonfirmasi."
+v2_C_gemini_1_13,v2,gemini,tanya_info,-,lainnya,-0.886,0.049,0.935,True,False,False,biasa,"Assalamualaikum kak, bulan ini lagi ada promo menginap gak?"
+v1_A_claude_1_40,v1,claude,hubungi_admin,-,lainnya,-0.538,0.391,0.93,True,False,False,singkat,"kk, hp ketinggalan minggu lalu"
+v3_E_gemini_3_36,v3,gemini,lainnya,-,hubungi_admin,-0.862,0.067,0.929,True,False,False,typo_singkatan,tlg translate ke bhs inggris dong
+v2_C_grok_2_42,v2,grok,hubungi_admin,tanya_info,tanya_info,-0.38,0.547,0.927,True,True,False,multi_maksud,"Kak boleh perpanjang pesanan saya yang paling murah sampai 5 januari gak? soalnya kami butuh tambahan malam, apakah aturannya bagaimana atau harus bayar ulang"
+v3_E_gemini_1_31,v3,gemini,lainnya,-,tanya_info,-0.252,0.672,0.924,True,False,False,typo_singkatan,jdwal kreta lokal merak rangkas brp
+v3_E_claude_1_34,v3,claude,lainnya,-,hubungi_admin,-0.494,0.423,0.917,True,False,False,typo_singkatan,tlg cek resi jnt yg ini dong udh 3 hr gk nyampe
+v2_B_grok_1_17,v2,grok,cek_ketersediaan,-,tanya_info,-0.709,0.185,0.895,True,False,False,biasa,kak mau tanya per harga kamarnya berapa aja ya
+v3_E_claude_3_34,v3,claude,lainnya,-,tanya_info,-1.276,-0.384,0.892,False,False,False,typo_singkatan,cr kontrakan di bekasi 2 kmr ada gak
+v1_A_gemini_1_27,v1,gemini,tanya_info,-,hubungi_admin,-0.676,0.215,0.89,True,False,False,biasa,"Min, ada promo khusus member atau potongan harga buat tamu langganan gak?"
+v2_C_chatgpt_1_23,v2,chatgpt,tanya_info,-,hubungi_admin,-0.921,-0.032,0.889,False,False,False,singkat,Harga kamar AC tgl 27
+v1_A_chatgpt_2_46,v1,chatgpt,hubungi_admin,lainnya,tanya_info,-0.763,0.123,0.887,True,False,False,multi_maksud,"Kak, saya mau menanyakan keluhan mengenai kebersihan kamar mandi yang pernah saya sampaikan. Apakah sudah diperbaiki? Oh iya, kalau naik kereta dari Jakarta, jadwal keberangkatan terakhir biasanya jam berapa?"
+v1_C_claude_2_35,v1,claude,lainnya,-,hubungi_admin,-0.658,0.217,0.876,True,False,False,biasa,"kakak2 cantik, mau liat koleksi gamis terbaru kami? diskon 30% khusus minggu ini loh 😍 cek ig kami ya"
+v2_C_claude_2_43,v2,claude,tanya_info,-,lainnya,-0.787,0.08,0.867,True,False,False,singkat,ada promo gak min?
+v3_E_claude_1_37,v3,claude,lainnya,-,hubungi_admin,-0.503,0.323,0.827,True,False,False,biasa,"Selamat sore, perkenalkan nama saya Andika Pratama. Saya calon tamu yang berencana berkunjung ke Banten bulan depan."
+v1_B_grok_1_28,v1,grok,hubungi_admin,cek_ketersediaan,cek_ketersediaan,-0.284,0.53,0.814,True,True,False,multi_maksud,"Pak, untuk long stay bisa kurang harganya? dan weekend ini masih ada kosong?"
+v2_C_claude_1_01,v2,claude,hubungi_admin,-,lainnya,-0.561,0.248,0.809,True,False,False,biasa,"Selamat sore kak, kami berdua sudah sampai di depan homestay ya, mohon dibukakan pintunya, terima kasih banyak"
