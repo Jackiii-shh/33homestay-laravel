@@ -8,7 +8,7 @@
     $isStaff = auth()->user()->isPengelola();
     $active = $r->isActiveBooking();
     $balance = $r->balance;
-    $card = 'rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200';
+    $card = 'rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-slate-200';
     $inp = 'mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500';
     $btn = 'w-full rounded-xl px-4 py-2.5 text-sm font-bold';
     $defaultAmount = $r->status === \App\Models\Reservation::STATUS_PENDING ? $r->minimumDp() : $balance;

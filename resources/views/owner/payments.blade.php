@@ -16,7 +16,7 @@
         <select name="user" class="{{ $inp }} mt-1 w-full"><option value="">Semua</option>
             @foreach ($staff as $u)<option value="{{ $u->id }}" @selected((string) request('user') === (string) $u->id)>{{ $u->name }}</option>@endforeach
         </select></label>
-    <div class="flex items-end gap-2">
+    <div class="flex flex-wrap items-end gap-2">
         <button class="rounded-xl bg-forest-800 px-5 py-2 text-sm font-bold text-white hover:bg-forest-900 transition">Terapkan</button>
         <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 transition">
             <x-icon name="clipboard-list" class="h-4 w-4 text-slate-400" />

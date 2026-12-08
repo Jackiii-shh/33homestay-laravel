@@ -103,18 +103,18 @@
 
         {{-- Main Content --}}
         <div class="flex min-w-0 flex-1 flex-col">
-            <header class="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6">
-                <div class="flex items-center gap-3">
-                    <button @click="side = true" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Buka Menu">
+            <header class="sticky top-0 z-20 flex items-center justify-between gap-2 sm:gap-3 border-b border-slate-200/80 bg-white/95 px-3 py-3 backdrop-blur-md sm:px-6">
+                <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                    <button @click="side = true" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Buka Menu">
                         <x-icon name="menu" class="h-5 w-5" />
                     </button>
-                    <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">@yield('heading', 'Dashboard')</h1>
+                    <h1 class="truncate text-sm sm:text-lg font-bold text-slate-900">@yield('heading', 'Dashboard')</h1>
                 </div>
-                <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+                <div class="flex shrink-0 items-center gap-2 sm:gap-3 text-xs sm:text-sm">
                     <span class="hidden text-slate-500 md:inline">{{ now()->translatedFormat('l, d F Y') }}</span>
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-forest-50 border border-forest-100 px-3 py-1 font-semibold text-forest-800">
-                        <x-icon name="user" class="h-3.5 w-3.5" />
-                        <span class="truncate max-w-[120px] sm:max-w-none">{{ $user->name }}</span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-forest-50 border border-forest-100 px-2.5 sm:px-3 py-1 font-semibold text-forest-800">
+                        <x-icon name="user" class="h-3.5 w-3.5 shrink-0" />
+                        <span class="truncate max-w-[96px] sm:max-w-none">{{ $user->name }}</span>
                     </span>
                 </div>
             </header>

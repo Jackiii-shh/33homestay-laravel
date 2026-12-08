@@ -52,14 +52,14 @@
         <div class="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
             <iframe src="{{ $streamlitUrl }}"
                     title="Dasbor Streamlit 33HomeStay"
-                    class="h-[680px] w-full border-0"
+                    class="h-[460px] sm:h-[680px] w-full border-0"
                     loading="lazy"
                      referrerpolicy="no-referrer"></iframe>
         </div>
     @else
-        <div class="mt-4 rounded-xl border border-dashed border-slate-300 bg-warm-50 p-6">
+        <div class="mt-4 rounded-xl border border-dashed border-slate-300 bg-warm-50 p-4 sm:p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
+                <div class="min-w-0">
                     <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
                         Mode Pratinjau Visualisasi EDA Lokal
                     </span>
@@ -67,7 +67,7 @@
                         URL Streamlit Cloud belum diisi pada variabel <code>STREAMLIT_URL</code> di file <code>.env</code>.
                     </p>
                     <p class="mt-1 text-xs text-slate-500">
-                        Saat URL Streamlit diisi (contoh: <code>STREAMLIT_URL=https://33homestay-ds.streamlit.app/?embed=true</code>), dasbor interaktif akan otomatis disematkan di panel ini.
+                        Saat URL Streamlit diisi (contoh: <code class="break-all">STREAMLIT_URL=https://33homestay-ds.streamlit.app/?embed=true</code>), dasbor interaktif akan otomatis disematkan di panel ini.
                     </p>
                 </div>
             </div>
