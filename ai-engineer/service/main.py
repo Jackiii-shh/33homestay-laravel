@@ -1,0 +1,148 @@
+"""Layanan FastAPI klasifikasi intent 33HomeStay. Kontrak mengikuti Project Plan A26-CS026 dan repo Laravel."""
+import json, os, secrets, sys, time
+from collections import defaultdict, deque
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Any, Optional
+
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / 'model'))
+import intent_classifier as IC
+
+BATAS_PER_MENIT = int(os.getenv('AI_RATE_LIMIT_PER_MENIT', '120'))
+JALUR_MODEL = os.getenv('AI_MODEL_PATH', str(RAIZ / 'model' / 'model_produksi.joblib'))
+STATE = {'artefak': None, 'versi': None}
+JEJAK = defaultdict(deque)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    try:
+        STATE['artefak'] = IC.muat(JALUR_MODEL)
+        konfigurasi = RAIZ / 'model' / 'konfigurasi_produksi.json'
+        STATE['versi'] = json.load(open(konfigurasi, encoding='utf-8')).get('versi_model') if konfigurasi.exists() else None
+    except Exception:
+        STATE['artefak'] = None
+    yield
+
+
+app = FastAPI(title='33HomeStay Intent API', version='1.0.0', lifespan=lifespan,
+              description='Klasifikasi intent pesan pelanggan. Pesan meragukan atau urusan admin ditandai escalate=true; aplikasi memakai escalate, bukan confidence, untuk mengalihkan ke admin.')
+
+
+class Masukan(BaseModel):
+    text: Any   # tipe dan panjang diperiksa classify() agar kode galat 422 seragam
+    model_config = ConfigDict(json_schema_extra={'example': {'text': 'Mau booking kamar AC tanggal 12-14 Januari'}})
+
+
+class Hasil(BaseModel):
+    ok: bool
+    intent: str
+    confidence: Optional[float] = None
+    escalate: bool
+    alasan_dialih: Optional[Any] = None
+    margin: Optional[float] = None
+    skor: Optional[Any] = None
+    peringatan: Optional[Any] = None
+    extracted_entities: Optional[Any] = None
+    entities: Optional[Any] = None   # nama yang dibaca ChatbotService Laravel; sama dengan extracted_entities
+    versi_model: Optional[str] = None
+
+
+def periksa_kunci(x_api_key: Optional[str] = Header(default=None)) -> str:
+    kunci = os.getenv('AI_API_KEY', '')
+    if not kunci:
+        raise HTTPException(503, 'layanan belum dikonfigurasi (AI_API_KEY)')
+    if not x_api_key or not secrets.compare_digest(x_api_key, kunci):
+        raise HTTPException(401, 'kunci API salah atau tidak ada')
+    return x_api_key
+
+
+def batasi(kunci: str = Depends(periksa_kunci)) -> None:
+    sekarang, antrean = time.monotonic(), JEJAK[kunci]
+    while antrean and sekarang - antrean[0] > 60:
+        antrean.popleft()
+    if len(antrean) >= BATAS_PER_MENIT:
+        raise HTTPException(429, 'terlalu banyak permintaan, coba lagi sebentar')
+    antrean.append(sekarang)
+
+
+def badan_galat(kode: int, pesan: Any) -> JSONResponse:
+    return JSONResponse(status_code=kode, content={'ok': False, 'kode_galat': kode, 'pesan': pesan})
+
+
+@app.exception_handler(StarletteHTTPException)
+async def galat_http(request: Request, exc: StarletteHTTPException):
+    return badan_galat(exc.status_code, exc.detail)
+
+
+@app.exception_handler(RequestValidationError)
+async def galat_validasi(request: Request, exc: RequestValidationError):
+    return badan_galat(422, 'masukan tidak valid: butuh JSON {"text": "..."}')
+
+
+@app.post('/api/v1/intent/classify', response_model=Hasil, dependencies=[Depends(batasi)], summary='Klasifikasi intent satu pesan')
+def klasifikasi(masukan: Masukan):
+    if STATE['artefak'] is None:
+        raise HTTPException(503, 'model tidak dapat dimuat')
+    hasil = IC.classify(masukan.text, STATE['artefak'])
+    if not hasil.get('ok'):
+        raise HTTPException(int(hasil.get('kode_galat', 422)), hasil.get('pesan', 'masukan tidak valid'))
+    return {**hasil, 'entities': hasil.get('extracted_entities')}
+
+
+@app.get('/api/v1/health', summary='Status layanan (tanpa kunci)')
+def kesehatan():
+    if STATE['artefak'] is None:
+        raise HTTPException(503, 'model tidak dapat dimuat')
+    return {'status': 'ok', 'versi_model': STATE['versi']}
+
+# --- RAG dan ekstraktor (Sel 31) ---
+from datetime import date as _date
+from service.rag import MesinRAG
+from service.ekstrak import ekstrak as _ekstrak
+
+STATE['rag'] = None
+
+
+class MasukanRAG(BaseModel):
+    question: Optional[Any] = None
+    text: Optional[Any] = None
+    history: Optional[Any] = None   # diterima agar cocok dengan Laravel; dokumen RAG tidak memakai riwayat
+
+
+class MasukanEkstrak(BaseModel):
+    text: Optional[Any] = None
+    raw_message: Optional[Any] = None
+    today: Optional[str] = None     # untuk uji; kosong = tanggal server
+
+
+def _teks(a, b):
+    v = a if isinstance(a, str) and a.strip() else b
+    if not isinstance(v, str) or not v.strip() or len(v) > 600:
+        raise HTTPException(422, 'teks wajib berupa string 1 sampai 600 karakter')
+    return v
+
+
+@app.post('/api/v1/rag/answer', dependencies=[Depends(batasi)], summary='Jawab pertanyaan dari dokumen pengetahuan owner')
+def jawab_rag(masukan: MasukanRAG):
+    if STATE['rag'] is None:
+        STATE['rag'] = MesinRAG()
+    h = STATE['rag'].cari(_teks(masukan.question, masukan.text))
+    return {'ok': True, **h, 'reply': h['answer']}
+
+
+@app.post('/api/v1/booking/extract', dependencies=[Depends(batasi)], summary='Ekstrak data reservasi dari pesan WhatsApp (tidak menebak)')
+def ekstrak_reservasi(masukan: MasukanEkstrak):
+    try:
+        hari = _date.fromisoformat(masukan.today) if masukan.today else None
+    except ValueError:
+        raise HTTPException(422, 'today harus YYYY-MM-DD')
+    h = _ekstrak(_teks(masukan.text, masukan.raw_message), hari)
+    return {'ok': True, 'data': h['extracted'], 'missing_fields': h['missing_fields']}

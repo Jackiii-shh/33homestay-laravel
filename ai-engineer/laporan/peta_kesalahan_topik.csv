@@ -1,0 +1,289 @@
+topik,intent,pesan,salah,akurasi,tertukar_dengan
+kamar mandi di dalam kamar untuk tiap tipe,tanya_info,5,4,0.19999999999999996,hubungi_admin
+minta menerjemahkan kalimat ke bahasa Inggris,lainnya,5,4,0.19999999999999996,hubungi_admin
+minta nomor rekening untuk membayar DP 50 persen,reservasi,5,4,0.19999999999999996,hubungi_admin
+rekomendasi drama atau film yang bagus,lainnya,5,4,0.19999999999999996,tanya_info
+apakah pelanggan langganan dapat harga khusus,tanya_info,4,3,0.25,hubungi_admin
+no rekening/QRIS,tanya_info,4,3,0.25,reservasi
+kamar mandi,tanya_info,12,8,0.33333333333333337,hubungi_admin
+barang tertinggal,hubungi_admin,10,6,0.4,lainnya
+cara mengisi token listrik,lainnya,5,3,0.4,tanya_info
+cek resi paket di ekspedisi,lainnya,5,3,0.4,hubungi_admin
+data apa saja yang harus dikirim saat booking,tanya_info,5,3,0.4,reservasi
+kenaikan harga saat high season tahun baru dan lebaran,tanya_info,5,3,0.4,lainnya
+memperkenalkan diri sebagai calon tamu bulan depan tanpa bertanya,lainnya,5,3,0.4,hubungi_admin
+rute dan tarif travel ke bandara,lainnya,5,3,0.4,tanya_info
+sudah di lokasi tetapi tidak menemukan alamat dan minta dipandu,hubungi_admin,5,3,0.4,tanya_info
+ucapan selamat hari raya dari pelanggan lama tanpa pertanyaan,lainnya,5,3,0.4,hubungi_admin
+DP dan cara bayar,tanya_info,12,6,0.5,reservasi
+harga weekday vs weekend,tanya_info,12,6,0.5,cek_ketersediaan
+memberi tahu akan telat (mirip tanya batas telat),hubungi_admin,6,3,0.5,tanya_info
+akan telat datang,hubungi_admin,4,2,0.5,tanya_info
+jam check-in,tanya_info,4,2,0.5,reservasi
+jam check-out,tanya_info,4,2,0.5,cek_ketersediaan
+kapan musim ramai dalam setahun,tanya_info,4,2,0.5,lainnya
+keluhan lalu tanya info (keluhan menang),hubungi_admin,4,2,0.5,tanya_info
+kirim bukti transfer dp dengan nominal dan bank,hubungi_admin,4,2,0.5,lainnya
+konfirmasi kedatangan besok,hubungi_admin,4,2,0.5,cek_ketersediaan
+otw,hubungi_admin,4,2,0.5,tanya_info
+sudah sampai (mirip sudah check out),hubungi_admin,4,2,0.5,lainnya
+wifi ada atau tidak (fasilitas),tanya_info,4,2,0.5,reservasi
+biaya early check-in bila kamar kosong secara umum,tanya_info,5,2,0.6,cek_ketersediaan
+booking dua kamar sekaligus untuk malam tahun baru,reservasi,5,2,0.6,hubungi_admin
+cara bayar/rekening (mirip sudah bayar),tanya_info,5,2,0.6,reservasi
+cara menuju homestay dari Pelabuhan Merak,tanya_info,5,2,0.6,lainnya
+cara reset HP atau memasang aplikasi,lainnya,5,2,0.6,tanya_info
+minta nomor Teras House langsung karena lokasinya terpisah,hubungi_admin,5,2,0.6,tanya_info
+minta nomor teknisi AC atau air yang biasa dipakai homestay,hubungi_admin,5,2,0.6,tanya_info
+perpanjang menginap satu malam saat sedang menginap,hubungi_admin,5,2,0.6,cek_ketersediaan
+pesan salah kirim yang menyebut nama orang lain,lainnya,5,2,0.6,hubungi_admin
+sewa seluruh kamar untuk retreat komunitas tiga hari,hubungi_admin,5,2,0.6,reservasi
+spam pinjaman online atau judi online,lainnya,5,2,0.6,hubungi_admin
+tiba lebih awal dan minta koper dititipkan sambil menunggu kamar,hubungi_admin,5,2,0.6,lainnya
+minta diskon rombongan,hubungi_admin,12,4,0.6666666666666667,tanya_info
+parkir,tanya_info,12,4,0.6666666666666667,lainnya
+pernyataan tipe+tanggal tanpa tanya (mirip cek kosong),reservasi,6,2,0.6666666666666667,hubungi_admin
+tanya rental mobil atau ojek di luar homestay,lainnya,3,1,0.6666666666666667,tanya_info
+tanya keluhan lama sudah diperbaiki,hubungi_admin,24,7,0.7083333333333333,lainnya
+jadwal kapal/feri Merak,lainnya,14,4,0.7142857142857143,tanya_info
+booking tambahan kamar kedua,reservasi,7,2,0.7142857142857143,hubungi_admin
+tanya kosong dengan kalimat mirip booking,cek_ketersediaan,7,2,0.7142857142857143,reservasi
+terima kasih sudah dibantu admin,lainnya,7,2,0.7142857142857143,hubungi_admin
+sudah check out,lainnya,18,5,0.7222222222222222,hubungi_admin
+sewa seluruh kamar/acara,hubungi_admin,24,6,0.75,tanya_info
+bukti dp tanpa kata lain,hubungi_admin,4,1,0.75,cek_ketersediaan
+dapur pribadi ada di kamar atau hanya area umum,tanya_info,4,1,0.75,hubungi_admin
+fasilitas kamar yang disebut lewat harga,tanya_info,4,1,0.75,reservasi
+keluhan air/kamar mandi,hubungi_admin,4,1,0.75,cek_ketersediaan
+minta nota setelah menginap,hubungi_admin,4,1,0.75,reservasi
+per kapasitas,cek_ketersediaan,4,1,0.75,tanya_info
+perpanjang pesanan saya (mirip aturan umum),hubungi_admin,4,1,0.75,tanya_info
+perpanjang semalam kamar saya,hubungi_admin,4,1,0.75,tanya_info
+rute menuju lokasi,tanya_info,4,1,0.75,reservasi
+sudah sampai/di depan,hubungi_admin,4,1,0.75,lainnya
+tamu luar boleh masuk?,tanya_info,4,1,0.75,reservasi
+tempat makan dekat,tanya_info,4,1,0.75,lainnya
+konfirmasi H-1 pesanan,hubungi_admin,9,2,0.7777777777777778,reservasi
+nego harga,hubungi_admin,24,5,0.7916666666666666,tanya_info
+jam buka bank umum,lainnya,15,3,0.8,tanya_info
+DP kembali penuh bila homestay yang bentrok,tanya_info,5,1,0.8,hubungi_admin
+barang tertinggal di kamar setelah check-out dan minta dicek,hubungi_admin,5,1,0.8,lainnya
+besaran dp (mirip dp dulu),tanya_info,5,1,0.8,reservasi
+biaya late check-out per jam secara umum,tanya_info,5,1,0.8,lainnya
+cari kontrakan atau kos di kota lain,lainnya,5,1,0.8,tanya_info
+formulir apa yang dikirim setelah DP dan isinya,tanya_info,5,1,0.8,hubungi_admin
+jadwal KRL atau kereta lokal antar kota,lainnya,5,1,0.8,tanya_info
+kabar jumlah rombongan bertambah saat masih di perjalanan,hubungi_admin,5,1,0.8,reservasi
+kamar tambahan untuk tanggal yang sama,cek_ketersediaan,5,1,0.8,tanya_info
+kebijakan umum batal (mirip batalkan pesanan sendiri),tanya_info,5,1,0.8,hubungi_admin
+kirim bukti QRIS pelunasan dan minta konfirmasi,hubungi_admin,5,1,0.8,tanya_info
+kirim formulir tanpa label,reservasi,5,1,0.8,lainnya
+minta harga khusus menginap 10 malam berturut-turut,hubungi_admin,5,1,0.8,cek_ketersediaan
+minta kamar paling dekat parkiran untuk orang tua lansia,hubungi_admin,5,1,0.8,tanya_info
+niat dp setelah dapat info ketersediaan,reservasi,5,1,0.8,cek_ketersediaan
+"paket transit 6 jam: harga, jam mulai, dan tipe kamar",tanya_info,5,1,0.8,lainnya
+"perpanjang menginap (aturan umum, mirip perpanjang pesanan saya)",tanya_info,5,1,0.8,hubungi_admin
+pindah ke Teras House karena butuh dapur pada pesanan sendiri,hubungi_admin,5,1,0.8,reservasi
+selisih tarif Standard Kipas hari kerja dan akhir pekan,tanya_info,5,1,0.8,cek_ketersediaan
+seprai atau kasur kotor saat baru tiba dan minta diganti,hubungi_admin,5,1,0.8,lainnya
+sudah transfer (mirip tanya cara bayar),hubungi_admin,5,1,0.8,reservasi
+tamu sakit mendadak dan butuh bantuan admin,hubungi_admin,5,1,0.8,lainnya
+tanya kosong tanpa tanggal,cek_ketersediaan,5,1,0.8,tanya_info
+ubah jumlah tamu pada pesanan dari 2 menjadi 4 orang,hubungi_admin,5,1,0.8,reservasi
+minta bukti legalitas,hubungi_admin,23,4,0.8260869565217391,cek_ketersediaan
+kebijakan umum ubah tanggal,tanya_info,6,1,0.8333333333333334,hubungi_admin
+ketersediaan malam tambahan,cek_ketersediaan,6,1,0.8333333333333334,hubungi_admin
+konfirmasi lanjut booking untuk tanggal tertentu,reservasi,6,1,0.8333333333333334,hubungi_admin
+salam hari raya/ucapan umum,lainnya,6,1,0.8333333333333334,reservasi
+tanya kosong per nomor kamar,cek_ketersediaan,6,1,0.8333333333333334,hubungi_admin
+jarak ke Pantai Sambolo,tanya_info,19,3,0.8421052631578947,lainnya
+nomor service AC,lainnya,13,2,0.8461538461538461,hubungi_admin
+kabar sudah sampai rumah (ucapan terima kasih),lainnya,7,1,0.8571428571428572,hubungi_admin
+tanya harga (mirip nego),tanya_info,7,1,0.8571428571428572,cek_ketersediaan
+batas telat datang,tanya_info,16,2,0.875,hubungi_admin
+teras house beda lokasi,tanya_info,16,2,0.875,cek_ketersediaan
+pesan 'saya ambil yang 300' (mirip cek ready),reservasi,8,1,0.875,cek_ketersediaan
+tanya kosong tamu lebih dari kapasitas,cek_ketersediaan,8,1,0.875,tanya_info
+promosi jualan,lainnya,17,2,0.8823529411764706,hubungi_admin
+booking via harga,reservasi,24,2,0.9166666666666666,hubungi_admin
+ready saja tanpa detail,cek_ketersediaan,24,2,0.9166666666666666,lainnya
+early check-in/late check-out,tanya_info,12,1,0.9166666666666666,hubungi_admin
+niat dp sekarang,reservasi,12,1,0.9166666666666666,lainnya
+perpanjang menginap,tanya_info,12,1,0.9166666666666666,lainnya
+sarapan/laundry/antar jemput,tanya_info,12,1,0.9166666666666666,lainnya
+wifi/smart TV/Netflix,tanya_info,12,1,0.9166666666666666,hubungi_admin
+kebijakan umum batal/ubah tanggal,tanya_info,16,1,0.9375,hubungi_admin
+salah nomor,lainnya,16,1,0.9375,hubungi_admin
+tiket kereta atau bus,lainnya,17,1,0.9411764705882353,tanya_info
+per harga,cek_ketersediaan,18,1,0.9444444444444444,tanya_info
+booking 2 malam pasangan,reservasi,24,1,0.9583333333333334,cek_ketersediaan
+booking mezanin keluarga 4 orang,reservasi,24,1,0.9583333333333334,cek_ketersediaan
+booking teras house,reservasi,24,1,0.9583333333333334,tanya_info
+per tipe,cek_ketersediaan,29,1,0.9655172413793104,tanya_info
+status pesanan atas nama tertentu,hubungi_admin,29,1,0.9655172413793104,reservasi
+akhir tahun,cek_ketersediaan,24,0,1.0,
+booking weekend/besok,reservasi,24,0,1.0,
+formulir terisi tanpa label,reservasi,24,0,1.0,
+keluhan pengalaman menginap lalu,hubungi_admin,24,0,1.0,
+malam minggu,cek_ketersediaan,24,0,1.0,
+minta bicara owner/kontak admin,hubungi_admin,24,0,1.0,
+per nomor kamar,cek_ketersediaan,24,0,1.0,
+rentang tanggal,cek_ketersediaan,24,0,1.0,
+besok,cek_ketersediaan,23,0,1.0,
+booking langsung tipe+tanggal+orang,reservasi,22,0,1.0,
+per fasilitas (ac/kipas),cek_ketersediaan,22,0,1.0,
+niat dp untuk tanggal tertentu,reservasi,21,0,1.0,
+terima kasih,lainnya,19,0,1.0,
+terima kasih + doa,lainnya,19,0,1.0,
+booking via nomor kamar,reservasi,18,0,1.0,
+oke/siap,lainnya,18,0,1.0,
+pembuka 'mau tanya' tanpa isi,lainnya,18,0,1.0,
+salah kirim,lainnya,17,0,1.0,
+sapaan saja,lainnya,17,0,1.0,
+SPBU/bensin,lainnya,16,0,1.0,
+tanya 'ini nomor siapa',lainnya,15,0,1.0,
+cuaca hari ini,lainnya,14,0,1.0,
+jam buka toko/pasar umum,lainnya,13,0,1.0,
+ombak pantai hari ini,lainnya,13,0,1.0,
+salam pagi/siang,lainnya,13,0,1.0,
+tanya orang lain (mis. cari seseorang),lainnya,13,0,1.0,
+AC atau kipas,tanya_info,12,0,1.0,
+aturan rokok/hewan/tamu luar/makanan,tanya_info,12,0,1.0,
+extra bed/tamu lebih,tanya_info,12,0,1.0,
+formulir booking terisi satu baris,reservasi,12,0,1.0,
+kapasitas dan tempat tidur,tanya_info,12,0,1.0,
+keamanan lokasi,tanya_info,12,0,1.0,
+lokasi/patokan/arah,tanya_info,12,0,1.0,
+minta data pribadi/kontak admin,hubungi_admin,12,0,1.0,
+minta kwitansi/invoice kantor,hubungi_admin,12,0,1.0,
+minta nota untuk reimburse,hubungi_admin,12,0,1.0,
+nego harga long stay,hubungi_admin,12,0,1.0,
+per kapasitas 4 orang,cek_ketersediaan,12,0,1.0,
+pesan rombongan/beberapa kamar,reservasi,12,0,1.0,
+promo langganan,tanya_info,12,0,1.0,
+tanggal spesifik,cek_ketersediaan,12,0,1.0,
+weekend ini,cek_ketersediaan,12,0,1.0,
+jam check-in/out,tanya_info,11,0,1.0,
+ubah tanggal pesanan sendiri,hubungi_admin,10,0,1.0,
+penutup/sampai jumpa,lainnya,8,0,1.0,
+ready? disebut lewat harga (mirip tanya fasilitas harga itu),cek_ketersediaan,8,0,1.0,
+tanya kosong + niat booking bersyarat,cek_ketersediaan,8,0,1.0,
+tanya kosong untuk kamar no 6,cek_ketersediaan,8,0,1.0,
+booking ulang tanggal baru,reservasi,7,0,1.0,
+emoji/stiker saja dengan satu kata,lainnya,7,0,1.0,
+tanya kamar kosong tambahan untuk teman,cek_ketersediaan,7,0,1.0,
+tanya kosong per kapasitas,cek_ketersediaan,7,0,1.0,
+terima kasih + sampai ketemu,lainnya,7,0,1.0,
+batalkan pesanan sendiri (mirip kebijakan umum),hubungi_admin,6,0,1.0,
+booking + ucapan terima kasih,reservasi,6,0,1.0,
+booking dengan basa-basi,reservasi,6,0,1.0,
+booking rombongan dengan basa-basi,reservasi,6,0,1.0,
+bukti dp (mirip tanya dp),hubungi_admin,6,0,1.0,
+dp sekarang untuk tanggal tertentu (mirip sudah bayar),reservasi,6,0,1.0,
+dp untuk tanggal tertentu,reservasi,6,0,1.0,
+formulir terisi (mirip bukti transfer),reservasi,6,0,1.0,
+minta kwitansi (mirip tanya apakah bisa),hubungi_admin,6,0,1.0,
+minta maaf mengganggu lalu menutup,lainnya,6,0,1.0,
+pernyataan jumlah orang dan tanggal saja,reservasi,6,0,1.0,
+refund pesanan sendiri,hubungi_admin,6,0,1.0,
+tanya kosong dengan basa-basi,cek_ketersediaan,6,0,1.0,
+tanya kosong disertai terima kasih,cek_ketersediaan,6,0,1.0,
+tanya kosong tanggal relatif (lusa/weekend),cek_ketersediaan,6,0,1.0,
+tempat dekat homestay: minimarket/makan/pantai (mirip hal umum Anyer),tanya_info,6,0,1.0,
+tes,lainnya,6,0,1.0,
+ucapan selamat malam,lainnya,6,0,1.0,
+weekend depan ada?,cek_ketersediaan,6,0,1.0,
+DP sudah masuk tetapi total tagihan belum dikurangi DP,hubungi_admin,5,0,1.0,
+alamat lengkap dan patokan di Kampung Tambang Ayam,tanya_info,5,0,1.0,
+biaya early check-in,tanya_info,5,0,1.0,
+biaya extra bed per kasur,tanya_info,5,0,1.0,
+biaya tamu di atas dua orang per orang,tanya_info,5,0,1.0,
+biaya tamu lebih kapasitas,tanya_info,5,0,1.0,
+booking Mezanin untuk empat orang satu keluarga,reservasi,5,0,1.0,
+booking Standard Kipas satu malam untuk dua orang,reservasi,5,0,1.0,
+booking Teras House dua orang akhir pekan dengan nama dan jam check-in,reservasi,5,0,1.0,
+booking lalu bilang akan transfer DP sekarang,reservasi,5,0,1.0,
+booking paket transit 6 jam besok siang,reservasi,5,0,1.0,
+booking setelah menyebut tipe kamar,reservasi,5,0,1.0,
+booking untuk teman di kamar lain,reservasi,5,0,1.0,
+booking via harga tanpa tanya,reservasi,5,0,1.0,
+cara bayar pajak kendaraan secara online,lainnya,5,0,1.0,
+denda bila barang kamar rusak atau hilang,tanya_info,5,0,1.0,
+dp dulu (mirip tanya besaran dp),reservasi,5,0,1.0,
+dp sekarang kamar no tertentu,reservasi,5,0,1.0,
+formulir dengan jam check-out,reservasi,5,0,1.0,
+harga tiket bus antarprovinsi ke Sumatra,lainnya,5,0,1.0,
+jawaban singkat 'ok sip',lainnya,5,0,1.0,
+kabar otw dan minta kamar disiapkan,hubungi_admin,5,0,1.0,
+kabar terlambat tiba karena macet dan minta kamar ditahan,hubungi_admin,5,0,1.0,
+kacamata atau charger tertinggal dan minta disimpankan,hubungi_admin,5,0,1.0,
+kamar mana saja yang ready besok tanpa menyebut tipe,cek_ketersediaan,5,0,1.0,
+kamar sebelah ready?,cek_ketersediaan,5,0,1.0,
+kapasitas parkir mobil dan motor,tanya_info,5,0,1.0,
+keamanan lingkungan sekitar di malam hari,tanya_info,5,0,1.0,
+ketersediaan dua kamar,cek_ketersediaan,5,0,1.0,
+ketersediaan setelah rencana berubah (tanggal baru),cek_ketersediaan,5,0,1.0,
+kosong Mezanin akhir pekan depan untuk empat orang,cek_ketersediaan,5,0,1.0,
+kosong Standard AC malam ini,cek_ketersediaan,5,0,1.0,
+kosong Standard Kipas saat long weekend tanggal merah,cek_ketersediaan,5,0,1.0,
+kosong Teras House tanggal 31 Desember,cek_ketersediaan,5,0,1.0,
+kosong dua kamar tanggal 12 sampai 14 Januari dan kalau ada langsung booking,cek_ketersediaan,5,0,1.0,
+kosong satu kamar dua malam dengan tanggal fleksibel,cek_ketersediaan,5,0,1.0,
+minta diskon (mirip tanya promo),hubungi_admin,5,0,1.0,
+minta nomor pemilik untuk urusan mendadak di luar jam admin,hubungi_admin,5,0,1.0,
+minta pesan diteruskan ke pemilik lalu dibalas lewat telepon,hubungi_admin,5,0,1.0,
+niat booking disertai info tanggal,reservasi,5,0,1.0,
+pelunasan boleh tunai saat tiba atau harus transfer,tanya_info,5,0,1.0,
+ready saja,cek_ketersediaan,5,0,1.0,
+ready? lewat fasilitas,cek_ketersediaan,5,0,1.0,
+sapaan bahasa Inggris umum tanpa isi,lainnya,5,0,1.0,
+sewa seluruh kamar untuk acara keluarga besar dan minta penawaran,hubungi_admin,5,0,1.0,
+siapa yang menyambut tamu saat check-in dan adakah check-in mandiri,tanya_info,5,0,1.0,
+smart TV dan Netflix di kamar,tanya_info,5,0,1.0,
+tanggal menginap boleh diubah berapa kali,tanya_info,5,0,1.0,
+tanya ATM atau minimarket terdekat (mirip bank umum),tanya_info,5,0,1.0,
+tanya kamar no 6 / teras house,cek_ketersediaan,5,0,1.0,
+tanya promo (mirip minta diskon),tanya_info,5,0,1.0,
+tanya status verifikasi DP yang dikirim kemarin,hubungi_admin,5,0,1.0,
+tanya tindak lanjut keluhan AC bocor yang dilaporkan kemarin,hubungi_admin,5,0,1.0,
+tarif penyeberangan mobil pribadi Merak ke Bakauheni,lainnya,5,0,1.0,
+transfer dp sekarang lalu minta dicatat,reservasi,5,0,1.0,
+transit 6 jam jam 10 pagi masih kosong,cek_ketersediaan,5,0,1.0,
+Indomaret terdekat,tanya_info,4,0,1.0,
+angkot dari stasiun/terminal,tanya_info,4,0,1.0,
+apakah menerima QRIS dan tunai selain transfer,tanya_info,4,0,1.0,
+aturan hewan/rokok,tanya_info,4,0,1.0,
+aturan umum membawa makanan,tanya_info,4,0,1.0,
+barang tertinggal setelah check out,hubungi_admin,4,0,1.0,
+batalkan pesanan sendiri,hubungi_admin,4,0,1.0,
+biaya perpanjang menginap (umum),tanya_info,4,0,1.0,
+booking dua kamar sekaligus,reservasi,4,0,1.0,
+booking kamar no 6 (Teras House) via nomor,reservasi,4,0,1.0,
+bukti pelunasan,hubungi_admin,4,0,1.0,
+cara pelunasan,tanya_info,4,0,1.0,
+denda barang rusak,tanya_info,4,0,1.0,
+early check-in biaya,tanya_info,4,0,1.0,
+formulir dengan kendaraan dan jam check-in,reservasi,4,0,1.0,
+formulir diawali sapaan,reservasi,4,0,1.0,
+ganti kamar pesanan saya,hubungi_admin,4,0,1.0,
+kalau tipe X penuh apakah tipe Y ada,cek_ketersediaan,4,0,1.0,
+keluhan + tanya harga,hubungi_admin,4,0,1.0,
+keluhan AC kurang dingin,hubungi_admin,4,0,1.0,
+keluhan kebersihan,hubungi_admin,4,0,1.0,
+keluhan wifi mati,hubungi_admin,4,0,1.0,
+ketersediaan akhir tahun,cek_ketersediaan,4,0,1.0,
+"kirim data pemesanan: nama, asal, jam check-in dan check-out, kendaraan, jumlah tamu",reservasi,4,0,1.0,
+kirim formulir booking terisi (satu baris),reservasi,4,0,1.0,
+minta nota,hubungi_admin,4,0,1.0,
+minta refund,hubungi_admin,4,0,1.0,
+nego harga (mirip tanya harga),hubungi_admin,4,0,1.0,
+pesan rombongan keluarga,reservasi,4,0,1.0,
+sewa transit,tanya_info,4,0,1.0,
+tanya kamar no tertentu,cek_ketersediaan,4,0,1.0,
+tanya lokasi teras house,tanya_info,4,0,1.0,
+tanya tanggal lain masih ada,cek_ketersediaan,4,0,1.0,
+ubah jumlah tamu pada pesanan saya,hubungi_admin,4,0,1.0,
+aturan batas telat datang (mirip memberi tahu akan telat),tanya_info,3,0,1.0,
+booking kamar no 6 (Teras House),reservasi,3,0,1.0,
+tanya jalan tol/macet umum,lainnya,2,0,1.0,
+aturan batas telat datang,tanya_info,1,0,1.0,

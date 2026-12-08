@@ -1,0 +1,51 @@
+{
+ "sumber": "model beku pada batch D (809 pesan)",
+ "margin_tepi": [
+  0.0002,
+  0.24626,
+  0.43438,
+  0.6469600000000001,
+  0.84812,
+  1.0315,
+  1.2114600000000002,
+  1.43736,
+  1.7300000000000002,
+  2.0974,
+  3.3533
+ ],
+ "margin_porsi": [
+  0.10012360939431397,
+  0.10012360939431397,
+  0.10012360939431397,
+  0.10012360939431397,
+  0.09888751545117429,
+  0.10012360939431397,
+  0.10012360939431397,
+  0.10012360939431397,
+  0.10012360939431397,
+  0.10012360939431397
+ ],
+ "dialihkan": 0.4042027194066749,
+ "kata_asing": 0.006180469715698393,
+ "panjang_median": 112.0,
+ "porsi_intent": {
+  "reservasi": 0.19406674907292953,
+  "cek_ketersediaan": 0.18665018541409148,
+  "tanya_info": 0.2027194066749073,
+  "hubungi_admin": 0.2373300370828183,
+  "lainnya": 0.1792336217552534
+ },
+ "ambang": {
+  "psi_waspada": 0.1,
+  "psi_bahaya": 0.25,
+  "dialihkan_selisih": 0.1,
+  "intent_selisih": 0.1,
+  "panjang_selisih": 0.3
+ },
+ "pelabelan_manusia": {
+  "pesan_per_minggu": 50,
+  "jendela_minggu": 4,
+  "bocor_titik_maks": 0.03,
+  "bocor_batas_atas_maks": 0.05
+ }
+}

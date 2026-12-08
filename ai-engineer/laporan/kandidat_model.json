@@ -1,0 +1,36 @@
+{
+ "dibuat": "2026-12-07T18:44:20",
+ "kandidat": [
+  {
+   "kode": "K1",
+   "isi": "tambah pesan latih DS",
+   "diterima": true,
+   "a_selisih": 0.15555555555555556,
+   "a_bawah": 0.026655982905982926,
+   "b_selisih": 0.006103763987792443,
+   "b_bawah": -0.006947205914931273
+  },
+  {
+   "kode": "K2",
+   "isi": "koreksi label DS",
+   "diterima": false,
+   "catatan": "tidak ada berkas koreksi, dilewati"
+  },
+  {
+   "kode": "K3",
+   "isi": "fitur kosakata domain",
+   "diterima": false,
+   "selisih": -0.022448115205421337,
+   "bawah": -0.03569235724044064
+  },
+  {
+   "kode": "K5",
+   "isi": "fitur kosakata kontak admin (Amandemen 6)",
+   "diterima": false,
+   "a_selisih": -0.06666666666666665,
+   "a_bawah": -0.17715686274509806,
+   "b_selisih": -0.00042354934349841944
+  }
+ ],
+ "fitur_terpilih": []
+}

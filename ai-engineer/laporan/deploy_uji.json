@@ -1,0 +1,67 @@
+[
+ {
+  "uji": ".env diabaikan git",
+  "lulus": true,
+  "rinci": ""
+ },
+ {
+  "uji": ".env.example tidak diabaikan",
+  "lulus": true,
+  "rinci": ""
+ },
+ {
+  "uji": "model_produksi.joblib tidak diabaikan",
+  "lulus": true,
+  "rinci": ""
+ },
+ {
+  "uji": "__pycache__ diabaikan",
+  "lulus": true,
+  "rinci": ""
+ },
+ {
+  "uji": "AI_API_KEY di .env.example kosong",
+  "lulus": true,
+  "rinci": ""
+ },
+ {
+  "uji": "render.yaml tidak memuat nilai kunci",
+  "lulus": true,
+  "rinci": ""
+ },
+ {
+  "uji": "README bagian 16 terbaru dan tidak ganda",
+  "lulus": true,
+  "rinci": ""
+ },
+ {
+  "uji": "render.yaml valid",
+  "lulus": true,
+  "rinci": "uvicorn service.main:app --host 0.0.0.0 --port $PORT"
+ },
+ {
+  "uji": "uvicorn menyala dan health 200",
+  "lulus": true,
+  "rinci": ""
+ },
+ {
+  "uji": "classify lewat HTTP",
+  "lulus": true,
+  "rinci": "200 reservasi"
+ },
+ {
+  "uji": "rag lewat HTTP",
+  "lulus": true,
+  "rinci": "200"
+ },
+ {
+  "uji": "extract lewat HTTP",
+  "lulus": true,
+  "rinci": "200"
+ },
+ {
+  "uji": "tanpa kunci ditolak 401",
+  "lulus": true,
+  "rinci": ""
+ }
+]

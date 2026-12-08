@@ -1,0 +1,125 @@
+{
+ "dibuat": "2026-12-07T18:44:54",
+ "protokol_md5": "ee06f84659eb",
+ "seed": 42,
+ "model": {
+  "keluarga": "LinearSVC pada TF-IDF kata dan char_wb (dipilih di Sel 13)",
+  "hiperparameter": {
+   "C": 0.3,
+   "kata": [
+    1,
+    2
+   ],
+   "karakter": [
+    3,
+    6
+   ],
+   "min_df_kata": 1,
+   "min_df_karakter": 1,
+   "bobot": "balanced"
+  },
+  "sumber_hiperparameter": "konfigurasi beku percobaan 4, tidak disetel ulang",
+  "data_latih": {
+   "pengembangan_A_B_C_E": 2361,
+   "DS_K1": 225
+  }
+ },
+ "kebijakan": {
+  "beta": 0.8,
+  "tau": 0.0,
+  "kata_kunci": false,
+  "skala": 0.9391185285285266,
+  "sigmoid": {
+   "a": 3.6895773794202227,
+   "b": -0.27011095135445035
+  },
+  "rekomendasi_ambang_laravel": "turunkan ambang Laravel dari 0,60 ke 0,50 atau lebih rendah (0,60 melampaui batas)",
+  "konfigurasi_dinilai": "kebijakan saja",
+  "ece": 0.006872781221017712
+ },
+ "pembanding_percobaan4": {
+  "hiperparameter": {
+   "C": 0.3,
+   "kata": [
+    1,
+    2
+   ],
+   "karakter": [
+    3,
+    6
+   ],
+   "min_df_kata": 1,
+   "min_df_karakter": 1,
+   "bobot": "balanced"
+  },
+  "beta": 0.8,
+  "tau": 0.0,
+  "skala": 0.8910647991257623,
+  "data_latih": "A, B, C saja"
+ },
+ "kandidat": [
+  {
+   "kode": "K1",
+   "isi": "tambah pesan latih DS",
+   "diterima": true,
+   "a_selisih": 0.15555555555555556,
+   "a_bawah": 0.026655982905982926,
+   "b_selisih": 0.006103763987792443,
+   "b_bawah": -0.006947205914931273
+  },
+  {
+   "kode": "K2",
+   "isi": "koreksi label DS",
+   "diterima": false,
+   "catatan": "tidak ada berkas koreksi, dilewati"
+  },
+  {
+   "kode": "K3",
+   "isi": "fitur kosakata domain",
+   "diterima": false,
+   "selisih": -0.022448115205421337,
+   "bawah": -0.03569235724044064
+  },
+  {
+   "kode": "K5",
+   "isi": "fitur kosakata kontak admin (Amandemen 6)",
+   "diterima": false,
+   "a_selisih": -0.06666666666666665,
+   "a_bawah": -0.17715686274509806,
+   "b_selisih": -0.00042354934349841944
+  },
+  {
+   "kode": "K4",
+   "isi": "bias admin per kelas",
+   "diterima": false,
+   "selisih": -0.009318085556967337,
+   "bawah": -0.026283524345526055
+  }
+ ],
+ "md5_data": {
+  "hash_data_mentah": "85d5cbb5e94d",
+  "normalisasi": "0fa668bfa982",
+  "ds": "07dd8523ee88",
+  "pembagian": "2735e2e257c5"
+ },
+ "uji": {
+  "jalur": "A",
+  "hash_id": "46097d36e51a",
+  "pesan": 809,
+  "status": "belum dibuka"
+ },
+ "versi_pustaka": {
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "joblib": "1.6.0",
+  "matplotlib": "3.10.0"
+ },
+ "berkas_model": {
+  "model_beku": "f1f2a59a60ce",
+  "pembanding_percobaan4": "99e2af9b6b11",
+  "pembanding_logreg_gabungan": "d4147f6ff263",
+  "pembanding_random_forest_gabungan": "d218ba140e3a"
+ }
+}
