@@ -6,6 +6,7 @@ use App\Models\AiLog;
 use App\Models\RoomType;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -118,6 +119,60 @@ class ChatbotService
         $confidence = (float) ($intentData['confidence'] ?? 1.0);
         $entities = is_array($intentData['entities'] ?? null) ? $intentData['entities'] : [];
 
+        // Bila bot baru menanyakan tanggal, balasan pendek ("20-22 desember") bukan reservasi atau lainnya.
+        $botTerakhir = collect($this->sanitizeHistory($history))->last();
+        $menungguTanggal = $botTerakhir
+            && $botTerakhir['role'] === 'assistant'
+            && (
+                stripos($botTerakhir['content'], 'tanggal check-in dan check-out') !== false
+                || stripos($botTerakhir['content'], 'bulannya bulan apa') !== false
+                || stripos($botTerakhir['content'], 'check-out-nya tanggal berapa') !== false
+            );
+
+        $understood = null;
+        if ($menungguTanggal || $intent === 'cek_ketersediaan') {
+            $understood = $this->understandViaFastApi($message, $history);
+        }
+
+        $tanyaBiasa = $intent === 'tanya_info' && $confidence >= $threshold;
+        $punyaTanggal = $understood !== null
+            && ! empty($understood['check_in'])
+            && ! empty($understood['check_out']);
+
+        if ($understood !== null && (! $tanyaBiasa || $punyaTanggal)) {
+            if (! empty($understood['room_type'])) {
+                $entities['room_type'] = (string) $understood['room_type'];
+            }
+            if (! empty($understood['guests'])) {
+                $entities['guests'] = (int) $understood['guests'];
+            }
+
+            if ($punyaTanggal) {
+                $entities['check_in'] = (string) $understood['check_in'];
+                $entities['check_out'] = (string) $understood['check_out'];
+                $intent = 'cek_ketersediaan';
+                $confidence = 1.0;
+                $intentData['escalate'] = false;
+            } elseif (! empty($understood['kurang']) && ! empty($understood['pertanyaan_balik'])) {
+                return [
+                    'reply' => (string) $understood['pertanyaan_balik'],
+                    'actions' => [],
+                    'mode' => 'fastapi',
+                    'intent' => 'cek_ketersediaan',
+                ];
+            }
+        } elseif ($understood === null) {
+            $mirip = ! empty($entities['check_in'])
+                || preg_match('/\b(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|jan|feb|mar|apr|jun|jul|agu|agt|sep|sept|okt|nov|des)\b/iu', $message)
+                || preg_match('/\d{1,2}\s*(-|–|sampai|sd|s\/d)\s*\d{1,2}/iu', $message)
+                || preg_match('/\b(besok|lusa|weekend|akhir pekan)\b/iu', $message);
+            if ($menungguTanggal && $mirip && Str::length(trim($message)) <= 60) {
+                $intent = 'cek_ketersediaan';
+                $confidence = 1.0;
+                $intentData['escalate'] = false;
+            }
+        }
+
         $waButton = [
             'type' => 'whatsapp',
             'label' => 'Hubungi Admin via WhatsApp (Format Data Terisi)',
@@ -130,7 +185,10 @@ class ChatbotService
         ];
 
         // Pemicu eskalasi 1: confidence di bawah ambang keyakinan
-        if ($confidence < $threshold || ! empty($intentData['escalate'])) {
+        $ragDulu = $intent === 'tanya_info'
+            && $confidence >= $threshold
+            && stripos((string) ($intentData['alasan_dialih'] ?? ''), 'bias admin') !== false;
+        if (! $ragDulu && ($confidence < $threshold || ! empty($intentData['escalate']))) {
             return [
                 'reply' => 'Untuk memastikan informasi yang tepat, silakan langsung hubungi Admin/Pengelola kami melalui tombol WhatsApp di bawah ini (format data pemesanan sudah kami siapkan).',
                 'actions' => [$waButton],
@@ -153,7 +211,7 @@ class ChatbotService
             $dates = $this->extractDateRangeFromText($message, $entities);
             if ($dates === null) {
                 return [
-                    'reply' => 'Untuk mengecek ketersediaan kamar dari database, mohon sebutkan tanggal check-in dan check-out yang diinginkan (contoh: **2026-12-24 sampai 2026-12-26**).',
+                    'reply' => 'Boleh, Kak 😊 Tanggal check-in dan check-out-nya kapan, dan bulan berapa? Contoh: 24 sampai 26 Desember.',
                     'actions' => [],
                     'mode' => 'fastapi',
                     'intent' => $intent,
@@ -169,7 +227,7 @@ class ChatbotService
                 ];
             }
 
-            return $this->formatDatabaseAvailabilityReply($validated[0], $validated[1], 'fastapi') + ['intent' => $intent];
+            return $this->formatDatabaseAvailabilityReply($validated[0], $validated[1], 'fastapi', $entities['room_type'] ?? null) + ['intent' => $intent];
         }
 
         if ($intent === 'tanya_info') {
@@ -211,6 +269,43 @@ class ChatbotService
             'mode' => 'fastapi',
             'intent' => 'lainnya',
         ];
+    }
+
+    private function understandViaFastApi(string $text, array $history): ?array
+    {
+        $baseUrl = (string) config('services.fastapi.url');
+        if ($baseUrl === '') {
+            return null;
+        }
+
+        try {
+            $res = Http::withHeaders([
+                'X-API-Key' => (string) config('services.fastapi.key'),
+                'Accept' => 'application/json',
+            ])->timeout(6)->post($baseUrl.'/api/v1/chat/understand', [
+                'text' => AiLog::sanitizePhone(Str::limit(trim($text), 600, '')),
+                'history' => array_slice($this->sanitizeHistory($history), -6),
+            ]);
+
+            if (! $res->successful()) {
+                return null;
+            }
+
+            $data = $res->json();
+            if (! is_array($data) || ($data['ok'] ?? false) !== true) {
+                return null;
+            }
+
+            Log::info('chatbot.understand', [
+                'sumber' => $data['sumber'] ?? null,
+                'room_type' => $data['room_type'] ?? null,
+                'kurang' => $data['kurang'] ?? [],
+            ]);
+
+            return $data;
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     // ------------------------------------------------------------ model AI
@@ -503,18 +598,28 @@ PROMPT;
         return count($found) >= 2 ? [$found[0], $found[1]] : null;
     }
 
-    private function formatDatabaseAvailabilityReply(string $in, string $out, string $mode = 'basic'): array
+    private function formatDatabaseAvailabilityReply(string $in, string $out, string $mode = 'basic', ?string $typeSlug = null): array
     {
         $summary = $this->availability->summaryByType($in, $out, onlyConfirmedDp: true);
-        $lines = $summary->map(
-            fn (array $s) => sprintf(
-                '- %s: %s (%s — %s)',
-                $s['type']->name,
-                $s['available_units'] > 0 ? $s['available_units'].' unit tersedia' : 'penuh',
-                rupiah($s['total_price']),
-                $s['price_breakdown']
-            )
-        )->implode("\n");
+        $label = Carbon::parse($in)->locale('id')->translatedFormat('j F Y')
+            .' sampai '.Carbon::parse($out)->locale('id')->translatedFormat('j F Y');
+        $line = fn (array $s) => sprintf(
+            '- %s: %s (%s — %s)',
+            $s['type']->name,
+            $s['available_units'] > 0 ? 'tersedia' : 'tidak tersedia',
+            rupiah($s['total_price']),
+            $s['price_breakdown']
+        );
+
+        $wanted = $typeSlug ? $summary->first(fn (array $s) => $s['type']->slug === $typeSlug) : null;
+        if ($wanted && $wanted['available_units'] > 0) {
+            $lines = $line($wanted);
+        } elseif ($wanted) {
+            $lines = $line($wanted)."\n\nTipe lain pada tanggal yang sama:\n"
+                .$summary->reject(fn (array $s) => $s['type']->slug === $typeSlug)->map($line)->implode("\n");
+        } else {
+            $lines = $summary->map($line)->implode("\n");
+        }
 
         $wa = [
             'type' => 'whatsapp',
@@ -523,7 +628,7 @@ PROMPT;
         ];
 
         return [
-            'reply' => "Ketersediaan {$in} s.d. {$out}:\n{$lines}\n\nCatatan: Informasi ini bersifat awal dari data reservasi yang sudah terkonfirmasi DP. Kepastian akhir dikonfirmasi oleh admin/pengelola via WhatsApp.",
+            'reply' => "Ketersediaan {$label}:\n{$lines}\n\nCatatan: Informasi ini bersifat awal dari data reservasi yang sudah terkonfirmasi DP. Kepastian akhir dikonfirmasi oleh admin/pengelola via WhatsApp.",
             'actions' => [$wa],
             'mode' => $mode,
         ];
