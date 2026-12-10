@@ -15,10 +15,20 @@
         <input type="month" name="month" value="{{ $month }}" onchange="this.form.submit()" class="{{ $inp }}">
     </form>
 
-    <button onclick="document.getElementById('modalTambahPengeluaran').classList.remove('hidden')" class="inline-flex items-center gap-2 rounded-xl bg-forest-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-forest-900 shadow-sm transition">
-        <x-icon name="plus" class="h-4 w-4" />
-        <span>Catat Pengeluaran Baru</span>
-    </button>
+    <div class="flex flex-wrap items-center gap-2">
+        <a href="{{ route('owner.expenses.index', ['month' => $month, 'export' => 'xlsx']) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-emerald-800 ring-1 ring-inset ring-emerald-600/25 hover:bg-emerald-100 transition">
+            <x-icon name="file-check" class="h-4 w-4 text-emerald-700" />
+            <span>Ekspor Excel (.xlsx)</span>
+        </a>
+        <a href="{{ route('owner.expenses.index', ['month' => $month, 'export' => 'csv']) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 transition">
+            <x-icon name="clipboard-list" class="h-4 w-4 text-slate-500" />
+            <span>CSV</span>
+        </a>
+        <button onclick="document.getElementById('modalTambahPengeluaran').classList.remove('hidden')" class="inline-flex items-center gap-2 rounded-xl bg-forest-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-forest-900 shadow-sm transition">
+            <x-icon name="plus" class="h-4 w-4" />
+            <span>Catat Pengeluaran Baru</span>
+        </button>
+    </div>
 </div>
 
 <!-- Kartu Metrik Laba Rugi (P&L) Sesuai Pembukuan Owner -->
