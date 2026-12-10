@@ -32,7 +32,7 @@ Validasi bentrok kamar pada sistem web Laravel adalah **logika deterministik ber
 ### Batasan Peran Data Historis
 - **Ketiadaan Jam Check-in/Check-out pada Buku Kertas:** Buku manual hanya mencatat tanggal. Durasi sewa transit (Day-Use) diidentifikasi dari tanggal `check_in == check_out` (0 malam). Uji bentrok berbasis jam detail disimulasikan melalui dataset sintetis.
 - **Catatan Hanya Memuat Transaksi Berhasil:** Buku manual hanya merekam tamu yang telah membayar dan menginap. Tamu yang batal sebelum tiba atau ditolak karena kamar penuh tidak terekam dalam data historis.
-- **Deteksi Bentrok Manual:** Audit data historis berhasil mengidentifikasi **28 kasus anomali tumpang tindih (*manual double booking*) pada unit tercatat fisik** (dan 60 kasus bila mencakup unit terimputasi), yang menjadi bukti nyata perlunya validasi otomatis di sistem baru.
+- **Kandidat Bentrok pada Pencatatan Manual:** Karena buku kas manual tidak mencatat jam *check-in/check-out*, catatan tanggal yang tumpang tindih pada unit yang sama hanya dapat diidentifikasi sebagai **kandidat bentrok jadwal** (*potential overlap*)—bukan bukti pasti *double booking*—dan mengonfirmasi perlunya validasi otomatis di sistem baru. (Catatan: berkas asli `Data_tamu.pdf` bersifat privat dan tidak diikutsertakan di repositori publik).
 
 ---
 
@@ -51,7 +51,7 @@ Dataset historis diekstraksi dari buku tamu operasional dan buku kas bulanan own
 | **Total Laba Bersih** | Belum terekonsiliasi penuh | **Rp 259.532.550** (Margin Laba Bersih: **81,83%**) |
 | **Operating Expense Ratio** | Belum dihitung | **18,17%** *(Sangat efisien dan sehat secara finansial)* |
 | **Audit Kualitas Data (DQA)** | Belum diaudit | **100% Lolos Audit (10 dari 10 parameter uji PASS)** |
-| **Kasus Double Booking Manual**| Hanya asumsi wawancara | **28 anomali jadwal bertabrakan terdeteksi pada unit fisik tercatat** (60 total) |
+| **Penanganan Kandidat Bentrok**| Hanya asumsi wawancara | **0 bentrok pada `synthetic_reservations.csv`** (`599` tabrakan pada data mentah sintetis diresolusi via `wrangle_synthetic_data.py`) |
 
 ---
 
@@ -83,7 +83,7 @@ Dataset historis diekstraksi dari buku tamu operasional dan buku kas bulanan own
 | **Q4** | Bagaimana pangsa saluran masuk pemesanan (WhatsApp, Walk-In, dan OTA) beserta rincian platform OTA? | **Grafik 03** (`03_booking_channel_distribution.png`) | Demonstrasi alokasi admin sosmed, *Smart WA Extractor*, & OTA | **Ilustrasi Demonstrasi** | Pada data simulasi terkalibrasi: **WhatsApp** (**685 trx / 56,4%**), **Walk-In** (**501 trx / 41,3%**), dan **OTA** (**28 trx / 2,3%**: Agoda 13, Traveloka 8, Tiket.com 7). *(Bukan temuan tentang tamu asli).* |
 | **Q5** | Dari mana saja demografi kota asal tamu terbanyak yang berkunjung ke 33HomeStay? | **Grafik 04** (`04_origin_city_demographics.png`) | Demonstrasi segmentasi pasar & penargetan promosi wilayah | **Ilustrasi Demonstrasi** | Top 8 kota pada data simulasi: **Serang (466)**, **Cilegon (241)**, **Tangerang (210)**, **Jakarta (63)**, **Anyer (57)**, **Bekasi (39)**, **Cikande (39)**, dan **Bogor (36)**. *(Bukan temuan tentang tamu asli).* |
 | **Q6** | Berapa proporsi sewa harian (*daily*) dibanding sewa singgah (*transit*) serta sebaran durasi menginap? | Dataset `synthetic_reservations.csv` | Aturan *check-in* di hari yang sama (*day-use*) & kesiapan *housekeeping* | **Ilustrasi Terkalibrasi** | Sewa harian **56,6% (687 trx)** dan sewa transit **43,4% (527 trx)**. Sebaran durasi: **0 malam** (527 trx / 43,4%), **1 malam** (630 trx / 51,9%), dan **2 malam** (57 trx / 4,7%). |
-| **Q7** | Berapa potensi kasus *double booking* yang ditemukan pada pencatatan buku manual? | **Bukti Pendukung dari Rekap Asli** (`Data_tamu.pdf`) | Evaluasi urgensi investasi sistem reservasi dengan validasi bentrok | **Bukti Pendukung Rekap Asli** | Audit rekap kas asli sebelumnya mendeteksi **28 kasus bentrok jadwal pada unit tercatat** (60 total). Pada `synthetic_reservations.csv` operasional terbaru, jadwal sudah bersih (**0 bentrok**). |
+| **Q7** | Bagaimana penanganan kandidat bentrok jadwal agar data transaksi siap digunakan dan sistem bebas *double booking*? | `wrangling_report.csv` & `data_quality_check.py` | Evaluasi urgensi & keandalan validasi bentrok otomatis pada sistem | **Bisa (Terverifikasi)** | Pada pencatatan manual tanpa jam *check-in/out*, tumpang tindih tanggal hanya berupa **kandidat bentrok**. Pada pipeline *wrangling* (`wrangle_synthetic_data.py`), **599 kandidat bentrok** di data mentah sintetis dijadwalkan ulang sesuai aturan `AvailabilityService.php` hingga **0 bentrok** (`daily-daily: 0`, `daily-transit: 0`, `transit-transit: 0`). |
 | **Q8** | Berapa frekuensi pembatalan (*cancellation*) dan tamu tidak hadir (*no-show*) setiap bulan? | Belum tersedia di data historis | Penerapan batas bayar DP & aturan DP hangus | **Belum Bisa (Menunggu Sistem Web)** | Buku kas kertas hanya mencatat transaksi yang terlaksana/lunas; pembatalan lisan & *no-show* tidak dibukukan. Metrik ini direkam otomatis oleh sistem web Laravel. |
 
 ---
@@ -93,7 +93,7 @@ Dataset historis diekstraksi dari buku tamu operasional dan buku kas bulanan own
 Hasil analisis data historis 11 bulan ini telah diimplementasikan langsung ke arsitektur modul sistem:
 
 1. **Modul Validasi Bentrok Tanggal & Kamar (`ReservationService.php`):**
-   * Menerapkan validasi transaksi database dan `lockForUpdate` pada kamar untuk mengeliminasi potensi kasus bentrok (28–60 kasus tumpang tindih yang sebelumnya terjadi di buku manual).
+   * Menerapkan validasi transaksi database dan `lockForUpdate` pada kamar untuk mengeliminasi kandidat bentrok jadwal yang sebelumnya berisiko terjadi pada pencatatan manual.
 2. **Fleksibilitas Sewa Menginap vs Transit (`RoomType` & Pemilih Kamar):**
    * Mengakomodasi paket sewa transit (Day-Use) dan menginap tanpa menyebabkan tabrakan jadwal antar-tamu di hari yang sama.
 3. **Pencatatan Keuangan & Beban Operasional Terintegrasi:**

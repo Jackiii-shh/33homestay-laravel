@@ -4,7 +4,7 @@
 
 @section('content')
 @php
-    $card = 'rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80';
+    $card = 'rounded-2xl bg-white p-4 sm:p-5 shadow-sm ring-1 ring-slate-200/80';
     $btn = 'rounded-lg px-3 py-1.5 text-xs font-bold transition';
     $departures = $inHouse->filter(fn ($r) => $r->check_out->lte(today()));
     $stayers = $inHouse->reject(fn ($r) => $r->check_out->lte(today()));
@@ -18,7 +18,7 @@
         ['Menunggu DP', $stats['pending'], 'clock', 'text-amber-700', 'bg-amber-50 text-amber-600'],
         ['Kamar terpakai', $stats['occupied'].' / '.$stats['total_rooms'], 'bar-chart-3', 'text-forest-800', 'bg-forest-50 text-forest-700'],
     ] as [$label, $value, $icon, $color, $iconBg])
-        <div class="{{ $card }}">
+        <div class="{{ $card }} last:col-span-2 lg:last:col-span-1">
             <div class="flex items-center justify-between">
                 <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">{{ $label }}</span>
                 <div class="flex h-8 w-8 items-center justify-center rounded-lg {{ $iconBg }}">

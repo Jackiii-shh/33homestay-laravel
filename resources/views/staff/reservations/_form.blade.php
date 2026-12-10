@@ -25,7 +25,7 @@
     @csrf
     @if ($editing) @method('PUT') @endif
 
-    <div class="space-y-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-2">
+    <div class="space-y-5 rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-2">
         @unless ($editing)
             {{-- Smart WhatsApp Extractor (Project Plan Hal. 14, 20, & 25) --}}
             <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
@@ -89,9 +89,9 @@
             </label>
         </div>
 
-        <div class="flex items-center justify-between pt-2">
+        <div class="flex flex-col gap-2 pt-2 sm:flex-row sm:items-center sm:justify-between">
             <h2 class="font-bold text-slate-900">Jadwal & kamar</h2>
-            <div class="flex items-center gap-4 text-xs">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
                 <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
                     <input type="radio" name="rental_type" value="harian" x-model="rentalType" @change="onRentalTypeChange()" class="text-primary-600">
                     <span>Sewa Harian (Menginap)</span>
@@ -179,7 +179,7 @@
     </div>
 
     <aside class="space-y-4">
-        <div class="rounded-2xl bg-brand-900 p-6 text-white shadow-sm">
+        <div class="rounded-2xl bg-brand-900 p-4 sm:p-6 text-white shadow-sm">
             <p class="text-xs font-semibold uppercase tracking-wider text-brand-200">Ringkasan</p>
             <p class="mt-3 text-sm text-brand-100">
                 <span x-text="rentalType === 'transit' ? 'Transit (Day-Use)' : ((nights || '-') + ' malam')"></span>

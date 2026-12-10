@@ -26,12 +26,12 @@ class Reservation extends Model
 
     /** [label, kelas Tailwind badge] */
     public const STATUS_META = [
-        self::STATUS_PENDING => ['Menunggu DP', 'bg-amber-100 text-amber-800 ring-amber-200'],
-        self::STATUS_CONFIRMED => ['Terkonfirmasi', 'bg-sky-100 text-sky-800 ring-sky-200'],
-        self::STATUS_CHECKED_IN => ['Check-in', 'bg-emerald-100 text-emerald-800 ring-emerald-200'],
-        self::STATUS_CHECKED_OUT => ['Selesai', 'bg-slate-100 text-slate-700 ring-slate-200'],
-        self::STATUS_CANCELLED => ['Dibatalkan', 'bg-rose-100 text-rose-800 ring-rose-200'],
-        self::STATUS_NO_SHOW => ['No-show', 'bg-orange-100 text-orange-800 ring-orange-200'],
+        self::STATUS_PENDING => ['Menunggu DP', 'bg-amber-50 text-amber-800 ring-amber-600/20'],
+        self::STATUS_CONFIRMED => ['Terkonfirmasi', 'bg-sky-50 text-sky-800 ring-sky-600/20'],
+        self::STATUS_CHECKED_IN => ['Check-in', 'bg-emerald-50 text-emerald-800 ring-emerald-600/20'],
+        self::STATUS_CHECKED_OUT => ['Selesai', 'bg-slate-100 text-slate-700 ring-slate-500/20'],
+        self::STATUS_CANCELLED => ['Dibatalkan', 'bg-rose-50 text-rose-800 ring-rose-600/20'],
+        self::STATUS_NO_SHOW => ['No-show', 'bg-orange-50 text-orange-800 ring-orange-600/20'],
     ];
 
     public const RENTAL_TYPE_HARIAN = 'harian';
@@ -119,7 +119,7 @@ class Reservation extends Model
 
     public function statusClasses(): string
     {
-        return self::STATUS_META[$this->status][1] ?? 'bg-slate-100 text-slate-700 ring-slate-200';
+        return 'inline-flex items-center whitespace-nowrap ring-inset '.(self::STATUS_META[$this->status][1] ?? 'bg-slate-100 text-slate-700 ring-slate-500/20');
     }
 
     public function channelLabel(): string
@@ -173,10 +173,10 @@ class Reservation extends Model
 
     public function paymentStatusClasses(): string
     {
-        return [
-            'belum_bayar' => 'bg-rose-100 text-rose-800 ring-rose-200',
-            'dp' => 'bg-amber-100 text-amber-800 ring-amber-200',
-            'lunas' => 'bg-emerald-100 text-emerald-800 ring-emerald-200',
+        return 'inline-flex items-center whitespace-nowrap ring-inset '.[
+            'belum_bayar' => 'bg-rose-50 text-rose-800 ring-rose-600/20',
+            'dp' => 'bg-amber-50 text-amber-800 ring-amber-600/20',
+            'lunas' => 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
         ][$this->payment_status];
     }
 

@@ -6,14 +6,17 @@ use App\Http\Controllers\Controller;
 use App\Models\Expense;
 use App\Models\Payment;
 use App\Models\Reservation;
+use App\Support\TabularExport;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ExpenseController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|BinaryFileResponse|StreamedResponse
     {
         $month = $request->query('month', now()->format('Y-m'));
         $start = Carbon::parse($month.'-01')->startOfMonth();
@@ -29,6 +32,44 @@ class ExpenseController extends Controller
         $totalTetap = (int) $expenses->where('type', Expense::TYPE_TETAP)->sum('amount');
         $totalVariabel = (int) $expenses->where('type', Expense::TYPE_VARIABEL)->sum('amount');
         $totalPengeluaran = $totalTetap + $totalVariabel;
+
+        if (in_array($request->query('export'), ['csv', 'xlsx'], true)) {
+            $columns = [
+                ['label' => 'No', 'type' => 'int'],
+                ['label' => 'Tanggal', 'type' => 'center'],
+                ['label' => 'Jenis Biaya', 'type' => 'center'],
+                ['label' => 'Kategori', 'type' => 'text'],
+                ['label' => 'Rincian Pengeluaran', 'type' => 'text'],
+                ['label' => 'Unit Kamar', 'type' => 'center'],
+                ['label' => 'Catatan', 'type' => 'text'],
+                ['label' => 'Nominal (Rp)', 'type' => 'currency'],
+            ];
+
+            $rows = [];
+            foreach ($expenses->values() as $idx => $e) {
+                $rows[] = [
+                    $idx + 1,
+                    Carbon::parse($e->expense_date)->format('d/m/Y'),
+                    strtoupper((string) $e->type),
+                    ucfirst(str_replace('_', ' ', (string) $e->category)),
+                    $e->name,
+                    $e->room_code ?: 'Umum',
+                    $e->notes ?: '-',
+                    (int) $e->amount,
+                ];
+            }
+
+            return TabularExport::download(
+                format: (string) $request->query('export'),
+                filenameBase: 'laporan-pengeluaran-33homestay-'.$month,
+                sheetName: 'Pengeluaran '.$month,
+                title: 'LAPORAN BIAYA OPERASIONAL 33HOMESTAY — '.mb_strtoupper($start->translatedFormat('F Y')),
+                subtitle: 'Biaya Tetap: '.rupiah($totalTetap).' · Biaya Variabel: '.rupiah($totalVariabel).' · Total Pengeluaran: '.rupiah($totalPengeluaran),
+                columns: $columns,
+                rows: $rows,
+                totals: [7 => $totalPengeluaran],
+            );
+        }
 
         // Omzet uang masuk dari pembayaran yang dibayar pada bulan ini
         $omzetBulan = (int) Payment::query()

@@ -49,8 +49,8 @@
             ['rooms.index', 'Status Kamar', 'door-open', 'rooms.*'],
         ];
 @endphp
-<body class="h-full font-sans text-slate-700 antialiased bg-warm-50" x-data="{ side: false }">
-    <div class="flex min-h-full">
+<body class="h-full overflow-x-clip font-sans text-slate-700 antialiased bg-warm-50" x-data="{ side: false }">
+    <div class="flex min-h-full w-full">
         {{-- Sidebar overlay (mobile) --}}
         <div x-show="side" x-cloak @click="side = false"
              x-transition.opacity
@@ -58,8 +58,8 @@
 
         {{-- Sidebar --}}
         <aside :class="side ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-               class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-forest-950 text-white shadow-2xl transition-transform duration-200 ease-in-out lg:static lg:flex-shrink-0 lg:shadow-none">
-            <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+               class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col overflow-y-auto bg-forest-950 text-white shadow-2xl transition-transform duration-200 ease-in-out lg:shadow-none">
+            <div class="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
                     <img src="{{ asset('images/logo.jpg') }}" alt="{{ config('homestay.name') }}" class="h-10 w-10 rounded-full object-cover ring-2 ring-white/20">
                     <div>
@@ -72,7 +72,7 @@
                 </button>
             </div>
 
-            <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-3 text-sm font-medium">
+            <nav class="flex-1 shrink-0 space-y-1 px-3 py-3 text-sm font-medium">
                 @foreach ($nav as [$route, $label, $icon, $pattern])
                     @php $active = request()->routeIs($pattern); @endphp
                     <a href="{{ route($route) }}"
@@ -83,7 +83,7 @@
                 @endforeach
             </nav>
 
-            <div class="space-y-1 border-t border-white/10 p-3 text-sm font-medium">
+            <div class="shrink-0 space-y-1 border-t border-white/10 p-3 text-sm font-medium">
                 <a href="{{ route('home') }}" target="_blank" class="flex items-center gap-3 rounded-xl px-3 py-2 text-forest-200 hover:bg-white/10 hover:text-white transition">
                     <x-icon name="globe" class="h-4 w-4 text-forest-400" />
                     <span>Lihat Website</span>
@@ -102,24 +102,24 @@
         </aside>
 
         {{-- Main Content --}}
-        <div class="flex min-w-0 flex-1 flex-col">
-            <header class="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6">
-                <div class="flex items-center gap-3">
-                    <button @click="side = true" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Buka Menu">
+        <div class="flex min-w-0 flex-1 flex-col lg:pl-64">
+            <header class="sticky top-0 z-20 flex items-center justify-between gap-2 sm:gap-3 border-b border-slate-200/80 bg-white/95 px-3 py-3 backdrop-blur-md sm:px-6">
+                <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                    <button @click="side = true" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Buka Menu">
                         <x-icon name="menu" class="h-5 w-5" />
                     </button>
-                    <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">@yield('heading', 'Dashboard')</h1>
+                    <h1 class="truncate text-sm sm:text-lg font-bold text-slate-900">@yield('heading', 'Dashboard')</h1>
                 </div>
-                <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+                <div class="flex shrink-0 items-center gap-2 sm:gap-3 text-xs sm:text-sm">
                     <span class="hidden text-slate-500 md:inline">{{ now()->translatedFormat('l, d F Y') }}</span>
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-forest-50 border border-forest-100 px-3 py-1 font-semibold text-forest-800">
-                        <x-icon name="user" class="h-3.5 w-3.5" />
-                        <span class="truncate max-w-[120px] sm:max-w-none">{{ $user->name }}</span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-forest-50 border border-forest-100 px-2.5 sm:px-3 py-1 font-semibold text-forest-800">
+                        <x-icon name="user" class="h-3.5 w-3.5 shrink-0" />
+                        <span class="truncate max-w-[96px] sm:max-w-none">{{ $user->name }}</span>
                     </span>
                 </div>
             </header>
 
-            <main class="flex-1 px-3 py-4 sm:px-6 sm:py-6">
+            <main class="min-w-0 max-w-full flex-1 px-3 py-4 sm:px-6 sm:py-6">
                 @include('partials.flash')
                 @yield('content')
             </main>
