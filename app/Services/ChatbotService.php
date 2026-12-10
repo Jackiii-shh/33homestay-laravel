@@ -21,6 +21,9 @@ use RuntimeException;
  */
 class ChatbotService
 {
+    /** Ambang skor ekstraktif minimum (setara RAG_LANGSUNG) agar jawaban RAG diterima pada jalur intent 'lainnya'. */
+    private const LAINNYA_RAG_MIN_SCORE = 0.90;
+
     /** @var array<int, array{type:string,label:string,url:string}> */
     private array $actions = [];
 
@@ -185,7 +188,8 @@ class ChatbotService
         ];
 
         // Untuk intent 'lainnya', coba RAG lebih dulu sebelum eskalasi WA atau penolakan sopan.
-        // Bila ditemukan di dokumen, kembalikan jawaban RAG dengan intent dilaporkan 'tanya_info'.
+        // Terima jawaban RAG hanya jika disusun Gemini atau skor ekstraktif >= LAINNYA_RAG_MIN_SCORE (setara RAG_LANGSUNG).
+        // Bila lolos, kembalikan jawaban RAG dengan intent dilaporkan 'tanya_info'.
         if ($intent === 'lainnya') {
             $ditemukan = false;
             try {
@@ -200,8 +204,16 @@ class ChatbotService
                     $rag = $ragRes->json();
                     $found = is_array($rag) && ($rag['found_in_docs'] ?? false) === true;
                     $answer = is_array($rag) ? trim((string) ($rag['answer'] ?? $rag['reply'] ?? '')) : '';
+                    $answerSource = is_array($rag) && is_string($rag['answer_source'] ?? null)
+                        ? strtolower($rag['answer_source'])
+                        : '';
+                    $skor = is_array($rag) && is_numeric($rag['skor'] ?? null)
+                        ? (float) $rag['skor']
+                        : null;
+                    $lolosSyarat = str_starts_with($answerSource, 'gemini')
+                        || ($skor !== null && $skor >= self::LAINNYA_RAG_MIN_SCORE);
 
-                    if ($found && $answer !== '') {
+                    if ($found && $answer !== '' && $lolosSyarat) {
                         $ditemukan = true;
                         Log::info('chatbot.lainnya_rag', ['ditemukan' => true]);
 
