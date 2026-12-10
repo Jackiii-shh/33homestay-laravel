@@ -11,7 +11,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             RoomSeeder::class,
-            DemoDataSeeder::class, // hapus baris ini bila tidak ingin data contoh
+            ExpenseSeeder::class,
+            ActualReservationsSeeder::class, // Mengimpor seluruh 1.578 transaksi riil buku tamu owner
         ]);
     }
 }

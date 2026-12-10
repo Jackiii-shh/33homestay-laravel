@@ -29,13 +29,36 @@ class AvailabilityService
         return (int) round(($b - $a) / 86400);
     }
 
-    /** Query reservasi aktif yang beririsan dengan rentang [in, out). */
-    public function overlapQuery(string $in, string $out, ?int $ignoreReservationId = null): Builder
+    /**
+     * Query reservasi aktif yang beririsan dengan rentang [in, out).
+     *
+     * @param  bool  $onlyConfirmedDp  Jika true (khusus Chatbot sesuai Project Plan), hanya reservasi yang sudah ber-DP (confirmed/checked_in) yang menahan kamar.
+     */
+    public function overlapQuery(string $in, string $out, ?int $ignoreReservationId = null, bool $onlyConfirmedDp = false): Builder
     {
+        $statuses = $onlyConfirmedDp
+            ? [Reservation::STATUS_CONFIRMED, Reservation::STATUS_CHECKED_IN]
+            : Reservation::ACTIVE_STATUSES;
+
         return Reservation::query()
-            ->whereIn('status', Reservation::ACTIVE_STATUSES)
-            ->where('check_in', '<', $out)
-            ->where('check_out', '>', $in)
+            ->whereIn('status', $statuses)
+            ->where(function (Builder $q) use ($in, $out) {
+                if ($in === $out) {
+                    // Kasus cek sewa Transit di hari yang sama:
+                    $q->where(function ($sub) use ($in) {
+                        $sub->where('rental_type', 'transit')->whereDate('check_in', $in);
+                    })->orWhere(function ($sub) use ($in) {
+                        $sub->where('rental_type', '!=', 'transit')->whereDate('check_in', '<=', $in)->whereDate('check_out', '>', $in);
+                    });
+                } else {
+                    // Kasus sewa Harian:
+                    $q->where(function ($sub) use ($in, $out) {
+                        $sub->where('rental_type', 'transit')->whereDate('check_in', '>=', $in)->whereDate('check_in', '<', $out);
+                    })->orWhere(function ($sub) use ($in, $out) {
+                        $sub->whereDate('check_in', '<', $out)->whereDate('check_out', '>', $in);
+                    });
+                }
+            })
             ->when($ignoreReservationId, fn (Builder $q) => $q->where('id', '!=', $ignoreReservationId));
     }
 
@@ -66,27 +89,33 @@ class AvailabilityService
      *
      * @return Collection<int, array<string, mixed>>
      */
-    public function summaryByType(string $in, string $out, ?int $guests = null, ?int $roomTypeId = null): Collection
+    public function summaryByType(string $in, string $out, ?int $guests = null, ?int $roomTypeId = null, bool $onlyConfirmedDp = false): Collection
     {
         $nights = max(1, self::nights($in, $out));
-        $busyRoomIds = $this->overlapQuery($in, $out)->pluck('room_id')->unique()->all();
+        $busyRoomIds = $this->overlapQuery($in, $out, null, $onlyConfirmedDp)->pluck('room_id')->unique()->all();
 
         return RoomType::query()
             ->where('is_active', true)
             ->when($roomTypeId, fn (Builder $q) => $q->where('id', $roomTypeId))
             ->orderBy('sort_order')
             ->get()
-            ->map(function (RoomType $type) use ($busyRoomIds, $nights, $guests) {
+            ->map(function (RoomType $type) use ($busyRoomIds, $nights, $guests, $in, $out) {
                 $bookable = Room::query()->bookable()->where('room_type_id', $type->id)->pluck('id');
                 $available = $bookable->diff($busyRoomIds)->count();
+                $pricing = $type->calculateStayPricing($in, $out);
 
                 return [
                     'type' => $type,
                     'total_units' => $bookable->count(),
                     'available_units' => $available,
-                    'nights' => $nights,
-                    'price_per_night' => $type->price_per_night,
-                    'total_price' => $type->price_per_night * $nights,
+                    'nights' => $pricing['nights'] ?: $nights,
+                    'weekday_nights' => $pricing['weekday_nights'],
+                    'weekend_nights' => $pricing['weekend_nights'],
+                    'weekday_rate' => $pricing['weekday_rate'],
+                    'weekend_rate' => $pricing['weekend_rate'],
+                    'price_per_night' => $pricing['average_price_per_night'],
+                    'total_price' => $pricing['total_price'],
+                    'price_breakdown' => $pricing['breakdown_text'],
                     'fits_guests' => $guests === null || $guests <= $type->capacity,
                 ];
             });
@@ -136,8 +165,13 @@ class AvailabilityService
 
         $reservations = Reservation::query()
             ->whereIn('status', Reservation::ACTIVE_STATUSES)
-            ->where('check_in', '<=', $d)
-            ->where('check_out', '>', $d)
+            ->where(function (Builder $q) use ($d) {
+                $q->where(function (Builder $sub) use ($d) {
+                    $sub->where('check_in', '<=', $d)->where('check_out', '>', $d);
+                })->orWhere(function (Builder $sub) use ($d) {
+                    $sub->where('rental_type', 'transit')->whereDate('check_in', $d);
+                });
+            })
             ->get()
             ->keyBy('room_id');
 

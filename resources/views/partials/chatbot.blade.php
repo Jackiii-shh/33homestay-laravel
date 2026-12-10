@@ -65,9 +65,9 @@
         {{-- Input Form --}}
         <form @submit.prevent="send()" class="flex items-center gap-2 border-t border-slate-100 bg-white p-2.5">
             <input x-model="input" type="text" maxlength="600" placeholder="Tulis pertanyaan…" :disabled="loading"
-                   class="flex-1 rounded-xl border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm focus:border-forest-600 focus:bg-white focus:ring-forest-600">
+                   class="min-w-0 flex-1 rounded-xl border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm focus:border-forest-600 focus:bg-white focus:ring-forest-600">
             <button type="submit" :disabled="loading || !input.trim()"
-                    class="inline-flex items-center justify-center rounded-xl bg-forest-800 px-4 py-2 text-xs font-bold text-white transition hover:bg-forest-900 disabled:opacity-40">
+                    class="inline-flex shrink-0 items-center justify-center rounded-xl bg-forest-800 px-4 py-2 text-xs font-bold text-white transition hover:bg-forest-900 disabled:opacity-40">
                 Kirim
             </button>
         </form>

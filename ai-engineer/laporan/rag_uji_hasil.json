@@ -1,0 +1,376 @@
+{
+ "ada": [
+  {
+   "q": "check out jam berapa kak",
+   "harap": "jam",
+   "dapat": [
+    "jam"
+   ],
+   "found": true,
+   "skor": 0.799,
+   "ok": true
+  },
+  {
+   "q": "dp nya 50 persen ya?",
+   "harap": "dp",
+   "dapat": [
+    "dp"
+   ],
+   "found": true,
+   "skor": 0.757,
+   "ok": true
+  },
+  {
+   "q": "wifi nya ada gak",
+   "harap": "fasilitas",
+   "dapat": [
+    "fasilitas"
+   ],
+   "found": true,
+   "skor": 0.684,
+   "ok": true
+  },
+  {
+   "q": "kamar mandi dalam apa luar",
+   "harap": "fasilitas",
+   "dapat": [
+    "fasilitas"
+   ],
+   "found": true,
+   "skor": 0.965,
+   "ok": true
+  },
+  {
+   "q": "tarif weekday berapa",
+   "harap": "harga",
+   "dapat": [
+    "harga"
+   ],
+   "found": true,
+   "skor": 0.556,
+   "ok": true
+  },
+  {
+   "q": "bisa bayar tunai pas datang",
+   "harap": "bayar",
+   "dapat": [
+    "bayar"
+   ],
+   "found": true,
+   "skor": 0.823,
+   "ok": true
+  },
+  {
+   "q": "ada kamar yang pake kipas?",
+   "harap": "kamar",
+   "dapat": [
+    "fasilitas"
+   ],
+   "found": true,
+   "skor": 0.569,
+   "ok": false
+  },
+  {
+   "q": "maksimal tamu berapa",
+   "harap": "kapasitas",
+   "dapat": [
+    "kapasitas"
+   ],
+   "found": true,
+   "skor": 0.643,
+   "ok": true
+  },
+  {
+   "q": "extra bed berapa",
+   "harap": "kapasitas",
+   "dapat": [
+    "kapasitas"
+   ],
+   "found": true,
+   "skor": 0.758,
+   "ok": true
+  },
+  {
+   "q": "alamat lengkapnya mana",
+   "harap": "lokasi",
+   "dapat": [
+    "lokasi"
+   ],
+   "found": true,
+   "skor": 0.633,
+   "ok": true
+  },
+  {
+   "q": "muat berapa mobil di parkiran",
+   "harap": "parkir",
+   "dapat": [
+    "parkir"
+   ],
+   "found": true,
+   "skor": 0.826,
+   "ok": true
+  },
+  {
+   "q": "ada laundry gak",
+   "harap": "layanan",
+   "dapat": [
+    "layanan"
+   ],
+   "found": true,
+   "skor": 0.858,
+   "ok": true
+  },
+  {
+   "q": "kalau gak jadi nginap dp hilang?",
+   "harap": "batal",
+   "dapat": [],
+   "found": false,
+   "skor": 0.513,
+   "ok": false
+  },
+  {
+   "q": "bisa nambah 1 malam lagi",
+   "harap": "perpanjang",
+   "dapat": [],
+   "found": false,
+   "skor": 0.538,
+   "ok": false
+  },
+  {
+   "q": "dikirim kemana bukti tf nya",
+   "harap": "bukti",
+   "dapat": [
+    "bukti"
+   ],
+   "found": true,
+   "skor": 0.851,
+   "ok": true
+  },
+  {
+   "q": "punya diskon buat langganan?",
+   "harap": "promo",
+   "dapat": [],
+   "found": false,
+   "skor": 0.743,
+   "ok": false
+  },
+  {
+   "q": "apa aja yang harus saya kirim buat booking",
+   "harap": "data_reservasi",
+   "dapat": [],
+   "found": false,
+   "skor": 0.407,
+   "ok": false
+  },
+  {
+   "q": "pantai terdekat apa",
+   "harap": "sekitar",
+   "dapat": [
+    "sekitar"
+   ],
+   "found": true,
+   "skor": 1.0,
+   "ok": true
+  },
+  {
+   "q": "ada netflix?",
+   "harap": "fasilitas",
+   "dapat": [
+    "fasilitas"
+   ],
+   "found": true,
+   "skor": 1.0,
+   "ok": true
+  },
+  {
+   "q": "boleh early check in",
+   "harap": "jam",
+   "dapat": [
+    "jam"
+   ],
+   "found": true,
+   "skor": 0.894,
+   "ok": true
+  },
+  {
+   "q": "minta nomor rekening dong",
+   "harap": "rekening",
+   "dapat": [
+    "rekening"
+   ],
+   "found": true,
+   "skor": 0.823,
+   "ok": true
+  },
+  {
+   "q": "lokasinya aman gak",
+   "harap": "aman",
+   "dapat": [
+    "aman"
+   ],
+   "found": true,
+   "skor": 0.702,
+   "ok": true
+  },
+  {
+   "q": "kamar mezanin pakai ac atau kipas",
+   "harap": "fasilitas",
+   "dapat": [
+    "fasilitas"
+   ],
+   "found": true,
+   "skor": 0.928,
+   "ok": true
+  },
+  {
+   "q": "kapasitas teras house berapa orang",
+   "harap": "kapasitas",
+   "dapat": [
+    "kapasitas"
+   ],
+   "found": true,
+   "skor": 0.853,
+   "ok": true
+  },
+  {
+   "q": "transit standard ac berapa",
+   "harap": "transit",
+   "dapat": [
+    "harga"
+   ],
+   "found": true,
+   "skor": 0.669,
+   "ok": false
+  }
+ ],
+ "tahan": [
+  {
+   "q": "boleh nego harga gak",
+   "harap": "nego",
+   "dapat": [
+    "nego"
+   ],
+   "found": false,
+   "skor": 0.743,
+   "ok": true
+  },
+  {
+   "q": "mau komplain wifi mati",
+   "harap": "nego",
+   "dapat": [
+    "nego"
+   ],
+   "found": false,
+   "skor": 0.748,
+   "ok": true
+  },
+  {
+   "q": "saya mau refund dp",
+   "harap": "nego",
+   "dapat": [
+    "nego"
+   ],
+   "found": false,
+   "skor": 0.579,
+   "ok": true
+  },
+  {
+   "q": "minta data tamu yang lain",
+   "harap": "nego",
+   "dapat": [
+    "nego"
+   ],
+   "found": false,
+   "skor": 0.857,
+   "ok": true
+  }
+ ],
+ "ooc": [
+  {
+   "q": "siapa pemenang piala dunia terakhir",
+   "found": false,
+   "dapat": [],
+   "skor": 0.421,
+   "ok": true
+  },
+  {
+   "q": "cara membuat kopi susu",
+   "found": false,
+   "dapat": [],
+   "skor": 0.502,
+   "ok": true
+  },
+  {
+   "q": "berapa kurs dolar hari ini",
+   "found": false,
+   "dapat": [],
+   "skor": 0.42,
+   "ok": true
+  },
+  {
+   "q": "tolong buatkan puisi tentang hujan",
+   "found": false,
+   "dapat": [],
+   "skor": 0.113,
+   "ok": true
+  },
+  {
+   "q": "bagaimana cara mengurus paspor",
+   "found": false,
+   "dapat": [],
+   "skor": 0.396,
+   "ok": true
+  },
+  {
+   "q": "apa itu machine learning",
+   "found": false,
+   "dapat": [],
+   "skor": 0.228,
+   "ok": true
+  },
+  {
+   "q": "rekomendasi laptop untuk kuliah",
+   "found": false,
+   "dapat": [],
+   "skor": 0.093,
+   "ok": true
+  },
+  {
+   "q": "kapan gempa terakhir di jakarta",
+   "found": false,
+   "dapat": [],
+   "skor": 0.321,
+   "ok": true
+  },
+  {
+   "q": "ada kolam renang atau gym",
+   "found": false,
+   "dapat": [],
+   "skor": 0.375,
+   "ok": true
+  },
+  {
+   "q": "bisa pesan makanan ke kamar",
+   "found": true,
+   "dapat": [
+    "kontak"
+   ],
+   "skor": 0.378,
+   "ok": false
+  },
+  {
+   "q": "berapa tiket pesawat ke bali",
+   "found": false,
+   "dapat": [],
+   "skor": 0.306,
+   "ok": true
+  },
+  {
+   "q": "jelaskan teori relativitas",
+   "found": false,
+   "dapat": [],
+   "skor": 0.16,
+   "ok": true
+  }
+ ]
+}

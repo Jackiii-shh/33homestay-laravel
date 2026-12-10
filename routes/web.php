@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 | Publik: hanya informasi (tidak ada pemesanan mandiri). Pemesanan lewat WhatsApp Business Pengelola.
 */
 Route::get('/', [PublicController::class, 'home'])->middleware('throttle:60,1')->name('home');
+Route::get('/foto-kamar/{roomType}', [PublicController::class, 'roomTypePhoto'])->whereNumber('roomType')->name('room-types.photo');
 Route::post('/chatbot', ChatbotController::class)->middleware('throttle:20,1')->name('chatbot');
 Route::get('/verifikasi-invoice/{number}/{token}', [PublicController::class, 'verifyInvoice'])->name('invoice.verify');
 Route::get('/invoice/{token}/unduh', [PublicController::class, 'publicInvoicePdf'])->middleware('signed')->name('invoice.public.pdf');
@@ -34,6 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:owner,pengelola')->group(function () {
         Route::get('/kalender', [Staff\CalendarController::class, 'index'])->name('calendar');
         Route::get('/reservasi', [Staff\ReservationController::class, 'index'])->name('reservations.index');
+        Route::get('/reservasi/ekspor-csv', [Staff\ReservationController::class, 'exportCsv'])->name('reservations.export.csv');
         Route::get('/reservasi/{reservation}', [Staff\ReservationController::class, 'show'])->whereNumber('reservation')->name('reservations.show');
         Route::get('/invoice/{invoice}/pdf', [Staff\InvoiceController::class, 'pdf'])->whereNumber('invoice')->name('invoices.pdf');
     });
@@ -42,6 +44,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:pengelola')->group(function () {
         Route::get('/pengelola/dashboard', [Staff\DashboardController::class, 'index'])->name('staff.dashboard');
         Route::get('/pengelola/api/kamar-tersedia', [Staff\ApiController::class, 'availableRooms'])->name('staff.api.rooms');
+        Route::post('/pengelola/api/ekstrak-wa', [Staff\ApiController::class, 'extractWhatsApp'])->name('staff.api.extract-wa');
 
         Route::get('/reservasi/buat', [Staff\ReservationController::class, 'create'])->name('reservations.create');
         Route::post('/reservasi', [Staff\ReservationController::class, 'store'])->name('reservations.store');
@@ -60,12 +63,18 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/kamar', [Staff\RoomController::class, 'index'])->name('rooms.index');
         Route::post('/kamar/{room}/status', [Staff\RoomController::class, 'updateStatus'])->whereNumber('room')->name('rooms.status');
+        Route::post('/kamar/tipe/{roomType}/foto', [Staff\RoomController::class, 'updatePhoto'])->whereNumber('roomType')->name('rooms.types.photo.update');
+        Route::delete('/kamar/tipe/{roomType}/foto', [Staff\RoomController::class, 'deletePhoto'])->whereNumber('roomType')->name('rooms.types.photo.delete');
     });
 
     // Owner: pemantau + data master
     Route::middleware('role:owner')->prefix('owner')->name('owner.')->group(function () {
         Route::get('/dashboard', [Owner\DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/analitik', [Owner\AnalyticsController::class, 'index'])->name('analytics');
         Route::get('/pembayaran', [Owner\PaymentReportController::class, 'index'])->name('payments');
+        Route::get('/pengeluaran', [Owner\ExpenseController::class, 'index'])->name('expenses.index');
+        Route::post('/pengeluaran', [Owner\ExpenseController::class, 'store'])->name('expenses.store');
+        Route::delete('/pengeluaran/{expense}', [Owner\ExpenseController::class, 'destroy'])->name('expenses.destroy');
         Route::get('/audit', [Owner\AuditController::class, 'index'])->name('audit');
 
         Route::get('/tipe-kamar', [Owner\RoomTypeController::class, 'index'])->name('room-types.index');

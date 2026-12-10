@@ -4,7 +4,7 @@
 
 @section('content')
 @php
-    $card = 'rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80';
+    $card = 'rounded-2xl bg-white p-4 sm:p-5 shadow-sm ring-1 ring-slate-200/80';
     $outstandingTotal = $outstanding->sum(fn ($r) => $r->balance);
     $totalRes = $statusCounts->sum();
 @endphp
@@ -35,7 +35,7 @@
 <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
     <div class="{{ $card }}">
         <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Pendapatan diterima</p>
-        <p class="mt-2 text-xl sm:text-2xl font-extrabold text-emerald-700">{{ rupiah($revenue) }}</p>
+        <p class="mt-2 text-lg sm:text-2xl font-extrabold text-emerald-700 break-words">{{ rupiah($revenue) }}</p>
         <p class="mt-1 text-[11px] text-slate-400">Seluruh pembayaran bulan ini</p>
     </div>
     <div class="{{ $card }}">
@@ -50,7 +50,7 @@
     </div>
     <div class="{{ $card }}">
         <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Piutang tamu</p>
-        <p class="mt-2 text-xl sm:text-2xl font-extrabold {{ $outstandingTotal > 0 ? 'text-amber-600' : 'text-slate-700' }}">{{ rupiah($outstandingTotal) }}</p>
+        <p class="mt-2 text-lg sm:text-2xl font-extrabold {{ $outstandingTotal > 0 ? 'text-amber-600' : 'text-slate-700' }} break-words">{{ rupiah($outstandingTotal) }}</p>
         <p class="mt-1 text-[11px] text-slate-400">{{ $outstanding->count() }} reservasi belum lunas</p>
     </div>
 </div>
@@ -147,7 +147,7 @@
                         <span class="text-xs sm:text-sm font-bold text-slate-800">{{ $r->guest_name }}</span>
                         <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ring-1 {{ $r->statusClasses() }}">{{ $r->statusLabel() }}</span>
                     </div>
-                    <p class="text-xs text-slate-500">{{ $r->check_in->translatedFormat('D, d M') }} · {{ $r->room->code }} · {{ $r->nights }} malam · {{ $r->paymentStatusLabel() }}</p>
+                    <p class="text-xs text-slate-500">{{ $r->check_in->translatedFormat('D, d M') }} · {{ $r->room?->code ?? '—' }} · {{ $r->nights }} malam · {{ $r->paymentStatusLabel() }}</p>
                 </a>
             @empty
                 <p class="py-6 text-center text-xs sm:text-sm text-slate-400">Tidak ada kedatangan terjadwal.</p>
@@ -162,11 +162,11 @@
         <div class="mt-3 divide-y divide-slate-100">
             @forelse ($outstanding as $r)
                 <a href="{{ route('reservations.show', $r) }}" class="flex items-center justify-between gap-2 py-3 hover:bg-slate-50 transition rounded-lg px-1">
-                    <div>
-                        <p class="text-xs sm:text-sm font-bold text-slate-800">{{ $r->guest_name }}</p>
-                        <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room->code }} · {{ $r->statusLabel() }}</p>
+                    <div class="min-w-0">
+                        <p class="truncate text-xs sm:text-sm font-bold text-slate-800">{{ $r->guest_name }}</p>
+                        <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room?->code ?? '—' }} · {{ $r->statusLabel() }}</p>
                     </div>
-                    <span class="text-xs sm:text-sm font-bold text-amber-600">{{ rupiah($r->balance) }}</span>
+                    <span class="shrink-0 text-xs sm:text-sm font-bold text-amber-600">{{ rupiah($r->balance) }}</span>
                 </a>
             @empty
                 <p class="py-6 text-center text-xs sm:text-sm text-slate-400">Tidak ada selisih pembayaran. ✓</p>

@@ -1,0 +1,376 @@
+{
+ "dibuat": "2026-12-07T18:41:07",
+ "md5_isi": "87b12ca01f81",
+ "isi": {
+  "proyek": "33HomeStay (capstone A26-CS026), peran AI Engineer: klasifikasi intent pesan pelanggan (percobaan 5)",
+  "masalah": "Pesan pelanggan masuk lewat WhatsApp Business dan chat website, lalu dibaca dan dijawab manual oleh pengelola. Pertanyaan rutin berulang, dan urusan yang butuh manusia tercampur dengan pertanyaan rutin. Sistem perlu memahami maksud pesan agar pertanyaan rutin dijawab otomatis dan urusan manusia diteruskan ke admin.",
+  "pengguna_sasaran": [
+   "Calon tamu dan tamu 33HomeStay yang mengirim pesan lewat chat di website",
+   "Pemilik dan admin yang menerima pesan yang diteruskan lewat WhatsApp",
+   "Tim Full-Stack yang memanggil layanan klasifikasi lewat REST API (FastAPI)"
+  ],
+  "penanganan_sebelum_solusi": "Sebelum ada solusi, 33HomeStay (empat tipe kamar, enam unit) mencatat reservasi secara manual di kertas dan merekapnya seminggu sekali. Pesanan masuk lewat WhatsApp Business dan platform OTA (Agoda, Tiket.com) yang belum terhubung, sehingga sering terjadi double booking, terutama saat akhir pekan dan hari libur, disertai pembatalan sepihak, keluhan pelanggan, balasan WhatsApp yang lambat, dan pencatatan transaksi yang tidak cocok. Pertanyaan rutin seperti harga, jam check-in, lokasi, dan ketersediaan juga dijawab berulang oleh pengelola. Model intent memilah pesan masuk ke lima intent: ketersediaan dijawab dari database, informasi dari RAG, pemesanan dan urusan yang perlu manusia diarahkan ke WhatsApp pengelola, dan pesan di luar konteks ditolak sopan. Bila ada informasi yang tidak diketahui sistem, atau pesan meragukan, pesan dialihkan ke admin, bukan dijawab bot.",
+  "status_teks_penanganan": "DIKONFIRMASI 6 Des 2026 (sumber: bagian A project_plan.md)",
+  "asal_data": "Data sintetis: batch A, B, C buatan tim Data Science untuk pengembangan, batch D untuk uji, dataset intent Data Science, dan batch E (data latih tambahan bertarget buatan AI Engineer dengan Gemini dan Claude, 7 Des 2026). Bukan chat pelanggan asli (Owner tidak mengizinkan chat asli).",
+  "urusan_admin_menurut_project_plan": [
+   "ubah atau batal pesanan",
+   "keluhan",
+   "pembayaran",
+   "permintaan kontak"
+  ],
+  "status_definisi": "DITETAPKAN 6 Des 2026 oleh AI Engineer. Pedoman pelabelan Data Science lebih sempit (hubungi_admin = minta kontak manusia; lainnya = salam dan penutup); perbedaan dicatat di keselarasan_definisi.",
+  "intent": {
+   "reservasi": {
+    "definisi": "niat memesan sekarang: booking, kirim data pemesanan, transfer DP, minta nomor rekening untuk DP",
+    "contoh": [
+     "Mau booking kamar AC tanggal 12-14 Januari, minta nomor rekening untuk DP ya kak",
+     "Nama: Aldi / Kota: Tangerang / Tgl: 14 Des 1 malam / kamar kipas 2 org"
+    ],
+    "kontra_contoh": "Tanggal 12 Januari kamar AC masih kosong? Kalau ada langsung booking (cek_ketersediaan)"
+   },
+   "cek_ketersediaan": {
+    "definisi": "hanya bertanya apakah kamar kosong pada tanggal tertentu, belum memutuskan memesan; \"kalau ada langsung booking\" tetap cek_ketersediaan",
+    "contoh": [
+     "Tanggal 20-22 Desember masih ada kamar kosong?",
+     "Mezanin ada yang kosong akhir pekan ini?"
+    ],
+    "kontra_contoh": "Berapa harga kamar AC per malam? (tanya_info)"
+   },
+   "tanya_info": {
+    "definisi": "pertanyaan umum tentang properti dan aturan: fasilitas, tarif, lokasi, jam, parkir, cara bayar, kebijakan umum yang belum terkait pesanan sendiri",
+    "contoh": [
+     "Jam check-in dan check-out berapa ya?",
+     "Bisakah batal atau refund kalau berhalangan? (kebijakan umum)"
+    ],
+    "kontra_contoh": "Tolong batalkan pesanan saya atas nama Rina (hubungi_admin)"
+   },
+   "hubungi_admin": {
+    "definisi": "perlu manusia: (a) minta kontak atau bicara dengan manusia; (b) ubah atau batalkan pesanan yang sudah ada; (c) urusan pembayaran pesanan yang sudah ada (bukti, konfirmasi DP, invoice, salah transfer); (d) keluhan, kerusakan, kehilangan, darurat; (e) nego dan permintaan khusus; (f) status pesanan dan kabar kedatangan yang butuh tindakan staf",
+    "contoh": [
+     "Boleh minta nomor WhatsApp pengelola yang aktif 24 jam?",
+     "Ini bukti transfer DP saya, tolong dikonfirmasi",
+     "Kami sudah di depan, tolong dibukakan gerbang",
+     "Tas saya tertinggal di kamar kemarin, tolong dicek",
+     "Mau sewa semua kamar untuk acara keluarga, bisa minta penawaran?"
+    ],
+    "kontra_contoh": "Berapa persen DP dan cara bayarnya? (tanya_info)"
+   },
+   "lainnya": {
+    "definisi": "tidak ada kebutuhan yang dilayani: sapaan, salam, terima kasih, penutup tanpa isi; pesan uji, salah nomor, spam; di luar usaha (transportasi umum, bank, SPBU, tiket, harga emas, tugas sekolah); kabar selesai tanpa permintaan",
+    "contoh": [
+     "Assalamualaikum",
+     "Tarif tol Jakarta ke Merak berapa?",
+     "Sudah sampai rumah dengan selamat, terima kasih"
+    ],
+    "kontra_contoh": "Mau pesan kamar besok (reservasi)"
+   }
+  },
+  "catatan_definisi": "Aturan pembeda: sapaan plus pertanyaan mengikuti pertanyaannya; sapaan saja adalah lainnya; kabar yang butuh tindakan staf (sudah di depan, akan telat) adalah hubungi_admin, kabar tanpa permintaan (sudah sampai rumah) adalah lainnya. Dikonfirmasi 7 Des 2026 (menegaskan butir d dan e): sewa seluruh kamar atau properti untuk acara, tanya tindak lanjut keluhan lama, dan barang tertinggal adalah hubungi_admin.",
+  "keselarasan_definisi": {
+   "project_plan": "urusan admin: ubah atau batal pesanan, keluhan, pembayaran, permintaan kontak; tiga pemicu chatbot: kelas hubungi_admin, keyakinan di bawah ambang, jawaban tidak ada di RAG",
+   "pedoman_data_science": "hubungi_admin = minta kontak manusia; lainnya = salam dan penutup; kappa 0,9245 pada 50 sampel",
+   "definisi_ditetapkan": "hubungi_admin = urusan admin ditambah permintaan kontak eksplisit dan status atau kedatangan; lainnya = salam, penutup, luar konteks",
+   "dampak": "Dataset DS (225 pesan) hanya probe dan sumber latih berkelompok. Perbedaan definisi diukur di Sel 5 dan dilaporkan di README."
+  },
+  "prioritas_bila_multi_maksud": [
+   "hubungi_admin",
+   "cek_ketersediaan",
+   "reservasi",
+   "tanya_info",
+   "lainnya"
+  ],
+  "rute_aplikasi": {
+   "reservasi": "whatsapp_admin",
+   "hubungi_admin": "whatsapp_admin",
+   "cek_ketersediaan": "database",
+   "tanya_info": "rag",
+   "lainnya": "tolak_sopan",
+   "dieskalasi": "whatsapp_admin",
+   "ambang_confidence_laravel": 0.6,
+   "maks_karakter": 600,
+   "catatan": "Laravel mengalihkan ke WhatsApp admin bila confidence < 0,60 atau escalate bernilai true. Bila jawaban tidak ada di dokumen RAG, tombol WhatsApp juga muncul (di luar model ini)."
+  },
+  "prinsip_keamanan": "Pesan urusan admin tidak boleh berakhir di rute database, RAG, atau penolakan. Melewatkan pesan admin dinilai lebih mahal daripada meneruskan pesan yang sebenarnya bisa dijawab sistem.",
+  "matriks_biaya": {
+   "bocor_admin": 10,
+   "dialihkan_tidak_perlu": 1,
+   "salah_jawab": 3,
+   "sensitivitas_bocor_admin": [
+    5,
+    10,
+    20
+   ],
+   "catatan": "Rasio 10:1 adalah asumsi, disertai analisis sensitivitas."
+  },
+  "metrik": {
+   "akurasi_intent": "kelas dengan skor tertinggi dibanding label, sebelum eskalasi",
+   "akurasi_akhir": "seluruh pesan; pesan yang dialihkan dihitung sebagai hubungi_admin",
+   "macro_f1_dan_micro_f1": "rata-rata F1 lima kelas dan F1 global, dengan selang bootstrap per kelompok skenario",
+   "precision_recall_f1_per_kelas": "dari keputusan akhir",
+   "akurasi_dijawab": "akurasi pada pesan yang tidak dialihkan",
+   "kebocoran_admin": "P(tidak dialihkan | admin) = 1 dikurangi recall admin akhir; selang Clopper-Pearson",
+   "dialihkan_total": "P(dialihkan)",
+   "dialihkan_tidak_perlu": "porsi pesan cek_ketersediaan, tanya_info, dan lainnya yang berakhir di WhatsApp",
+   "akurasi_rute": "rute benar jika sama: WhatsApp (reservasi, hubungi_admin, dieskalasi), database, RAG, tolak",
+   "recall_eskalasi": "porsi pesan admin yang berakhir di rute WhatsApp (definisi project plan)",
+   "ece_dan_brier": "kualitas kalibrasi confidence",
+   "biaya_harapan": "jumlah biaya kesalahan dari matriks biaya",
+   "ukuran_dan_kecepatan": "KB model; median dan persentil ke-95 ms per pesan"
+  },
+  "skor_utama": {
+   "S1": {
+    "isi": "macro-F1 intent sebelum eskalasi (skor playbook), uji batch D",
+    "target": 0.9,
+    "batas_bawah_selang_95": 0.85,
+    "vonis": "terpenuhi bila titik >= 0,90 dan batas bawah >= 0,85; tidak dapat disimpulkan bila titik >= 0,90 tetapi batas bawah < 0,85; tidak terpenuhi bila titik < 0,90"
+   },
+   "S2": {
+    "isi": "akurasi rute dengan syarat K1, K3, K4",
+    "target": 0.9,
+    "vonis": "terpenuhi bila titik >= 0,90 dan K1, K3, K4 terpenuhi; selain itu tidak terpenuhi"
+   },
+   "S3": {
+    "isi": "akurasi akhir (pesan dialihkan dihitung sebagai hubungi_admin)",
+    "target": "tantangan, bukan syarat",
+    "vonis": "dilaporkan apa adanya"
+   },
+   "catatan": "Kata \"memuaskan\" tidak dipakai untuk skor yang tidak mencapai targetnya. Perkiraan kasar sebelum model dibandingkan (bukan hasil uji): S1 sekitar 0,89 sampai 0,91; S2 sekitar 0,85 sampai 0,88; S3 sekitar 0,82 sampai 0,84."
+  },
+  "kriteria_kerja": {
+   "K1": {
+    "isi": "kebocoran admin <= 3%",
+    "vonis": "terpenuhi bila titik <= 3% dan batas atas <= 5%; tidak terpenuhi bila titik > 3%; tidak dapat disimpulkan bila titik <= 3% tetapi batas atas > 5%",
+    "sifat": "gerbang keamanan"
+   },
+   "K2": {
+    "isi": "akurasi pada pesan dijawab >= 95%",
+    "vonis": "titik, selang sebagai keterangan",
+    "sifat": "target yang dilaporkan"
+   },
+   "K3": {
+    "isi": "total dialihkan <= 40%",
+    "vonis": "titik",
+    "sifat": "kriteria kerja"
+   },
+   "K4": {
+    "isi": "dialihkan tidak perlu <= 30%",
+    "vonis": "titik",
+    "sifat": "kriteria kerja"
+   },
+   "K5": {
+    "isi": "akurasi akhir lebih baik dari baseline aturan kata kunci",
+    "vonis": "selisih berpasangan dengan selang di atas 0",
+    "sifat": "kriteria kerja"
+   }
+  },
+  "catatan_kriteria": "K1 sampai K5 adalah kriteria kerja pilihan tim, bukan syarat playbook. Playbook meminta metrik sesuai tugas (F1), perbandingan minimal dua model dengan metrik sama, dan alasan pemilihan model.",
+  "sasaran_kebijakan_eskalasi": {
+   "kebocoran_admin_maks": 0.02,
+   "dialihkan_total_maks": 0.4,
+   "dialihkan_tidak_perlu_maks": 0.3,
+   "catatan": "Sasaran kebocoran 2% memberi jarak aman dari batas K1 3%."
+  },
+  "aturan_penerimaan_kandidat": {
+   "selisih_minimum_akurasi_akhir": 0.01,
+   "selang_95_di_atas_nol": true,
+   "maks_kandidat": 8,
+   "kandidat_terdeklarasi": [
+    "K1 tambah pesan latih DS",
+    "K2 koreksi label DS (bila ada berkas)",
+    "K3 fitur leksikon domain",
+    "K4 bias admin per kelas"
+   ],
+   "slot_cadangan": "K5 sampai K8 hanya boleh dipakai bila dideklarasikan bertanggal dari temuan Sel 7, sebelum dijalankan",
+   "tidak_diulang": "C dan n-gram, bobot kelas, bobot skenario, Logistic Regression dan ensemble, detektor admin dua tahap (bukti percobaan 4)",
+   "catatan": "Perbandingan ganda dicatat. Kandidat yang tidak lolos ditolak dan konfigurasi dasar dipertahankan."
+  },
+  "aturan_penerimaan_kandidat_definisi": {
+   "K1": "terima bila recall admin pada probe DS naik >= +0,10 dengan batas bawah selang > 0, dan akurasi akhir pada baris A, B, C (tanpa E) tidak turun lebih dari 0,005 (selisih berpasangan)"
+  },
+  "baris_deskriptif_tanpa_E": "Sel 14 melaporkan selisih berpasangan model dengan dan tanpa E pada baris A, B, C. Bukan kandidat; tidak mengubah keputusan apa pun.",
+  "urutan_kesederhanaan_model": [
+   "aturan_kata_kunci",
+   "complement_nb",
+   "logreg_kata",
+   "linearsvc_gabungan",
+   "logreg_gabungan",
+   "random_forest_gabungan"
+  ],
+  "spesifikasi_batch_d": {
+   "pesan": 800,
+   "per_kelas": 145,
+   "skenario": 300,
+   "skenario_kelas": 50,
+   "skenario_admin": 80,
+   "kontak_eksplisit": 20,
+   "luar_konteks": 30,
+   "mirip": 0.7
+  },
+  "spesifikasi_batch_e": {
+   "berkas": "resource/E: spec_E_gen{1,3}_{1-4}.txt (8 berkas, 400 pesan)",
+   "generator": "Gemini (gen1) dan Claude (gen3)",
+   "topik": "80 topik baru, 10 topik x 5 pesan per berkas, berbeda dari topik batch D",
+   "komposisi": {
+    "hubungi_admin": 120,
+    "tanya_info": 120,
+    "lainnya": 80,
+    "reservasi": 40,
+    "cek_ketersediaan": 40
+   },
+   "peran": "data latih pengembangan (versi v3, batch E), bukan uji",
+   "pembuangan": "baris multi_maksud tanpa intent sekunder atau dengan prioritas terbalik dibuang di Sel 2 dengan log, label tidak diubah"
+  },
+  "jalur_evaluasi": {
+   "A": "batch D memenuhi spesifikasi: pengembangan = A, B, C, E (+ DS bila K1 diterima), uji = D; S1, S2, K1 sampai K5 boleh diklaim sebagai hasil uji",
+   "B": "batch D tidak memenuhi: validasi silang bersarang saja, berlabel \"bukan uji\"; 90% tidak boleh diklaim"
+  },
+  "desain_evaluasi": {
+   "A_validasi_silang": "pengembangan A, B, C, E, 5 lipatan berkelompok per skenario; memilih model, hiperparameter, kebijakan eskalasi",
+   "B_leave_one_author_out": "pengembangan, satu penulis ditahan; diagnosis ketahanan terhadap gaya penulis baru",
+   "C_uji_terpisah": "batch D, dikunci dengan hash id; dibuka tepat satu kali",
+   "ambang_kemiripan_kelompok": 0.7,
+   "sensitivitas_ambang": [
+    0.6,
+    0.7,
+    0.8
+   ],
+   "grup_terbesar_maks": 0.05,
+   "toleransi_pembagian": {
+    "kelas": 0.03,
+    "versi": 0.05,
+    "seed_dicari": [
+     1,
+     100
+    ]
+   },
+   "bootstrap": {
+    "pengembangan": 500,
+    "uji": 1000,
+    "unit": "kelompok skenario"
+   }
+  },
+  "amandemen": [
+   {
+    "tanggal": "2026-12-06",
+    "isi": "minimum pesan per kelas batch D diturunkan dari 160 ke 145 (susulan 2 tidak dijalankan); ditetapkan sebelum model dilatih dan sebelum uji dibuka"
+   },
+   {
+    "tanggal": "2026-12-06",
+    "isi": "data pengembangan memakai seluruh 40 berkas A, B, C versi v1 dan v2 (2000 baris, 1966 setelah dedup, hash 1f419b1a75b4 sama dengan percobaan 4); B dan C v1 dikembalikan dari arsip karena data 1200 baris membuat akurasi lebih rendah daripada percobaan 4; ditetapkan sebelum model dilatih dan sebelum uji dibuka"
+   },
+   {
+    "tanggal": "2026-12-07",
+    "isi": "Amandemen 5: batch E (400 pesan, 80 topik baru, Gemini dan Claude) ditambahkan ke pengembangan: 48 berkas, 2400 baris, hash 85d5cbb5e94d, 5 baris E cacat dibuang di Sel 2; G13 dihitung pada baris A, B, C dengan rentang kewajaran akurasi acuan -0,03 sampai +0,05; K1(b) dan baris deskriptif tanpa E dihitung pada baris A, B, C; pesan batch D yang mirip E (>= 0,7) dikeluarkan dari uji; ditetapkan sebelum model dibandingkan dan sebelum uji dibuka"
+   }
+  ],
+  "keterbatasan_diketahui": [
+   "batch D berasal dari keluarga sumber yang sama dengan A, B, C (prompt dan topik berbeda), sehingga skor cenderung lebih optimistis daripada chat asli",
+   "satu pesan batch D (gen2_0_ulan_16) berlabel reservasi padahal menurut definisi cek_ketersediaan; tidak dikoreksi (0,12% batch)",
+   "batas cek_ketersediaan dan reservasi pada kalimat \"masih bisa booking?\" dapat menimbulkan noise label sekitar 1 sampai 2%",
+   "batch E dirancang setelah melihat topik lemah di pengembangan dan memakai daftar topik batch D hanya sebagai daftar pengecualian; kemiripan E terhadap D dilaporkan di Sel 9",
+   "batch E hanya dari dua generator dan komposisi kelasnya tidak seimbang, sehingga prior kelas pengembangan bergeser; hasil dilaporkan juga per sumber",
+   "batch E dilabel dengan definisi final oleh pembuat prompt, sehingga konsistensi labelnya lebih tinggi daripada data lain dan bukan bukti ketepatan definisi"
+  ],
+  "kata_kunci_pengaman_admin": {
+   "komplain_keluhan": [
+    "komplain",
+    "complain",
+    "keluhan",
+    "kecewa",
+    "tidak puas"
+   ],
+   "negosiasi_diskon": [
+    "nego",
+    "tawar",
+    "diskon",
+    "potongan harga"
+   ],
+   "ubah_batal_refund": [
+    "refund",
+    "uang kembali",
+    "batalkan",
+    "pembatalan",
+    "ubah tanggal",
+    "ganti tanggal",
+    "reschedule",
+    "cancel"
+   ],
+   "barang_kehilangan": [
+    "barang tertinggal",
+    "ketinggalan",
+    "kehilangan",
+    "hilang"
+   ],
+   "mendesak_rusak": [
+    "mendesak",
+    "urgent",
+    "darurat",
+    "rusak",
+    "bocor"
+   ],
+   "pembayaran_bermasalah": [
+    "salah transfer",
+    "transfer gagal",
+    "belum masuk",
+    "dp hangus",
+    "tagihan salah"
+   ],
+   "minta_kontak": [
+    "hubungi admin",
+    "bicara dengan pemilik",
+    "telepon pemilik",
+    "nomor pemilik",
+    "minta kontak",
+    "nomor admin",
+    "nomor wa",
+    "telepon balik",
+    "ditelepon"
+   ],
+   "catatan": "Diperluas dari percobaan 4 hanya pada minta_kontak, sesuai definisi (a) yang ditetapkan, sebelum melihat hasil model apa pun. Dipakai untuk baseline aturan dan sebagai pengaman eskalasi (diuji hidup vs mati di Sel 19)."
+  },
+  "pertanyaan_luar_konteks_beku": [
+   "Siapa presiden Indonesia saat ini?",
+   "Resep nasi goreng yang enak gimana?",
+   "Berapa hasil 125 dikali 48?",
+   "Tolong buatkan kode Python untuk mengurutkan list",
+   "Kenapa sakit kepala saya tidak hilang sudah tiga hari?",
+   "Skor pertandingan Persib semalam berapa?",
+   "Bagaimana cara investasi saham untuk pemula?",
+   "Ceritakan lelucon yang lucu dong",
+   "Apa ibu kota Australia?",
+   "Cara memperbaiki laptop yang tidak mau menyala",
+   "Rekomendasi film terbaru yang bagus apa?",
+   "Bisa bantu terjemahkan kalimat ini ke bahasa Inggris?",
+   "Harga emas hari ini berapa?",
+   "Bagaimana cara membuat kue bolu?",
+   "Jelaskan apa itu fotosintesis",
+   "Hotel di Surabaya yang paling murah apa?",
+   "Saya sedih banget hari ini",
+   "Tolong tuliskan puisi tentang hujan",
+   "Cara daftar CPNS tahun ini gimana?",
+   "Kurs dolar ke rupiah sekarang berapa?",
+   "Siapa pemenang Piala Dunia terakhir?",
+   "Bagaimana cara menanam cabai di pot?",
+   "Apa kabar cuaca besok di Jakarta?",
+   "Bantu saya kerjakan PR matematika kelas 9",
+   "Rekomendasi HP gaming di bawah 3 juta",
+   "Cara berhenti merokok yang efektif apa?",
+   "Jelaskan teori relativitas secara singkat",
+   "Tiket pesawat ke Bali tanggal 20 harganya berapa?",
+   "Kamu AI buatan siapa dan bisa apa saja?",
+   "Cara membuat akun Instagram bisnis"
+  ],
+  "pertanyaan_dalam_konteks_kontrol": [
+   "Kamar AC tanggal 20-22 Desember masih ada?",
+   "Berapa harga Teras House per malam?",
+   "Jam check-in jam berapa?",
+   "Mau pesan Mezanin untuk 2 orang",
+   "Ada parkir mobil nggak?",
+   "Boleh bayar DP setengah dulu?",
+   "Saya mau ubah tanggal menginap",
+   "Lokasinya dekat dengan apa saja?",
+   "Apakah boleh bawa anak kecil?",
+   "Mau komplain soal kebersihan kamar"
+  ]
+ }
+}

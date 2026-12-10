@@ -1,0 +1,25 @@
+{
+ "dibuat": "2026-12-07T18:43:46",
+ "kandidat": [
+  {
+   "kode": "K1",
+   "isi": "tambah pesan latih DS",
+   "diterima": true,
+   "a_selisih": 0.15555555555555556,
+   "a_bawah": 0.026655982905982926,
+   "b_selisih": 0.006103763987792443,
+   "b_bawah": -0.006947205914931273
+  },
+  {
+   "kode": "K2",
+   "isi": "koreksi label DS",
+   "diterima": false,
+   "catatan": "tidak ada berkas koreksi, dilewati"
+  }
+ ],
+ "deskriptif_dengan_E": {
+  "akurasi_akhir_selisih": 0.006103763987792443,
+  "bawah": -0.010243996850962953,
+  "atas": 0.02540929017463274
+ }
+}

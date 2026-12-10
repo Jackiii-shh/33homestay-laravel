@@ -8,7 +8,7 @@
     $isStaff = auth()->user()->isPengelola();
     $active = $r->isActiveBooking();
     $balance = $r->balance;
-    $card = 'rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200';
+    $card = 'rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-slate-200';
     $inp = 'mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500';
     $btn = 'w-full rounded-xl px-4 py-2.5 text-sm font-bold';
     $defaultAmount = $r->status === \App\Models\Reservation::STATUS_PENDING ? $r->minimumDp() : $balance;
@@ -37,10 +37,10 @@
                     'Tamu' => $r->guest_name,
                     'Asal kota' => $r->guest_city ?: '-',
                     'Jumlah tamu' => $r->guest_count.' orang',
-                    'Kamar' => $r->room->code.' - '.$r->room->type->name,
-                    'Check-in' => $r->check_in->translatedFormat('l, d F Y'),
+                    'Kamar' => $r->room ? ($r->room->code.' - '.$r->room->type->name) : 'Belum ditentukan',
+                    'Check-in' => $r->check_in->translatedFormat('l, d F Y').($r->formattedCheckInTime() ? ' · Perkiraan tiba '.$r->formattedCheckInTime() : ''),
                     'Check-out' => $r->check_out->translatedFormat('l, d F Y'),
-                    'Durasi' => $r->nights.' malam × '.rupiah($r->price_per_night),
+                    'Durasi' => $r->priceBreakdownLabel(),
                     'Total tagihan' => rupiah($r->total_price),
                     'Sudah dibayar' => rupiah($r->paid_amount),
                     'Sisa tagihan' => rupiah($balance),

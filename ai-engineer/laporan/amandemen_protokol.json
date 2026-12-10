@@ -1,0 +1,46 @@
+[
+ {
+  "tanggal": "2026-12-06",
+  "nomor": 2,
+  "isi": "toleransi selisih kelas pembagian dari 0.03 menjadi 0.1",
+  "alasan": "satu kelompok skenario berisi 186 pesan (7.9% data) yang hampir seluruhnya satu kelas, sehingga selisih terbaik 0.078",
+  "ditetapkan": "sebelum model dilatih dan sebelum uji dibuka"
+ },
+ {
+  "tanggal": "2026-12-06",
+  "nomor": 3,
+  "isi": "kriteria kewajaran G13: rujukan memakai angka percobaan 4 yang tercatat di notebook (akurasi intent 0,901, akurasi akhir 0,821, dialihkan total 0,353, kebocoran 0,016); kebocoran admin: angka percobaan 4 di dalam selang bootstrap replikasi. Pemeriksaan md5 berkas model dilewati karena berkasnya tidak ada di Drive",
+  "alasan": "rancangan awal menulis 0,92 dan 0,02 dari ingatan; angka tercatat adalah 0,901 dan 0,016. Konfigurasi beku (C 0,3, karakter 3 sampai 6, bobot seimbang, beta 0,8, tau 0, tanpa kata kunci) disalin dari notebook karena spesifikasi_beku.json dan berkas model tidak ada di Drive",
+  "ditetapkan": "sebelum replikasi dan sebelum uji dibuka"
+ },
+ {
+  "tanggal": "2026-12-06",
+  "nomor": 4,
+  "isi": "data pengembangan diperluas dari 1200 menjadi 2000 baris (40 berkas A, B, C); digantikan oleh nomor 5",
+  "alasan": "akurasi pengembangan 1200 baris (0,878) lebih rendah dari percobaan 4 (0,901) terutama karena data latih turun sekitar 24%",
+  "ditetapkan": "sebelum model dibandingkan dan sebelum uji dibuka"
+ },
+ {
+  "tanggal": "2026-12-07",
+  "nomor": 5,
+  "isi": "batch E ditambahkan ke pengembangan (48 berkas, 2400 baris); G13 dihitung pada baris A, B, C tanpa E dengan rentang akurasi rujukan percobaan 4 dikurangi 0,03 sampai ditambah 0,05; K1(b) pada baris A, B, C; batch D yang mirip E dikeluarkan dari uji",
+  "alasan": "Sel 5 sampai 7 pada 2000 baris menunjukkan kelemahan terpusat (recall admin probe DS 0,489, sedikit kelompok memuat mayoritas kesalahan); batas atas naik karena data latih lebih banyak",
+  "ditetapkan": "sebelum model dibandingkan dan sebelum uji dibuka"
+ },
+ {
+  "tanggal": "2026-12-07",
+  "nomor": 6,
+  "ditetapkan": "sebelum K3 dan K5 dijalankan dan sebelum uji dibuka",
+  "isi": "K5 dideklarasikan (slot K5 dari 8 kandidat): dua fitur padat dari kosakata kontak admin yang dihitung dari baris latih lipatan saja (token yang terkonsentrasi pada pesan hubungi_admin bertopik kontak, nomor, atau bicara). Aturan penerimaan K5 sama dengan K1: (a) recall admin probe DS naik >= +0,10 dengan batas bawah selang > 0; (b) akurasi akhir pengembangan A, B, C, E tidak turun > 0,005. K3 memakai aturan standar. K4 tetap dinilai di Sel 16.",
+  "alasan": "diagnosis setelah Sel 14: 12 dari 12 pesan admin DS yang masih salah diprediksi lainnya; semuanya permintaan kontak singkat tanpa kata domain. K3 sebagai penanda luar konteks tidak menyasar celah ini",
+  "catatan_kejujuran": "kesalahan probe DS sudah terlihat sebelum K5 dirancang, sehingga probe DS tidak lagi bersih untuk K5; kosakata tidak memakai teks DS dan penilaian bersih K5 adalah 24 skenario kontak eksplisit di batch D"
+ },
+ {
+  "tanggal": "2026-12-07",
+  "nomor": 7,
+  "ditetapkan": "sebelum kebijakan dibekukan di Sel 17 dan sebelum uji dibuka",
+  "isi": "aturan cadangan Sel 16 dipersempit: bila tidak ada kombinasi yang memenuhi ketiga batas pada lipatan latih, dipilih kebocoran terendah di antara kombinasi yang memenuhi batas dialihkan total (40%) dan tidak perlu (30%); bila tidak ada pun, kebocoran terendah. Ketiga batas tidak berubah",
+  "alasan": "dengan aturan cadangan literal (kebocoran terendah tanpa syarat lain), 3 dari 5 lipatan bersarang memilih kebijakan yang mengalihkan sekitar 55% pesan (batas 40%) karena kebocoran 2% jatuh di tepi pada empat lipatan latih; estimasi bersarang menjadi tidak bermakna",
+  "catatan_kejujuran": "dibuat setelah melihat perilaku aturan literal pada pengembangan; hasil aturan literal tetap dilaporkan di Tabel 34 sebagai baris pembanding"
+ }
+]

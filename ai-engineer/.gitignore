@@ -1,0 +1,14 @@
+# rahasia dan lingkungan lokal
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+# cache Python dan notebook
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# sistem
+.DS_Store
+Thumbs.db

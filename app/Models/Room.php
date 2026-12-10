@@ -19,11 +19,15 @@ class Room extends Model
         self::STATUS_MAINTENANCE => 'Maintenance',
     ];
 
-    protected $fillable = ['room_type_id', 'code', 'status', 'notes', 'is_active'];
+    protected $fillable = ['room_type_id', 'code', 'status', 'notes', 'is_active', 'is_partner', 'partner_share_percent'];
 
     protected function casts(): array
     {
-        return ['is_active' => 'boolean'];
+        return [
+            'is_active' => 'boolean',
+            'is_partner' => 'boolean',
+            'partner_share_percent' => 'integer',
+        ];
     }
 
     public function type(): BelongsTo

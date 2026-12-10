@@ -20,7 +20,7 @@ class RoomTypeController extends Controller
     public function create()
     {
         return view('owner.room-types.edit', [
-            'type' => new RoomType(['capacity' => 2, 'price_per_night' => 0, 'is_active' => true]),
+            'type' => new RoomType(['capacity' => 2, 'price_per_night' => 0, 'weekend_price_per_night' => 0, 'is_active' => true]),
         ]);
     }
 
@@ -40,7 +40,17 @@ class RoomTypeController extends Controller
             'sort_order' => (int) RoomType::max('sort_order') + 1,
         ] + $this->payload($data, $request));
 
-        ActivityLog::record('master_data_changed', $type, sprintf('Tipe kamar baru "%s" ditambahkan (kapasitas %d, %s/malam). Tambahkan unitnya di menu Unit Kamar.', $type->name, $type->capacity, rupiah($type->price_per_night)));
+        ActivityLog::record(
+            'master_data_changed',
+            $type,
+            sprintf(
+                'Tipe kamar baru "%s" ditambahkan (kapasitas %d, weekday %s/malam, weekend %s/malam). Tambahkan unitnya di menu Unit Kamar.',
+                $type->name,
+                $type->capacity,
+                rupiah($type->price_per_night),
+                rupiah($type->effectiveWeekendPrice()),
+            ),
+        );
 
         return redirect()->route('owner.rooms.create')->with('success', 'Tipe kamar "'.$type->name.'" ditambahkan. Sekarang tambahkan unit kamarnya.');
     }
@@ -54,14 +64,27 @@ class RoomTypeController extends Controller
     {
         $data = $this->validated($request);
 
-        $old = ['harga' => $roomType->price_per_night, 'kapasitas' => $roomType->capacity];
+        $old = [
+            'weekday' => $roomType->price_per_night,
+            'weekend' => $roomType->effectiveWeekendPrice(),
+            'kapasitas' => $roomType->capacity,
+        ];
 
         $roomType->update($this->payload($data, $request));
 
         ActivityLog::record(
-            'master_data_changed', $roomType,
-            sprintf('Tipe kamar "%s" diubah. Harga %s -> %s, kapasitas %d -> %d. (Reservasi lama tetap memakai harga saat dibuat.)',
-                $roomType->name, rupiah($old['harga']), rupiah($roomType->price_per_night), $old['kapasitas'], $roomType->capacity),
+            'master_data_changed',
+            $roomType,
+            sprintf(
+                'Tipe kamar "%s" diubah. Harga weekday %s -> %s, weekend %s -> %s, kapasitas %d -> %d. (Reservasi lama tetap memakai harga saat dibuat.)',
+                $roomType->name,
+                rupiah($old['weekday']),
+                rupiah($roomType->price_per_night),
+                rupiah($old['weekend']),
+                rupiah($roomType->effectiveWeekendPrice()),
+                $old['kapasitas'],
+                $roomType->capacity,
+            ),
         );
 
         return redirect()->route('owner.room-types.index')->with('success', 'Tipe kamar diperbarui.');
@@ -73,6 +96,7 @@ class RoomTypeController extends Controller
             'name' => ['required', 'string', 'max:80'],
             'capacity' => ['required', 'integer', 'min:1', 'max:20'],
             'price_per_night' => ['required', 'integer', 'min:0'],
+            'weekend_price_per_night' => ['required', 'integer', 'min:0'],
             'description' => ['nullable', 'string', 'max:500'],
             'facilities' => ['nullable', 'string', 'max:500'],
             'is_active' => ['nullable', 'boolean'],
@@ -85,6 +109,7 @@ class RoomTypeController extends Controller
             'name' => $data['name'],
             'capacity' => $data['capacity'],
             'price_per_night' => $data['price_per_night'],
+            'weekend_price_per_night' => $data['weekend_price_per_night'],
             'description' => $data['description'] ?? null,
             'facilities' => collect(preg_split('/[\r\n,]+/', (string) ($data['facilities'] ?? '')))
                 ->map(fn ($f) => trim($f))->filter()->values()->all(),

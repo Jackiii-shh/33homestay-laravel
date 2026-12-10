@@ -26,28 +26,33 @@ class Reservation extends Model
 
     /** [label, kelas Tailwind badge] */
     public const STATUS_META = [
-        self::STATUS_PENDING => ['Menunggu DP', 'bg-amber-100 text-amber-800 ring-amber-200'],
-        self::STATUS_CONFIRMED => ['Terkonfirmasi', 'bg-sky-100 text-sky-800 ring-sky-200'],
-        self::STATUS_CHECKED_IN => ['Check-in', 'bg-emerald-100 text-emerald-800 ring-emerald-200'],
-        self::STATUS_CHECKED_OUT => ['Selesai', 'bg-slate-100 text-slate-700 ring-slate-200'],
-        self::STATUS_CANCELLED => ['Dibatalkan', 'bg-rose-100 text-rose-800 ring-rose-200'],
-        self::STATUS_NO_SHOW => ['No-show', 'bg-orange-100 text-orange-800 ring-orange-200'],
+        self::STATUS_PENDING => ['Menunggu DP', 'bg-amber-50 text-amber-800 ring-amber-600/20'],
+        self::STATUS_CONFIRMED => ['Terkonfirmasi', 'bg-sky-50 text-sky-800 ring-sky-600/20'],
+        self::STATUS_CHECKED_IN => ['Check-in', 'bg-emerald-50 text-emerald-800 ring-emerald-600/20'],
+        self::STATUS_CHECKED_OUT => ['Selesai', 'bg-slate-100 text-slate-700 ring-slate-500/20'],
+        self::STATUS_CANCELLED => ['Dibatalkan', 'bg-rose-50 text-rose-800 ring-rose-600/20'],
+        self::STATUS_NO_SHOW => ['No-show', 'bg-orange-50 text-orange-800 ring-orange-600/20'],
     ];
+
+    public const RENTAL_TYPE_HARIAN = 'harian';
+    public const RENTAL_TYPE_TRANSIT = 'transit';
 
     public const CHANNELS = [
         'whatsapp' => 'WhatsApp Business',
         'agoda' => 'Agoda (OTA)',
         'tiketcom' => 'Tiket.com (OTA)',
+        'traveloka' => 'Traveloka (OTA)',
         'walk_in' => 'Walk-in',
     ];
 
     /** Kanal OTA: sudah terbayar via OTA & tanggal tidak perlu diblokir manual di OTA. */
-    public const OTA_CHANNELS = ['agoda', 'tiketcom'];
+    public const OTA_CHANNELS = ['agoda', 'tiketcom', 'traveloka'];
 
     protected $fillable = [
         'code', 'room_id', 'guest_name', 'guest_city', 'guest_phone', 'guest_count',
-        'check_in', 'check_out', 'nights', 'price_per_night', 'total_price',
-        'status', 'channel', 'dp_deadline', 'ota_blocked_at', 'ota_unblocked_at',
+        'check_in', 'check_out', 'check_in_time', 'check_out_time', 'nights', 'weekday_nights', 'weekend_nights',
+        'price_per_night', 'weekday_rate', 'weekend_rate', 'total_price',
+        'status', 'channel', 'rental_type', 'cash_flow_status', 'dp_deadline', 'ota_blocked_at', 'ota_unblocked_at',
         'notes', 'cancel_reason', 'refund_amount', 'dp_forfeited',
         'checked_in_at', 'checked_out_at', 'cancelled_at', 'created_by', 'updated_by',
     ];
@@ -66,7 +71,11 @@ class Reservation extends Model
             'dp_forfeited' => 'boolean',
             'guest_count' => 'integer',
             'nights' => 'integer',
+            'weekday_nights' => 'integer',
+            'weekend_nights' => 'integer',
             'price_per_night' => 'integer',
+            'weekday_rate' => 'integer',
+            'weekend_rate' => 'integer',
             'total_price' => 'integer',
             'refund_amount' => 'integer',
         ];
@@ -110,7 +119,7 @@ class Reservation extends Model
 
     public function statusClasses(): string
     {
-        return self::STATUS_META[$this->status][1] ?? 'bg-slate-100 text-slate-700 ring-slate-200';
+        return 'inline-flex items-center whitespace-nowrap ring-inset '.(self::STATUS_META[$this->status][1] ?? 'bg-slate-100 text-slate-700 ring-slate-500/20');
     }
 
     public function channelLabel(): string
@@ -164,10 +173,10 @@ class Reservation extends Model
 
     public function paymentStatusClasses(): string
     {
-        return [
-            'belum_bayar' => 'bg-rose-100 text-rose-800 ring-rose-200',
-            'dp' => 'bg-amber-100 text-amber-800 ring-amber-200',
-            'lunas' => 'bg-emerald-100 text-emerald-800 ring-emerald-200',
+        return 'inline-flex items-center whitespace-nowrap ring-inset '.[
+            'belum_bayar' => 'bg-rose-50 text-rose-800 ring-rose-600/20',
+            'dp' => 'bg-amber-50 text-amber-800 ring-amber-600/20',
+            'lunas' => 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
         ][$this->payment_status];
     }
 
@@ -203,5 +212,55 @@ class Reservation extends Model
             && $this->ota_blocked_at !== null
             && $this->ota_unblocked_at === null
             && $this->check_out->gte(today());
+    }
+
+    /** Apakah reservasi ini memiliki kombinasi malam weekday dan weekend dengan tarif berbeda. */
+    public function hasMixedWeekdayWeekendRates(): bool
+    {
+        return $this->rental_type !== self::RENTAL_TYPE_TRANSIT
+            && $this->weekday_nights > 0
+            && $this->weekend_nights > 0
+            && $this->weekday_rate !== null
+            && $this->weekend_rate !== null
+            && $this->weekday_rate !== $this->weekend_rate;
+    }
+
+    /** Ringkasan rincian tarif per malam (weekday/weekend atau transit). */
+    public function priceBreakdownLabel(): string
+    {
+        if ($this->rental_type === self::RENTAL_TYPE_TRANSIT || (int) $this->nights === 0) {
+            return 'Transit (Day-Use) · '.rupiah($this->total_price);
+        }
+
+        if ($this->weekday_nights !== null && $this->weekend_nights !== null
+            && $this->weekday_rate !== null && $this->weekend_rate !== null
+            && ($this->weekday_nights * $this->weekday_rate + $this->weekend_nights * $this->weekend_rate) === (int) $this->total_price) {
+            return RoomType::formatPriceBreakdown(
+                $this->weekday_nights,
+                $this->weekend_nights,
+                $this->weekday_rate,
+                $this->weekend_rate,
+            );
+        }
+
+        return $this->nights.' malam × '.rupiah($this->price_per_night);
+    }
+
+    /** Jam check-in berformat HH:MM untuk input HTML time. */
+    public function checkInTimeInput(): string
+    {
+        if (! $this->check_in_time) {
+            return '';
+        }
+
+        return substr((string) $this->check_in_time, 0, 5);
+    }
+
+    /** Jam check-in berformat "HH:MM WIB" untuk tampilan pengelola/invoice. */
+    public function formattedCheckInTime(): ?string
+    {
+        $hhmm = $this->checkInTimeInput();
+
+        return $hhmm !== '' ? $hhmm.' WIB' : null;
     }
 }

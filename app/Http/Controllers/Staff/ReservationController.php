@@ -10,6 +10,7 @@ use App\Models\Reservation;
 use App\Models\Room;
 use App\Services\AvailabilityService;
 use App\Services\ReservationService;
+use App\Support\TabularExport;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -38,15 +39,133 @@ class ReservationController extends Controller
             $query->where('channel', $request->query('channel'));
         }
         if ($request->filled('from')) {
-            $query->where('check_out', '>', $request->query('from'));
+            $from = (string) $request->query('from');
+            if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $from, $m)) {
+                $from = sprintf('%04d-%02d-%02d', $m[3], $m[2], $m[1]);
+            }
+            $query->where('check_out', '>=', $from);
         }
         if ($request->filled('to')) {
-            $query->where('check_in', '<=', $request->query('to'));
+            $to = (string) $request->query('to');
+            if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $to, $m)) {
+                $to = sprintf('%04d-%02d-%02d', $m[3], $m[2], $m[1]);
+            }
+            $query->where('check_in', '<=', $to);
+        }
+
+        if (in_array($request->query('export'), ['csv', 'xlsx'], true)) {
+            return $this->streamAnonymousExport($query, (string) $request->query('export'), (string) $request->query('delimiter', ';'));
         }
 
         $reservations = $query->orderByDesc('check_in')->orderByDesc('id')->paginate(15)->withQueryString();
 
         return view('staff.reservations.index', compact('reservations'));
+    }
+
+    /**
+     * Ekspor Excel (.xlsx) / CSV reservasi secara anonim (tanpa nama tamu dan tanpa nomor telepon)
+     * dengan header tabel rapi & baris ringkasan total (Project Plan Hal. 19, 25, & 28).
+     */
+    public function exportCsv(Request $request)
+    {
+        $query = Reservation::with('room.type')->withSum('payments', 'amount');
+
+        if ($q = trim((string) $request->query('q'))) {
+            $query->where('code', 'like', "%{$q}%");
+        }
+        if ($request->filled('status')) {
+            $query->where('status', $request->query('status'));
+        }
+        if ($request->filled('channel')) {
+            $query->where('channel', $request->query('channel'));
+        }
+        if ($request->filled('from')) {
+            $query->where('check_out', '>=', (string) $request->query('from'));
+        }
+        if ($request->filled('to')) {
+            $query->where('check_in', '<=', (string) $request->query('to'));
+        }
+
+        $format = in_array($request->query('format'), ['xlsx', 'csv'], true)
+            ? (string) $request->query('format')
+            : 'csv';
+
+        return $this->streamAnonymousExport($query, $format, (string) $request->query('delimiter', ';'));
+    }
+
+    private function streamAnonymousExport($query, string $format = 'csv', string $delimiter = ';')
+    {
+        $items = (clone $query)->orderBy('check_in')->orderBy('id')->get();
+
+        $columns = [
+            ['label' => 'No', 'type' => 'int'],
+            ['label' => 'Kode Reservasi', 'type' => 'center'],
+            ['label' => 'ID Tamu (Anonim)', 'type' => 'center'],
+            ['label' => 'Asal Kota', 'type' => 'text'],
+            ['label' => 'Jml Tamu', 'type' => 'int'],
+            ['label' => 'Unit Kamar', 'type' => 'center'],
+            ['label' => 'Tipe Kamar', 'type' => 'text'],
+            ['label' => 'Tgl Check-in', 'type' => 'center'],
+            ['label' => 'Jam Check-in', 'type' => 'center'],
+            ['label' => 'Tgl Check-out', 'type' => 'center'],
+            ['label' => 'Durasi (Malam)', 'type' => 'int'],
+            ['label' => 'Tipe Sewa', 'type' => 'center'],
+            ['label' => 'Status Reservasi', 'type' => 'center'],
+            ['label' => 'Kanal Pemesanan', 'type' => 'text'],
+            ['label' => 'Status Pembayaran', 'type' => 'center'],
+            ['label' => 'Tarif Dasar (Rp)', 'type' => 'currency'],
+            ['label' => 'Total Tagihan (Rp)', 'type' => 'currency'],
+            ['label' => 'Sudah Dibayar (Rp)', 'type' => 'currency'],
+            ['label' => 'Sisa Tagihan (Rp)', 'type' => 'currency'],
+        ];
+
+        $rows = [];
+        $sumTotal = 0;
+        $sumPaid = 0;
+        $sumBalance = 0;
+
+        foreach ($items as $idx => $r) {
+            $isTransit = $r->rental_type === 'transit' || $r->check_in->isSameDay($r->check_out);
+            $paid = $r->paid_amount;
+            $balance = $r->balance;
+            $sumTotal += (int) $r->total_price;
+            $sumPaid += $paid;
+            $sumBalance += $balance;
+
+            $rows[] = [
+                $idx + 1,
+                $r->code,
+                'TAMU-'.str_pad((string) $r->id, 4, '0', STR_PAD_LEFT),
+                $r->guest_city ?: 'Tidak tercatat',
+                (int) $r->guest_count,
+                $r->room?->code ?? '-',
+                $r->room?->type?->name ?? '-',
+                $r->check_in->format('d/m/Y'),
+                $r->formattedCheckInTime() ?: '-',
+                $r->check_out->format('d/m/Y'),
+                (int) $r->nights,
+                $isTransit ? 'Transit (Day-Use)' : 'Harian',
+                $r->statusLabel(),
+                $r->channelLabel(),
+                $r->paymentStatusLabel(),
+                (int) $r->price_per_night,
+                (int) $r->total_price,
+                $paid,
+                $balance,
+            ];
+        }
+
+        return TabularExport::download(
+            format: $format,
+            filenameBase: 'laporan-reservasi-anonim-'.now()->format('Y-m-d'),
+            sheetName: 'Daftar Reservasi',
+            title: 'LAPORAN DAFTAR RESERVASI 33HOMESTAY (ANONIM - BEBAS PII)',
+            subtitle: 'Dicetak pada '.now()->translatedFormat('d F Y H:i').' WIB · Total '.number_format(count($rows), 0, ',', '.').' reservasi',
+            columns: $columns,
+            rows: $rows,
+            totals: [16 => $sumTotal, 17 => $sumPaid, 18 => $sumBalance],
+            csvDelimiter: $delimiter,
+        );
     }
 
     public function show(Reservation $reservation)
@@ -68,12 +187,14 @@ class ReservationController extends Controller
 
         return view('staff.reservations.create', [
             'rooms' => $rooms,
-            'prefill' => $request->only(['room_id', 'check_in', 'check_out', 'guest_count']),
+            'prefill' => $request->only(['room_id', 'check_in', 'check_in_time', 'check_out', 'guest_count']),
         ]);
     }
 
     public function store(Request $request)
     {
+        $isTransit = $request->input('rental_type') === 'transit';
+
         $data = $request->validate([
             'guest_name' => ['required', 'string', 'max:100'],
             'guest_city' => ['nullable', 'string', 'max:80'],
@@ -81,9 +202,15 @@ class ReservationController extends Controller
             'guest_count' => ['required', 'integer', 'min:1', 'max:10'],
             'room_id' => ['required', 'integer', 'exists:rooms,id'],
             'check_in' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
-            'check_out' => ['required', 'date_format:Y-m-d', 'after:check_in'],
+            'check_in_time' => ['required', 'date_format:H:i'],
+            'check_out' => ['required', 'date_format:Y-m-d', $isTransit ? 'same:check_in' : 'after:check_in'],
             'channel' => ['required', Rule::in(array_keys(Reservation::CHANNELS))],
+            'rental_type' => ['nullable', 'in:harian,transit'],
+            'total_price' => ['nullable', 'integer', 'min:50000'],
             'notes' => ['nullable', 'string', 'max:500'],
+        ], [
+            'check_in_time.required' => 'Jam check-in wajib diisi agar pengelola mengetahui perkiraan waktu kedatangan tamu.',
+            'check_in_time.date_format' => 'Format jam check-in harus HH:MM (contoh: 14:00).',
         ]);
 
         try {
@@ -131,9 +258,13 @@ class ReservationController extends Controller
             $rules += [
                 'room_id' => ['required', 'integer', 'exists:rooms,id'],
                 'check_in' => ['required', 'date_format:Y-m-d'],
+                'check_in_time' => ['required', 'date_format:H:i'],
             ];
         }
-        $data = $request->validate($rules);
+        $data = $request->validate($rules, [
+            'check_in_time.required' => 'Jam check-in wajib diisi agar pengelola mengetahui perkiraan waktu kedatangan tamu.',
+            'check_in_time.date_format' => 'Format jam check-in harus HH:MM (contoh: 14:00).',
+        ]);
 
         try {
             $oldOta = $reservation->ota_blocked_at;

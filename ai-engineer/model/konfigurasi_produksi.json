@@ -1,0 +1,29 @@
+{
+ "versi_model": "intent-percobaan5-86783451d8db",
+ "data_latih": {
+  "pengembangan_A_B_C_E": 2361,
+  "DS": 225,
+  "D": 809,
+  "total": 3395
+ },
+ "kebijakan": {
+  "skala": 0.9391185285285266,
+  "beta": 0.8,
+  "tau": 0.0,
+  "sigmoid": {
+   "a": 3.6895773794202227,
+   "b": -0.27011095135445035
+  }
+ },
+ "ambang_laravel_direkomendasikan": "turunkan ambang Laravel dari 0,60 ke 0,50 atau lebih rendah (0,60 melampaui batas)",
+ "evaluasi": "tidak ada evaluasi jujur: D ikut dilatih; estimasi jujur berasal dari model beku tanpa D (hasil_uji.json)",
+ "versi_pustaka": {
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "joblib": "1.6.0",
+  "matplotlib": "3.10.0"
+ },
+ "md5_modul": "f331e23342ea"
+}

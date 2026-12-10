@@ -1,0 +1,17 @@
+topik,intent,pesan,akurasi,tertukar_dengan,jumlah_skenario_baru,alasan_batas
+kamar mandi di dalam kamar untuk tiap tipe,tanya_info,5,0.19999999999999996,hubungi_admin,3,sering tertukar dengan hubungi_admin
+minta menerjemahkan kalimat ke bahasa Inggris,lainnya,5,0.19999999999999996,hubungi_admin,3,sering tertukar dengan hubungi_admin
+minta nomor rekening untuk membayar DP 50 persen,reservasi,5,0.19999999999999996,hubungi_admin,3,sering tertukar dengan hubungi_admin
+rekomendasi drama atau film yang bagus,lainnya,5,0.19999999999999996,tanya_info,3,sering tertukar dengan tanya_info
+apakah pelanggan langganan dapat harga khusus,tanya_info,4,0.25,hubungi_admin,3,sering tertukar dengan hubungi_admin
+no rekening/QRIS,tanya_info,4,0.25,reservasi,3,sering tertukar dengan reservasi
+kamar mandi,tanya_info,12,0.33333333333333337,hubungi_admin,3,sering tertukar dengan hubungi_admin
+barang tertinggal,hubungi_admin,10,0.4,lainnya,3,sering tertukar dengan lainnya
+cara mengisi token listrik,lainnya,5,0.4,tanya_info,3,sering tertukar dengan tanya_info
+cek resi paket di ekspedisi,lainnya,5,0.4,hubungi_admin,3,sering tertukar dengan hubungi_admin
+data apa saja yang harus dikirim saat booking,tanya_info,5,0.4,reservasi,3,sering tertukar dengan reservasi
+kenaikan harga saat high season tahun baru dan lebaran,tanya_info,5,0.4,lainnya,3,sering tertukar dengan lainnya
+memperkenalkan diri sebagai calon tamu bulan depan tanpa bertanya,lainnya,5,0.4,hubungi_admin,3,sering tertukar dengan hubungi_admin
+rute dan tarif travel ke bandara,lainnya,5,0.4,tanya_info,3,sering tertukar dengan tanya_info
+sudah di lokasi tetapi tidak menemukan alamat dan minta dipandu,hubungi_admin,5,0.4,tanya_info,3,sering tertukar dengan tanya_info
+ucapan selamat hari raya dari pelanggan lama tanpa pertanyaan,lainnya,5,0.4,hubungi_admin,3,sering tertukar dengan hubungi_admin

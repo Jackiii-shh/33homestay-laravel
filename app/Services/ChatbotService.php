@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\AiLog;
 use App\Models\RoomType;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
@@ -12,9 +13,10 @@ use RuntimeException;
  * Asisten virtual 33HomeStay.
  *
  * - Hanya MEMBERI INFORMASI (kamar, harga, ketersediaan, prosedur). Tidak dapat memesan.
- * - Ketersediaan diambil dari database lewat tool, bukan dikarang model.
- * - Saat tamu siap memesan, tamu diarahkan ke WhatsApp Business Pengelola.
- * - Tanpa ANTHROPIC_API_KEY, otomatis memakai mode dasar berbasis aturan.
+ * - Ketersediaan diambil dari database lewat tool (hanya reservasi ber-DP yang menahan kamar di chatbot, sesuai Project Plan Hal. 10 & 34).
+ * - Mendukung integrasi Layanan FastAPI (/api/v1/intent/classify & /api/v1/rag/answer) maupun API Generatif Anthropic.
+ * - Mencatat seluruh hasil panggilan AI (tanpa nomor telepon) ke tabel ai_logs.
+ * - Saat layanan gagal atau tanpa API key, otomatis memakai mode dasar berbasis aturan.
  */
 class ChatbotService
 {
@@ -25,14 +27,36 @@ class ChatbotService
 
     /**
      * @param  array<int, array{role:string,content:string}>  $history
-     * @return array{reply:string, actions:array, mode:string}
+     * @return array{reply:string, actions:array, mode:string, intent?:string}
      */
     public function reply(array $history, string $message): array
     {
+        $start = microtime(true);
         $this->actions = [];
+        $fastApiUrl = (string) config('services.fastapi.url');
 
+        // 1. Jika FastAPI dikonfigurasi, rutekan melalui classifier intent FastAPI (/api/v1/intent/classify)
+        if ($fastApiUrl !== '') {
+            try {
+                $res = $this->replyViaFastApi($fastApiUrl, $history, $message);
+                $this->recordLog('intent_classify', $message, $res, 'success', $start);
+
+                return $res;
+            } catch (\Throwable $e) {
+                report($e);
+                $fallback = $this->fallback($message, true);
+                $this->recordLog('intent_classify', $message, ['error' => $e->getMessage(), 'reply' => $fallback['reply']], 'fallback', $start);
+
+                return $fallback;
+            }
+        }
+
+        // 2. Jika Anthropic API dikonfigurasi
         if (! config('services.anthropic.key')) {
-            return $this->fallback($message);
+            $res = $this->fallback($message);
+            $this->recordLog('chatbot', $message, $res, 'basic', $start);
+
+            return $res;
         }
 
         $messages = $this->sanitizeHistory($history);
@@ -40,14 +64,153 @@ class ChatbotService
 
         try {
             $text = $this->callModel($messages);
+            $res = ['reply' => $text, 'actions' => $this->actions, 'mode' => 'ai'];
+            $this->recordLog('chatbot', $message, $res, 'success', $start);
 
-            return ['reply' => $text, 'actions' => $this->actions, 'mode' => 'ai'];
+            return $res;
         } catch (\Throwable $e) {
             report($e);
             $this->actions = [];
+            $res = $this->fallback($message, true);
+            $this->recordLog('chatbot', $message, ['error' => $e->getMessage(), 'reply' => $res['reply']], 'fallback', $start);
 
-            return $this->fallback($message);
+            return $res;
         }
+    }
+
+    private function recordLog(string $serviceType, string $input, array $output, string $status, float $start): void
+    {
+        try {
+            $ms = (int) round((microtime(true) - $start) * 1000);
+            AiLog::record($serviceType, $input, $output, $status, $ms);
+        } catch (\Throwable) {
+            // Jangan gagalkan respons chatbot jika tabel belum dimigrasi pada unit test tertentu.
+        }
+    }
+
+    /**
+     * Alur Chatbot terintegrasi FastAPI sesuai Project Plan Hal. 9, 15, & 25:
+     * - reservasi / hubungi_admin / confidence < threshold -> tombol WA berformat data pelanggan
+     * - cek_ketersediaan -> dihitung dari database (hanya reservasi ber-DP yang menahan kamar)
+     * - tanya_info -> dijawab RAG (/api/v1/rag/answer); jika tidak ada di dokumen RAG -> tombol WA
+     * - lainnya -> ditolak dengan sopan
+     */
+    private function replyViaFastApi(string $baseUrl, array $history, string $message): array
+    {
+        $headers = [
+            'X-API-Key' => (string) config('services.fastapi.key'),
+            'Accept' => 'application/json',
+        ];
+        $timeout = (int) config('services.fastapi.timeout', 15);
+        $threshold = (float) config('services.fastapi.confidence_threshold', 0.60);
+
+        $classifyRes = Http::withHeaders($headers)->timeout($timeout)
+            ->post($baseUrl.'/api/v1/intent/classify', [
+                'text' => AiLog::sanitizePhone(Str::limit(trim($message), 600, '')),
+            ]);
+
+        if ($classifyRes->failed()) {
+            throw new RuntimeException('FastAPI classify error '.$classifyRes->status());
+        }
+
+        $intentData = $classifyRes->json();
+        $intent = (string) ($intentData['intent'] ?? 'lainnya');
+        $confidence = (float) ($intentData['confidence'] ?? 1.0);
+        $entities = is_array($intentData['entities'] ?? null) ? $intentData['entities'] : [];
+
+        $waButton = [
+            'type' => 'whatsapp',
+            'label' => 'Hubungi Admin via WhatsApp (Format Data Terisi)',
+            'url' => WhatsAppLink::customerTemplate([
+                'check_in' => $entities['check_in'] ?? null,
+                'check_out' => $entities['check_out'] ?? null,
+                'room_type' => $entities['room_type'] ?? null,
+                'guests' => isset($entities['guests']) ? (int) $entities['guests'] : null,
+            ]),
+        ];
+
+        // Pemicu eskalasi 1: confidence di bawah ambang keyakinan
+        if ($confidence < $threshold || ! empty($intentData['escalate'])) {
+            return [
+                'reply' => 'Untuk memastikan informasi yang tepat, silakan langsung hubungi Admin/Pengelola kami melalui tombol WhatsApp di bawah ini (format data pemesanan sudah kami siapkan).',
+                'actions' => [$waButton],
+                'mode' => 'fastapi',
+                'intent' => $intent,
+            ];
+        }
+
+        // Pemicu eskalasi 2: kelas reservasi atau hubungi_admin
+        if (in_array($intent, ['reservasi', 'hubungi_admin'], true)) {
+            return [
+                'reply' => "Untuk pemesanan kamar, perubahan/pembatalan jadwal, atau bantuan langsung dari pengelola, silakan klik tombol WhatsApp di bawah ini. Pesan sudah dilengkapi format data pelanggan.\n\nAlur reservasi: (1) Konfirmasi ke WA Pengelola, (2) Bayar DP {$this->dp()}% dalam {$this->deadline()} jam, (3) Terima Invoice PDF resmi, (4) Pelunasan saat check-in.",
+                'actions' => [$waButton],
+                'mode' => 'fastapi',
+                'intent' => $intent,
+            ];
+        }
+
+        if ($intent === 'cek_ketersediaan') {
+            $dates = $this->extractDateRangeFromText($message, $entities);
+            if ($dates === null) {
+                return [
+                    'reply' => 'Untuk mengecek ketersediaan kamar dari database, mohon sebutkan tanggal check-in dan check-out yang diinginkan (contoh: **2026-12-24 sampai 2026-12-26**).',
+                    'actions' => [],
+                    'mode' => 'fastapi',
+                    'intent' => $intent,
+                ];
+            }
+            $validated = $this->validDates($dates[0], $dates[1]);
+            if (is_string($validated)) {
+                return [
+                    'reply' => $validated.' Silakan masukkan tanggal check-in dan check-out yang valid.',
+                    'actions' => [],
+                    'mode' => 'fastapi',
+                    'intent' => $intent,
+                ];
+            }
+
+            return $this->formatDatabaseAvailabilityReply($validated[0], $validated[1], 'fastapi') + ['intent' => $intent];
+        }
+
+        if ($intent === 'tanya_info') {
+            $ragRes = Http::withHeaders($headers)->timeout($timeout)
+                ->post($baseUrl.'/api/v1/rag/answer', [
+                    'question' => AiLog::sanitizePhone(Str::limit(trim($message), 600, '')),
+                    'text' => AiLog::sanitizePhone(Str::limit(trim($message), 600, '')),
+                    'history' => $this->sanitizeHistory($history),
+                ]);
+
+            if ($ragRes->successful()) {
+                $rag = $ragRes->json();
+                $found = $rag['found_in_docs'] ?? true;
+                $answer = trim((string) ($rag['answer'] ?? $rag['reply'] ?? ''));
+
+                // Pemicu eskalasi 3: jawaban tidak ditemukan di dokumen RAG
+                if (! $found || $answer === '') {
+                    return [
+                        'reply' => 'Maaf, informasi tersebut belum tercantum di dokumen panduan kami. Silakan tanyakan langsung kepada Admin/Pengelola melalui tombol WhatsApp berikut.',
+                        'actions' => [$waButton],
+                        'mode' => 'fastapi',
+                        'intent' => $intent,
+                    ];
+                }
+
+                return [
+                    'reply' => $answer,
+                    'actions' => [],
+                    'mode' => 'fastapi',
+                    'intent' => $intent,
+                ];
+            }
+        }
+
+        // Kelas 'lainnya' (di luar konteks usaha)
+        return [
+            'reply' => 'Maaf, saya adalah asisten virtual '.config('homestay.name').' dan hanya dapat membantu pertanyaan seputar kamar, harga, fasilitas, ketersediaan tanggal, dan cara reservasi di penginapan kami.',
+            'actions' => [],
+            'mode' => 'fastapi',
+            'intent' => 'lainnya',
+        ];
     }
 
     // ------------------------------------------------------------ model AI
@@ -118,8 +281,14 @@ class ChatbotService
     {
         $types = RoomType::where('is_active', true)->orderBy('sort_order')->get()->map(
             fn (RoomType $t) => sprintf(
-                '- %s (slug: %s): kapasitas %d orang, %s/malam. %s',
-                $t->name, $t->slug, $t->capacity, rupiah($t->price_per_night), $t->description ?? ''
+                '- %s (slug: %s): kapasitas %d orang, %s. %s',
+                $t->name,
+                $t->slug,
+                $t->capacity,
+                $t->hasDifferentWeekendPrice()
+                    ? 'weekday (Sen–Jum) '.rupiah($t->price_per_night).'/malam, weekend (Sab–Min) '.rupiah($t->effectiveWeekendPrice()).'/malam'
+                    : rupiah($t->price_per_night).'/malam (weekday & weekend sama)',
+                $t->description ?? ''
             )
         )->implode("\n");
 
@@ -227,7 +396,8 @@ PROMPT;
             : null;
         $guests = isset($input['guests']) ? (int) $input['guests'] : null;
 
-        $summary = $this->availability->summaryByType($in, $out, $guests, $type?->id);
+        // Sesuai Project Plan Hal. 10 & 34: pada chatbot, hanya reservasi ber-DP (confirmed/checked_in) yang menahan kamar.
+        $summary = $this->availability->summaryByType($in, $out, $guests, $type?->id, onlyConfirmedDp: true);
 
         $result = [
             'check_in' => $in,
@@ -237,12 +407,14 @@ PROMPT;
                 'nama' => $s['type']->name,
                 'slug' => $s['type']->slug,
                 'kapasitas' => $s['type']->capacity,
-                'harga_per_malam' => rupiah($s['price_per_night']),
+                'harga_weekday_per_malam' => rupiah($s['weekday_rate']),
+                'harga_weekend_per_malam' => rupiah($s['weekend_rate']),
+                'rincian_harga' => $s['price_breakdown'],
                 'total_harga' => rupiah($s['total_price']),
                 'unit_tersedia' => $s['available_units'],
                 'muat_untuk_jumlah_tamu' => $s['fits_guests'],
             ])->values()->all(),
-            'catatan' => 'Informasi awal; konfirmasi final oleh pengelola via WhatsApp.',
+            'catatan' => 'Informasi awal (berdasarkan kamar yang sudah terkonfirmasi DP); kepastian akhir dikonfirmasi oleh admin/pengelola via WhatsApp.',
         ];
 
         if ($summary->sum('available_units') === 0) {
@@ -257,7 +429,7 @@ PROMPT;
         $type = ! empty($input['room_type']) ? RoomType::where('slug', $input['room_type'])->first() : null;
         $dates = $this->validDates($input['check_in'] ?? null, $input['check_out'] ?? null);
 
-        $url = WhatsAppLink::inquiry([
+        $url = WhatsAppLink::customerTemplate([
             'check_in' => is_array($dates) ? $dates[0] : null,
             'check_out' => is_array($dates) ? $dates[1] : null,
             'room_type' => $type?->name,
@@ -266,7 +438,7 @@ PROMPT;
 
         $this->actions = [['type' => 'whatsapp', 'label' => 'Pesan via WhatsApp', 'url' => $url]];
 
-        return ['status' => 'ok', 'catatan' => 'Tombol WhatsApp sudah ditampilkan kepada tamu.'];
+        return ['status' => 'ok', 'catatan' => 'Tombol WhatsApp berformat data pelanggan sudah ditampilkan kepada tamu.'];
     }
 
     /** @return array{0:string,1:string}|string  pasangan tanggal valid atau pesan error */
@@ -314,12 +486,56 @@ PROMPT;
     }
 
     // ------------------------------------------------- mode dasar (tanpa AI)
+    /** @return array{0:string,1:string}|null */
+    private function extractDateRangeFromText(string $text, array $entities = []): ?array
+    {
+        if (! empty($entities['check_in']) && ! empty($entities['check_out'])) {
+            return [(string) $entities['check_in'], (string) $entities['check_out']];
+        }
+
+        $found = [];
+        if (preg_match_all('/(\d{4}-\d{2}-\d{2})|(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/', $text, $m, PREG_SET_ORDER)) {
+            foreach ($m as $hit) {
+                $found[] = ! empty($hit[1]) ? $hit[1] : sprintf('%04d-%02d-%02d', $hit[4], $hit[3], $hit[2]);
+            }
+        }
+
+        return count($found) >= 2 ? [$found[0], $found[1]] : null;
+    }
+
+    private function formatDatabaseAvailabilityReply(string $in, string $out, string $mode = 'basic'): array
+    {
+        $summary = $this->availability->summaryByType($in, $out, onlyConfirmedDp: true);
+        $lines = $summary->map(
+            fn (array $s) => sprintf(
+                '- %s: %s (%s — %s)',
+                $s['type']->name,
+                $s['available_units'] > 0 ? $s['available_units'].' unit tersedia' : 'penuh',
+                rupiah($s['total_price']),
+                $s['price_breakdown']
+            )
+        )->implode("\n");
+
+        $wa = [
+            'type' => 'whatsapp',
+            'label' => 'Pesan via WhatsApp (Format Data Terisi)',
+            'url' => WhatsAppLink::customerTemplate(['check_in' => $in, 'check_out' => $out]),
+        ];
+
+        return [
+            'reply' => "Ketersediaan {$in} s.d. {$out}:\n{$lines}\n\nCatatan: Informasi ini bersifat awal dari data reservasi yang sudah terkonfirmasi DP. Kepastian akhir dikonfirmasi oleh admin/pengelola via WhatsApp.",
+            'actions' => [$wa],
+            'mode' => $mode,
+        ];
+    }
+
     /** @return array{reply:string, actions:array, mode:string} */
-    private function fallback(string $message): array
+    private function fallback(string $message, bool $fromFailure = false): array
     {
         $text = Str::of($message)->lower()->toString();
         $actions = [];
-        $wa = ['type' => 'whatsapp', 'label' => 'Chat WhatsApp Pengelola', 'url' => WhatsAppLink::general()];
+        $wa = ['type' => 'whatsapp', 'label' => 'Chat WhatsApp Pengelola', 'url' => WhatsAppLink::customerTemplate()];
+        $prefix = $fromFailure ? "[Mode Dasar Otomatis — Layanan AI sedang tidak aktif]\n\n" : '';
 
         // Rentang tanggal eksplisit (YYYY-MM-DD atau dd/mm/yyyy) -> cek ketersediaan
         $found = [];
@@ -331,27 +547,37 @@ PROMPT;
         if (count($found) >= 2) {
             $dates = $this->validDates($found[0], $found[1]);
             if (is_array($dates)) {
-                $lines = $this->availability->summaryByType($dates[0], $dates[1])->map(
-                    fn (array $s) => sprintf('- %s: %s (%s untuk %d malam)',
-                        $s['type']->name,
-                        $s['available_units'] > 0 ? $s['available_units'].' unit tersedia' : 'penuh',
-                        rupiah($s['total_price']), $s['nights'])
-                )->implode("\n");
+                $res = $this->formatDatabaseAvailabilityReply($dates[0], $dates[1], 'basic');
+                $res['reply'] = $prefix.$res['reply'];
 
-                return [
-                    'reply' => "Ketersediaan {$dates[0]} s.d. {$dates[1]}:\n{$lines}\n\nInformasi ini bersifat awal. Untuk memesan, silakan hubungi pengelola via WhatsApp.",
-                    'actions' => [$wa], 'mode' => 'basic',
-                ];
+                return $res;
             }
+
+            return [
+                'reply' => $prefix.$dates,
+                'actions' => [],
+                'mode' => 'basic',
+            ];
+        }
+        if (count($found) === 1) {
+            return [
+                'reply' => $prefix.'Tanggal masih belum lengkap. Mohon tuliskan tanggal check-in **dan** tanggal check-out (contoh: **2026-12-24 sampai 2026-12-26**).',
+                'actions' => [],
+                'mode' => 'basic',
+            ];
         }
 
-        if (Str::contains($text, ['pesan', 'booking', 'book', 'reservasi', 'order'])) {
+        if (Str::contains($text, ['pesan', 'booking', 'book', 'reservasi', 'order', 'ubah', 'batal', 'reschedule', 'refund', 'komplain', 'keluhan', 'admin'])) {
             $actions[] = $wa;
-            $reply = "Untuk memesan, silakan hubungi pengelola melalui WhatsApp Business ya. Alurnya: (1) pengelola cek ketersediaan, (2) bayar DP {$this->dp()}% dalam {$this->deadline()} jam, (3) terima invoice PDF, (4) pelunasan saat check-in. Website ini hanya menampilkan informasi.";
+            $reply = "Untuk pemesanan kamar atau urusan yang ditangani admin (ubah/batal jadwal, pembayaran, keluhan), silakan klik tombol WhatsApp di bawah ini (pesan sudah dilengkapi format data pelanggan). Alurnya: (1) pengelola cek ketersediaan, (2) bayar DP {$this->dp()}% dalam {$this->deadline()} jam, (3) terima invoice PDF, (4) pelunasan saat check-in.";
         } elseif (Str::contains($text, ['harga', 'tarif', 'biaya', 'berapa'])) {
             $reply = "Harga per malam:\n".RoomType::where('is_active', true)->orderBy('sort_order')->get()
-                ->map(fn (RoomType $t) => '- '.$t->name.': '.rupiah($t->price_per_night).' (maks. '.$t->capacity.' orang)')->implode("\n");
-        } elseif (Str::contains($text, ['kamar', 'tipe', 'fasilitas', 'ac', 'kipas', 'mezanin', 'kapasitas'])) {
+                ->map(fn (RoomType $t) => $t->hasDifferentWeekendPrice()
+                    ? '- '.$t->name.': Weekday '.rupiah($t->price_per_night).' | Weekend '.rupiah($t->effectiveWeekendPrice()).' (maks. '.$t->capacity.' orang)'
+                    : '- '.$t->name.': '.rupiah($t->price_per_night).' (Weekday & Weekend, maks. '.$t->capacity.' orang)'
+                )->implode("\n")
+                ."\n\n*Weekday: Senin–Jumat malam · Weekend: Sabtu & Minggu malam.*";
+        } elseif (Str::contains($text, ['kamar', 'tipe', 'fasilitas', 'ac', 'kipas', 'mezanin', 'tera', 'kapasitas'])) {
             $reply = "Kami punya:\n".RoomType::where('is_active', true)->orderBy('sort_order')->get()
                 ->map(fn (RoomType $t) => '- '.$t->name.' (maks. '.$t->capacity.' orang)'.($t->description ? ': '.$t->description : ''))->implode("\n");
         } elseif (Str::contains($text, ['check in', 'check-in', 'checkin', 'check out', 'check-out', 'jam'])) {
@@ -364,9 +590,9 @@ PROMPT;
             $reply = 'Untuk cek ketersediaan, gunakan formulir "Cek Ketersediaan" di halaman ini, atau tulis tanggalnya di sini dengan format: 2026-12-24 sampai 2026-12-26.';
         } else {
             $actions[] = $wa;
-            $reply = 'Halo! Saya asisten '.config('homestay.name').". Saya bisa membantu info tipe kamar, harga, ketersediaan (tulis tanggal check-in dan check-out), dan cara memesan. Untuk hal lain, silakan hubungi pengelola via WhatsApp.";
+            $reply = 'Maaf, saya hanya dapat menjawab pertanyaan seputar '.config('homestay.name').' (tipe kamar, harga, fasilitas, ketersediaan tanggal, jam check-in/out, dan prosedur reservasi). Untuk hal lain atau bantuan langsung, silakan hubungi pengelola via WhatsApp.';
         }
 
-        return ['reply' => $reply, 'actions' => $actions, 'mode' => 'basic'];
+        return ['reply' => $prefix.$reply, 'actions' => $actions, 'mode' => 'basic'];
     }
 }

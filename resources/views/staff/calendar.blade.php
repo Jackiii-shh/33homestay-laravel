@@ -13,11 +13,11 @@
 @endphp
 
 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
         <a href="{{ route('calendar', ['bulan' => $prev]) }}" class="rounded-lg bg-white px-3 py-2 text-sm font-bold ring-1 ring-slate-200 hover:bg-slate-50">←</a>
-        <span class="min-w-[9rem] text-center text-lg font-extrabold text-slate-900">{{ $month->translatedFormat('F Y') }}</span>
+        <span class="min-w-[7.5rem] sm:min-w-[9rem] text-center text-base sm:text-lg font-extrabold text-slate-900">{{ $month->translatedFormat('F Y') }}</span>
         <a href="{{ route('calendar', ['bulan' => $next]) }}" class="rounded-lg bg-white px-3 py-2 text-sm font-bold ring-1 ring-slate-200 hover:bg-slate-50">→</a>
-        <a href="{{ route('calendar') }}" class="ml-2 rounded-lg bg-brand-50 px-3 py-2 text-sm font-bold text-brand-700 hover:bg-brand-100">Bulan ini</a>
+        <a href="{{ route('calendar') }}" class="sm:ml-2 rounded-lg bg-brand-50 px-3 py-2 text-xs sm:text-sm font-bold text-brand-700 hover:bg-brand-100">Bulan ini</a>
     </div>
     <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
         <span class="flex items-center gap-1"><i class="inline-block h-3 w-3 rounded bg-amber-200"></i> Menunggu DP</span>
@@ -31,7 +31,7 @@
     <table class="border-collapse text-xs" style="min-width: {{ 120 + $days * 44 }}px">
         <thead>
             <tr>
-                <th class="sticky left-0 z-10 w-[120px] border-b border-r border-slate-200 bg-slate-50 px-3 py-2 text-left">Unit</th>
+                <th class="sticky left-0 z-10 w-[92px] sm:w-[120px] border-b border-r border-slate-200 bg-slate-50 px-2 sm:px-3 py-2 text-left">Unit</th>
                 @for ($d = 1; $d <= $days; $d++)
                     @php $date = $month->copy()->day($d); $isToday = $date->isToday(); $weekend = $date->isWeekend() || $date->dayOfWeek === \Illuminate\Support\Carbon::FRIDAY; @endphp
                     <th class="w-[44px] border-b border-r border-slate-100 px-1 py-1.5 text-center {{ $isToday ? 'bg-brand-600 text-white' : ($weekend ? 'bg-rose-50 text-rose-700' : 'bg-slate-50 text-slate-500') }}">
@@ -44,7 +44,7 @@
         <tbody>
             @foreach ($rows as $row)
                 <tr>
-                    <th class="sticky left-0 z-10 border-b border-r border-slate-200 bg-white px-3 py-2 text-left">
+                    <th class="sticky left-0 z-10 w-[92px] sm:w-[120px] border-b border-r border-slate-200 bg-white px-2 sm:px-3 py-2 text-left">
                         <span class="block text-sm font-bold text-slate-800">{{ $row['room']->code }}</span>
                         <span class="block text-[10px] font-medium text-slate-400">{{ $row['room']->type->name }}</span>
                         @if ($row['room']->status === \App\Models\Room::STATUS_MAINTENANCE)<span class="text-[10px] font-bold text-slate-500">MAINTENANCE</span>@endif

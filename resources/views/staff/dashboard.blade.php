@@ -4,7 +4,7 @@
 
 @section('content')
 @php
-    $card = 'rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80';
+    $card = 'rounded-2xl bg-white p-4 sm:p-5 shadow-sm ring-1 ring-slate-200/80';
     $btn = 'rounded-lg px-3 py-1.5 text-xs font-bold transition';
     $departures = $inHouse->filter(fn ($r) => $r->check_out->lte(today()));
     $stayers = $inHouse->reject(fn ($r) => $r->check_out->lte(today()));
@@ -18,7 +18,7 @@
         ['Menunggu DP', $stats['pending'], 'clock', 'text-amber-700', 'bg-amber-50 text-amber-600'],
         ['Kamar terpakai', $stats['occupied'].' / '.$stats['total_rooms'], 'bar-chart-3', 'text-forest-800', 'bg-forest-50 text-forest-700'],
     ] as [$label, $value, $icon, $color, $iconBg])
-        <div class="{{ $card }}">
+        <div class="{{ $card }} last:col-span-2 lg:last:col-span-1">
             <div class="flex items-center justify-between">
                 <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">{{ $label }}</span>
                 <div class="flex h-8 w-8 items-center justify-center rounded-lg {{ $iconBg }}">
@@ -59,7 +59,10 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 py-3">
                         <div>
                             <a href="{{ route('reservations.show', $r) }}" class="font-bold text-slate-900 hover:text-forest-700">{{ $r->guest_name }}</a>
-                            <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room->code }} · {{ $r->check_in->translatedFormat('d M') }} → {{ $r->check_out->translatedFormat('d M') }}
+                            <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room?->code ?? '—' }} · {{ $r->check_in->translatedFormat('d M') }} → {{ $r->check_out->translatedFormat('d M') }}
+                                @if ($r->formattedCheckInTime())
+                                    <span class="ml-1 inline-flex items-center rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-bold text-sky-700 ring-1 ring-sky-200">Tiba {{ $r->formattedCheckInTime() }}</span>
+                                @endif
                                 @if ($late)<span class="font-bold text-rose-600">· terlambat</span>@endif</p>
                             <p class="mt-1 text-xs">
                                 <span class="rounded-full px-2 py-0.5 font-semibold ring-1 {{ $r->paymentStatusClasses() }}">{{ $r->paymentStatusLabel() }}</span>
@@ -98,7 +101,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 py-3">
                         <div>
                             <a href="{{ route('reservations.show', $r) }}" class="font-bold text-slate-900 hover:text-forest-700">{{ $r->guest_name }}</a>
-                            <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room->code }} · rencana keluar {{ $r->check_out->translatedFormat('d M') }}</p>
+                            <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room?->code ?? '—' }} · rencana keluar {{ $r->check_out->translatedFormat('d M') }}</p>
                         </div>
                         @if ($r->balance > 0)
                             <a href="{{ route('reservations.show', $r) }}#pembayaran" class="{{ $btn }} bg-amber-100 text-amber-800 hover:bg-amber-200">Selesaikan Pembayaran ({{ rupiah($r->balance) }})</a>
@@ -113,7 +116,7 @@
                 @endforelse
             </div>
             @if ($stayers->isNotEmpty())
-                <p class="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">Masih menginap: {{ $stayers->map(fn ($r) => $r->guest_name.' ('.$r->room->code.', s.d. '.$r->check_out->translatedFormat('d M').')')->implode(' · ') }}</p>
+                <p class="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">Masih menginap: {{ $stayers->map(fn ($r) => $r->guest_name.' ('.($r->room?->code ?? '—').', s.d. '.$r->check_out->translatedFormat('d M').')')->implode(' · ') }}</p>
             @endif
         </section>
 
@@ -128,7 +131,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 py-3">
                         <div>
                             <a href="{{ route('reservations.show', $r) }}" class="font-bold text-slate-900 hover:text-forest-700">{{ $r->guest_name }}</a>
-                            <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room->code }} · {{ $r->check_in->translatedFormat('d M') }} → {{ $r->check_out->translatedFormat('d M') }} · DP min {{ rupiah($r->minimumDp()) }}</p>
+                            <p class="text-xs text-slate-500">{{ $r->code }} · {{ $r->room?->code ?? '—' }} · {{ $r->check_in->translatedFormat('d M') }}@if ($r->formattedCheckInTime()) ({{ $r->formattedCheckInTime() }})@endif → {{ $r->check_out->translatedFormat('d M') }} · DP min {{ rupiah($r->minimumDp()) }}</p>
                         </div>
                         <div class="text-right text-xs">
                             @if ($r->dp_deadline)
@@ -176,7 +179,7 @@
                 @forelse ($otaBlock as $r)
                     <div class="flex items-center justify-between gap-2 rounded-xl bg-rose-50 p-3 text-xs">
                         <div>
-                            <a href="{{ route('reservations.show', $r) }}" class="font-bold text-slate-900">{{ $r->room->code }} · {{ $r->check_in->translatedFormat('d M') }}–{{ $r->check_out->translatedFormat('d M') }}</a>
+                            <a href="{{ route('reservations.show', $r) }}" class="font-bold text-slate-900">{{ $r->room?->code ?? '—' }} · {{ $r->check_in->translatedFormat('d M') }}–{{ $r->check_out->translatedFormat('d M') }}</a>
                             <p class="text-slate-500">{{ $r->guest_name }}</p>
                         </div>
                         <form method="POST" action="{{ route('reservations.ota-block', $r) }}">@csrf
@@ -193,7 +196,7 @@
                 @forelse ($otaUnblock as $r)
                     <div class="flex items-center justify-between gap-2 rounded-xl bg-amber-50 p-3 text-xs">
                         <div>
-                            <a href="{{ route('reservations.show', $r) }}" class="font-bold text-slate-900">{{ $r->room->code }} · {{ $r->check_in->translatedFormat('d M') }}–{{ $r->check_out->translatedFormat('d M') }}</a>
+                            <a href="{{ route('reservations.show', $r) }}" class="font-bold text-slate-900">{{ $r->room?->code ?? '—' }} · {{ $r->check_in->translatedFormat('d M') }}–{{ $r->check_out->translatedFormat('d M') }}</a>
                             <p class="text-slate-500">{{ $r->statusLabel() }} · {{ $r->guest_name }}</p>
                         </div>
                         <form method="POST" action="{{ route('reservations.ota-unblock', $r) }}">@csrf

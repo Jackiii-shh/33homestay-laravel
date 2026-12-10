@@ -1,0 +1,1226 @@
+reservation_code,source_month,guest_name,guest_city,guest_phone,room_raw,check_in_raw,check_out_raw,nights,rental_type,total_price_raw,channel_raw,ota_raw,payment_method_raw,guest_count,status,notes
+33H-2026-0001,1,  Fitri Setiawan  ,Tangerang,-,kamar 1,04/01/2026,04-01-2026,0,transit,220000,walk in,,-,2,PAID_OFF,-
+33H-2026-0002,1,  Sari Setiawan  ,-,081200000002,kamar 5,22/01/2026,2026-01-23,1,daily,304000,Walkin,,Tunai,1,PAID_OFF,Standar
+33H-2026-0003,1,  Maulana Nugroho  ,Cilegon,-,K-1,2026-01-16,2026-01-16,0,transit,250000,whatsapp ,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0004,1,  Eko Setiawan  ,Serang,081200000004,K1,20-01-2026,20/01/2026,0,transit,150000,walk in,,cash,2,PAID_OFF,
+33H-2026-0005,1,  Irfan Utami  ,Cilegon,081200000005,K-3,2026-01-21,2026-01-21,0,transit,200000,wa,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0006,1,  Andi Fauzi  ,Tangerang,0812-0000-0006,TH-1,2026-01-06,2026-01-07,1,daily,Rp.204.000,Walk-In,,QRIS,5,PAID_OFF,-
+33H-2026-0007,1,  Irfan Nugroho  ,Bekasi,+62 812-0000-0007,TH1,2026-01-03,04/01/2026,1,daily,254000,WhatsApp,,-,6,PAID_OFF,-
+33H-2026-0008,1,  Umar Nugroho  ,Serang,081200000008,kamar 1,2026-01-17,18-01-2026,1,daily,Rp.304.000,Walkin,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0009,1,  Nadia Siregar  ,Serang,+62 812-0000-0009,K5,15/01/2026,2026-01-16,1,daily,304000,WhatsApp,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0010,1,  Hani Wijaya  ,Cilegon,+62 812-0000-0010,kamar 1,2026-01-09,2026-01-09,0,transit,250000,WhatsApp,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0011,1,  Gilang Rahmawati  ,Bekasi,081200000011,K-2,2026-01-30,31/01/2026,1,daily,304000,Walkin,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0012,1,  Indra Hidayat  ,Serang,0812-0000-0012,kamar 5,2026-01-22,23/01/2026,1,daily,304000,walk in,,cash,2,PAID_OFF,-
+33H-2026-0013,1,  Citra Permana  ,serang ,+62 812-0000-0013,K2,02-01-2026,2026-01-02,0,transit,180000,Walkin,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0014,1,  Irfan Santoso  ,-,081200000014,K3,2026-01-31,01/02/2026,1,daily,354000,WhatsApp,,-,1,PAID_OFF,
+33H-2026-0015,1,  Hani Rahmawati  ,Anyer,0812-0000-0015,mezanin,2026-01-14,2026-01-15,1,daily,354000,wa,,Tunai,3,PAID_OFF,
+33H-2026-0016,1,  Rama Wijaya  ,clg,081200000016,kamar 1,2026-01-18,2026-01-19,1,daily,304000,wa,,cash,1,PAID_OFF,
+33H-2026-0017,1,  Nadia Setiawan  ,Tangerang,-,K-2,09/01/2026,10-01-2026,1,daily,304000,Walkin,,Tunai,1,PAID_OFF,Standar
+33H-2026-0018,1,  Hendra Pratama  ,Pandeglang,+62 812-0000-0018,K2,11/01/2026,12/01/2026,1,daily,304000,walk in,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0019,1,  Lestari Purnama  ,-,+62 812-0000-0019,k2,17/01/2026,17/01/2026,0,transit,200000,Walk-In,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0020,1,  Lestari Siregar  ,Serang,+62 812-0000-0020,K5,2026-01-20,21-01-2026,1,daily,304000,wa,,-,1,PAID_OFF,
+33H-2026-0021,1,  Rizky Ramadhan  ,tgr,+62 812-0000-0021,K1,2026-01-25,2026-01-25,0,transit,150000,OTA,Agoda,OTA Payment,1,PAID_OFF,Check-in malam
+33H-2026-0022,1,  Yudi Siregar  ,Cilegon,081200000022, K1 ,2026-01-25,25-01-2026,0,transit,250000,Walkin,,cash,1,PAID_OFF,Standar
+33H-2026-0023,1,  Joko Saputra  ,clg,+62 812-0000-0023,K-1,2026-01-12,2026-01-13,1,daily,304000,WhatsApp,,Transfer Bank,1,PAID_OFF,
+33H-2026-0024,1,  Fitri Hidayat  ,Cikande,081200000024,Tera House,2026-01-24,24/01/2026,0,transit,220000,walk in,,QRIS,1,PAID_OFF,Standar
+33H-2026-0025,1,  Fajar Saputra  ,Anyer,081200000025,K-3,18-01-2026,19/01/2026,1,daily,354000,walk in,,-,3,PAID_OFF,Check-in malam
+33H-2026-0026,1,  Nadia Rahmawati  ,tgr,+62 812-0000-0026,tera house,25/01/2026,2026-01-26,1,daily,204000,walk in,,Tunai,5,PAID_OFF,Standar
+33H-2026-0027,1,  Teguh Pratama  ,Serang,081200000027,K2,2026-01-03,2026-01-04,1,daily,304000,Walk-In,,QRIS,2,PAID_OFF,-
+33H-2026-0028,1,  Indra Kurniawan  ,Cikande,081200000028,TH1,13/01/2026,2026-01-13,0,transit,150000,Walk-In,,QRIS,6,PAID_OFF,-
+33H-2026-0029,1,  Indra Kusuma  ,clg,-,K-1,18/01/2026,19/01/2026,1,daily,Rp.304.000,walk in,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0030,1,  Maulana Hidayat  ,,+62 812-0000-0030,TH-1,31/01/2026,31/01/2026,0,transit,180000,whatsapp ,,QRIS,3,PAID_OFF,Transit istirahat
+33H-2026-0031,1,  Putri Wibowo  ,Cilegon,0812-0000-0031,K-1,2026-01-03,2026-01-03,0,transit,Rp.250.000,Walk-In,,-,2,PAID_OFF,
+33H-2026-0032,1,  Eko Lestari  ,Tangerang,081200000032,Tera House,2026-01-10,12-01-2026,2,daily,504000,WhatsApp,,Transfer Bank,3,PAID_OFF,Transit istirahat
+33H-2026-0033,1,  Dian Suryanto  ,serang ,081200000033,K2,2026-01-13,13/01/2026,0,transit,220000,Walk-In,,Tunai,2,PAID_OFF,
+33H-2026-0034,1,  Lestari Wibowo  ,Cilegon,+62 812-0000-0034,kamar 1,07-01-2026,2026-01-07,0,transit,220000,Walkin,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0035,1,  Bayu Suryanto  ,serang ,081200000035,K-1,21/01/2026,21-01-2026,0,transit,250000,Walkin,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0036,1,  Hendra Permana  ,Tangerang,081200000036, K1 ,2026-01-06,2026-01-06,0,transit,200000,wa,,cash,2,PAID_OFF,Standar
+33H-2026-0037,1,  Irfan Setiawan  ,jkt,081200000037,kamar 2,2026-01-10,2026-01-10,0,transit,220000,whatsapp ,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0038,1,  Rama Setiawan  ,Cilegon,+62 812-0000-0038,kamar 2,06/01/2026,2026-01-07,1,daily,304000,WhatsApp,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0039,1,  Gita Permana  ,Serang,081200000039,kamar 1,2026-01-07,2026-01-07,0,transit,Rp.220.000,wa,,QRIS,1,PAID_OFF,
+33H-2026-0040,1,  Rama Setiawan  ,Serang,+62 812-0000-0040,kamar 2,2026-01-12,12/01/2026,0,transit,180000,WhatsApp,,-,2,PAID_OFF,
+33H-2026-0041,1,  Andi Setiawan  ,Bekasi,+62 812-0000-0041,K2,03/01/2026,2026-01-04,1,daily,304000,walk in,,Transfer Bank,2,PAID_OFF,
+33H-2026-0042,1,  Agus Utami  ,tgr,+62 812-0000-0042,kamar 5,31-01-2026,01/02/2026,1,daily,304000,WhatsApp,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-0043,1,  Joko Rahmawati  ,Cilegon,+62 812-0000-0043,K-2,25-01-2026,26-01-2026,1,daily,304000,WhatsApp,,QRIS,1,PAID_OFF,Standar
+33H-2026-0044,1,  Rama Siregar  ,Jakarta,081200000044,kamar 1,2026-01-23,24/01/2026,1,daily,Rp.304.000,OTA,Tiket.com,OTA Payment,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0045,1,  Fajar Rahmawati  ,serang ,+62 812-0000-0045,K1,2026-01-24,2026-01-25,1,daily,304000,whatsapp ,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0046,1,  Fajar Hakim  ,Serang,+62 812-0000-0046,kamar 5,2026-01-03,04-01-2026,1,daily,Rp.304.000,wa,,cash,1,PAID_OFF,Standar
+33H-2026-0047,1,  Teguh Lestari  ,Anyer,+62 812-0000-0047,K-2,2026-01-16,17/01/2026,1,daily,304000,Walkin,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0048,1,  Kartika Rahmawati  ,Cilegon,081200000048,K1,23/01/2026,2026-01-24,1,daily,Rp.304.000,WhatsApp,,Tunai,2,PAID_OFF,Standar
+33H-2026-0049,1,  Dian Utami  ,Serang,+62 812-0000-0049,kamar 5,26-01-2026,27/01/2026,1,daily,304000,whatsapp ,,-,1,PAID_OFF,-
+33H-2026-0050,1,  Dewi Hakim  ,Serang,081200000050,K2,2026-01-28,29/01/2026,1,daily,304000,Walkin,,-,2,PAID_OFF,Check-in malam
+33H-2026-0051,1,  Indra Utami  ,Cilegon,+62 812-0000-0051,K1,2026-01-18,2026-01-18,0,transit,250000,walk in,,Tunai,2,PAID_OFF,Transit istirahat
+33H-2026-0052,1,  Sari Suryanto  ,tgr,+62 812-0000-0052,k2,19/01/2026,19/01/2026,0,transit,180000,walk in,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0053,1,  Yudi Purnama  ,Cilegon,+62 812-0000-0053,kamar 2,2026-01-27,2026-01-28,1,daily,304000,wa,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0054,1,  Nadia Suryanto  ,Serang,-,kamar 1,04-01-2026,05-01-2026,1,daily,304000,WhatsApp,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0055,1,  Gilang Kusuma  ,Serang,+62 812-0000-0055,TH-1,18-01-2026,2026-01-18,0,transit,150000,Walkin,,QRIS,4,PAID_OFF,-
+33H-2026-0056,1,  Zahra Kurniawan  ,Bekasi,0812-0000-0056,tera house,31/01/2026,2026-01-31,0,transit,180000,whatsapp ,,Tunai,5,PAID_OFF,-
+33H-2026-0057,1,  Eko Setiawan  ,Tangerang,-,K1,19-01-2026,2026-01-20,1,daily,304000,WhatsApp,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-0058,1,  Citra Santoso  ,Serang,+62 812-0000-0058,kamar 5,2026-01-05,06-01-2026,1,daily,303000,WhatsApp,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0059,1,  Andi Siregar  ,Tangerang,+62 812-0000-0059,K5,2026-01-28,29/01/2026,1,daily,303000,Walkin,,-,1,PAID_OFF,
+33H-2026-0060,1,  Citra Ramadhan  ,serang ,-,K2,2026-01-10,2026-01-10,0,transit,220000,WhatsApp,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0061,1,  Dian Kusuma  ,Cilegon,081200000061,k2,26/01/2026,2026-01-28,2,daily,603000,Walk-In,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0062,1,  Eko Wijaya  ,Cilegon,-,TH1,2026-01-13,14-01-2026,1,daily,253000,Walk-In,,QRIS,3,PAID_OFF,Transit istirahat
+33H-2026-0063,1,  Hendra Siregar  ,Serang,081200000063,tera house,2026-01-03,04/01/2026,1,daily,Rp.253.000,Walk-In,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0064,1,  Teguh Lestari  ,Serang,0812-0000-0064,tera house,2026-01-24,24/01/2026,0,transit,200000,Walkin,,Transfer Bank,4,PAID_OFF,-
+33H-2026-0065,1,  Maulana Hakim  ,Serang,081200000065,K-3,16/01/2026,16-01-2026,0,transit,220000,whatsapp ,,QRIS,4,PAID_OFF,Transit istirahat
+33H-2026-0066,1,  Rizky Nugroho  ,Serang,081200000066,kamar 1,10/01/2026,2026-01-10,0,transit,Rp.220.000,WhatsApp,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-0067,1,  Dewi Nugroho  ,serang ,-,K1,2026-01-09,10/01/2026,1,daily,Rp.303.000,walk in,,cash,1,PAID_OFF,Standar
+33H-2026-0068,1,  Rama Hidayat  ,Serang,+62 812-0000-0068,TH1,2026-01-24,2026-01-24,0,transit,200000,whatsapp ,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0069,1,  Dian Kurniawan  ,Serang,081200000069,K-5,2026-01-14,14-01-2026,0,transit,220000,whatsapp ,,-,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0070,1,  Budi Nugroho  ,Serang,+62 812-0000-0070,Mezanin K3,30-01-2026,31-01-2026,1,daily,353000,Walk-In,,cash,4,PAID_OFF,Standar
+33H-2026-0071,1,  Hani Santoso  ,Serang,-,kamar 5,20/01/2026,20-01-2026,0,transit,180000,wa,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0072,1,  Wahyu Permana  ,Anyer,081200000072,kamar 5,2026-01-31,31-01-2026,0,transit,220000,whatsapp ,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0073,1,  Teguh Lestari  ,Cilegon,081200000073,K-1,2026-01-10,2026-01-12,2,daily,603000,wa,,-,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0074,1,  Vina Kurniawan  ,Tangerang,0812-0000-0074,K5,2026-01-18,2026-01-19,1,daily,303000,OTA,agoda,OTA Payment,2,PAID_OFF,-
+33H-2026-0075,1,  Gita Nugroho  ,Cilegon,081200000075,kamar 5,31-01-2026,2026-02-02,2,daily,603000,Walkin,,QRIS,1,PAID_OFF,
+33H-2026-0076,1,  Hendra Fauzi  ,tgr,081200000076,TH1,2026-01-08,08-01-2026,0,transit,150000,whatsapp ,,cash,4,PAID_OFF,
+33H-2026-0077,1,  Irfan Hakim  ,Serang,0812-0000-0077,K-1,12/01/2026,2026-01-12,0,transit,220000,walk in,,-,1,PAID_OFF,
+33H-2026-0078,1,  Budi Hidayat  ,jkt,081200000078,K5,2026-01-26,2026-01-26,0,transit,200000,Walk-In,,-,1,PAID_OFF,-
+33H-2026-0079,1,  Fajar Lestari  ,Rangkasbitung,081200000079,TH1,25-01-2026,2026-01-25,0,transit,150000,WhatsApp,,QRIS,5,PAID_OFF,Standar
+33H-2026-0080,1,  Sari Setiawan  ,Tangerang,-,K5,2026-01-20,2026-01-21,1,daily,303000,wa,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0081,1,  Fitri Pratama  ,clg,0812-0000-0081,K-2,2026-01-03,03/01/2026,0,transit,220000,WhatsApp,,-,2,PAID_OFF,-
+33H-2026-0082,1,  Rama Ramadhan  ,Serang,+62 812-0000-0082,K-5,2026-01-10,2026-01-11,1,daily,Rp.303.000,WhatsApp,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0083,1,  Oki Wijaya  ,serang ,+62 812-0000-0083, K1 ,2026-01-11,2026-01-11,0,transit,Rp.200.000,whatsapp ,,-,2,PAID_OFF,Transit istirahat
+33H-2026-0084,1,  Maulana Hidayat  ,Serang,081200000084,kamar 5,2026-01-29,2026-01-29,0,transit,180000,Walkin,,-,2,PAID_OFF,
+33H-2026-0085,1,  Yudi Setiawan  ,tgr,081200000085,kamar 2,2026-01-31,31/01/2026,0,transit,150000,wa,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0086,1,  Nadia Saputra  ,Serang,-,K5,05/01/2026,2026-01-05,0,transit,Rp.220.000,wa,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0087,1,  Dewi Hidayat  ,Serang,081200000087,TH-1,2026-01-21,2026-01-22,1,daily,303000,whatsapp ,,cash,5,PAID_OFF,Check-in malam
+33H-2026-0088,1,  Citra Purnama  ,Serang,0812-0000-0088,Tera House,2026-01-26,27/01/2026,1,daily,253000,walk in,,-,3,PAID_OFF,Setoran ke pengelola
+33H-2026-0089,1,  Sari Ramadhan  ,Jakarta,081200000089,K-2,20-01-2026,21-01-2026,1,daily,303000,walk in,,QRIS,2,PAID_OFF,-
+33H-2026-0090,1,  Dian Setiawan  ,tgr,081200000090,kamar 2,2026-01-18,2026-01-18,0,transit,180000,OTA,Traveloka,ota,1,PAID_OFF,Standar
+33H-2026-0091,1,  Lestari Purnama  ,Tangerang,0812-0000-0091,kamar 2,2026-01-04,04/01/2026,0,transit,250000,Walkin,,Tunai,1,PAID_OFF,
+33H-2026-0092,1,  Agus Suryanto  ,Tangerang,+62 812-0000-0092,K3,2026-01-11,12-01-2026,1,daily,353000,Walkin,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0093,1,  Teguh Santoso  ,Cilegon,0812-0000-0093,K-2,2026-01-19,2026-01-20,1,daily,303000,Walkin,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0094,1,  Gita Permana  ,Jakarta,081200000094,K1,2026-01-10,11/01/2026,1,daily,303000,whatsapp ,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-0095,1,  Dian Nugroho  ,Serang,081200000095,TH1,2026-01-14,2026-01-14,0,transit,180000,Walkin,,transfer,6,PAID_OFF,-
+33H-2026-0096,1,  Dian Permana  ,Cilegon,081200000096,TH1,2026-01-11,12/01/2026,1,daily,203000,whatsapp ,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0097,1,  Sari Hakim  ,Serang,+62 812-0000-0097,kamar 2,2026-01-23,23-01-2026,0,transit,200000,wa,,Transfer Bank,2,PAID_OFF,
+33H-2026-0098,1,  Bayu Setiawan  ,-,081200000098,K1,2026-01-08,2026-01-08,0,transit,150000,Walk-In,,-,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0099,1,  Irfan Permana  ,,081200000099,K-3,2026-01-12,2026-01-13,1,daily,353000,WhatsApp,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0100,1,  Zahra Kusuma  ,,081200000100,tera house,2026-01-18,18/01/2026,0,transit,150000,whatsapp ,,cash,6,PAID_OFF,
+33H-2026-0101,2,  Hendra Saputra  ,Jakarta,081200000101,Tera House,06/02/2026,07/02/2026,1,daily,173000,wa,,cash,4,PAID_OFF,Check-in malam
+33H-2026-0102,2,  Zahra Ramadhan  ,Serang,081200000102,K3,13/02/2026,2026-02-14,1,daily,Rp.273.000,Walk-In,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0103,2,  Yudi Fauzi  ,tgr,+62 812-0000-0103,K-2,2026-02-14,2026-02-15,1,daily,223000,whatsapp ,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0104,2,  Sari Wijaya  ,Anyer,0812-0000-0104,Tera House,2026-02-23,2026-02-24,1,daily,223000,walk in,,QRIS,2,PAID_OFF,-
+33H-2026-0105,2,  Hani Saputra  ,Tangerang,0812-0000-0105,kamar 2,22-02-2026,23/02/2026,1,daily,223000,Walk-In,,-,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0106,2,  Oki Wibowo  ,Tangerang,+62 812-0000-0106,K-1,06/02/2026,2026-02-06,0,transit,200000,whatsapp ,,Tunai,2,PAID_OFF,Standar
+33H-2026-0107,2,  Kartika Rahmawati  ,serang ,+62 812-0000-0107,K-2,01-02-2026,02/02/2026,1,daily,Rp.223.000,whatsapp ,,QRIS,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0108,2,  Yudi Siregar  ,bks,-,K-1,2026-02-11,2026-02-11,0,transit,220000,walk in,,QRIS,1,PAID_OFF,
+33H-2026-0109,2,  Fajar Rahmawati  ,Tangerang,081200000109,K5,28/02/2026,01/03/2026,1,daily,223000,OTA,agoda,OTA Payment,2,PAID_OFF,Standar
+33H-2026-0110,2,  Budi Suryanto  ,Tangerang,-,Mezanin K3,2026-02-28,2026-03-01,1,daily,Rp.273.000,whatsapp ,,QRIS,1,PAID_OFF,Standar
+33H-2026-0111,2,  Hendra Hidayat  ,bks,+62 812-0000-0111,kamar 5,2026-02-21,21/02/2026,0,transit,220000,WhatsApp,,Transfer Bank,2,PAID_OFF,
+33H-2026-0112,2,  Nadia Santoso  ,clg,081200000112,K2,2026-02-11,2026-02-12,1,daily,223000,wa,,transfer,2,PAID_OFF,Standar
+33H-2026-0113,2,  Irfan Fauzi  ,Bogor,-,k2,07-02-2026,08/02/2026,1,daily,Rp.223.000,Walk-In,,cash,2,PAID_OFF,-
+33H-2026-0114,2,  Agus Purnama  ,Serang,0812-0000-0114, K1 ,05-02-2026,2026-02-06,1,daily,223000,WhatsApp,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0115,2,  Dian Nugroho  ,clg,0812-0000-0115,K-2,10/02/2026,12/02/2026,2,daily,523000,walk in,,QRIS,1,PAID_OFF,Standar
+33H-2026-0116,2,  Vina Ramadhan  ,Tangerang,-,mezanin,2026-02-16,17/02/2026,1,daily,273000,Walkin,,transfer,1,PAID_OFF,
+33H-2026-0117,2,  Agus Utami  ,jkt,+62 812-0000-0117,TH1,2026-02-17,2026-02-18,1,daily,123000,wa,,Transfer Bank,6,PAID_OFF,Check-in malam
+33H-2026-0118,2,  Lestari Saputra  ,Cilegon,+62 812-0000-0118,TH1,14/02/2026,14/02/2026,0,transit,Rp.250.000,Walk-In,,cash,3,PAID_OFF,
+33H-2026-0119,2,  Andi Wijaya  ,clg,081200000119,mezanin,23/02/2026,2026-02-23,0,transit,250000,whatsapp ,,Transfer Bank,2,PAID_OFF,
+33H-2026-0120,2,  Sari Wijaya  ,Cilegon,0812-0000-0120,K5,21/02/2026,2026-02-21,0,transit,250000,Walk-In,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-0121,2,  Citra Purnama  ,Rangkasbitung,081200000121, K1 ,2026-02-12,13/02/2026,1,daily,Rp.223.000,Walkin,,Tunai,2,PAID_OFF,-
+33H-2026-0122,2,  Irfan Wibowo  ,Serang,+62 812-0000-0122,k2,2026-02-08,2026-02-08,0,transit,220000,walk in,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0123,2,  Nadia Fauzi  ,Cilegon,081200000123,TH-1,2026-02-20,20/02/2026,0,transit,220000,WhatsApp,,Transfer Bank,3,PAID_OFF,Check-in malam
+33H-2026-0124,2,  Dewi Hidayat  ,Anyer,0812-0000-0124,kamar 5,07-02-2026,09/02/2026,2,daily,523000,WhatsApp,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0125,2,  Fajar Fauzi  ,Anyer,-,K1,18/02/2026,2026-02-19,1,daily,223000,Walkin,,QRIS,1,PAID_OFF,
+33H-2026-0126,2,  Andi Fauzi  ,serang ,081200000126,K1,2026-02-09,2026-02-09,0,transit,220000,whatsapp ,,transfer,1,PAID_OFF,Standar
+33H-2026-0127,2,  Putri Hidayat  ,Serang,081200000127,kamar 1,28/02/2026,28-02-2026,0,transit,Rp.250.000,whatsapp ,,transfer,2,PAID_OFF,
+33H-2026-0128,2,  Sari Nugroho  ,Serang,081200000128,K-1,08-02-2026,2026-02-08,0,transit,180000,Walk-In,,Transfer Bank,1,PAID_OFF,-
+33H-2026-0129,2,  Fajar Lestari  ,Cilegon,+62 812-0000-0129,K5,12/02/2026,2026-02-12,0,transit,Rp.250.000,Walkin,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0130,2,  Joko Wibowo  ,Serang,-,kamar 1,23/02/2026,25/02/2026,2,daily,524000,whatsapp ,,Tunai,1,PAID_OFF,
+33H-2026-0131,2,  Teguh Utami  ,tgr,081200000131,K1,2026-02-18,2026-02-19,1,daily,224000,Walk-In,,transfer,1,PAID_OFF,Standar
+33H-2026-0132,2,  Dewi Wijaya  ,tgr,0812-0000-0132,Mezanin K3,20/02/2026,2026-02-20,0,transit,220000,wa,,QRIS,3,PAID_OFF,Standar
+33H-2026-0133,2,  Kartika Hakim  ,Cilegon,081200000133,K-5,2026-02-28,2026-03-01,1,daily,224000,walk in,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0134,2,  Dian Setiawan  ,Cilegon,+62 812-0000-0134,K-2,01/02/2026,2026-02-02,1,daily,224000,wa,,transfer,2,PAID_OFF,
+33H-2026-0135,2,  Irfan Rahmawati  ,Serang,081200000135,kamar 1,27/02/2026,28/02/2026,1,daily,224000,Walk-In,,cash,2,PAID_OFF,-
+33H-2026-0136,2,  Gilang Suryanto  ,Pandeglang,+62 812-0000-0136,kamar 2,2026-02-27,2026-02-28,1,daily,224000,walk in,,transfer,2,PAID_OFF,Standar
+33H-2026-0137,2,  Dewi Ramadhan  ,Serang,081200000137, K1 ,2026-02-21,2026-02-22,1,daily,224000,walk in,,-,1,PAID_OFF,Check-in malam
+33H-2026-0138,2,  Fajar Permana  ,Bogor,-,TH-1,2026-02-15,2026-02-15,0,transit,250000,whatsapp ,,Tunai,2,PAID_OFF,Standar
+33H-2026-0139,2,  Budi Fauzi  ,Cilegon,081200000139,K-5,2026-02-26,26/02/2026,0,transit,150000,whatsapp ,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-0140,2,  Maulana Wibowo  ,Serang,081200000140,K-1,21/02/2026,21/02/2026,0,transit,220000,Walk-In,,Tunai,1,PAID_OFF,Standar
+33H-2026-0141,2,  Fitri Kusuma  ,serang ,081200000141,K1,11/02/2026,2026-02-13,2,daily,524000,WhatsApp,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0142,2,  Lestari Pratama  ,Cikande,-,k2,2026-02-22,2026-02-23,1,daily,224000,Walkin,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-0143,2,  Gita Setiawan  ,-,0812-0000-0143,K-5,16/02/2026,2026-02-16,0,transit,200000,wa,,cash,2,PAID_OFF,
+33H-2026-0144,2,  Gita Kurniawan  ,Serang,0812-0000-0144,K2,04-02-2026,04/02/2026,0,transit,200000,whatsapp ,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0145,2,  Yudi Fauzi  ,Bogor,081200000145,K-5,2026-02-26,2026-02-26,0,transit,180000,Walkin,,QRIS,1,PAID_OFF,-
+33H-2026-0146,2,  Gilang Setiawan  ,Serang,081200000146, K1 ,15/02/2026,2026-02-15,0,transit,220000,Walk-In,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0147,2,  Yudi Wibowo  ,Serang,0812-0000-0147,mezanin,01/02/2026,01-02-2026,0,transit,220000,Walk-In,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0148,2,  Joko Pratama  ,Serang,081200000148,K-5,2026-02-21,23-02-2026,2,daily,524000,Walk-In,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0149,2,  Rizky Utami  ,Pandeglang,+62 812-0000-0149,TH1,25/02/2026,26/02/2026,1,daily,224000,walk in,,transfer,2,PAID_OFF,-
+33H-2026-0150,2,  Sari Wijaya  ,Cilegon,081200000150,kamar 5,2026-02-24,24-02-2026,0,transit,220000,walk in,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0151,2,  Eko Lestari  ,Serang,081200000151,k2,2026-02-07,2026-02-08,1,daily,224000,Walkin,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0152,2,  Fajar Saputra  ,clg,-,K3,2026-02-05,2026-02-05,0,transit,250000,WhatsApp,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0153,2,  Joko Setiawan  ,Bogor,0812-0000-0153,Mezanin K3,2026-02-21,21-02-2026,0,transit,200000,walk in,,cash,3,PAID_OFF,
+33H-2026-0154,2,  Gilang Ramadhan  ,clg,+62 812-0000-0154,TH1,19-02-2026,20/02/2026,1,daily,224000,Walk-In,,Transfer Bank,4,PAID_OFF,Setoran ke pengelola
+33H-2026-0155,2,  Putri Suryanto  ,Cilegon,081200000155, K1 ,2026-02-17,2026-02-18,1,daily,224000,wa,,-,1,PAID_OFF,-
+33H-2026-0156,2,  Rizky Pratama  ,Serang,-,K-3,2026-02-21,21/02/2026,0,transit,220000,wa,,-,4,PAID_OFF,-
+33H-2026-0157,2,  Hani Fauzi  ,Cilegon,081200000157,kamar 1,2026-02-16,16/02/2026,0,transit,250000,WhatsApp,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-0158,2,  Gilang Permana  ,Pandeglang,+62 812-0000-0158,K-1,2026-02-14,2026-02-14,0,transit,250000,Walk-In,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0159,2,  Maulana Utami  ,clg,081200000159,kamar 1,2026-02-15,15/02/2026,0,transit,180000,Walk-In,,cash,2,PAID_OFF,
+33H-2026-0160,2,  Hani Wibowo  ,Anyer,081200000160,TH-1,03-02-2026,2026-02-03,0,transit,180000,walk in,,-,6,PAID_OFF,
+33H-2026-0161,2,  Maulana Rahmawati  ,Cilegon,081200000161,K-2,2026-02-07,07/02/2026,0,transit,Rp.180.000,WhatsApp,,cash,1,PAID_OFF,
+33H-2026-0162,2,  Rizky Ramadhan  ,serang ,0812-0000-0162,K2,2026-02-25,2026-02-26,1,daily,Rp.224.000,Walkin,,QRIS,1,PAID_OFF,-
+33H-2026-0163,2,  Hani Purnama  ,clg,+62 812-0000-0163,k2,2026-02-22,2026-02-22,0,transit,200000,WhatsApp,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-0164,2,  Citra Nugroho  ,jkt,-,K1,2026-02-10,10-02-2026,0,transit,220000,Walkin,,QRIS,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0165,2,  Eko Santoso  ,clg,-,K-1,2026-02-01,2026-02-02,1,daily,224000,walk in,,Tunai,1,PAID_OFF,-
+33H-2026-0166,2,  Yudi Nugroho  ,Cilegon,-,Tera House,2026-02-07,2026-02-08,1,daily,124000,Walk-In,,cash,3,PAID_OFF,Check-in malam
+33H-2026-0167,2,  Irfan Permana  ,serang ,081200000167,k2,2026-02-21,2026-02-22,1,daily,224000,whatsapp ,,-,2,PAID_OFF,-
+33H-2026-0168,2,  Rizky Permana  ,Anyer,0812-0000-0168,kamar 5,09/02/2026,2026-02-10,1,daily,224000,wa,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0169,2,  Hendra Santoso  ,Tangerang,+62 812-0000-0169, K1 ,09-02-2026,2026-02-09,0,transit,220000,whatsapp ,,transfer,1,PAID_OFF,Standar
+33H-2026-0170,2,  Indra Rahmawati  ,Serang,0812-0000-0170,kamar 2,17/02/2026,18-02-2026,1,daily,224000,whatsapp ,,cash,1,PAID_OFF,
+33H-2026-0171,2,  Putri Wibowo  ,Cilegon,081200000171,TH1,28/02/2026,2026-03-01,1,daily,224000,WhatsApp,,-,5,PAID_OFF,-
+33H-2026-0172,2,  Rizky Saputra  ,,+62 812-0000-0172,Tera House,2026-02-28,01/03/2026,1,daily,124000,wa,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0173,2,  Teguh Kurniawan  ,Serang,081200000173, K1 ,2026-02-18,19-02-2026,1,daily,224000,WhatsApp,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0174,2,  Citra Wibowo  ,Tangerang,-,kamar 2,22/02/2026,23/02/2026,1,daily,224000,wa,,QRIS,2,PAID_OFF,
+33H-2026-0175,2,  Hani Nugroho  ,Tangerang,081200000175,k2,2026-02-06,07/02/2026,1,daily,224000,WhatsApp,,-,2,PAID_OFF,Transit istirahat
+33H-2026-0176,2,  Lestari Nugroho  ,Tangerang,081200000176,K3,2026-02-15,16/02/2026,1,daily,274000,wa,,Tunai,3,PAID_OFF,Setoran ke pengelola
+33H-2026-0177,2,  Yudi Hidayat  ,Bogor,081200000177,K-1,2026-02-27,2026-02-27,0,transit,220000,Walk-In,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0178,2,  Citra Rahmawati  ,clg,081200000178, K1 ,2026-02-11,12-02-2026,1,daily,224000,WhatsApp,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0179,2,  Citra Kusuma  ,-,081200000179,kamar 5,26/02/2026,27-02-2026,1,daily,Rp.224.000,Walk-In,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0180,2,  Lestari Hidayat  ,Pandeglang,081200000180, K1 ,2026-02-09,09/02/2026,0,transit,220000,walk in,,cash,1,PAID_OFF,Standar
+33H-2026-0181,2,  Nadia Kurniawan  ,Pandeglang,0812-0000-0181, K1 ,2026-02-07,08/02/2026,1,daily,224000,Walkin,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-0182,2,  Irfan Nugroho  ,Tangerang,+62 812-0000-0182,TH1,2026-02-06,2026-02-07,1,daily,224000,WhatsApp,,Transfer Bank,6,PAID_OFF,Transit istirahat
+33H-2026-0183,3,  Andi Santoso  ,Serang,+62 812-0000-0183,kamar 5,2026-03-27,2026-03-27,0,transit,250000,wa,,-,2,PAID_OFF,-
+33H-2026-0184,3,  Teguh Pratama  ,Serang,081200000184,K5,2026-03-15,16-03-2026,1,daily,343000,WhatsApp,,cash,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0185,3,  Dian Hidayat  ,clg,081200000185,kamar 1,2026-03-25,2026-03-26,1,daily,343000,walk in,,-,2,PAID_OFF,
+33H-2026-0186,3,  Nadia Ramadhan  ,Cilegon,081200000186,K-5,2026-03-24,26/03/2026,2,daily,643000,walk in,,cash,1,PAID_OFF,
+33H-2026-0187,3,  Teguh Fauzi  ,Serang,+62 812-0000-0187,kamar 1,23/03/2026,24-03-2026,1,daily,343000,wa,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0188,3,  Budi Pratama  ,tgr,-,K5,2026-03-21,2026-03-22,1,daily,Rp.343.000,Walkin,,-,2,PAID_OFF,Standar
+33H-2026-0189,3,  Yudi Ramadhan  ,clg,081200000189,kamar 2,2026-03-06,07/03/2026,1,daily,343000,WhatsApp,,transfer,1,PAID_OFF,
+33H-2026-0190,3,  Oki Utami  ,Serang,081200000190,K5,2026-03-07,2026-03-07,0,transit,250000,Walkin,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-0191,3,  Irfan Santoso  ,Jakarta,081200000191,K-2,2026-03-15,2026-03-15,0,transit,250000,Walkin,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0192,3,  Sari Rahmawati  ,clg,081200000192,K5,25-03-2026,2026-03-26,1,daily,Rp.343.000,wa,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0193,3,  Putri Purnama  ,Anyer,081200000193,K-1,21/03/2026,22/03/2026,1,daily,343000,WhatsApp,,QRIS,1,PAID_OFF,Standar
+33H-2026-0194,3,  Zahra Utami  ,Pandeglang,081200000194,Tera House,2026-03-05,2026-03-06,1,daily,343000,wa,,cash,6,PAID_OFF,Check-in malam
+33H-2026-0195,3,  Kartika Kusuma  ,Anyer,0812-0000-0195,K-2,2026-03-24,2026-03-24,0,transit,250000,whatsapp ,,Tunai,1,PAID_OFF,Standar
+33H-2026-0196,3,  Bayu Wijaya  ,jkt,081200000196,kamar 2,2026-03-04,2026-03-04,0,transit,200000,whatsapp ,,transfer,2,PAID_OFF,-
+33H-2026-0197,3,  Rizky Fauzi  ,serang ,081200000197,K2,2026-03-05,2026-03-06,1,daily,343000,Walkin,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0198,3,  Fajar Purnama  ,Cilegon,081200000198,kamar 5,2026-03-29,29/03/2026,0,transit,250000,Walkin,,-,2,PAID_OFF,
+33H-2026-0199,3,  Gilang Lestari  ,Bogor,0812-0000-0199,kamar 5,2026-03-31,2026-04-01,1,daily,343000,WhatsApp,,transfer,2,PAID_OFF,Check-in malam
+33H-2026-0200,3,  Agus Hakim  ,clg,081200000200,K3,19/03/2026,19/03/2026,0,transit,180000,WhatsApp,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0201,3,  Rama Pratama  ,Serang,081200000201,K-2,2026-03-31,2026-03-31,0,transit,200000,Walk-In,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0202,3,  Rama Siregar  ,,+62 812-0000-0202,K5,07-03-2026,2026-03-08,1,daily,343000,walk in,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-0203,3,  Gita Pratama  ,Cilegon,-,k2,2026-03-29,2026-03-29,0,transit,150000,whatsapp ,,cash,1,PAID_OFF,Standar
+33H-2026-0204,3,  Nadia Lestari  ,Tangerang,081200000204,kamar 2,2026-03-07,07-03-2026,0,transit,250000,WhatsApp,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0205,3,  Joko Wibowo  ,Serang,0812-0000-0205,tera house,2026-03-09,2026-03-10,1,daily,Rp.243.000,Walk-In,,Tunai,2,PAID_OFF,Standar
+33H-2026-0206,3,  Umar Utami  ,jkt,081200000206,K-1,18/03/2026,2026-03-18,0,transit,150000,WhatsApp,,cash,1,PAID_OFF,-
+33H-2026-0207,3,  Rama Setiawan  ,tgr,081200000207,mezanin,2026-03-05,2026-03-05,0,transit,Rp.220.000,WhatsApp,,-,1,PAID_OFF,
+33H-2026-0208,3,  Kartika Rahmawati  ,Serang,+62 812-0000-0208,K3,2026-03-12,12/03/2026,0,transit,Rp.180.000,WhatsApp,,cash,1,PAID_OFF,Standar
+33H-2026-0209,3,  Dewi Wibowo  ,Cilegon,0812-0000-0209,K5,2026-03-21,22-03-2026,1,daily,343000,whatsapp ,,transfer,2,PAID_OFF,Check-in malam
+33H-2026-0210,3,  Yudi Setiawan  ,Serang,081200000210,kamar 2,01/03/2026,02/03/2026,1,daily,Rp.342.000,walk in,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0211,3,  Hani Saputra  ,jkt,081200000211,mezanin,2026-03-21,22/03/2026,1,daily,392000,walk in,,transfer,1,PAID_OFF,
+33H-2026-0212,3,  Irfan Permana  ,Serang,081200000212,TH1,18-03-2026,2026-03-19,1,daily,Rp.342.000,walk in,,Tunai,2,PAID_OFF,-
+33H-2026-0213,3,  Nadia Saputra  ,Cilegon,081200000213,kamar 2,2026-03-11,2026-03-12,1,daily,342000,Walkin,,-,2,PAID_OFF,Standar
+33H-2026-0214,3,  Zahra Fauzi  ,Cilegon,081200000214,TH-1,19/03/2026,2026-03-20,1,daily,242000,wa,,transfer,2,PAID_OFF,Standar
+33H-2026-0215,3,  Hani Saputra  ,Serang,081200000215,mezanin,2026-03-24,25/03/2026,1,daily,392000,whatsapp ,,Transfer Bank,3,PAID_OFF,
+33H-2026-0216,3,  Andi Hakim  ,Serang,0812-0000-0216,K-5,2026-03-03,03-03-2026,0,transit,150000,walk in,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-0217,3,  Hendra Utami  ,tgr,0812-0000-0217,Tera House,2026-03-22,2026-03-23,1,daily,242000,walk in,,QRIS,6,PAID_OFF,-
+33H-2026-0218,3,  Gilang Setiawan  ,tgr,0812-0000-0218,kamar 1,2026-03-07,2026-03-08,1,daily,342000,wa,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-0219,3,  Maulana Santoso  ,Bogor,081200000219,K1,21/03/2026,2026-03-22,1,daily,342000,WhatsApp,,transfer,1,PAID_OFF,
+33H-2026-0220,3,  Gita Hakim  ,Cilegon,081200000220,k2,2026-03-01,2026-03-02,1,daily,342000,Walkin,,transfer,1,PAID_OFF,Standar
+33H-2026-0221,3,  Kartika Purnama  ,Serang,+62 812-0000-0221,mezanin,2026-03-15,16-03-2026,1,daily,392000,Walk-In,,transfer,4,PAID_OFF,
+33H-2026-0222,3,  Yudi Rahmawati  ,Merak,081200000222,mezanin,2026-03-15,15/03/2026,0,transit,150000,wa,,transfer,4,PAID_OFF,Setoran ke pengelola
+33H-2026-0223,3,  Dewi Lestari  ,Serang,0812-0000-0223,tera house,2026-03-14,2026-03-15,1,daily,292000,wa,,-,1,PAID_OFF,Check-in malam
+33H-2026-0224,3,  Gita Permana  ,Cilegon,081200000224,Tera House,27-03-2026,2026-03-27,0,transit,180000,Walkin,,transfer,1,PAID_OFF,
+33H-2026-0225,3,  Gilang Wijaya  ,Cilegon,+62 812-0000-0225,tera house,29/03/2026,2026-03-30,1,daily,342000,wa,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0226,3,  Wahyu Nugroho  ,Anyer,081200000226,K2,15/03/2026,16-03-2026,1,daily,342000,whatsapp ,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0227,3,  Bayu Hidayat  ,Serang,081200000227,K-3,2026-03-27,2026-03-28,1,daily,392000,Walkin,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0228,3,  Dian Saputra  ,-,081200000228,K-3,12/03/2026,12-03-2026,0,transit,Rp.180.000,wa,,QRIS,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0229,3,  Rizky Kurniawan  ,Rangkasbitung,081200000229,kamar 1,2026-03-04,05-03-2026,1,daily,342000,Walkin,,-,2,PAID_OFF,Check-in malam
+33H-2026-0230,3,  Dewi Siregar  ,Tangerang,081200000230,K-1,2026-03-28,2026-03-29,1,daily,342000,wa,,Tunai,2,PAID_OFF,
+33H-2026-0231,3,  Bayu Kurniawan  ,-,-,k2,28/03/2026,2026-03-29,1,daily,Rp.342.000,WhatsApp,,QRIS,2,PAID_OFF,
+33H-2026-0232,3,  Wahyu Utami  ,Cilegon,+62 812-0000-0232,tera house,2026-03-10,11/03/2026,1,daily,242000,Walk-In,,Transfer Bank,1,PAID_OFF,
+33H-2026-0233,3,  Andi Lestari  ,Anyer,+62 812-0000-0233,kamar 1,27-03-2026,2026-03-28,1,daily,342000,walk in,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0234,3,  Indra Nugroho  ,Tangerang,-,kamar 2,17/03/2026,18-03-2026,1,daily,342000,wa,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-0235,3,  Andi Hakim  ,Tangerang,+62 812-0000-0235,K-3,22-03-2026,23/03/2026,1,daily,392000,whatsapp ,,Transfer Bank,4,PAID_OFF,-
+33H-2026-0236,3,  Eko Wijaya  ,Serang,081200000236,K-2,01-03-2026,2026-03-01,0,transit,220000,Walk-In,,QRIS,2,PAID_OFF,
+33H-2026-0237,3,  Dewi Nugroho  ,Serang,081200000237,kamar 1,2026-03-09,10-03-2026,1,daily,342000,whatsapp ,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0238,3,  Lestari Hakim  ,Tangerang,081200000238, K1 ,30-03-2026,31/03/2026,1,daily,342000,whatsapp ,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0239,3,  Hendra Nugroho  ,serang ,+62 812-0000-0239,K1,10-03-2026,2026-03-11,1,daily,342000,WhatsApp,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0240,3,  Hendra Saputra  ,Serang,081200000240,K3,2026-03-31,2026-03-31,0,transit,200000,wa,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-0241,3,  Nadia Saputra  ,Serang,081200000241,kamar 2,13/03/2026,2026-03-14,1,daily,342000,Walk-In,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0242,3,  Joko Siregar  ,Pandeglang,081200000242,TH-1,2026-03-23,2026-03-24,1,daily,292000,whatsapp ,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0243,3,  Umar Fauzi  ,Serang,081200000243,K-2,28/03/2026,2026-03-28,0,transit,200000,Walk-In,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0244,3,  Bayu Lestari  ,tgr,-,K-1,2026-03-03,2026-03-04,1,daily,342000,WhatsApp,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0245,3,  Umar Kurniawan  ,Serang,+62 812-0000-0245,K-2,20/03/2026,2026-03-21,1,daily,342000,WhatsApp,,Tunai,1,PAID_OFF,
+33H-2026-0246,3,  Agus Hakim  ,Serang,0812-0000-0246,K-2,18-03-2026,2026-03-18,0,transit,220000,OTA,Traveloka,OTA Payment,1,PAID_OFF,
+33H-2026-0247,3,  Kartika Permana  ,serang ,081200000247,K-2,2026-03-08,2026-03-09,1,daily,342000,WhatsApp,,cash,1,PAID_OFF,Standar
+33H-2026-0248,3,  Vina Suryanto  ,Pandeglang,081200000248,kamar 5,28-03-2026,2026-03-28,0,transit,220000,whatsapp ,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0249,3,  Umar Siregar  ,Anyer,081200000249,K-5,2026-03-21,21/03/2026,0,transit,200000,Walkin,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0250,3,  Fajar Purnama  ,Serang,081200000250,K2,23/03/2026,2026-03-24,1,daily,342000,whatsapp ,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0251,3,  Maulana Santoso  ,Serang,-,K5,2026-03-14,15/03/2026,1,daily,342000,walk in,,transfer,1,PAID_OFF,Transit istirahat
+33H-2026-0252,3,  Eko Ramadhan  ,Serang,081200000252,k2,2026-03-02,02/03/2026,0,transit,250000,walk in,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-0253,3,  Teguh Rahmawati  ,clg,+62 812-0000-0253,kamar 2,2026-03-22,2026-03-22,0,transit,220000,wa,,Tunai,2,PAID_OFF,-
+33H-2026-0254,3,  Kartika Kusuma  ,tgr,081200000254,K-2,2026-03-27,28/03/2026,1,daily,342000,whatsapp ,,QRIS,2,PAID_OFF,Standar
+33H-2026-0255,3,  Yudi Siregar  ,Bogor,081200000255,k2,2026-03-25,2026-03-26,1,daily,342000,Walkin,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-0256,3,  Gilang Nugroho  ,Rangkasbitung,081200000256,K-5,2026-03-24,2026-03-24,0,transit,180000,whatsapp ,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0257,3,  Gilang Purnama  ,Cilegon,0812-0000-0257, K1 ,12/03/2026,2026-03-13,1,daily,Rp.342.000,whatsapp ,,transfer,2,PAID_OFF,Check-in malam
+33H-2026-0258,3,  Citra Fauzi  ,Cilegon,+62 812-0000-0258,k2,2026-03-11,2026-03-11,0,transit,Rp.220.000,whatsapp ,,transfer,1,PAID_OFF,-
+33H-2026-0259,3,  Vina Permana  ,Jakarta,0812-0000-0259,k2,14/03/2026,2026-03-16,2,daily,642000,Walkin,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0260,3,  Nadia Kusuma  ,Cilegon,081200000260, K1 ,09/03/2026,2026-03-11,2,daily,642000,WhatsApp,,cash,2,PAID_OFF,
+33H-2026-0261,3,  Fajar Fauzi  ,Tangerang,081200000261,Tera House,26/03/2026,2026-03-27,1,daily,292000,Walkin,,Transfer Bank,3,PAID_OFF,Transit istirahat
+33H-2026-0262,3,  Bayu Nugroho  ,Serang,081200000262,kamar 2,19-03-2026,20/03/2026,1,daily,342000,Walkin,,transfer,1,PAID_OFF,
+33H-2026-0263,3,  Irfan Permana  ,Tangerang,081200000263,mezanin,28/03/2026,2026-03-28,0,transit,220000,wa,,-,3,PAID_OFF,Check-in malam
+33H-2026-0264,3,  Citra Setiawan  ,Tangerang,+62 812-0000-0264,kamar 2,2026-03-07,2026-03-07,0,transit,220000,WhatsApp,,transfer,1,PAID_OFF,Transit istirahat
+33H-2026-0265,3,  Joko Hidayat  ,Serang,-,kamar 2,28/03/2026,2026-03-28,0,transit,200000,wa,,cash,1,PAID_OFF,
+33H-2026-0266,3,  Zahra Siregar  ,Tangerang,0812-0000-0266,K5,2026-03-15,16/03/2026,1,daily,342000,whatsapp ,,cash,1,PAID_OFF,-
+33H-2026-0267,3,  Hendra Hidayat  ,Serang,081200000267,K-5,01/03/2026,02/03/2026,1,daily,Rp.342.000,whatsapp ,,Transfer Bank,1,PAID_OFF,-
+33H-2026-0268,3,  Agus Santoso  ,Cikande,081200000268,K-2,2026-03-21,2026-03-22,1,daily,342000,wa,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0269,3,  Umar Saputra  ,Serang,0812-0000-0269,k2,2026-03-28,2026-03-29,1,daily,342000,walk in,,QRIS,2,PAID_OFF,
+33H-2026-0270,3,  Hendra Kurniawan  ,clg,-,k2,22/03/2026,23-03-2026,1,daily,342000,Walkin,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-0271,3,  Maulana Siregar  ,-,081200000271,K2,2026-03-02,03/03/2026,1,daily,342000,WhatsApp,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0272,3,  Wahyu Utami  ,Serang,-, K1 ,2026-03-08,2026-03-09,1,daily,Rp.342.000,Walkin,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0273,3,  Budi Nugroho  ,Bogor,081200000273,kamar 2,25-03-2026,2026-03-25,0,transit,150000,whatsapp ,,-,2,PAID_OFF,
+33H-2026-0274,3,  Agus Purnama  ,clg,081200000274,tera house,2026-03-21,21/03/2026,0,transit,200000,WhatsApp,,QRIS,1,PAID_OFF,Standar
+33H-2026-0275,3,  Yudi Wibowo  ,Serang,0812-0000-0275, K1 ,2026-03-27,28/03/2026,1,daily,342000,WhatsApp,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0276,3,  Nadia Hakim  ,Tangerang,+62 812-0000-0276,kamar 2,12/03/2026,2026-03-12,0,transit,220000,WhatsApp,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0277,3,  Joko Santoso  ,Serang,+62 812-0000-0277,TH1,2026-03-04,05-03-2026,1,daily,242000,Walk-In,,Tunai,5,PAID_OFF,-
+33H-2026-0278,3,  Dewi Lestari  ,serang ,+62 812-0000-0278,k2,06/03/2026,2026-03-06,0,transit,150000,walk in,,transfer,1,PAID_OFF,-
+33H-2026-0279,3,  Irfan Saputra  ,clg,-,tera house,2026-03-28,2026-03-29,1,daily,242000,Walk-In,,Transfer Bank,4,PAID_OFF,Transit istirahat
+33H-2026-0280,3,  Yudi Suryanto  ,Cikande,+62 812-0000-0280,tera house,2026-03-15,17/03/2026,2,daily,642000,Walkin,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0281,3,  Lestari Saputra  ,tgr,081200000281,K3,2026-03-13,2026-03-13,0,transit,250000,WhatsApp,,Transfer Bank,3,PAID_OFF,-
+33H-2026-0282,3,  Putri Kurniawan  ,Tangerang,081200000282,K-1,31-03-2026,2026-04-01,1,daily,Rp.342.000,whatsapp ,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0283,3,  Nadia Siregar  ,Serang,081200000283,K-1,14-03-2026,2026-03-14,0,transit,220000,WhatsApp,,-,2,PAID_OFF,
+33H-2026-0284,3,  Putri Hakim  ,Serang,+62 812-0000-0284,k2,25-03-2026,2026-03-26,1,daily,342000,walk in,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0285,3,  Oki Lestari  ,serang ,0812-0000-0285,TH1,2026-03-30,2026-03-31,1,daily,342000,whatsapp ,,-,6,PAID_OFF,Transit istirahat
+33H-2026-0286,3,  Vina Nugroho  ,Serang,081200000286,K-5,28/03/2026,28/03/2026,0,transit,220000,Walkin,,Tunai,1,PAID_OFF,-
+33H-2026-0287,3,  Zahra Lestari  ,serang ,0812-0000-0287,K2,2026-03-22,2026-03-23,1,daily,342000,wa,,QRIS,2,PAID_OFF,-
+33H-2026-0288,3,  Teguh Nugroho  ,Serang,081200000288,K5,2026-03-12,12/03/2026,0,transit,Rp.150.000,Walkin,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-0289,3,  Sari Nugroho  ,Cilegon,081200000289,K5,21/03/2026,2026-03-21,0,transit,200000,WhatsApp,,cash,2,PAID_OFF,
+33H-2026-0290,3,  Vina Kurniawan  ,Rangkasbitung,+62 812-0000-0290,kamar 2,2026-03-22,23/03/2026,1,daily,342000,whatsapp ,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0291,3,  Agus Utami  ,tgr,+62 812-0000-0291,K-3,2026-03-22,23/03/2026,1,daily,392000,Walkin,,cash,3,PAID_OFF,Standar
+33H-2026-0292,3,  Joko Wijaya  ,Cikande,081200000292,K5,06/03/2026,2026-03-07,1,daily,342000,Walkin,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0293,3,  Kartika Utami  ,Serang,+62 812-0000-0293,kamar 2,2026-03-28,2026-03-29,1,daily,342000,wa,,cash,2,PAID_OFF,
+33H-2026-0294,3,  Gilang Siregar  ,Serang,+62 812-0000-0294,K-2,23/03/2026,2026-03-24,1,daily,Rp.342.000,whatsapp ,,cash,2,PAID_OFF,Standar
+33H-2026-0295,4,  Fitri Pratama  ,Anyer,-,K-5,11/04/2026,11-04-2026,0,transit,200000,Walkin,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0296,4,  Vina Rahmawati  ,,081200000296, K1 ,29/04/2026,30/04/2026,1,daily,269000,Walk-In,,cash,1,PAID_OFF,
+33H-2026-0297,4,  Hani Santoso  ,Pandeglang,0812-0000-0297,K2,2026-04-25,2026-04-25,0,transit,150000,WhatsApp,,cash,1,PAID_OFF,Standar
+33H-2026-0298,4,  Gilang Kurniawan  ,Cilegon,081200000298,K5,2026-04-17,2026-04-17,0,transit,250000,Walk-In,,-,2,PAID_OFF,Check-in malam
+33H-2026-0299,4,  Gilang Santoso  ,Bogor,-,kamar 5,02/04/2026,2026-04-03,1,daily,269000,whatsapp ,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0300,4,  Joko Wibowo  ,Serang,+62 812-0000-0300,K1,2026-04-12,13/04/2026,1,daily,269000,wa,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0301,4,  Hendra Hakim  ,Rangkasbitung,+62 812-0000-0301,K-1,2026-04-17,17/04/2026,0,transit,180000,WhatsApp,,cash,1,PAID_OFF,Standar
+33H-2026-0302,4,  Joko Utami  ,Cilegon,081200000302,K-1,2026-04-19,2026-04-20,1,daily,269000,walk in,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0303,4,  Lestari Wijaya  ,Tangerang,+62 812-0000-0303,kamar 1,28/04/2026,29-04-2026,1,daily,269000,OTA,Tiket.com,OTA Payment,1,PAID_OFF,
+33H-2026-0304,4,  Wahyu Suryanto  ,jkt,081200000304,Tera House,2026-04-11,11/04/2026,0,transit,150000,Walk-In,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0305,4,  Bayu Hidayat  ,Anyer,0812-0000-0305,K5,27/04/2026,28/04/2026,1,daily,269000,wa,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0306,4,  Eko Rahmawati  ,Cikande,081200000306,mezanin,14/04/2026,2026-04-16,2,daily,669000,wa,,cash,4,PAID_OFF,
+33H-2026-0307,4,  Irfan Ramadhan  ,Anyer,081200000307,K-5,2026-04-16,17-04-2026,1,daily,Rp.269.000,Walkin,,transfer,2,PAID_OFF,-
+33H-2026-0308,4,  Nadia Purnama  ,Tangerang,+62 812-0000-0308,k2,25/04/2026,2026-04-26,1,daily,Rp.269.000,WhatsApp,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0309,4,  Oki Wijaya  ,Serang,081200000309,K2,11/04/2026,12/04/2026,1,daily,269000,whatsapp ,,transfer,2,PAID_OFF,-
+33H-2026-0310,4,  Rama Fauzi  ,Cilegon,081200000310,k2,01-04-2026,02-04-2026,1,daily,270000,Walk-In,,Tunai,2,PAID_OFF,
+33H-2026-0311,4,  Bayu Hakim  ,jkt,081200000311,K-2,2026-04-30,01/05/2026,1,daily,270000,WhatsApp,,Transfer Bank,1,PAID_OFF,-
+33H-2026-0312,4,  Oki Wibowo  ,bks,0812-0000-0312,K-2,23-04-2026,23/04/2026,0,transit,200000,WhatsApp,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0313,4,  Hendra Setiawan  ,Cikande,+62 812-0000-0313,K-3,2026-04-19,2026-04-20,1,daily,320000,Walk-In,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0314,4,  Yudi Setiawan  ,Cilegon,0812-0000-0314,TH1,04/04/2026,2026-04-05,1,daily,270000,WhatsApp,,cash,5,PAID_OFF,Check-in malam
+33H-2026-0315,4,  Dian Permana  ,Serang,+62 812-0000-0315,k2,05/04/2026,2026-04-05,0,transit,220000,Walkin,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0316,4,  Gita Pratama  ,Serang,081200000316,K-2,2026-04-12,12/04/2026,0,transit,220000,Walk-In,,transfer,2,PAID_OFF,Standar
+33H-2026-0317,4,  Agus Suryanto  ,serang ,0812-0000-0317,Tera House,2026-04-22,2026-04-23,1,daily,220000,whatsapp ,,cash,5,PAID_OFF,
+33H-2026-0318,4,  Nadia Santoso  ,Cikande,0812-0000-0318,K1,2026-04-23,2026-04-24,1,daily,270000,wa,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0319,4,  Maulana Rahmawati  ,-,081200000319,mezanin,22/04/2026,24/04/2026,2,daily,Rp.670.000,Walkin,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0320,4,  Maulana Hidayat  ,Cikande,081200000320,kamar 2,2026-04-11,2026-04-12,1,daily,Rp.270.000,wa,,-,2,PAID_OFF,Check-in malam
+33H-2026-0321,4,  Hendra Purnama  ,Cilegon,-,K5,14-04-2026,2026-04-14,0,transit,220000,walk in,,transfer,1,PAID_OFF,-
+33H-2026-0322,4,  Hani Saputra  ,Serang,081200000322,K-1,2026-04-22,2026-04-22,0,transit,150000,whatsapp ,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0323,4,  Citra Lestari  ,Bogor,0812-0000-0323,K-5,13/04/2026,2026-04-14,1,daily,270000,walk in,,-,2,PAID_OFF,Transit istirahat
+33H-2026-0324,4,  Putri Hakim  ,Serang,081200000324,K3,2026-04-12,2026-04-13,1,daily,320000,wa,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0325,4,  Eko Rahmawati  ,Bekasi,0812-0000-0325,kamar 1,2026-04-14,2026-04-14,0,transit,250000,wa,,Transfer Bank,1,PAID_OFF,
+33H-2026-0326,4,  Eko Saputra  ,Bogor,081200000326,tera house,2026-04-25,2026-04-27,2,daily,370000,walk in,,cash,6,PAID_OFF,Setoran ke pengelola
+33H-2026-0327,4,  Zahra Fauzi  ,tgr,081200000327,K2,2026-04-11,2026-04-12,1,daily,270000,wa,,cash,2,PAID_OFF,
+33H-2026-0328,4,  Kartika Kusuma  ,-,+62 812-0000-0328,K-1,20/04/2026,2026-04-20,0,transit,150000,Walk-In,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0329,4,  Fitri Nugroho  ,clg,081200000329, K1 ,2026-04-16,16/04/2026,0,transit,220000,wa,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0330,4,  Rama Hidayat  ,Pandeglang,-,TH1,04-04-2026,05/04/2026,1,daily,270000,WhatsApp,,Tunai,4,PAID_OFF,-
+33H-2026-0331,4,  Eko Lestari  ,Pandeglang,081200000331,K3,2026-04-24,2026-04-24,0,transit,180000,whatsapp ,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0332,4,  Oki Permana  ,Cilegon,+62 812-0000-0332,kamar 1,2026-04-03,04-04-2026,1,daily,270000,Walkin,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0333,4,  Nadia Wibowo  ,tgr,081200000333,K1,2026-04-19,20-04-2026,1,daily,270000,Walk-In,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-0334,4,  Sari Suryanto  ,Tangerang,+62 812-0000-0334, K1 ,2026-04-11,12-04-2026,1,daily,270000,Walk-In,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0335,4,  Maulana Lestari  ,Rangkasbitung,081200000335,kamar 1,2026-04-25,25-04-2026,0,transit,200000,whatsapp ,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0336,4,  Fajar Fauzi  ,clg,081200000336,K1,2026-04-03,03-04-2026,0,transit,Rp.220.000,Walk-In,,QRIS,2,PAID_OFF,Standar
+33H-2026-0337,4,  Teguh Wijaya  ,Tangerang,+62 812-0000-0337,Mezanin K3,15-04-2026,2026-04-16,1,daily,320000,Walkin,,cash,1,PAID_OFF,
+33H-2026-0338,4,  Yudi Fauzi  ,jkt,081200000338,K-2,11-04-2026,2026-04-12,1,daily,270000,WhatsApp,,cash,1,PAID_OFF,
+33H-2026-0339,4,  Kartika Permana  ,Pandeglang,-,TH-1,19/04/2026,20/04/2026,1,daily,270000,Walk-In,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0340,4,  Joko Permana  ,serang ,081200000340,K-2,2026-04-10,11/04/2026,1,daily,270000,Walk-In,,Transfer Bank,2,PAID_OFF,
+33H-2026-0341,4,  Sari Purnama  ,clg,0812-0000-0341,K5,09-04-2026,2026-04-10,1,daily,270000,walk in,,QRIS,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0342,4,  Umar Kusuma  ,,081200000342,kamar 2,2026-04-11,2026-04-12,1,daily,Rp.270.000,whatsapp ,,Tunai,2,PAID_OFF,
+33H-2026-0343,4,  Eko Wijaya  ,Tangerang,-,K-3,12/04/2026,13/04/2026,1,daily,Rp.320.000,Walkin,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-0344,4,  Rama Fauzi  ,Rangkasbitung,+62 812-0000-0344,K-3,2026-04-07,2026-04-07,0,transit,Rp.200.000,wa,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0345,4,  Irfan Siregar  ,tgr,+62 812-0000-0345,mezanin,26/04/2026,2026-04-27,1,daily,320000,wa,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0346,4,  Gita Wijaya  ,Serang,+62 812-0000-0346,K1,26/04/2026,2026-04-26,0,transit,Rp.220.000,Walk-In,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-0347,4,  Oki Santoso  ,jkt,0812-0000-0347,K-1,30/04/2026,01/05/2026,1,daily,270000,whatsapp ,,Tunai,2,PAID_OFF,Standar
+33H-2026-0348,4,  Eko Pratama  ,Anyer,081200000348,kamar 2,08-04-2026,2026-04-09,1,daily,Rp.270.000,wa,,-,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0349,4,  Fitri Santoso  ,clg,081200000349,TH1,25/04/2026,2026-04-26,1,daily,220000,wa,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0350,4,  Fitri Hidayat  ,Serang,+62 812-0000-0350,mezanin,10-04-2026,11/04/2026,1,daily,Rp.320.000,whatsapp ,,Tunai,3,PAID_OFF,-
+33H-2026-0351,4,  Irfan Santoso  ,Cilegon,081200000351,kamar 5,20-04-2026,21/04/2026,1,daily,270000,WhatsApp,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0352,4,  Dian Santoso  ,Bogor,+62 812-0000-0352,K4,05-04-2026,2026-04-06,1,daily,170000,OTA,Traveloka,ota,1,PAID_OFF,Transit istirahat
+33H-2026-0353,4,  Vina Rahmawati  ,Tangerang,081200000353,K5,02/04/2026,2026-04-04,2,daily,570000,Walkin,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0354,4,  Teguh Kurniawan  ,Bogor,-,K-1,2026-04-19,2026-04-20,1,daily,270000,Walkin,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0355,4,  Vina Rahmawati  ,serang ,+62 812-0000-0355,K5,11/04/2026,13/04/2026,2,daily,570000,Walk-In,,-,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0356,4,  Citra Wibowo  ,Tangerang,081200000356,K1,27-04-2026,28/04/2026,1,daily,270000,WhatsApp,,-,2,PAID_OFF,Standar
+33H-2026-0357,4,  Bayu Permana  ,serang ,0812-0000-0357,K3,2026-04-18,2026-04-18,0,transit,Rp.150.000,walk in,,Tunai,3,PAID_OFF,Standar
+33H-2026-0358,4,  Gita Setiawan  ,Tangerang,081200000358,mezanin,2026-04-27,27/04/2026,0,transit,150000,Walkin,,cash,4,PAID_OFF,Check-in malam
+33H-2026-0359,4,  Eko Rahmawati  ,Tangerang,+62 812-0000-0359,TH-1,2026-04-06,2026-04-07,1,daily,220000,WhatsApp,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0360,4,  Citra Setiawan  ,Bekasi,081200000360,TH-1,2026-04-06,07/04/2026,1,daily,220000,walk in,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0361,4,  Bayu Utami  ,Anyer,081200000361,K-5,2026-04-09,10-04-2026,1,daily,270000,WhatsApp,,Tunai,2,PAID_OFF,Standar
+33H-2026-0362,4,  Hani Lestari  ,clg,081200000362,K-5,01/04/2026,01/04/2026,0,transit,Rp.180.000,WhatsApp,,Transfer Bank,1,PAID_OFF,
+33H-2026-0363,4,  Zahra Hakim  ,clg,-,K-1,25-04-2026,2026-04-26,1,daily,270000,wa,,Tunai,2,PAID_OFF,
+33H-2026-0364,4,  Bayu Kurniawan  ,Cikande,0812-0000-0364,K-1,2026-04-27,28-04-2026,1,daily,270000,walk in,,transfer,1,PAID_OFF,-
+33H-2026-0365,4,  Fitri Nugroho  ,-,081200000365,TH-1,01-04-2026,2026-04-02,1,daily,220000,Walk-In,,Tunai,2,PAID_OFF,Transit istirahat
+33H-2026-0366,4,  Bayu Utami  ,Serang,081200000366,tera house,18-04-2026,2026-04-19,1,daily,170000,whatsapp ,,cash,5,PAID_OFF,
+33H-2026-0367,4,  Dewi Wibowo  ,Bogor,+62 812-0000-0367,K2,2026-04-24,2026-04-25,1,daily,270000,Walk-In,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0368,4,  Gita Rahmawati  ,Rangkasbitung,+62 812-0000-0368,kamar 5,2026-04-18,2026-04-19,1,daily,Rp.270.000,Walk-In,,-,1,PAID_OFF,
+33H-2026-0369,4,  Fitri Ramadhan  ,Serang,081200000369,K-2,2026-04-13,2026-04-14,1,daily,270000,walk in,,QRIS,2,PAID_OFF,-
+33H-2026-0370,4,  Dewi Santoso  ,Jakarta,081200000370,kamar 2,19/04/2026,2026-04-20,1,daily,270000,whatsapp ,,Tunai,2,PAID_OFF,Standar
+33H-2026-0371,4,  Gita Ramadhan  ,tgr,081200000371,K5,24/04/2026,25/04/2026,1,daily,270000,walk in,,Tunai,2,PAID_OFF,-
+33H-2026-0372,4,  Agus Wibowo  ,Bekasi,0812-0000-0372,kamar 5,2026-04-02,02-04-2026,0,transit,250000,WhatsApp,,transfer,1,PAID_OFF,Standar
+33H-2026-0373,4,  Oki Suryanto  ,Rangkasbitung,+62 812-0000-0373,K-1,24/04/2026,25/04/2026,1,daily,270000,walk in,,QRIS,2,PAID_OFF,
+33H-2026-0374,4,  Hani Kurniawan  ,Cilegon,081200000374,K-5,18/04/2026,19/04/2026,1,daily,270000,whatsapp ,,cash,2,PAID_OFF,Standar
+33H-2026-0375,4,  Fitri Hidayat  ,Cikande,0812-0000-0375,K2,18/04/2026,19/04/2026,1,daily,270000,WhatsApp,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0376,4,  Dian Wibowo  ,Serang,0812-0000-0376,k2,05/04/2026,06/04/2026,1,daily,270000,wa,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-0377,4,  Yudi Pratama  ,clg,081200000377,K5,19-04-2026,2026-04-19,0,transit,180000,WhatsApp,,QRIS,2,PAID_OFF,Standar
+33H-2026-0378,4,  Zahra Wibowo  ,Cilegon,0812-0000-0378,K2,2026-04-05,2026-04-06,1,daily,Rp.270.000,Walk-In,,QRIS,1,PAID_OFF,-
+33H-2026-0379,4,  Sari Wijaya  ,serang ,+62 812-0000-0379,K-1,2026-04-18,2026-04-18,0,transit,150000,WhatsApp,,Tunai,2,PAID_OFF,-
+33H-2026-0380,4,  Wahyu Suryanto  ,tgr,081200000380,kamar 1,04-04-2026,2026-04-05,1,daily,270000,wa,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-0381,4,  Putri Purnama  ,jkt,+62 812-0000-0381,K-1,29/04/2026,30/04/2026,1,daily,270000,wa,,-,2,PAID_OFF,
+33H-2026-0382,4,  Hendra Hakim  ,serang ,081200000382,K-5,2026-04-23,24-04-2026,1,daily,270000,WhatsApp,,-,1,PAID_OFF,
+33H-2026-0383,4,  Kartika Hidayat  ,Serang,+62 812-0000-0383,K1,2026-04-30,30/04/2026,0,transit,Rp.180.000,WhatsApp,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0384,4,  Hani Nugroho  ,Tangerang,081200000384, K1 ,07-04-2026,08/04/2026,1,daily,Rp.270.000,wa,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-0385,4,  Indra Rahmawati  ,serang ,081200000385,K-2,2026-04-16,2026-04-17,1,daily,270000,Walkin,,transfer,2,PAID_OFF,Standar
+33H-2026-0386,4,  Gita Suryanto  ,Cilegon,081200000386,tera house,2026-04-19,2026-04-20,1,daily,170000,whatsapp ,,QRIS,5,PAID_OFF,Transit istirahat
+33H-2026-0387,4,  Vina Santoso  ,Serang,0812-0000-0387,K-1,2026-04-05,2026-04-06,1,daily,270000,Walkin,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0388,4,  Budi Kusuma  ,Serang,+62 812-0000-0388,K-2,18/04/2026,20/04/2026,2,daily,570000,Walk-In,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0389,4,  Hendra Wibowo  ,Anyer,0812-0000-0389,tera house,21-04-2026,2026-04-22,1,daily,270000,Walk-In,,transfer,5,PAID_OFF,-
+33H-2026-0390,4,  Dian Siregar  ,Serang,081200000390,K-1,2026-04-07,2026-04-08,1,daily,270000,wa,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0391,4,  Putri Saputra  ,Bekasi,+62 812-0000-0391,kamar 2,12/04/2026,13-04-2026,1,daily,270000,walk in,,Tunai,2,PAID_OFF,Standar
+33H-2026-0392,4,  Dian Wibowo  ,Serang,081200000392,K1,2026-04-24,25-04-2026,1,daily,Rp.270.000,WhatsApp,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-0393,4,  Dewi Kurniawan  ,Serang,081200000393,K-3,2026-04-21,2026-04-22,1,daily,320000,Walk-In,,Tunai,2,PAID_OFF,
+33H-2026-0394,4,  Vina Santoso  ,jkt,+62 812-0000-0394,mezanin,2026-04-17,18/04/2026,1,daily,320000,whatsapp ,,-,4,PAID_OFF,-
+33H-2026-0395,4,  Citra Permana  ,Bogor,+62 812-0000-0395,TH-1,2026-04-16,17-04-2026,1,daily,220000,WhatsApp,,Tunai,3,PAID_OFF,Standar
+33H-2026-0396,4,  Rama Rahmawati  ,Cilegon,081200000396,Mezanin K3,2026-04-24,25/04/2026,1,daily,320000,WhatsApp,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0397,4,  Agus Siregar  ,tgr,+62 812-0000-0397,kamar 5,2026-04-07,08/04/2026,1,daily,270000,whatsapp ,,-,1,PAID_OFF,Standar
+33H-2026-0398,4,  Dian Santoso  ,Jakarta,-,K5,28/04/2026,28/04/2026,0,transit,180000,walk in,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-0399,4,  Fitri Hakim  ,Cilegon,+62 812-0000-0399,K2,29-04-2026,30/04/2026,1,daily,270000,wa,,transfer,2,PAID_OFF,-
+33H-2026-0400,4,  Budi Suryanto  ,Anyer,081200000400,k2,2026-04-19,19/04/2026,0,transit,150000,whatsapp ,,QRIS,1,PAID_OFF,Standar
+33H-2026-0401,4,  Gita Kusuma  ,Tangerang,-,K5,2026-04-21,2026-04-22,1,daily,270000,Walkin,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0402,4,  Yudi Santoso  ,Cikande,081200000402,TH1,12/04/2026,13/04/2026,1,daily,Rp.170.000,Walkin,,Tunai,2,PAID_OFF,Standar
+33H-2026-0403,4,  Kartika Purnama  ,Serang,081200000403,kamar 5,18/04/2026,19/04/2026,1,daily,270000,Walk-In,,-,1,PAID_OFF,
+33H-2026-0404,4,  Putri Utami  ,Serang,0812-0000-0404,K-2,18/04/2026,19-04-2026,1,daily,270000,wa,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-0405,4,  Agus Hakim  ,serang ,081200000405,K-1,24/04/2026,25-04-2026,1,daily,270000,whatsapp ,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0406,4,  Rizky Wibowo  ,Serang,081200000406,K1,06-04-2026,2026-04-06,0,transit,150000,Walk-In,,Tunai,2,PAID_OFF,-
+33H-2026-0407,4,  Dewi Lestari  ,Serang,-,TH-1,08-04-2026,09-04-2026,1,daily,170000,WhatsApp,,QRIS,5,PAID_OFF,Transit istirahat
+33H-2026-0408,4,  Gita Suryanto  ,Jakarta,+62 812-0000-0408,K3,2026-04-24,2026-04-25,1,daily,320000,whatsapp ,,Transfer Bank,1,PAID_OFF,
+33H-2026-0409,4,  Agus Suryanto  ,Tangerang,+62 812-0000-0409, K1 ,19/04/2026,2026-04-20,1,daily,270000,wa,,QRIS,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0410,5,  Umar Purnama  ,Cilegon,-,K-3,2026-05-21,21-05-2026,0,transit,250000,WhatsApp,,transfer,4,PAID_OFF,Transit istirahat
+33H-2026-0411,5,  Zahra Setiawan  ,Anyer,+62 812-0000-0411,K2,2026-05-27,27/05/2026,0,transit,200000,Walk-In,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0412,5,  Bayu Purnama  ,Bogor,+62 812-0000-0412,K5,17-05-2026,2026-05-17,0,transit,Rp.220.000,WhatsApp,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0413,5,  Hendra Wijaya  ,bks,081200000413,K-5,12/05/2026,2026-05-12,0,transit,180000,Walk-In,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0414,5,  Andi Hidayat  ,Cilegon,081200000414,k2,2026-05-07,2026-05-08,1,daily,320000,wa,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0415,5,  Indra Kurniawan  ,tgr,+62 812-0000-0415,kamar 2,2026-05-19,2026-05-19,0,transit,220000,Walkin,,Tunai,1,PAID_OFF,
+33H-2026-0416,5,  Kartika Saputra  ,clg,081200000416,TH1,2026-05-17,2026-05-18,1,daily,270000,Walk-In,,Tunai,1,PAID_OFF,
+33H-2026-0417,5,  Oki Setiawan  ,Merak,081200000417,mezanin,24-05-2026,25-05-2026,1,daily,370000,walk in,,Tunai,3,PAID_OFF,Transit istirahat
+33H-2026-0418,5,  Rizky Hakim  ,serang ,0812-0000-0418,K-3,2026-05-08,2026-05-09,1,daily,370000,WhatsApp,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0419,5,  Dewi Ramadhan  ,Cilegon,081200000419,K2,2026-05-18,2026-05-19,1,daily,320000,WhatsApp,,cash,1,PAID_OFF,Standar
+33H-2026-0420,5,  Sari Wibowo  ,Serang,0812-0000-0420,K-1,17-05-2026,2026-05-18,1,daily,320000,Walk-In,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0421,5,  Dewi Santoso  ,-,081200000421, K1 ,2026-05-21,22-05-2026,1,daily,Rp.320.000,Walk-In,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0422,5,  Fitri Rahmawati  ,Serang,-,K-1,05/05/2026,06-05-2026,1,daily,320000,Walk-In,,cash,1,PAID_OFF,Standar
+33H-2026-0423,5,  Rizky Rahmawati  ,Cilegon,0812-0000-0423, K1 ,20-05-2026,21/05/2026,1,daily,320000,wa,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0424,5,  Putri Hakim  ,serang ,081200000424,mezanin,2026-05-02,2026-05-02,0,transit,180000,Walkin,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0425,5,  Rizky Kusuma  ,Serang,-, K1 ,2026-05-02,03/05/2026,1,daily,320000,WhatsApp,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-0426,5,  Hendra Fauzi  ,tgr,081200000426,kamar 5,27/05/2026,28/05/2026,1,daily,320000,Walk-In,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0427,5,  Maulana Nugroho  ,Cilegon,081200000427,tera house,14-05-2026,2026-05-16,2,daily,Rp.420.000,walk in,,cash,6,PAID_OFF,-
+33H-2026-0428,5,  Dewi Lestari  ,Serang,0812-0000-0428,kamar 1,2026-05-05,06/05/2026,1,daily,Rp.320.000,walk in,,transfer,1,PAID_OFF,Standar
+33H-2026-0429,5,  Yudi Fauzi  ,Cilegon,081200000429,K-1,2026-05-17,2026-05-18,1,daily,320000,Walk-In,,cash,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0430,5,  Fajar Fauzi  ,Cilegon,+62 812-0000-0430, K1 ,01/05/2026,02-05-2026,1,daily,320000,wa,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0431,5,  Hani Rahmawati  ,Cikande,081200000431,K5,16/05/2026,2026-05-18,2,daily,620000,WhatsApp,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0432,5,  Oki Wibowo  ,tgr,081200000432,kamar 2,2026-05-27,2026-05-28,1,daily,320000,Walkin,,Tunai,2,PAID_OFF,Standar
+33H-2026-0433,5,  Dian Siregar  ,Serang,081200000433,TH-1,22-05-2026,2026-05-22,0,transit,180000,whatsapp ,,-,4,PAID_OFF,
+33H-2026-0434,5,  Oki Rahmawati  ,Serang,+62 812-0000-0434,K-2,24/05/2026,2026-05-25,1,daily,320000,WhatsApp,,cash,2,PAID_OFF,
+33H-2026-0435,5,  Vina Wibowo  ,Cikande,081200000435,tera house,2026-05-30,2026-05-31,1,daily,270000,wa,,-,5,PAID_OFF,-
+33H-2026-0436,5,  Andi Nugroho  ,clg,081200000436,K-3,2026-05-20,21-05-2026,1,daily,370000,Walk-In,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0437,5,  Oki Ramadhan  ,Tangerang,0812-0000-0437,k2,2026-05-06,2026-05-06,0,transit,150000,whatsapp ,,transfer,2,PAID_OFF,
+33H-2026-0438,5,  Zahra Saputra  ,Rangkasbitung,081200000438,K1,2026-05-09,2026-05-11,2,daily,620000,whatsapp ,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0439,5,  Sari Purnama  ,-,0812-0000-0439,K-5,2026-05-29,30-05-2026,1,daily,Rp.320.000,whatsapp ,,cash,1,PAID_OFF,Standar
+33H-2026-0440,5,  Indra Siregar  ,Cilegon,081200000440,kamar 2,2026-05-31,2026-06-01,1,daily,320000,wa,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0441,5,  Hani Suryanto  ,Tangerang,+62 812-0000-0441,kamar 5,2026-05-05,2026-05-06,1,daily,320000,wa,,transfer,1,PAID_OFF,Transit istirahat
+33H-2026-0442,5,  Joko Utami  ,Serang,081200000442,Tera House,2026-05-25,25/05/2026,0,transit,220000,wa,,transfer,6,PAID_OFF,Check-in malam
+33H-2026-0443,5,  Yudi Hakim  ,Serang,+62 812-0000-0443,TH1,30/05/2026,30-05-2026,0,transit,220000,wa,,QRIS,2,PAID_OFF,
+33H-2026-0444,5,  Vina Santoso  ,Tangerang,0812-0000-0444,mezanin,30/05/2026,2026-05-30,0,transit,Rp.250.000,wa,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-0445,5,  Lestari Permana  ,Serang,+62 812-0000-0445,K-2,2026-05-10,2026-05-11,1,daily,320000,wa,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0446,5,  Umar Rahmawati  ,Serang,081200000446,K4,12/05/2026,13/05/2026,1,daily,220000,whatsapp ,,-,1,PAID_OFF,Standar
+33H-2026-0447,5,  Maulana Kurniawan  ,-,+62 812-0000-0447,K1,2026-05-08,2026-05-09,1,daily,320000,WhatsApp,,Tunai,1,PAID_OFF,-
+33H-2026-0448,5,  Lestari Suryanto  ,Jakarta,+62 812-0000-0448,K2,08-05-2026,2026-05-08,0,transit,180000,WhatsApp,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0449,5,  Maulana Hidayat  ,tgr,+62 812-0000-0449,TH-1,21-05-2026,21-05-2026,0,transit,220000,whatsapp ,,Transfer Bank,3,PAID_OFF,Transit istirahat
+33H-2026-0450,5,  Lestari Purnama  ,clg,+62 812-0000-0450,K1,2026-05-10,2026-05-11,1,daily,320000,WhatsApp,,Tunai,1,PAID_OFF,Standar
+33H-2026-0451,5,  Gita Utami  ,Serang,081200000451,TH1,2026-05-18,2026-05-19,1,daily,320000,WhatsApp,,cash,6,PAID_OFF,
+33H-2026-0452,5,  Agus Utami  ,tgr,0812-0000-0452, K1 ,2026-05-26,26/05/2026,0,transit,180000,Walkin,,transfer,1,PAID_OFF,Standar
+33H-2026-0453,5,  Hani Pratama  ,Rangkasbitung,081200000453,K-3,2026-05-24,2026-05-25,1,daily,370000,Walk-In,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0454,5,  Eko Purnama  ,Serang,081200000454, K1 ,08/05/2026,09/05/2026,1,daily,320000,whatsapp ,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0455,5,  Umar Kusuma  ,Tangerang,081200000455,tera house,03/05/2026,2026-05-04,1,daily,Rp.270.000,WhatsApp,,transfer,3,PAID_OFF,Standar
+33H-2026-0456,5,  Wahyu Kurniawan  ,tgr,081200000456,Tera House,29-05-2026,2026-05-30,1,daily,220000,Walk-In,,QRIS,6,PAID_OFF,Check-in malam
+33H-2026-0457,5,  Eko Wijaya  ,Cilegon,+62 812-0000-0457,K2,2026-05-15,15/05/2026,0,transit,180000,WhatsApp,,transfer,2,PAID_OFF,
+33H-2026-0458,5,  Hendra Nugroho  ,Cilegon,081200000458,Tera House,2026-05-26,2026-05-26,0,transit,150000,wa,,-,3,PAID_OFF,
+33H-2026-0459,5,  Wahyu Kurniawan  ,Tangerang,081200000459,K5,23/05/2026,24/05/2026,1,daily,320000,walk in,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0460,5,  Gilang Kurniawan  ,Serang,0812-0000-0460,K1,2026-05-23,2026-05-23,0,transit,200000,Walkin,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0461,5,  Eko Rahmawati  ,,081200000461,TH-1,04/05/2026,05-05-2026,1,daily,270000,whatsapp ,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-0462,5,  Eko Nugroho  ,Anyer,+62 812-0000-0462,Mezanin K3,23/05/2026,24-05-2026,1,daily,370000,Walkin,,transfer,4,PAID_OFF,Standar
+33H-2026-0463,5,  Yudi Permana  ,Serang,0812-0000-0463,K-5,2026-05-22,2026-05-23,1,daily,320000,whatsapp ,,transfer,2,PAID_OFF,Standar
+33H-2026-0464,5,  Citra Utami  ,Cilegon,081200000464,K1,2026-05-18,19-05-2026,1,daily,320000,Walk-In,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0465,5,  Agus Purnama  ,Serang,+62 812-0000-0465,K2,27/05/2026,2026-05-28,1,daily,320000,wa,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0466,5,  Umar Ramadhan  ,Jakarta,081200000466,K3,04/05/2026,2026-05-04,0,transit,200000,walk in,,QRIS,1,PAID_OFF,
+33H-2026-0467,5,  Irfan Hakim  ,Anyer,0812-0000-0467,K2,13/05/2026,13/05/2026,0,transit,Rp.150.000,Walkin,,transfer,1,PAID_OFF,
+33H-2026-0468,5,  Bayu Nugroho  ,Cilegon,081200000468,K-1,18-05-2026,2026-05-18,0,transit,220000,whatsapp ,,Tunai,2,PAID_OFF,Standar
+33H-2026-0469,5,  Kartika Setiawan  ,Tangerang,+62 812-0000-0469,kamar 1,30-05-2026,2026-05-31,1,daily,320000,wa,,transfer,2,PAID_OFF,-
+33H-2026-0470,5,  Dian Pratama  ,Anyer,081200000470,K2,2026-05-23,24/05/2026,1,daily,Rp.320.000,whatsapp ,,Transfer Bank,1,PAID_OFF,
+33H-2026-0471,5,  Joko Siregar  ,Tangerang,0812-0000-0471,K5,2026-05-31,2026-05-31,0,transit,220000,whatsapp ,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0472,5,  Fajar Permana  ,Cilegon,+62 812-0000-0472,mezanin,17/05/2026,17-05-2026,0,transit,150000,Walkin,,-,4,PAID_OFF,Standar
+33H-2026-0473,5,  Indra Siregar  ,Serang,-,kamar 2,01-05-2026,2026-05-02,1,daily,320000,walk in,,QRIS,1,PAID_OFF,Standar
+33H-2026-0474,5,  Eko Utami  ,Serang,081200000474, K1 ,2026-05-09,09/05/2026,0,transit,180000,whatsapp ,,cash,1,PAID_OFF,-
+33H-2026-0475,5,  Budi Utami  ,Cilegon,+62 812-0000-0475,K-5,12/05/2026,2026-05-13,1,daily,320000,whatsapp ,,cash,1,PAID_OFF,-
+33H-2026-0476,5,  Fitri Rahmawati  ,Tangerang,081200000476,K1,18/05/2026,19/05/2026,1,daily,320000,WhatsApp,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0477,5,  Gita Siregar  ,Cilegon,081200000477,kamar 5,2026-05-22,2026-05-22,0,transit,250000,whatsapp ,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0478,5,  Wahyu Pratama  ,Serang,081200000478,kamar 5,27/05/2026,2026-05-28,1,daily,320000,OTA,Traveloka,OTA Payment,2,PAID_OFF,
+33H-2026-0479,5,  Citra Pratama  ,Cilegon,081200000479,kamar 2,2026-05-27,2026-05-27,0,transit,180000,Walk-In,,transfer,1,PAID_OFF,Standar
+33H-2026-0480,5,  Wahyu Hakim  ,Bekasi,+62 812-0000-0480,K-3,2026-05-19,2026-05-19,0,transit,150000,whatsapp ,,QRIS,2,PAID_OFF,Standar
+33H-2026-0481,5,  Nadia Utami  ,Serang,081200000481,K-1,16/05/2026,2026-05-16,0,transit,220000,wa,,transfer,1,PAID_OFF,Transit istirahat
+33H-2026-0482,5,  Dewi Permana  ,-,+62 812-0000-0482,Tera House,09-05-2026,2026-05-09,0,transit,250000,WhatsApp,,transfer,5,PAID_OFF,Transit istirahat
+33H-2026-0483,5,  Agus Saputra  ,Serang,081200000483,K2,2026-05-24,24/05/2026,0,transit,220000,whatsapp ,,-,1,PAID_OFF,-
+33H-2026-0484,5,  Dewi Setiawan  ,Anyer,0812-0000-0484,K2,2026-05-28,2026-05-28,0,transit,250000,WhatsApp,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0485,5,  Lestari Purnama  ,Tangerang,081200000485,K-2,2026-05-12,12-05-2026,0,transit,150000,wa,,transfer,1,PAID_OFF,-
+33H-2026-0486,5,  Fajar Siregar  ,Serang,081200000486,K-2,12/05/2026,2026-05-13,1,daily,320000,Walk-In,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-0487,5,  Joko Wibowo  ,Tangerang,081200000487,TH1,2026-05-26,2026-05-27,1,daily,320000,wa,,transfer,2,PAID_OFF,Standar
+33H-2026-0488,5,  Fajar Kusuma  ,Cilegon,+62 812-0000-0488,mezanin,18-05-2026,18-05-2026,0,transit,220000,walk in,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0489,5,  Sari Nugroho  ,Serang,081200000489,kamar 2,2026-05-09,2026-05-11,2,daily,620000,Walkin,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0490,5,  Wahyu Kusuma  ,Tangerang,081200000490,k2,2026-05-26,26/05/2026,0,transit,150000,Walk-In,,-,1,PAID_OFF,-
+33H-2026-0491,5,  Oki Santoso  ,Cikande,081200000491,K-1,2026-05-23,24/05/2026,1,daily,320000,Walk-In,,cash,2,PAID_OFF,
+33H-2026-0492,5,  Wahyu Pratama  ,tgr,+62 812-0000-0492,k2,31/05/2026,01/06/2026,1,daily,320000,wa,,QRIS,1,PAID_OFF,
+33H-2026-0493,5,  Hani Fauzi  ,Pandeglang,081200000493,kamar 2,2026-05-18,2026-05-18,0,transit,200000,whatsapp ,,Tunai,2,PAID_OFF,
+33H-2026-0494,5,  Umar Utami  ,Serang,081200000494,K-1,23/05/2026,23/05/2026,0,transit,200000,OTA,Tiket.com,OTA Payment,2,PAID_OFF,Standar
+33H-2026-0495,5,  Rizky Siregar  ,Serang,081200000495,K-5,2026-05-24,2026-05-24,0,transit,150000,whatsapp ,,cash,1,PAID_OFF,Standar
+33H-2026-0496,5,  Hendra Wijaya  ,serang ,081200000496,K2,30-05-2026,2026-05-31,1,daily,320000,Walk-In,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0497,5,  Oki Setiawan  ,serang ,081200000497,Tera House,12/05/2026,13-05-2026,1,daily,220000,whatsapp ,,transfer,1,PAID_OFF,-
+33H-2026-0498,5,  Eko Kusuma  ,Serang,+62 812-0000-0498,kamar 2,02-05-2026,03/05/2026,1,daily,320000,OTA,agoda,ota,2,PAID_OFF,Standar
+33H-2026-0499,5,  Bayu Siregar  ,Serang,081200000499, K1 ,26-05-2026,27/05/2026,1,daily,Rp.320.000,WhatsApp,,Transfer Bank,1,PAID_OFF,
+33H-2026-0500,5,  Agus Ramadhan  ,Serang,+62 812-0000-0500,K3,09/05/2026,2026-05-10,1,daily,370000,wa,,QRIS,3,PAID_OFF,Setoran ke pengelola
+33H-2026-0501,5,  Joko Siregar  ,Jakarta,081200000501,K-5,02-05-2026,03/05/2026,1,daily,Rp.320.000,wa,,cash,2,PAID_OFF,
+33H-2026-0502,5,  Dian Ramadhan  ,Cilegon,081200000502,K5,17-05-2026,2026-05-18,1,daily,320000,walk in,,cash,1,PAID_OFF,
+33H-2026-0503,5,  Rizky Utami  ,Tangerang,+62 812-0000-0503,kamar 2,29/05/2026,29/05/2026,0,transit,150000,OTA,agoda,OTA Payment,1,PAID_OFF,-
+33H-2026-0504,5,  Putri Permana  ,Cikande,081200000504, K1 ,2026-05-31,2026-05-31,0,transit,150000,Walkin,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0505,5,  Bayu Siregar  ,Anyer,0812-0000-0505,kamar 1,31-05-2026,2026-06-01,1,daily,320000,Walk-In,,Transfer Bank,1,PAID_OFF,-
+33H-2026-0506,5,  Dian Kusuma  ,Cikande,+62 812-0000-0506,tera house,2026-05-09,09/05/2026,0,transit,200000,WhatsApp,,Transfer Bank,6,PAID_OFF,Setoran ke pengelola
+33H-2026-0507,5,  Gilang Hakim  ,tgr,081200000507,TH-1,22/05/2026,2026-05-23,1,daily,220000,whatsapp ,,cash,3,PAID_OFF,Check-in malam
+33H-2026-0508,5,  Indra Fauzi  ,Serang,081200000508,K3,2026-05-02,2026-05-02,0,transit,180000,whatsapp ,,Transfer Bank,3,PAID_OFF,Setoran ke pengelola
+33H-2026-0509,5,  Agus Suryanto  ,Serang,081200000509,Tera House,07-05-2026,2026-05-08,1,daily,Rp.270.000,WhatsApp,,Tunai,5,PAID_OFF,-
+33H-2026-0510,5,  Fajar Rahmawati  ,serang ,081200000510,k2,22/05/2026,22/05/2026,0,transit,150000,walk in,,Transfer Bank,1,PAID_OFF,-
+33H-2026-0511,5,  Fitri Wijaya  ,Cikande,081200000511,K1,2026-05-27,2026-05-28,1,daily,319000,Walkin,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0512,5,  Sari Santoso  ,Serang,0812-0000-0512,mezanin,10-05-2026,2026-05-10,0,transit,220000,whatsapp ,,-,2,PAID_OFF,
+33H-2026-0513,5,  Rama Pratama  ,Bekasi,081200000513,k2,2026-05-17,2026-05-18,1,daily,319000,whatsapp ,,transfer,2,PAID_OFF,Standar
+33H-2026-0514,5,  Nadia Kurniawan  ,Cilegon,081200000514,K-5,23-05-2026,24/05/2026,1,daily,319000,whatsapp ,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0515,5,  Teguh Kurniawan  ,Cilegon,081200000515,K3,01-05-2026,2026-05-02,1,daily,369000,wa,,Transfer Bank,4,PAID_OFF,-
+33H-2026-0516,5,  Yudi Hakim  ,,081200000516,K-2,2026-05-14,14-05-2026,0,transit,220000,wa,,cash,2,PAID_OFF,-
+33H-2026-0517,5,  Teguh Santoso  ,Serang,+62 812-0000-0517,kamar 2,2026-05-14,2026-05-15,1,daily,319000,Walk-In,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0518,5,  Hendra Santoso  ,Pandeglang,-,tera house,30/05/2026,2026-05-31,1,daily,Rp.319.000,WhatsApp,,QRIS,3,PAID_OFF,-
+33H-2026-0519,5,  Budi Wijaya  ,Bekasi,081200000519,kamar 5,2026-05-11,2026-05-12,1,daily,319000,Walk-In,,cash,1,PAID_OFF,-
+33H-2026-0520,5,  Zahra Lestari  ,tgr,+62 812-0000-0520,K2,28/05/2026,2026-05-28,0,transit,150000,Walkin,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-0521,5,  Dian Hidayat  ,Serang,081200000521,K-1,25/05/2026,2026-05-25,0,transit,200000,Walk-In,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0522,5,  Dian Kurniawan  ,Serang,081200000522, K1 ,2026-05-18,19/05/2026,1,daily,Rp.319.000,wa,,cash,2,PAID_OFF,
+33H-2026-0523,5,  Eko Lestari  ,Jakarta,+62 812-0000-0523,K5,2026-05-17,2026-05-17,0,transit,180000,Walk-In,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0524,5,  Yudi Hakim  ,Tangerang,081200000524,K-2,2026-05-19,2026-05-20,1,daily,Rp.319.000,Walkin,,-,1,PAID_OFF,Check-in malam
+33H-2026-0525,5,  Indra Nugroho  ,tgr,081200000525,TH1,2026-05-26,27-05-2026,1,daily,219000,whatsapp ,,-,3,PAID_OFF,Transit istirahat
+33H-2026-0526,5,  Rizky Ramadhan  ,Cilegon,-,kamar 5,2026-05-10,2026-05-10,0,transit,Rp.150.000,Walk-In,,-,2,PAID_OFF,Standar
+33H-2026-0527,5,  Joko Utami  ,Cilegon,+62 812-0000-0527,K1,2026-05-03,2026-05-04,1,daily,319000,whatsapp ,,transfer,2,PAID_OFF,
+33H-2026-0528,6,  Andi Utami  ,Serang,+62 812-0000-0528,K-5,2026-06-11,2026-06-12,1,daily,310000,walk in,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0529,6,  Maulana Utami  ,Anyer,081200000529,K1,19/06/2026,2026-06-20,1,daily,310000,WhatsApp,,cash,1,PAID_OFF,Standar
+33H-2026-0530,6,  Umar Lestari  ,Serang,-,TH-1,2026-06-05,06-06-2026,1,daily,210000,wa,,Tunai,1,PAID_OFF,Standar
+33H-2026-0531,6,  Putri Fauzi  ,clg,081200000531,kamar 1,08/06/2026,08-06-2026,0,transit,180000,WhatsApp,,cash,1,PAID_OFF,Standar
+33H-2026-0532,6,  Yudi Setiawan  ,Cilegon,0812-0000-0532,K5,2026-06-02,03/06/2026,1,daily,310000,Walkin,,Transfer Bank,1,PAID_OFF,
+33H-2026-0533,6,  Bayu Setiawan  ,Serang,+62 812-0000-0533, K1 ,21-06-2026,22/06/2026,1,daily,310000,Walk-In,,-,1,PAID_OFF,Standar
+33H-2026-0534,6,  Kartika Santoso  ,serang ,081200000534,Mezanin K3,2026-06-25,2026-06-26,1,daily,Rp.360.000,wa,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0535,6,  Kartika Rahmawati  ,Serang,081200000535,K-5,14/06/2026,2026-06-14,0,transit,180000,Walk-In,,Transfer Bank,1,PAID_OFF,
+33H-2026-0536,6,  Fitri Hidayat  ,tgr,0812-0000-0536,kamar 5,2026-06-27,2026-06-28,1,daily,Rp.310.000,wa,,cash,2,PAID_OFF,
+33H-2026-0537,6,  Fitri Permana  ,bks,081200000537,K-3,2026-06-05,2026-06-05,0,transit,200000,Walkin,,cash,3,PAID_OFF,Standar
+33H-2026-0538,6,  Indra Kusuma  ,Tangerang,0812-0000-0538,Tera House,2026-06-13,13/06/2026,0,transit,200000,wa,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0539,6,  Fitri Siregar  ,Cilegon,081200000539,Tera House,01-06-2026,2026-06-01,0,transit,200000,Walkin,,Transfer Bank,3,PAID_OFF,
+33H-2026-0540,6,  Vina Fauzi  ,Serang,081200000540,K5,06/06/2026,07/06/2026,1,daily,310000,wa,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0541,6,  Irfan Nugroho  ,Serang,+62 812-0000-0541,K-2,11-06-2026,12/06/2026,1,daily,310000,Walk-In,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0542,6,  Nadia Utami  ,Anyer,-,K-5,29/06/2026,30-06-2026,1,daily,310000,whatsapp ,,QRIS,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0543,6,  Citra Utami  ,Bogor,081200000543,K-5,2026-06-22,23-06-2026,1,daily,Rp.310.000,WhatsApp,,-,1,PAID_OFF,
+33H-2026-0544,6,  Citra Suryanto  ,Serang,+62 812-0000-0544,K5,19/06/2026,2026-06-20,1,daily,310000,WhatsApp,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0545,6,  Dian Purnama  ,Serang,081200000545,kamar 1,11/06/2026,2026-06-12,1,daily,310000,wa,,cash,2,PAID_OFF,-
+33H-2026-0546,6,  Putri Saputra  ,serang ,081200000546,K-2,2026-06-20,2026-06-21,1,daily,310000,walk in,,cash,2,PAID_OFF,Standar
+33H-2026-0547,6,  Bayu Nugroho  ,bks,081200000547,K2,2026-06-20,21/06/2026,1,daily,310000,Walkin,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0548,6,  Dewi Lestari  ,Tangerang,081200000548,K1,2026-06-15,16/06/2026,1,daily,310000,walk in,,transfer,1,PAID_OFF,Standar
+33H-2026-0549,6,  Teguh Utami  ,-,081200000549,TH-1,14/06/2026,15-06-2026,1,daily,210000,Walk-In,,transfer,1,PAID_OFF,
+33H-2026-0550,6,  Vina Hidayat  ,tgr,081200000550,kamar 5,2026-06-05,06/06/2026,1,daily,310000,whatsapp ,,cash,1,PAID_OFF,
+33H-2026-0551,6,  Gilang Ramadhan  ,Tangerang,081200000551,K5,2026-06-29,30-06-2026,1,daily,310000,WhatsApp,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0552,6,  Vina Wibowo  ,Tangerang,+62 812-0000-0552,Mezanin K3,2026-06-20,21-06-2026,1,daily,360000,WhatsApp,,Transfer Bank,3,PAID_OFF,-
+33H-2026-0553,6,  Gita Utami  ,Tangerang,+62 812-0000-0553,tera house,14/06/2026,15/06/2026,1,daily,210000,Walk-In,,cash,6,PAID_OFF,
+33H-2026-0554,6,  Nadia Rahmawati  ,Serang,081200000554,K-5,03-06-2026,03/06/2026,0,transit,Rp.150.000,WhatsApp,,-,1,PAID_OFF,Standar
+33H-2026-0555,6,  Teguh Wibowo  ,Serang,0812-0000-0555,K-5,29/06/2026,2026-06-30,1,daily,309000,Walk-In,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0556,6,  Sari Rahmawati  ,tgr,081200000556,K-3,21-06-2026,21/06/2026,0,transit,250000,wa,,Tunai,4,PAID_OFF,Standar
+33H-2026-0557,6,  Umar Lestari  ,Serang,+62 812-0000-0557,TH1,2026-06-13,2026-06-14,1,daily,309000,WhatsApp,,cash,4,PAID_OFF,Transit istirahat
+33H-2026-0558,6,  Zahra Rahmawati  ,Jakarta,081200000558,tera house,03-06-2026,2026-06-03,0,transit,250000,Walk-In,,transfer,2,PAID_OFF,
+33H-2026-0559,6,  Sari Pratama  ,Jakarta,081200000559,K3,2026-06-13,13/06/2026,0,transit,150000,walk in,,cash,3,PAID_OFF,Setoran ke pengelola
+33H-2026-0560,6,  Putri Hakim  ,,081200000560,K1,16/06/2026,17/06/2026,1,daily,309000,Walk-In,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0561,6,  Andi Siregar  ,Tangerang,081200000561,TH-1,2026-06-17,18/06/2026,1,daily,309000,wa,,QRIS,6,PAID_OFF,
+33H-2026-0562,6,  Vina Saputra  ,Serang,0812-0000-0562,K-5,29/06/2026,2026-06-29,0,transit,180000,wa,,cash,1,PAID_OFF,Standar
+33H-2026-0563,6,  Dian Lestari  ,Cilegon,081200000563,K-2,20/06/2026,21-06-2026,1,daily,309000,Walk-In,,-,1,PAID_OFF,
+33H-2026-0564,6,  Indra Hakim  ,-,-,K3,2026-06-18,19-06-2026,1,daily,359000,WhatsApp,,-,1,PAID_OFF,Check-in malam
+33H-2026-0565,6,  Kartika Wibowo  ,-,+62 812-0000-0565,K2,2026-06-04,04/06/2026,0,transit,220000,whatsapp ,,Tunai,2,PAID_OFF,Standar
+33H-2026-0566,6,  Gita Lestari  ,Cilegon,+62 812-0000-0566,tera house,28/06/2026,29/06/2026,1,daily,Rp.209.000,WhatsApp,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0567,6,  Zahra Suryanto  ,Serang,+62 812-0000-0567,Mezanin K3,27/06/2026,28-06-2026,1,daily,359000,Walk-In,,cash,4,PAID_OFF,
+33H-2026-0568,6,  Oki Hakim  ,Jakarta,081200000568,kamar 5,2026-06-14,2026-06-15,1,daily,309000,Walk-In,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0569,6,  Agus Hakim  ,Serang,0812-0000-0569,K1,10-06-2026,2026-06-11,1,daily,309000,Walkin,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0570,6,  Rizky Nugroho  ,Jakarta,-,TH1,23-06-2026,2026-06-23,0,transit,220000,Walk-In,,cash,6,PAID_OFF,-
+33H-2026-0571,6,  Fitri Lestari  ,Serang,0812-0000-0571,tera house,2026-06-20,21-06-2026,1,daily,209000,wa,,transfer,1,PAID_OFF,Transit istirahat
+33H-2026-0572,6,  Hani Kusuma  ,-,+62 812-0000-0572,kamar 1,2026-06-26,26/06/2026,0,transit,200000,Walk-In,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0573,6,  Fajar Saputra  ,Cilegon,081200000573,k2,2026-06-20,21/06/2026,1,daily,309000,Walkin,,Tunai,1,PAID_OFF,Standar
+33H-2026-0574,6,  Lestari Hidayat  ,Cilegon,-,Tera House,2026-06-28,2026-06-30,2,daily,Rp.409.000,wa,,QRIS,3,PAID_OFF,Transit istirahat
+33H-2026-0575,6,  Maulana Kusuma  ,,081200000575,K-5,2026-06-11,12/06/2026,1,daily,309000,wa,,-,1,PAID_OFF,-
+33H-2026-0576,6,  Agus Ramadhan  ,tgr,081200000576,K-2,27/06/2026,28/06/2026,1,daily,309000,WhatsApp,,-,2,PAID_OFF,Transit istirahat
+33H-2026-0577,6,  Dian Utami  ,Serang,+62 812-0000-0577,K-2,28/06/2026,29/06/2026,1,daily,309000,Walkin,,Tunai,2,PAID_OFF,
+33H-2026-0578,6,  Dewi Hidayat  ,Tangerang,081200000578,TH1,2026-06-06,2026-06-06,0,transit,150000,walk in,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0579,6,  Umar Kurniawan  ,Tangerang,081200000579,TH1,2026-06-11,12/06/2026,1,daily,259000,whatsapp ,,Tunai,6,PAID_OFF,Standar
+33H-2026-0580,6,  Oki Wijaya  ,Bekasi,081200000580,kamar 1,2026-06-13,2026-06-14,1,daily,309000,Walk-In,,Tunai,2,PAID_OFF,Standar
+33H-2026-0581,6,  Teguh Nugroho  ,serang ,0812-0000-0581,k2,2026-06-11,2026-06-11,0,transit,200000,whatsapp ,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0582,6,  Lestari Setiawan  ,Rangkasbitung,081200000582,k2,01/06/2026,2026-06-01,0,transit,220000,wa,,Tunai,1,PAID_OFF,-
+33H-2026-0583,6,  Wahyu Hidayat  ,Tangerang,0812-0000-0583,K1,2026-06-30,2026-06-30,0,transit,220000,WhatsApp,,QRIS,1,PAID_OFF,-
+33H-2026-0584,6,  Andi Pratama  ,Serang,081200000584, K1 ,14/06/2026,2026-06-15,1,daily,309000,wa,,-,2,PAID_OFF,-
+33H-2026-0585,6,  Fajar Rahmawati  ,Cilegon,-,TH-1,2026-06-15,15-06-2026,0,transit,Rp.250.000,Walkin,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0586,6,  Kartika Wijaya  ,Cilegon,081200000586,k2,2026-06-23,2026-06-24,1,daily,309000,WhatsApp,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-0587,6,  Fitri Santoso  ,Tangerang,081200000587,K1,2026-06-06,06/06/2026,0,transit,250000,whatsapp ,,QRIS,2,PAID_OFF,Standar
+33H-2026-0588,6,  Umar Wibowo  ,clg,081200000588,TH-1,2026-06-16,2026-06-16,0,transit,150000,Walk-In,,transfer,1,PAID_OFF,-
+33H-2026-0589,6,  Lestari Fauzi  ,Cilegon,-,Mezanin K3,02/06/2026,02/06/2026,0,transit,150000,Walkin,,Tunai,4,PAID_OFF,Standar
+33H-2026-0590,6,  Maulana Utami  ,Cilegon,+62 812-0000-0590,K-5,2026-06-28,29-06-2026,1,daily,309000,WhatsApp,,Transfer Bank,1,PAID_OFF,-
+33H-2026-0591,6,  Maulana Utami  ,Serang,+62 812-0000-0591,mezanin,2026-06-08,2026-06-08,0,transit,Rp.150.000,WhatsApp,,-,3,PAID_OFF,Transit istirahat
+33H-2026-0592,6,  Fajar Saputra  ,Serang,+62 812-0000-0592, K1 ,2026-06-07,2026-06-08,1,daily,309000,walk in,,-,1,PAID_OFF,Check-in malam
+33H-2026-0593,6,  Yudi Setiawan  ,Serang,081200000593,kamar 2,07-06-2026,2026-06-08,1,daily,309000,Walk-In,,-,1,PAID_OFF,Standar
+33H-2026-0594,6,  Fitri Utami  ,Pandeglang,081200000594,K5,2026-06-13,13/06/2026,0,transit,200000,Walk-In,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0595,6,  Rizky Suryanto  ,Serang,081200000595,K-1,2026-06-22,2026-06-22,0,transit,Rp.200.000,WhatsApp,,transfer,2,PAID_OFF,Check-in malam
+33H-2026-0596,6,  Nadia Permana  ,Anyer,-,K1,21/06/2026,22/06/2026,1,daily,309000,wa,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0597,6,  Rama Setiawan  ,Serang,+62 812-0000-0597,TH-1,2026-06-04,05/06/2026,1,daily,259000,wa,,cash,4,PAID_OFF,Standar
+33H-2026-0598,6,  Fajar Rahmawati  ,Cilegon,081200000598,TH-1,2026-06-28,29/06/2026,1,daily,209000,wa,,Tunai,4,PAID_OFF,Setoran ke pengelola
+33H-2026-0599,6,  Indra Suryanto  ,clg,+62 812-0000-0599,K5,11/06/2026,2026-06-12,1,daily,309000,Walk-In,,Transfer Bank,1,PAID_OFF,
+33H-2026-0600,6,  Putri Permana  ,Serang,081200000600,K2,2026-06-19,19/06/2026,0,transit,250000,wa,,Tunai,2,PAID_OFF,
+33H-2026-0601,6,  Teguh Kurniawan  ,Serang,0812-0000-0601,K-1,07/06/2026,2026-06-08,1,daily,Rp.309.000,whatsapp ,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0602,6,  Joko Lestari  ,Cilegon,-,K1,2026-06-07,07/06/2026,0,transit,180000,wa,,-,2,PAID_OFF,-
+33H-2026-0603,6,  Yudi Siregar  ,Cilegon,+62 812-0000-0603,K1,26/06/2026,2026-06-27,1,daily,309000,OTA,Agoda,OTA Payment,2,PAID_OFF,Check-in malam
+33H-2026-0604,6,  Zahra Utami  ,Cikande,081200000604,K-3,2026-06-11,2026-06-12,1,daily,359000,whatsapp ,,cash,4,PAID_OFF,Check-in malam
+33H-2026-0605,6,  Teguh Kusuma  ,Cilegon,+62 812-0000-0605, K1 ,2026-06-19,2026-06-20,1,daily,309000,Walk-In,,Tunai,1,PAID_OFF,Standar
+33H-2026-0606,6,  Hendra Rahmawati  ,Cikande,081200000606,K-2,2026-06-14,15-06-2026,1,daily,309000,wa,,-,1,PAID_OFF,
+33H-2026-0607,6,  Vina Nugroho  ,Bogor,081200000607, K1 ,06-06-2026,2026-06-07,1,daily,309000,Walkin,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0608,6,  Andi Hidayat  ,Tangerang,0812-0000-0608,Mezanin K3,2026-06-09,10/06/2026,1,daily,359000,WhatsApp,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0609,6,  Wahyu Purnama  ,serang ,081200000609,tera house,15/06/2026,15/06/2026,0,transit,180000,wa,,Tunai,2,PAID_OFF,Transit istirahat
+33H-2026-0610,6,  Lestari Hidayat  ,Serang,081200000610,K-2,2026-06-07,2026-06-08,1,daily,309000,walk in,,-,2,PAID_OFF,Standar
+33H-2026-0611,6,  Hendra Purnama  ,Serang,081200000611,Tera House,30-06-2026,01/07/2026,1,daily,Rp.209.000,whatsapp ,,Transfer Bank,6,PAID_OFF,Setoran ke pengelola
+33H-2026-0612,6,  Yudi Kurniawan  ,bks,+62 812-0000-0612,K5,2026-06-08,2026-06-09,1,daily,309000,WhatsApp,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0613,6,  Hani Hakim  ,Anyer,081200000613,TH1,2026-06-03,03/06/2026,0,transit,220000,wa,,-,5,PAID_OFF,Check-in malam
+33H-2026-0614,6,  Irfan Suryanto  ,tgr,081200000614,kamar 1,2026-06-14,2026-06-14,0,transit,Rp.200.000,wa,,-,2,PAID_OFF,
+33H-2026-0615,6,  Sari Santoso  ,jkt,081200000615,K-3,25-06-2026,26-06-2026,1,daily,359000,wa,,QRIS,4,PAID_OFF,Setoran ke pengelola
+33H-2026-0616,6,  Rama Hakim  ,Serang,-,kamar 1,2026-06-23,23-06-2026,0,transit,200000,whatsapp ,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0617,6,  Teguh Hakim  ,clg,081200000617,K-1,2026-06-02,03/06/2026,1,daily,309000,Walk-In,,Tunai,2,PAID_OFF,Transit istirahat
+33H-2026-0618,6,  Joko Permana  ,Tangerang,+62 812-0000-0618,kamar 1,2026-06-09,10-06-2026,1,daily,309000,OTA,agoda,ota,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0619,6,  Dian Pratama  ,serang ,+62 812-0000-0619,tera house,2026-06-06,06/06/2026,0,transit,150000,Walk-In,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0620,6,  Dian Siregar  ,Serang,+62 812-0000-0620,K5,2026-06-10,2026-06-10,0,transit,200000,Walk-In,,-,2,PAID_OFF,-
+33H-2026-0621,6,  Oki Ramadhan  ,Cilegon,081200000621,K-2,2026-06-17,2026-06-18,1,daily,309000,whatsapp ,,cash,2,PAID_OFF,
+33H-2026-0622,6,  Putri Nugroho  ,Serang,081200000622,K2,27/06/2026,28-06-2026,1,daily,Rp.309.000,OTA,agoda,OTA Payment,2,PAID_OFF,Transit istirahat
+33H-2026-0623,6,  Dian Utami  ,Bekasi,081200000623,TH1,2026-06-13,13/06/2026,0,transit,Rp.180.000,Walkin,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0624,6,  Indra Santoso  ,Cilegon,+62 812-0000-0624,Mezanin K3,2026-06-20,2026-06-21,1,daily,359000,wa,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-0625,6,  Teguh Suryanto  ,Bogor,+62 812-0000-0625,K-5,2026-06-05,06-06-2026,1,daily,309000,WhatsApp,,Transfer Bank,2,PAID_OFF,
+33H-2026-0626,6,  Umar Utami  ,Serang,081200000626,K2,2026-06-30,2026-06-30,0,transit,180000,whatsapp ,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0627,6,  Umar Fauzi  ,Cilegon,0812-0000-0627,tera house,2026-06-19,2026-06-19,0,transit,Rp.200.000,Walkin,,QRIS,5,PAID_OFF,Setoran ke pengelola
+33H-2026-0628,6,  Budi Siregar  ,serang ,081200000628,mezanin,2026-06-04,2026-06-05,1,daily,359000,WhatsApp,,QRIS,1,PAID_OFF,Standar
+33H-2026-0629,7,  Nadia Utami  ,clg,081200000629,K-2,31/07/2026,2026-07-31,0,transit,250000,wa,,QRIS,2,PAID_OFF,-
+33H-2026-0630,7,  Rizky Kusuma  ,Serang,081200000630,K2,2026-07-29,2026-07-30,1,daily,277000,whatsapp ,,QRIS,1,PAID_OFF,Standar
+33H-2026-0631,7,  Nadia Hidayat  ,clg,0812-0000-0631,K5,08/07/2026,2026-07-08,0,transit,180000,WhatsApp,,QRIS,2,PAID_OFF,Standar
+33H-2026-0632,7,  Rizky Permana  ,Cilegon,+62 812-0000-0632,K5,2026-07-06,2026-07-06,0,transit,150000,walk in,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-0633,7,  Zahra Kusuma  ,Serang,0812-0000-0633,TH1,12/07/2026,2026-07-12,0,transit,150000,WhatsApp,,transfer,3,PAID_OFF,Standar
+33H-2026-0634,7,  Hani Hakim  ,Bogor,+62 812-0000-0634, K1 ,2026-07-17,17/07/2026,0,transit,Rp.180.000,whatsapp ,,cash,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0635,7,  Lestari Permana  ,bks,-,kamar 1,2026-07-10,10/07/2026,0,transit,180000,WhatsApp,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0636,7,  Gilang Setiawan  ,Cilegon,+62 812-0000-0636,k2,31/07/2026,01/08/2026,1,daily,277000,wa,,transfer,2,PAID_OFF,Standar
+33H-2026-0637,7,  Budi Saputra  ,Cilegon,0812-0000-0637,K1,2026-07-31,2026-08-01,1,daily,277000,WhatsApp,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0638,7,  Putri Kurniawan  ,Cilegon,+62 812-0000-0638, K1 ,2026-07-06,2026-07-06,0,transit,250000,walk in,,transfer,2,PAID_OFF,Check-in malam
+33H-2026-0639,7,  Nadia Setiawan  ,Serang,081200000639,kamar 5,29/07/2026,2026-07-31,2,daily,577000,Walkin,,transfer,1,PAID_OFF,Standar
+33H-2026-0640,7,  Dewi Saputra  ,Bogor,+62 812-0000-0640,K3,2026-07-18,2026-07-19,1,daily,327000,wa,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0641,7,  Gilang Permana  ,serang ,+62 812-0000-0641,K-1,2026-07-21,22/07/2026,1,daily,277000,Walkin,,-,2,PAID_OFF,Check-in malam
+33H-2026-0642,7,  Dian Hidayat  ,Serang,081200000642,kamar 2,02/07/2026,03-07-2026,1,daily,277000,WhatsApp,,-,1,PAID_OFF,
+33H-2026-0643,7,  Wahyu Setiawan  ,Cilegon,081200000643, K1 ,2026-07-12,12/07/2026,0,transit,220000,Walkin,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0644,7,  Rama Saputra  ,-,0812-0000-0644, K1 ,2026-07-07,2026-07-09,2,daily,577000,WhatsApp,,-,1,PAID_OFF,Check-in malam
+33H-2026-0645,7,  Irfan Permana  ,Serang,0812-0000-0645,kamar 2,09/07/2026,2026-07-10,1,daily,277000,wa,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0646,7,  Oki Purnama  ,-,+62 812-0000-0646,K2,2026-07-09,2026-07-09,0,transit,250000,whatsapp ,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-0647,7,  Agus Pratama  ,Tangerang,081200000647,K2,2026-07-21,2026-07-21,0,transit,200000,WhatsApp,,QRIS,2,PAID_OFF,-
+33H-2026-0648,7,  Agus Wibowo  ,clg,081200000648,kamar 1,2026-07-09,10/07/2026,1,daily,277000,wa,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0649,7,  Gilang Fauzi  ,Anyer,-,Tera House,2026-07-19,19/07/2026,0,transit,Rp.220.000,WhatsApp,,-,5,PAID_OFF,Check-in malam
+33H-2026-0650,7,  Wahyu Utami  ,Serang,0812-0000-0650,Mezanin K3,10/07/2026,10/07/2026,0,transit,220000,wa,,Transfer Bank,3,PAID_OFF,
+33H-2026-0651,7,  Hendra Utami  ,-,-,K5,2026-07-25,2026-07-25,0,transit,150000,walk in,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0652,7,  Budi Santoso  ,tgr,081200000652,K-1,2026-07-14,2026-07-14,0,transit,220000,WhatsApp,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0653,7,  Eko Hakim  ,serang ,081200000653,K5,30/07/2026,30-07-2026,0,transit,220000,walk in,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0654,7,  Putri Wibowo  ,jkt,081200000654,k2,2026-07-23,2026-07-23,0,transit,220000,wa,,-,1,PAID_OFF,Standar
+33H-2026-0655,7,  Yudi Lestari  ,Cikande,081200000655,k2,30/07/2026,2026-07-31,1,daily,277000,Walk-In,,QRIS,2,PAID_OFF,
+33H-2026-0656,7,  Maulana Hakim  ,jkt,081200000656,K-5,2026-07-03,03/07/2026,0,transit,180000,OTA,Tiket.com,ota,1,PAID_OFF,
+33H-2026-0657,7,  Putri Rahmawati  ,Serang,0812-0000-0657,TH1,2026-07-21,2026-07-22,1,daily,227000,wa,,Tunai,3,PAID_OFF,
+33H-2026-0658,7,  Kartika Hidayat  ,-,-, K1 ,22/07/2026,2026-07-22,0,transit,150000,wa,,-,1,PAID_OFF,
+33H-2026-0659,7,  Joko Siregar  ,Merak,081200000659,k2,11-07-2026,2026-07-11,0,transit,180000,WhatsApp,,-,2,PAID_OFF,
+33H-2026-0660,7,  Budi Siregar  ,Tangerang,0812-0000-0660,kamar 2,2026-07-04,2026-07-06,2,daily,578000,Walkin,,Tunai,2,PAID_OFF,Standar
+33H-2026-0661,7,  Gilang Pratama  ,Serang,081200000661,kamar 1,04-07-2026,2026-07-04,0,transit,200000,whatsapp ,,cash,1,PAID_OFF,
+33H-2026-0662,7,  Hani Santoso  ,Serang,0812-0000-0662,kamar 5,04/07/2026,2026-07-04,0,transit,Rp.200.000,WhatsApp,,Tunai,1,PAID_OFF,Standar
+33H-2026-0663,7,  Eko Wijaya  ,clg,+62 812-0000-0663,kamar 5,18-07-2026,19-07-2026,1,daily,278000,Walkin,,transfer,1,PAID_OFF,Transit istirahat
+33H-2026-0664,7,  Oki Setiawan  ,Cilegon,081200000664,K-2,18/07/2026,2026-07-18,0,transit,150000,whatsapp ,,Tunai,1,PAID_OFF,
+33H-2026-0665,7,  Wahyu Hidayat  ,Rangkasbitung,+62 812-0000-0665,K2,2026-07-25,2026-07-25,0,transit,180000,WhatsApp,,cash,2,PAID_OFF,
+33H-2026-0666,7,  Nadia Nugroho  ,Tangerang,081200000666,K2,2026-07-14,14/07/2026,0,transit,200000,walk in,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0667,7,  Bayu Hidayat  ,-,0812-0000-0667,kamar 2,2026-07-18,2026-07-18,0,transit,150000,WhatsApp,,-,2,PAID_OFF,Standar
+33H-2026-0668,7,  Rama Ramadhan  ,Cilegon,0812-0000-0668,K5,02-07-2026,03/07/2026,1,daily,Rp.278.000,wa,,transfer,2,PAID_OFF,
+33H-2026-0669,7,  Gita Rahmawati  ,Cilegon,0812-0000-0669,k2,2026-07-04,05-07-2026,1,daily,278000,wa,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0670,7,  Agus Suryanto  ,Bekasi,+62 812-0000-0670,k2,29/07/2026,29-07-2026,0,transit,200000,whatsapp ,,cash,2,PAID_OFF,
+33H-2026-0671,7,  Oki Saputra  ,Serang,081200000671,K-5,27/07/2026,2026-07-28,1,daily,278000,whatsapp ,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0672,7,  Lestari Fauzi  ,Cilegon,+62 812-0000-0672,Mezanin K3,06-07-2026,2026-07-06,0,transit,250000,Walk-In,,transfer,4,PAID_OFF,Standar
+33H-2026-0673,7,  Vina Saputra  ,Tangerang,081200000673,K-2,04/07/2026,05-07-2026,1,daily,278000,whatsapp ,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0674,7,  Irfan Saputra  ,Serang,081200000674,K-5,04/07/2026,05-07-2026,1,daily,278000,wa,,Transfer Bank,2,PAID_OFF,
+33H-2026-0675,7,  Dian Pratama  ,Bogor,081200000675,K-2,2026-07-13,14-07-2026,1,daily,278000,WhatsApp,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0676,7,  Budi Suryanto  ,,0812-0000-0676,tera house,2026-07-21,2026-07-21,0,transit,200000,WhatsApp,,transfer,2,PAID_OFF,-
+33H-2026-0677,7,  Fitri Permana  ,serang ,-,K1,24-07-2026,25/07/2026,1,daily,278000,walk in,,Tunai,2,PAID_OFF,-
+33H-2026-0678,7,  Gita Purnama  ,Serang,081200000678,K-5,2026-07-11,2026-07-12,1,daily,278000,Walk-In,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0679,7,  Dewi Nugroho  ,Tangerang,081200000679,K5,09/07/2026,2026-07-10,1,daily,Rp.278.000,wa,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-0680,7,  Fajar Utami  ,Tangerang,081200000680,TH1,2026-07-26,27/07/2026,1,daily,278000,whatsapp ,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-0681,7,  Gita Pratama  ,Anyer,081200000681,K5,2026-07-04,04/07/2026,0,transit,Rp.150.000,WhatsApp,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0682,7,  Fitri Saputra  ,Cilegon,081200000682,k2,2026-07-01,01-07-2026,0,transit,150000,Walk-In,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0683,7,  Vina Saputra  ,Tangerang,+62 812-0000-0683,kamar 1,2026-07-29,2026-07-30,1,daily,Rp.278.000,WhatsApp,,-,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0684,7,  Citra Wibowo  ,serang ,081200000684,Tera House,2026-07-25,26/07/2026,1,daily,278000,OTA,Traveloka,ota,5,PAID_OFF,Standar
+33H-2026-0685,7,  Fajar Permana  ,Cilegon,081200000685,k2,17/07/2026,17/07/2026,0,transit,220000,Walkin,,cash,2,PAID_OFF,
+33H-2026-0686,7,  Fajar Nugroho  ,Pandeglang,081200000686,K2,2026-07-14,2026-07-15,1,daily,Rp.278.000,wa,,QRIS,1,PAID_OFF,Standar
+33H-2026-0687,7,  Nadia Utami  ,Tangerang,-,Tera House,21/07/2026,21/07/2026,0,transit,200000,Walk-In,,-,4,PAID_OFF,Transit istirahat
+33H-2026-0688,7,  Citra Rahmawati  ,Cilegon,081200000688,Tera House,2026-07-19,2026-07-19,0,transit,Rp.220.000,walk in,,QRIS,5,PAID_OFF,Transit istirahat
+33H-2026-0689,7,  Zahra Nugroho  ,Serang,081200000689,K3,2026-07-25,2026-07-26,1,daily,328000,OTA,Traveloka,OTA Payment,1,PAID_OFF,-
+33H-2026-0690,7,  Gilang Lestari  ,Anyer,081200000690,TH-1,2026-07-21,2026-07-21,0,transit,250000,Walk-In,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0691,7,  Maulana Wijaya  ,Cilegon,081200000691,K-5,11-07-2026,2026-07-13,2,daily,578000,wa,,Tunai,2,PAID_OFF,-
+33H-2026-0692,7,  Maulana Santoso  ,-,+62 812-0000-0692,K-1,2026-07-22,22-07-2026,0,transit,150000,WhatsApp,,-,1,PAID_OFF,
+33H-2026-0693,7,  Umar Pratama  ,Anyer,+62 812-0000-0693,K2,2026-07-16,17/07/2026,1,daily,Rp.278.000,walk in,,Tunai,2,PAID_OFF,Standar
+33H-2026-0694,7,  Maulana Suryanto  ,Serang,0812-0000-0694,K-5,21/07/2026,21/07/2026,0,transit,180000,whatsapp ,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0695,7,  Gilang Setiawan  ,Tangerang,+62 812-0000-0695,k2,2026-07-24,24/07/2026,0,transit,180000,Walk-In,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0696,7,  Kartika Kurniawan  ,Tangerang,081200000696, K1 ,2026-07-25,2026-07-25,0,transit,250000,Walk-In,,Transfer Bank,2,PAID_OFF,
+33H-2026-0697,7,  Lestari Wibowo  ,Serang,+62 812-0000-0697,k2,26/07/2026,2026-07-27,1,daily,278000,Walk-In,,Transfer Bank,1,PAID_OFF,
+33H-2026-0698,7,  Lestari Permana  ,clg,+62 812-0000-0698,TH1,27/07/2026,28/07/2026,1,daily,228000,WhatsApp,,transfer,1,PAID_OFF,
+33H-2026-0699,7,  Dian Siregar  ,Serang,0812-0000-0699,K-1,05-07-2026,2026-07-06,1,daily,278000,walk in,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-0700,7,  Fajar Pratama  ,Serang,+62 812-0000-0700,K2,2026-07-26,26/07/2026,0,transit,Rp.180.000,wa,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0701,7,  Rizky Pratama  ,serang ,+62 812-0000-0701,kamar 2,2026-07-14,15-07-2026,1,daily,278000,Walkin,,-,2,PAID_OFF,-
+33H-2026-0702,7,  Nadia Saputra  ,Jakarta,+62 812-0000-0702,K-1,2026-07-17,2026-07-17,0,transit,150000,walk in,,QRIS,2,PAID_OFF,
+33H-2026-0703,7,  Fitri Suryanto  ,tgr,-,K-1,30/07/2026,2026-07-31,1,daily,278000,wa,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0704,7,  Vina Santoso  ,tgr,081200000704,K-2,2026-07-03,03/07/2026,0,transit,Rp.180.000,wa,,Tunai,1,PAID_OFF,-
+33H-2026-0705,7,  Gilang Lestari  ,Tangerang,081200000705,K1,24-07-2026,25/07/2026,1,daily,278000,Walk-In,,QRIS,2,PAID_OFF,-
+33H-2026-0706,7,  Hendra Pratama  ,Cilegon,081200000706,K3,2026-07-09,09-07-2026,0,transit,250000,wa,,Transfer Bank,3,PAID_OFF,-
+33H-2026-0707,7,  Rama Lestari  ,Bogor,+62 812-0000-0707,Tera House,2026-07-14,2026-07-15,1,daily,278000,WhatsApp,,QRIS,4,PAID_OFF,Transit istirahat
+33H-2026-0708,7,  Lestari Hidayat  ,,+62 812-0000-0708,Tera House,2026-07-22,2026-07-22,0,transit,220000,walk in,,transfer,1,PAID_OFF,-
+33H-2026-0709,7,  Dian Suryanto  ,Tangerang,081200000709,tera house,2026-07-15,2026-07-15,0,transit,250000,WhatsApp,,-,5,PAID_OFF,
+33H-2026-0710,7,  Dewi Santoso  ,serang ,+62 812-0000-0710,K2,04-07-2026,2026-07-05,1,daily,278000,whatsapp ,,Tunai,1,PAID_OFF,-
+33H-2026-0711,7,  Indra Santoso  ,Serang,081200000711,K1,24-07-2026,2026-07-25,1,daily,278000,wa,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-0712,7,  Hendra Suryanto  ,Merak,081200000712,K2,2026-07-22,2026-07-22,0,transit,250000,WhatsApp,,QRIS,1,PAID_OFF,Standar
+33H-2026-0713,7,  Putri Purnama  ,serang ,-,TH1,08/07/2026,09/07/2026,1,daily,178000,walk in,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0714,7,  Umar Lestari  ,Bogor,+62 812-0000-0714,K5,15-07-2026,16-07-2026,1,daily,278000,WhatsApp,,QRIS,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0715,7,  Fitri Wijaya  ,Tangerang,081200000715,TH-1,2026-07-27,2026-07-28,1,daily,178000,wa,,cash,5,PAID_OFF,
+33H-2026-0716,7,  Bayu Fauzi  ,tgr,081200000716,k2,2026-07-03,03/07/2026,0,transit,200000,wa,,Tunai,1,PAID_OFF,Standar
+33H-2026-0717,7,  Budi Nugroho  ,Serang,081200000717,k2,2026-07-17,2026-07-17,0,transit,250000,Walk-In,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0718,7,  Gilang Wijaya  ,Jakarta,+62 812-0000-0718,K5,25/07/2026,2026-07-26,1,daily,278000,WhatsApp,,cash,2,PAID_OFF,
+33H-2026-0719,7,  Fajar Saputra  ,serang ,-, K1 ,20/07/2026,2026-07-21,1,daily,278000,walk in,,transfer,1,PAID_OFF,Transit istirahat
+33H-2026-0720,7,  Lestari Lestari  ,tgr,-,k2,28/07/2026,29-07-2026,1,daily,278000,whatsapp ,,Tunai,2,PAID_OFF,Transit istirahat
+33H-2026-0721,7,  Irfan Wijaya  ,Serang,081200000721,K-2,06-07-2026,2026-07-06,0,transit,Rp.220.000,Walkin,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-0722,7,  Umar Hakim  ,Serang,+62 812-0000-0722,k2,20/07/2026,21/07/2026,1,daily,278000,WhatsApp,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0723,7,  Nadia Lestari  ,Serang,081200000723,kamar 2,26/07/2026,2026-07-27,1,daily,278000,whatsapp ,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0724,7,  Hendra Kurniawan  ,Cilegon,+62 812-0000-0724,K1,2026-07-29,2026-07-30,1,daily,278000,WhatsApp,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-0725,7,  Yudi Kusuma  ,Serang,+62 812-0000-0725,tera house,24/07/2026,24/07/2026,0,transit,150000,whatsapp ,,Transfer Bank,6,PAID_OFF,-
+33H-2026-0726,7,  Rama Kusuma  ,clg,-,TH-1,2026-07-08,08/07/2026,0,transit,180000,wa,,-,2,PAID_OFF,Transit istirahat
+33H-2026-0727,7,  Gilang Hakim  ,Jakarta,081200000727,K-2,2026-07-10,2026-07-10,0,transit,200000,OTA,Tiket.com,OTA Payment,1,PAID_OFF,Standar
+33H-2026-0728,7,  Indra Ramadhan  ,Anyer,+62 812-0000-0728,K-3,25/07/2026,2026-07-25,0,transit,250000,walk in,,QRIS,3,PAID_OFF,-
+33H-2026-0729,7,  Wahyu Siregar  ,Serang,+62 812-0000-0729,kamar 2,05-07-2026,2026-07-06,1,daily,278000,wa,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0730,7,  Joko Utami  ,Serang,+62 812-0000-0730,K5,2026-07-12,2026-07-12,0,transit,Rp.250.000,Walk-In,,-,1,PAID_OFF,-
+33H-2026-0731,7,  Vina Siregar  ,Bekasi,0812-0000-0731,K-2,2026-07-19,2026-07-19,0,transit,250000,wa,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0732,7,  Putri Permana  ,Serang,+62 812-0000-0732,K1,04-07-2026,2026-07-05,1,daily,278000,whatsapp ,,transfer,2,PAID_OFF,
+33H-2026-0733,7,  Hani Setiawan  ,Serang,0812-0000-0733,K-2,2026-07-19,2026-07-20,1,daily,Rp.278.000,Walkin,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0734,7,  Joko Santoso  ,Serang,081200000734,k2,2026-07-27,2026-07-28,1,daily,278000,Walk-In,,cash,1,PAID_OFF,Standar
+33H-2026-0735,7,  Rizky Permana  ,Serang,081200000735,Tera House,2026-07-28,29-07-2026,1,daily,178000,walk in,,transfer,4,PAID_OFF,Check-in malam
+33H-2026-0736,7,  Budi Santoso  ,Cilegon,-,K3,18-07-2026,2026-07-18,0,transit,200000,WhatsApp,,cash,1,PAID_OFF,
+33H-2026-0737,7,  Dewi Siregar  ,Serang,081200000737,Mezanin K3,2026-07-12,2026-07-13,1,daily,328000,Walkin,,Transfer Bank,4,PAID_OFF,Standar
+33H-2026-0738,8,  Irfan Utami  ,jkt,081200000738,k2,2026-08-19,19/08/2026,0,transit,180000,Walk-In,,transfer,1,PAID_OFF,Standar
+33H-2026-0739,8,  Putri Siregar  ,-,081200000739,K-1,2026-08-04,05/08/2026,1,daily,273000,whatsapp ,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-0740,8,  Lestari Santoso  ,Anyer,+62 812-0000-0740,K-5,15/08/2026,2026-08-15,0,transit,150000,Walk-In,,transfer,1,PAID_OFF,Transit istirahat
+33H-2026-0741,8,  Teguh Rahmawati  ,Cilegon,081200000741,k2,09/08/2026,09-08-2026,0,transit,250000,whatsapp ,,transfer,1,PAID_OFF,Standar
+33H-2026-0742,8,  Andi Hidayat  ,Serang,081200000742,kamar 5,23/08/2026,24/08/2026,1,daily,273000,Walk-In,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0743,8,  Budi Utami  ,Serang,-,K-5,2026-08-19,2026-08-19,0,transit,200000,Walk-In,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0744,8,  Rama Wijaya  ,Serang,0812-0000-0744,tera house,02-08-2026,2026-08-03,1,daily,273000,WhatsApp,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0745,8,  Vina Saputra  ,Tangerang,+62 812-0000-0745,K-5,14/08/2026,2026-08-15,1,daily,273000,WhatsApp,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0746,8,  Nadia Purnama  ,Serang,081200000746,Mezanin K3,08/08/2026,09-08-2026,1,daily,323000,Walkin,,transfer,4,PAID_OFF,-
+33H-2026-0747,8,  Indra Ramadhan  ,Serang,+62 812-0000-0747,Tera House,2026-08-04,2026-08-06,2,daily,473000,wa,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0748,8,  Kartika Permana  ,Tangerang,+62 812-0000-0748,kamar 1,06/08/2026,2026-08-06,0,transit,180000,wa,,cash,2,PAID_OFF,
+33H-2026-0749,8,  Zahra Saputra  ,Tangerang,081200000749,kamar 2,05/08/2026,2026-08-05,0,transit,200000,walk in,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0750,8,  Citra Ramadhan  ,,081200000750,TH-1,2026-08-07,08-08-2026,1,daily,273000,whatsapp ,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-0751,8,  Vina Utami  ,Cikande,081200000751,kamar 5,2026-08-06,06/08/2026,0,transit,Rp.180.000,Walk-In,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0752,8,  Rama Saputra  ,,0812-0000-0752,TH-1,10-08-2026,2026-08-11,1,daily,273000,whatsapp ,,-,2,PAID_OFF,-
+33H-2026-0753,8,  Budi Santoso  ,Anyer,-,Tera House,2026-08-02,03/08/2026,1,daily,223000,whatsapp ,,Tunai,4,PAID_OFF,
+33H-2026-0754,8,  Nadia Kurniawan  ,Serang,+62 812-0000-0754,K-2,17-08-2026,2026-08-18,1,daily,273000,walk in,,transfer,2,PAID_OFF,Check-in malam
+33H-2026-0755,8,  Irfan Hakim  ,Serang,+62 812-0000-0755,kamar 5,2026-08-17,17/08/2026,0,transit,220000,Walkin,,Transfer Bank,1,PAID_OFF,
+33H-2026-0756,8,  Sari Rahmawati  ,serang ,081200000756,TH1,20-08-2026,2026-08-20,0,transit,180000,wa,,cash,4,PAID_OFF,-
+33H-2026-0757,8,  Citra Utami  ,clg,+62 812-0000-0757,TH1,23-08-2026,23-08-2026,0,transit,200000,whatsapp ,,QRIS,5,PAID_OFF,
+33H-2026-0758,8,  Umar Ramadhan  ,-,+62 812-0000-0758,Mezanin K3,2026-08-18,19/08/2026,1,daily,323000,whatsapp ,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0759,8,  Rama Siregar  ,jkt,081200000759,K-1,2026-08-19,20/08/2026,1,daily,273000,walk in,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0760,8,  Hendra Suryanto  ,Serang,+62 812-0000-0760,K5,17/08/2026,2026-08-18,1,daily,273000,whatsapp ,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0761,8,  Rizky Setiawan  ,clg,+62 812-0000-0761,kamar 2,2026-08-04,2026-08-04,0,transit,180000,whatsapp ,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0762,8,  Rama Hidayat  ,Cilegon,081200000762,K-1,2026-08-12,12/08/2026,0,transit,250000,walk in,,cash,2,PAID_OFF,-
+33H-2026-0763,8,  Teguh Ramadhan  ,Pandeglang,+62 812-0000-0763,kamar 5,02-08-2026,2026-08-03,1,daily,273000,wa,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0764,8,  Vina Siregar  ,clg,+62 812-0000-0764,k2,08-08-2026,2026-08-08,0,transit,200000,whatsapp ,,-,2,PAID_OFF,
+33H-2026-0765,8,  Umar Ramadhan  ,Cilegon,+62 812-0000-0765,Tera House,2026-08-02,02-08-2026,0,transit,250000,Walk-In,,Transfer Bank,3,PAID_OFF,Transit istirahat
+33H-2026-0766,8,  Kartika Saputra  ,Jakarta,-,K5,2026-08-30,31-08-2026,1,daily,273000,Walkin,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0767,8,  Fitri Rahmawati  ,serang ,081200000767,K-1,2026-08-02,2026-08-03,1,daily,Rp.273.000,wa,,Transfer Bank,1,PAID_OFF,
+33H-2026-0768,8,  Budi Permana  ,jkt,+62 812-0000-0768,Tera House,16/08/2026,16/08/2026,0,transit,200000,whatsapp ,,-,3,PAID_OFF,Check-in malam
+33H-2026-0769,8,  Joko Hakim  ,Serang,081200000769,TH1,2026-08-06,2026-08-07,1,daily,273000,Walk-In,,-,6,PAID_OFF,Standar
+33H-2026-0770,8,  Rizky Pratama  ,Tangerang,081200000770,k2,07-08-2026,08/08/2026,1,daily,273000,Walk-In,,cash,1,PAID_OFF,Standar
+33H-2026-0771,8,  Rizky Pratama  ,Serang,-,kamar 5,05/08/2026,06-08-2026,1,daily,273000,Walk-In,,QRIS,2,PAID_OFF,Standar
+33H-2026-0772,8,  Irfan Saputra  ,Tangerang,081200000772,K1,2026-08-28,29/08/2026,1,daily,273000,walk in,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-0773,8,  Gilang Lestari  ,Serang,0812-0000-0773,kamar 2,2026-08-20,20/08/2026,0,transit,220000,wa,,-,1,PAID_OFF,-
+33H-2026-0774,8,  Sari Nugroho  ,Serang,081200000774, K1 ,2026-08-08,2026-08-09,1,daily,273000,walk in,,Tunai,1,PAID_OFF,
+33H-2026-0775,8,  Fajar Nugroho  ,clg,+62 812-0000-0775,k2,26/08/2026,2026-08-27,1,daily,273000,WhatsApp,,QRIS,2,PAID_OFF,Standar
+33H-2026-0776,8,  Lestari Lestari  ,Serang,+62 812-0000-0776,Tera House,2026-08-18,2026-08-18,0,transit,200000,whatsapp ,,transfer,1,PAID_OFF,
+33H-2026-0777,8,  Fitri Ramadhan  ,Serang,-,K-1,26/08/2026,2026-08-26,0,transit,220000,WhatsApp,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0778,8,  Lestari Suryanto  ,Bogor,081200000778, K1 ,21/08/2026,2026-08-22,1,daily,273000,WhatsApp,,cash,1,PAID_OFF,
+33H-2026-0779,8,  Gita Santoso  ,Jakarta,081200000779,Tera House,2026-08-31,2026-08-31,0,transit,150000,whatsapp ,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0780,8,  Dian Pratama  ,Rangkasbitung,+62 812-0000-0780,Tera House,30/08/2026,2026-09-01,2,daily,573000,Walk-In,,transfer,3,PAID_OFF,Check-in malam
+33H-2026-0781,8,  Irfan Permana  ,Serang,-,kamar 2,2026-08-25,26-08-2026,1,daily,273000,WhatsApp,,-,2,PAID_OFF,Standar
+33H-2026-0782,8,  Gita Wijaya  ,Bekasi,0812-0000-0782,kamar 5,2026-08-03,2026-08-04,1,daily,273000,wa,,QRIS,1,PAID_OFF,Standar
+33H-2026-0783,8,  Umar Rahmawati  ,Cikande,081200000783,mezanin,2026-08-24,24/08/2026,0,transit,180000,wa,,cash,4,PAID_OFF,Setoran ke pengelola
+33H-2026-0784,8,  Joko Kurniawan  ,Serang,081200000784,K2,2026-08-04,2026-08-05,1,daily,273000,whatsapp ,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0785,8,  Wahyu Rahmawati  ,Serang,+62 812-0000-0785,Mezanin K3,2026-08-16,2026-08-16,0,transit,150000,whatsapp ,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0786,8,  Dewi Pratama  ,Tangerang,081200000786,Tera House,2026-08-21,2026-08-21,0,transit,220000,wa,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0787,8,  Maulana Permana  ,Serang,-,kamar 2,18/08/2026,2026-08-18,0,transit,200000,walk in,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0788,8,  Irfan Nugroho  ,Tangerang,081200000788,kamar 5,2026-08-15,2026-08-15,0,transit,200000,wa,,-,2,PAID_OFF,-
+33H-2026-0789,8,  Gilang Rahmawati  ,tgr,081200000789,K-2,02-08-2026,03/08/2026,1,daily,273000,Walk-In,,-,1,PAID_OFF,Standar
+33H-2026-0790,8,  Putri Utami  ,Serang,0812-0000-0790,K-2,2026-08-12,2026-08-13,1,daily,273000,Walk-In,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0791,8,  Oki Wijaya  ,Tangerang,+62 812-0000-0791,TH1,2026-08-09,2026-08-09,0,transit,200000,Walk-In,,cash,5,PAID_OFF,
+33H-2026-0792,8,  Yudi Kurniawan  ,Tangerang,-,K-1,2026-08-15,2026-08-16,1,daily,273000,Walkin,,QRIS,2,PAID_OFF,Standar
+33H-2026-0793,8,  Sari Lestari  ,clg,0812-0000-0793,kamar 1,2026-08-18,2026-08-18,0,transit,150000,wa,,Tunai,1,PAID_OFF,-
+33H-2026-0794,8,  Maulana Siregar  ,Tangerang,-, K1 ,2026-08-19,2026-08-20,1,daily,273000,wa,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0795,8,  Budi Santoso  ,Cilegon,+62 812-0000-0795,TH-1,2026-08-10,11-08-2026,1,daily,273000,whatsapp ,,Tunai,2,PAID_OFF,-
+33H-2026-0796,8,  Eko Kurniawan  ,Serang,081200000796,kamar 2,2026-08-25,26/08/2026,1,daily,273000,Walkin,,-,2,PAID_OFF,Check-in malam
+33H-2026-0797,8,  Eko Fauzi  ,Jakarta,+62 812-0000-0797,K-5,18-08-2026,2026-08-19,1,daily,273000,Walk-In,,transfer,1,PAID_OFF,-
+33H-2026-0798,8,  Kartika Lestari  ,Serang,081200000798,kamar 5,2026-08-02,2026-08-03,1,daily,273000,whatsapp ,,-,2,PAID_OFF,-
+33H-2026-0799,8,  Gita Hakim  ,Serang,+62 812-0000-0799, K1 ,2026-08-16,2026-08-16,0,transit,Rp.220.000,Walkin,,Tunai,1,PAID_OFF,-
+33H-2026-0800,8,  Dewi Ramadhan  ,Serang,0812-0000-0800,K-3,22-08-2026,2026-08-23,1,daily,323000,whatsapp ,,transfer,2,PAID_OFF,Standar
+33H-2026-0801,8,  Nadia Pratama  ,Rangkasbitung,081200000801,K-2,01/08/2026,2026-08-02,1,daily,273000,Walk-In,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0802,8,  Agus Siregar  ,Anyer,081200000802,K3,2026-08-29,29/08/2026,0,transit,250000,Walkin,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0803,8,  Maulana Lestari  ,Anyer,+62 812-0000-0803,K3,2026-08-16,2026-08-16,0,transit,250000,Walk-In,,cash,3,PAID_OFF,Transit istirahat
+33H-2026-0804,8,  Hani Pratama  ,jkt,+62 812-0000-0804,K3,2026-08-27,2026-08-27,0,transit,180000,Walkin,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0805,8,  Nadia Utami  ,Rangkasbitung,081200000805,K-2,2026-08-08,2026-08-08,0,transit,150000,wa,,transfer,1,PAID_OFF,-
+33H-2026-0806,8,  Wahyu Wijaya  ,Tangerang,081200000806,Mezanin K3,2026-08-04,2026-08-05,1,daily,324000,Walk-In,,Tunai,2,PAID_OFF,-
+33H-2026-0807,8,  Lestari Kusuma  ,Anyer,081200000807,kamar 1,2026-08-02,2026-08-04,2,daily,Rp.574.000,Walk-In,,-,2,PAID_OFF,-
+33H-2026-0808,8,  Indra Kusuma  ,Rangkasbitung,0812-0000-0808,K5,19-08-2026,20/08/2026,1,daily,274000,wa,,Transfer Bank,1,PAID_OFF,
+33H-2026-0809,8,  Indra Ramadhan  ,Cilegon,0812-0000-0809,kamar 2,2026-08-10,2026-08-11,1,daily,Rp.274.000,whatsapp ,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0810,8,  Wahyu Hidayat  ,Cilegon,081200000810,K5,02/08/2026,2026-08-03,1,daily,274000,wa,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0811,8,  Wahyu Rahmawati  ,Cilegon,081200000811,tera house,18/08/2026,2026-08-18,0,transit,Rp.150.000,wa,,cash,4,PAID_OFF,Check-in malam
+33H-2026-0812,8,  Budi Rahmawati  ,Bogor,0812-0000-0812,kamar 5,22/08/2026,23/08/2026,1,daily,274000,wa,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0813,8,  Agus Lestari  ,serang ,-,K5,2026-08-25,26-08-2026,1,daily,274000,OTA,Tiket.com,ota,1,PAID_OFF,-
+33H-2026-0814,8,  Dewi Fauzi  ,Serang,0812-0000-0814,TH-1,04-08-2026,2026-08-04,0,transit,180000,whatsapp ,,transfer,5,PAID_OFF,Check-in malam
+33H-2026-0815,8,  Agus Hakim  ,Pandeglang,0812-0000-0815,kamar 5,11/08/2026,2026-08-12,1,daily,274000,Walk-In,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0816,8,  Zahra Setiawan  ,clg,081200000816,K-3,2026-08-30,2026-08-30,0,transit,220000,whatsapp ,,cash,3,PAID_OFF,Standar
+33H-2026-0817,8,  Yudi Hidayat  ,clg,0812-0000-0817, K1 ,07/08/2026,2026-08-07,0,transit,Rp.220.000,Walkin,,-,2,PAID_OFF,Check-in malam
+33H-2026-0818,8,  Gilang Fauzi  ,Serang,+62 812-0000-0818,K3,18/08/2026,2026-08-18,0,transit,200000,whatsapp ,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0819,8,  Yudi Fauzi  ,Tangerang,0812-0000-0819,kamar 5,2026-08-09,09/08/2026,0,transit,250000,whatsapp ,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0820,8,  Teguh Fauzi  ,Serang,081200000820,TH1,2026-08-30,2026-08-31,1,daily,224000,Walkin,,-,6,PAID_OFF,Standar
+33H-2026-0821,8,  Eko Wijaya  ,Cilegon,081200000821,K-1,29/08/2026,2026-08-30,1,daily,274000,wa,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0822,8,  Putri Lestari  ,Cilegon,081200000822,K-5,2026-08-08,10/08/2026,2,daily,574000,whatsapp ,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0823,8,  Lestari Saputra  ,Serang,081200000823, K1 ,06/08/2026,07/08/2026,1,daily,Rp.274.000,wa,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0824,8,  Agus Kusuma  ,Cilegon,0812-0000-0824,Mezanin K3,2026-08-09,09-08-2026,0,transit,180000,wa,,Transfer Bank,1,PAID_OFF,
+33H-2026-0825,8,  Hendra Fauzi  ,Tangerang,0812-0000-0825,TH1,2026-08-31,01-09-2026,1,daily,274000,Walk-In,,-,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0826,8,  Joko Utami  ,tgr,081200000826,kamar 2,16/08/2026,17/08/2026,1,daily,274000,wa,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-0827,8,  Bayu Suryanto  ,Bogor,081200000827,TH1,2026-08-06,2026-08-06,0,transit,180000,Walk-In,,QRIS,4,PAID_OFF,Transit istirahat
+33H-2026-0828,8,  Citra Saputra  ,tgr,081200000828,k2,2026-08-24,25-08-2026,1,daily,274000,Walk-In,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0829,8,  Zahra Santoso  ,Cilegon,+62 812-0000-0829,mezanin,2026-08-22,2026-08-22,0,transit,150000,Walkin,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0830,8,  Eko Santoso  ,Cilegon,081200000830,Tera House,08/08/2026,08/08/2026,0,transit,Rp.180.000,walk in,,Tunai,4,PAID_OFF,Setoran ke pengelola
+33H-2026-0831,8,  Hendra Suryanto  ,Jakarta,081200000831,K1,04/08/2026,05/08/2026,1,daily,274000,WhatsApp,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0832,8,  Agus Setiawan  ,Bekasi,+62 812-0000-0832,K2,04/08/2026,05/08/2026,1,daily,274000,wa,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0833,8,  Hani Wijaya  ,tgr,081200000833,K-1,07/08/2026,09/08/2026,2,daily,574000,Walkin,,cash,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0834,8,  Teguh Nugroho  ,Serang,-, K1 ,14-08-2026,14/08/2026,0,transit,150000,Walkin,,-,1,PAID_OFF,Check-in malam
+33H-2026-0835,8,  Rama Rahmawati  ,Serang,081200000835,tera house,2026-08-14,2026-08-14,0,transit,150000,WhatsApp,,QRIS,5,PAID_OFF,
+33H-2026-0836,8,  Joko Setiawan  ,Tangerang,+62 812-0000-0836,K-5,18/08/2026,18-08-2026,0,transit,200000,WhatsApp,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0837,8,  Lestari Setiawan  ,Rangkasbitung,+62 812-0000-0837,mezanin,2026-08-09,09/08/2026,0,transit,180000,WhatsApp,,-,3,PAID_OFF,Setoran ke pengelola
+33H-2026-0838,8,  Irfan Hidayat  ,Serang,081200000838,K-5,2026-08-08,08/08/2026,0,transit,250000,whatsapp ,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0839,8,  Indra Lestari  ,Rangkasbitung,+62 812-0000-0839,kamar 5,2026-08-29,29/08/2026,0,transit,150000,wa,,transfer,1,PAID_OFF,
+33H-2026-0840,8,  Yudi Ramadhan  ,Serang,081200000840,K5,2026-08-23,2026-08-24,1,daily,274000,whatsapp ,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0841,8,  Zahra Nugroho  ,Serang,+62 812-0000-0841,K5,2026-08-01,2026-08-02,1,daily,274000,Walkin,,-,2,PAID_OFF,-
+33H-2026-0842,8,  Citra Suryanto  ,jkt,+62 812-0000-0842,k2,08/08/2026,2026-08-08,0,transit,250000,wa,,transfer,1,PAID_OFF,Transit istirahat
+33H-2026-0843,8,  Irfan Rahmawati  ,tgr,081200000843,K2,2026-08-24,2026-08-25,1,daily,274000,Walkin,,-,2,PAID_OFF,-
+33H-2026-0844,8,  Nadia Hidayat  ,-,-,kamar 2,2026-08-22,23-08-2026,1,daily,274000,walk in,,-,1,PAID_OFF,Check-in malam
+33H-2026-0845,8,  Rama Kusuma  ,jkt,081200000845,K-2,2026-08-09,2026-08-09,0,transit,Rp.150.000,whatsapp ,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0846,8,  Vina Wibowo  ,Serang,+62 812-0000-0846, K1 ,19/08/2026,20/08/2026,1,daily,274000,wa,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0847,8,  Andi Pratama  ,clg,0812-0000-0847,K-1,2026-08-13,13-08-2026,0,transit,220000,walk in,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0848,8,  Oki Siregar  ,Cilegon,-,K2,2026-08-30,30-08-2026,0,transit,Rp.250.000,Walk-In,,cash,2,PAID_OFF,
+33H-2026-0849,8,  Citra Nugroho  ,Cilegon,+62 812-0000-0849,kamar 2,23/08/2026,25-08-2026,2,daily,574000,wa,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0850,8,  Fajar Hakim  ,Pandeglang,-,K1,2026-08-24,25/08/2026,1,daily,274000,walk in,,cash,1,PAID_OFF,
+33H-2026-0851,8,  Fajar Santoso  ,serang ,081200000851,k2,2026-08-21,21/08/2026,0,transit,150000,wa,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-0852,8,  Nadia Utami  ,Cilegon,081200000852,Tera House,08-08-2026,09/08/2026,1,daily,274000,wa,,transfer,3,PAID_OFF,Transit istirahat
+33H-2026-0853,8,  Nadia Wibowo  ,Cikande,+62 812-0000-0853,K-5,2026-08-31,01/09/2026,1,daily,Rp.274.000,wa,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0854,8,  Citra Wibowo  ,Serang,081200000854,K5,09/08/2026,2026-08-10,1,daily,274000,walk in,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0855,8,  Citra Lestari  ,jkt,-,k2,2026-08-29,2026-08-29,0,transit,200000,whatsapp ,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0856,8,  Bayu Utami  ,Cilegon,0812-0000-0856,Mezanin K3,03/08/2026,2026-08-03,0,transit,Rp.220.000,whatsapp ,,cash,3,PAID_OFF,Check-in malam
+33H-2026-0857,8,  Citra Nugroho  ,Pandeglang,+62 812-0000-0857,K-5,2026-08-20,21-08-2026,1,daily,274000,wa,,transfer,1,PAID_OFF,
+33H-2026-0858,8,  Putri Siregar  ,Serang,081200000858,K-2,2026-08-14,2026-08-15,1,daily,274000,wa,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0859,8,  Maulana Lestari  ,Serang,+62 812-0000-0859,Tera House,2026-08-07,2026-08-08,1,daily,174000,whatsapp ,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0860,8,  Sari Santoso  ,Serang,+62 812-0000-0860,k2,25/08/2026,2026-08-27,2,daily,574000,wa,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0861,8,  Hani Setiawan  ,Serang,081200000861,K-2,26-08-2026,27/08/2026,1,daily,274000,whatsapp ,,transfer,1,PAID_OFF,
+33H-2026-0862,8,  Gita Purnama  ,jkt,-,K-5,2026-08-30,2026-08-31,1,daily,274000,whatsapp ,,cash,2,PAID_OFF,-
+33H-2026-0863,8,  Hani Permana  ,Serang,+62 812-0000-0863,K3,27-08-2026,2026-08-28,1,daily,324000,WhatsApp,,transfer,3,PAID_OFF,Standar
+33H-2026-0864,8,  Hani Lestari  ,Bekasi,081200000864,Tera House,30-08-2026,2026-08-30,0,transit,220000,whatsapp ,,QRIS,5,PAID_OFF,Check-in malam
+33H-2026-0865,8,  Dian Suryanto  ,-,081200000865,mezanin,12/08/2026,2026-08-12,0,transit,200000,walk in,,QRIS,3,PAID_OFF,Standar
+33H-2026-0866,8,  Rizky Wijaya  ,Cilegon,+62 812-0000-0866,K5,04/08/2026,2026-08-04,0,transit,180000,whatsapp ,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0867,8,  Rama Wijaya  ,Cilegon,+62 812-0000-0867,Mezanin K3,2026-08-22,2026-08-24,2,daily,674000,walk in,,Transfer Bank,3,PAID_OFF,-
+33H-2026-0868,9,  Andi Lestari  ,serang ,081200000868,K-1,09/09/2026,10/09/2026,1,daily,Rp.249.000,walk in,,Tunai,2,PAID_OFF,-
+33H-2026-0869,9,  Citra Kusuma  ,Bogor,081200000869,K2,2026-09-12,12-09-2026,0,transit,220000,WhatsApp,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0870,9,  Gita Siregar  ,serang ,081200000870,K-2,2026-09-30,01/10/2026,1,daily,249000,Walkin,,transfer,1,PAID_OFF,
+33H-2026-0871,9,  Dian Fauzi  ,Cikande,081200000871,kamar 2,29/09/2026,2026-09-29,0,transit,250000,walk in,,-,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0872,9,  Irfan Setiawan  ,-,+62 812-0000-0872,K-4,19/09/2026,2026-09-20,1,daily,149000,wa,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-0873,9,  Kartika Utami  ,Anyer,0812-0000-0873,K2,2026-09-25,2026-09-25,0,transit,250000,WhatsApp,,cash,1,PAID_OFF,Standar
+33H-2026-0874,9,  Irfan Utami  ,Cilegon,0812-0000-0874,K-3,2026-09-19,2026-09-19,0,transit,220000,WhatsApp,,-,4,PAID_OFF,-
+33H-2026-0875,9,  Fajar Hidayat  ,Serang,081200000875,TH-1,12-09-2026,13-09-2026,1,daily,199000,whatsapp ,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0876,9,  Rama Fauzi  ,Cikande,+62 812-0000-0876,K-3,28/09/2026,29/09/2026,1,daily,299000,Walkin,,-,3,PAID_OFF,Check-in malam
+33H-2026-0877,9,  Kartika Saputra  ,Tangerang,081200000877,K-3,2026-09-29,2026-10-01,2,daily,649000,walk in,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0878,9,  Eko Santoso  ,serang ,081200000878,Tera House,15/09/2026,2026-09-15,0,transit,Rp.180.000,Walk-In,,-,6,PAID_OFF,-
+33H-2026-0879,9,  Andi Suryanto  ,Serang,+62 812-0000-0879,K5,2026-09-05,2026-09-06,1,daily,249000,WhatsApp,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0880,9,  Dewi Saputra  ,Tangerang,-,K5,30/09/2026,2026-10-01,1,daily,249000,walk in,,transfer,2,PAID_OFF,-
+33H-2026-0881,9,  Oki Hidayat  ,Tangerang,081200000881,K-1,2026-09-27,2026-09-27,0,transit,Rp.250.000,WhatsApp,,QRIS,1,PAID_OFF,
+33H-2026-0882,9,  Wahyu Wibowo  ,Serang,+62 812-0000-0882,K3,27-09-2026,2026-09-27,0,transit,Rp.180.000,Walkin,,-,1,PAID_OFF,Standar
+33H-2026-0883,9,  Umar Lestari  ,Cilegon,081200000883,K-5,2026-09-04,2026-09-04,0,transit,200000,WhatsApp,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-0884,9,  Agus Hakim  ,Serang,0812-0000-0884,kamar 5,19/09/2026,19/09/2026,0,transit,220000,whatsapp ,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0885,9,  Irfan Purnama  ,Cilegon,+62 812-0000-0885,TH1,2026-09-09,10/09/2026,1,daily,149000,Walkin,,transfer,4,PAID_OFF,-
+33H-2026-0886,9,  Dian Pratama  ,Tangerang,0812-0000-0886,kamar 1,2026-09-07,2026-09-08,1,daily,249000,WhatsApp,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-0887,9,  Wahyu Rahmawati  ,Tangerang,+62 812-0000-0887,K5,2026-09-27,2026-09-28,1,daily,249000,WhatsApp,,cash,1,PAID_OFF,Standar
+33H-2026-0888,9,  Vina Rahmawati  ,Serang,+62 812-0000-0888,K5,03-09-2026,2026-09-04,1,daily,249000,walk in,,transfer,1,PAID_OFF,-
+33H-2026-0889,9,  Fajar Santoso  ,Cikande,081200000889,K-2,2026-09-13,2026-09-14,1,daily,249000,Walkin,,transfer,2,PAID_OFF,
+33H-2026-0890,9,  Hendra Santoso  ,Cilegon,081200000890,K-3,2026-09-28,2026-09-29,1,daily,299000,walk in,,Transfer Bank,3,PAID_OFF,Check-in malam
+33H-2026-0891,9,  Bayu Saputra  ,-,-,TH-1,2026-09-06,2026-09-06,0,transit,150000,WhatsApp,,transfer,4,PAID_OFF,-
+33H-2026-0892,9,  Eko Kurniawan  ,Cilegon,+62 812-0000-0892,k2,2026-09-23,24/09/2026,1,daily,249000,Walkin,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0893,9,  Zahra Pratama  ,Serang,081200000893,kamar 5,2026-09-28,28-09-2026,0,transit,Rp.180.000,walk in,,QRIS,1,PAID_OFF,-
+33H-2026-0894,9,  Lestari Pratama  ,Bogor,081200000894,K3,22/09/2026,23/09/2026,1,daily,299000,walk in,,Tunai,3,PAID_OFF,Standar
+33H-2026-0895,9,  Wahyu Permana  ,Merak,081200000895,TH-1,2026-09-27,27/09/2026,0,transit,Rp.250.000,Walk-In,,-,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0896,9,  Hendra Fauzi  ,-,081200000896,kamar 1,2026-09-07,07-09-2026,0,transit,180000,whatsapp ,,Transfer Bank,1,PAID_OFF,
+33H-2026-0897,9,  Indra Kurniawan  ,clg,+62 812-0000-0897,TH-1,24/09/2026,2026-09-25,1,daily,199000,wa,,Tunai,3,PAID_OFF,Transit istirahat
+33H-2026-0898,9,  Putri Santoso  ,Serang,-,K-1,2026-09-15,2026-09-16,1,daily,249000,Walkin,,transfer,1,PAID_OFF,-
+33H-2026-0899,9,  Oki Kusuma  ,Cilegon,081200000899,Tera House,18-09-2026,18-09-2026,0,transit,220000,Walk-In,,-,3,PAID_OFF,Standar
+33H-2026-0900,9,  Wahyu Permana  ,clg,0812-0000-0900,kamar 5,06/09/2026,2026-09-06,0,transit,200000,whatsapp ,,-,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0901,9,  Oki Saputra  ,Serang,0812-0000-0901,K-5,30-09-2026,2026-09-30,0,transit,220000,walk in,,-,1,PAID_OFF,
+33H-2026-0902,9,  Gita Kurniawan  ,Tangerang,081200000902,K-2,20/09/2026,20-09-2026,0,transit,250000,Walkin,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0903,9,  Bayu Suryanto  ,Serang,081200000903,TH-1,28/09/2026,29/09/2026,1,daily,199000,Walkin,,Transfer Bank,4,PAID_OFF,Transit istirahat
+33H-2026-0904,9,  Teguh Utami  ,Serang,+62 812-0000-0904,K2,29-09-2026,2026-09-29,0,transit,180000,WhatsApp,,-,2,PAID_OFF,
+33H-2026-0905,9,  Hani Santoso  ,Serang,0812-0000-0905,k2,2026-09-17,17/09/2026,0,transit,180000,walk in,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0906,9,  Citra Hidayat  ,Bogor,+62 812-0000-0906,K5,2026-09-16,2026-09-16,0,transit,150000,wa,,Tunai,2,PAID_OFF,Standar
+33H-2026-0907,9,  Kartika Purnama  ,Serang,081200000907,K1,20/09/2026,21/09/2026,1,daily,249000,walk in,,Transfer Bank,2,PAID_OFF,
+33H-2026-0908,9,  Citra Purnama  ,Serang,081200000908,k2,2026-09-05,2026-09-06,1,daily,249000,Walk-In,,transfer,1,PAID_OFF,Standar
+33H-2026-0909,9,  Bayu Santoso  ,Rangkasbitung,-,kamar 5,2026-09-08,09-09-2026,1,daily,249000,wa,,cash,1,PAID_OFF,
+33H-2026-0910,9,  Fitri Permana  ,Anyer,+62 812-0000-0910,mezanin,29/09/2026,2026-09-30,1,daily,299000,wa,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0911,9,  Citra Siregar  ,Cilegon,0812-0000-0911,TH-1,2026-09-22,2026-09-24,2,daily,449000,Walk-In,,transfer,2,PAID_OFF,-
+33H-2026-0912,9,  Lestari Kusuma  ,Cilegon,0812-0000-0912,K-5,2026-09-05,05/09/2026,0,transit,180000,Walk-In,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0913,9,  Vina Ramadhan  ,Serang,081200000913,mezanin,09/09/2026,09/09/2026,0,transit,250000,whatsapp ,,transfer,4,PAID_OFF,-
+33H-2026-0914,9,  Kartika Suryanto  ,Serang,+62 812-0000-0914,kamar 2,2026-09-16,2026-09-17,1,daily,249000,whatsapp ,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-0915,9,  Lestari Kurniawan  ,,+62 812-0000-0915,K-1,26-09-2026,27/09/2026,1,daily,249000,WhatsApp,,cash,1,PAID_OFF,Check-in malam
+33H-2026-0916,9,  Sari Hidayat  ,jkt,+62 812-0000-0916,K2,2026-09-26,2026-09-26,0,transit,250000,walk in,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0917,9,  Putri Hakim  ,Pandeglang,081200000917,kamar 1,15-09-2026,16-09-2026,1,daily,249000,wa,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-0918,9,  Vina Saputra  ,Serang,081200000918,K-4,27/09/2026,2026-09-28,1,daily,149000,WhatsApp,,-,1,PAID_OFF,-
+33H-2026-0919,9,  Indra Purnama  ,Tangerang,+62 812-0000-0919, K1 ,2026-09-20,20/09/2026,0,transit,220000,Walkin,,Tunai,1,PAID_OFF,Standar
+33H-2026-0920,9,  Indra Kusuma  ,Tangerang,081200000920,K5,2026-09-12,2026-09-12,0,transit,250000,Walk-In,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0921,9,  Kartika Nugroho  ,Serang,-,K5,20/09/2026,2026-09-20,0,transit,250000,walk in,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0922,9,  Vina Utami  ,Tangerang,0812-0000-0922,K2,2026-09-13,2026-09-13,0,transit,200000,wa,,-,2,PAID_OFF,Check-in malam
+33H-2026-0923,9,  Kartika Hakim  ,Cilegon,0812-0000-0923,K-2,15/09/2026,2026-09-15,0,transit,200000,WhatsApp,,Transfer Bank,1,PAID_OFF,-
+33H-2026-0924,9,  Dian Suryanto  ,Tangerang,081200000924,K-5,07-09-2026,07-09-2026,0,transit,150000,Walkin,,-,2,PAID_OFF,Check-in malam
+33H-2026-0925,9,  Sari Saputra  ,,081200000925,K1,04-09-2026,04/09/2026,0,transit,180000,wa,,cash,2,PAID_OFF,Standar
+33H-2026-0926,9,  Maulana Kurniawan  ,serang ,+62 812-0000-0926,K1,08-09-2026,09-09-2026,1,daily,250000,Walk-In,,Transfer Bank,1,PAID_OFF,
+33H-2026-0927,9,  Maulana Kurniawan  ,clg,-,kamar 5,23-09-2026,2026-09-23,0,transit,220000,WhatsApp,,QRIS,2,PAID_OFF,
+33H-2026-0928,9,  Bayu Hakim  ,Cikande,0812-0000-0928,K-2,2026-09-06,2026-09-06,0,transit,180000,WhatsApp,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0929,9,  Andi Fauzi  ,Tangerang,0812-0000-0929,TH-1,06-09-2026,06/09/2026,0,transit,180000,walk in,,Tunai,2,PAID_OFF,Check-in malam
+33H-2026-0930,9,  Fitri Wijaya  ,-,0812-0000-0930,Mezanin K3,2026-09-19,2026-09-20,1,daily,300000,whatsapp ,,-,3,PAID_OFF,
+33H-2026-0931,9,  Kartika Santoso  ,Serang,081200000931,Tera House,16/09/2026,17/09/2026,1,daily,Rp.150.000,walk in,,transfer,4,PAID_OFF,-
+33H-2026-0932,9,  Wahyu Siregar  ,Bogor,081200000932,kamar 1,17/09/2026,2026-09-17,0,transit,150000,WhatsApp,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0933,9,  Gita Lestari  ,tgr,081200000933,kamar 1,21/09/2026,22/09/2026,1,daily,Rp.250.000,Walk-In,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0934,9,  Andi Setiawan  ,Serang,081200000934,TH-1,17/09/2026,18-09-2026,1,daily,200000,wa,,cash,3,PAID_OFF,Check-in malam
+33H-2026-0935,9,  Andi Setiawan  ,Tangerang,081200000935,kamar 2,2026-09-14,2026-09-15,1,daily,250000,WhatsApp,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-0936,9,  Joko Santoso  ,Rangkasbitung,081200000936, K1 ,2026-09-27,28-09-2026,1,daily,250000,WhatsApp,,QRIS,1,PAID_OFF,Standar
+33H-2026-0937,9,  Vina Pratama  ,Anyer,081200000937,mezanin,25/09/2026,25-09-2026,0,transit,200000,walk in,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0938,9,  Maulana Hakim  ,Cilegon,0812-0000-0938,K-2,2026-09-24,2026-09-26,2,daily,550000,Walk-In,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-0939,9,  Rizky Permana  ,clg,+62 812-0000-0939,K5,28-09-2026,2026-09-28,0,transit,250000,Walk-In,,cash,1,PAID_OFF,Standar
+33H-2026-0940,9,  Joko Nugroho  ,Serang,081200000940,Mezanin K3,03-09-2026,04/09/2026,1,daily,Rp.300.000,whatsapp ,,transfer,2,PAID_OFF,Standar
+33H-2026-0941,9,  Citra Hakim  ,Cilegon,081200000941,k2,05/09/2026,2026-09-06,1,daily,250000,Walk-In,,QRIS,1,PAID_OFF,-
+33H-2026-0942,9,  Agus Saputra  ,Serang,081200000942,Mezanin K3,2026-09-13,15/09/2026,2,daily,650000,wa,,cash,2,PAID_OFF,Standar
+33H-2026-0943,9,  Fitri Setiawan  ,Serang,+62 812-0000-0943, K1 ,07-09-2026,2026-09-07,0,transit,180000,walk in,,cash,1,PAID_OFF,
+33H-2026-0944,9,  Indra Wibowo  ,Cikande,081200000944,K2,02-09-2026,02-09-2026,0,transit,150000,Walkin,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-0945,9,  Gita Pratama  ,Tangerang,0812-0000-0945,K-1,2026-09-14,15/09/2026,1,daily,250000,Walkin,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0946,9,  Oki Setiawan  ,Tangerang,+62 812-0000-0946,K5,14/09/2026,2026-09-14,0,transit,200000,walk in,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0947,9,  Gita Pratama  ,Serang,+62 812-0000-0947,K-1,2026-09-23,2026-09-24,1,daily,250000,OTA,agoda,OTA Payment,2,PAID_OFF,Transit istirahat
+33H-2026-0948,9,  Yudi Wibowo  ,clg,+62 812-0000-0948,Tera House,18/09/2026,19-09-2026,1,daily,150000,Walk-In,,Tunai,3,PAID_OFF,
+33H-2026-0949,9,  Budi Purnama  ,Tangerang,0812-0000-0949,tera house,30/09/2026,30-09-2026,0,transit,220000,Walkin,,Tunai,1,PAID_OFF,-
+33H-2026-0950,9,  Sari Hakim  ,Serang,081200000950,K5,2026-09-14,2026-09-15,1,daily,Rp.250.000,wa,,Transfer Bank,1,PAID_OFF,-
+33H-2026-0951,9,  Rama Siregar  ,Serang,081200000951,K5,2026-09-29,2026-09-30,1,daily,250000,WhatsApp,,Tunai,1,PAID_OFF,-
+33H-2026-0952,9,  Zahra Wijaya  ,Cilegon,081200000952,K5,2026-09-16,2026-09-16,0,transit,220000,walk in,,Tunai,2,PAID_OFF,Transit istirahat
+33H-2026-0953,9,  Budi Utami  ,Serang,081200000953,K-2,01-09-2026,03/09/2026,2,daily,550000,WhatsApp,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-0954,9,  Lestari Saputra  ,Tangerang,081200000954,TH-1,2026-09-11,12/09/2026,1,daily,200000,WhatsApp,,Transfer Bank,6,PAID_OFF,
+33H-2026-0955,9,  Sari Wijaya  ,Cikande,-,K3,2026-09-19,20/09/2026,1,daily,300000,WhatsApp,,QRIS,4,PAID_OFF,Check-in malam
+33H-2026-0956,9,  Fajar Wijaya  ,Serang,081200000956,Tera House,19/09/2026,20/09/2026,1,daily,150000,wa,,Tunai,4,PAID_OFF,Transit istirahat
+33H-2026-0957,9,  Zahra Santoso  ,Bogor,081200000957, K1 ,2026-09-26,26/09/2026,0,transit,220000,Walk-In,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-0958,9,  Citra Permana  ,bks,081200000958,K-1,2026-09-20,20/09/2026,0,transit,200000,whatsapp ,,cash,1,PAID_OFF,-
+33H-2026-0959,9,  Kartika Santoso  ,Serang,081200000959,Mezanin K3,25/09/2026,26/09/2026,1,daily,Rp.300.000,WhatsApp,,-,3,PAID_OFF,Transit istirahat
+33H-2026-0960,9,  Hani Ramadhan  ,Tangerang,081200000960,Mezanin K3,18-09-2026,2026-09-18,0,transit,150000,walk in,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-0961,9,  Budi Santoso  ,Serang,081200000961,TH-1,06/09/2026,2026-09-07,1,daily,250000,wa,,-,1,PAID_OFF,
+33H-2026-0962,9,  Yudi Wijaya  ,Anyer,081200000962,K-5,01/09/2026,2026-09-01,0,transit,180000,WhatsApp,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-0963,9,  Putri Siregar  ,Cilegon,081200000963,Tera House,06/09/2026,2026-09-08,2,daily,350000,wa,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0964,9,  Yudi Rahmawati  ,Cilegon,081200000964,K-3,2026-09-12,14-09-2026,2,daily,Rp.650.000,whatsapp ,,-,1,PAID_OFF,Standar
+33H-2026-0965,9,  Agus Suryanto  ,Tangerang,081200000965,K5,2026-09-05,05/09/2026,0,transit,250000,WhatsApp,,transfer,1,PAID_OFF,Transit istirahat
+33H-2026-0966,9,  Andi Santoso  ,Rangkasbitung,081200000966,K-2,20/09/2026,2026-09-21,1,daily,250000,Walk-In,,-,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0967,9,  Putri Purnama  ,Cilegon,+62 812-0000-0967,kamar 1,25/09/2026,26/09/2026,1,daily,250000,wa,,-,2,PAID_OFF,Standar
+33H-2026-0968,9,  Fajar Wibowo  ,Cilegon,081200000968,mezanin,19/09/2026,2026-09-19,0,transit,200000,whatsapp ,,-,4,PAID_OFF,-
+33H-2026-0969,9,  Putri Setiawan  ,tgr,+62 812-0000-0969,tera house,2026-09-05,06/09/2026,1,daily,150000,whatsapp ,,cash,2,PAID_OFF,Check-in malam
+33H-2026-0970,9,  Rizky Wibowo  ,-,0812-0000-0970,kamar 1,06-09-2026,2026-09-06,0,transit,220000,OTA,Traveloka,ota,1,PAID_OFF,Check-in malam
+33H-2026-0971,9,  Bayu Pratama  ,Pandeglang,-,Tera House,2026-09-29,29-09-2026,0,transit,220000,whatsapp ,,-,3,PAID_OFF,
+33H-2026-0972,9,  Kartika Lestari  ,Cilegon,081200000972,kamar 1,09-09-2026,10/09/2026,1,daily,250000,whatsapp ,,Transfer Bank,1,PAID_OFF,
+33H-2026-0973,9,  Hani Kurniawan  ,serang ,081200000973,K-1,2026-09-17,2026-09-17,0,transit,150000,Walk-In,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0974,9,  Hani Ramadhan  ,Cilegon,+62 812-0000-0974,kamar 5,2026-09-13,13/09/2026,0,transit,Rp.150.000,walk in,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-0975,9,  Hendra Pratama  ,Tangerang,+62 812-0000-0975,K5,2026-09-23,2026-09-23,0,transit,250000,Walkin,,transfer,2,PAID_OFF,Check-in malam
+33H-2026-0976,9,  Kartika Siregar  ,Serang,+62 812-0000-0976, K1 ,26/09/2026,26/09/2026,0,transit,200000,WhatsApp,,-,1,PAID_OFF,-
+33H-2026-0977,9,  Fitri Kusuma  ,Tangerang,+62 812-0000-0977,K2,2026-09-13,13-09-2026,0,transit,250000,WhatsApp,,cash,1,PAID_OFF,
+33H-2026-0978,9,  Bayu Ramadhan  ,Cilegon,081200000978,K-2,14/09/2026,16/09/2026,2,daily,550000,walk in,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-0979,9,  Yudi Hidayat  ,serang ,-,K2,14/09/2026,14/09/2026,0,transit,200000,walk in,,-,1,PAID_OFF,-
+33H-2026-0980,9,  Budi Pratama  ,Tangerang,0812-0000-0980,K1,12/09/2026,2026-09-12,0,transit,250000,Walk-In,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-0981,9,  Joko Pratama  ,Anyer,081200000981,K-3,2026-09-10,12/09/2026,2,daily,650000,WhatsApp,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0982,9,  Sari Kurniawan  ,Serang,+62 812-0000-0982,Tera House,24/09/2026,25-09-2026,1,daily,150000,whatsapp ,,-,1,PAID_OFF,Transit istirahat
+33H-2026-0983,9,  Dian Fauzi  ,Tangerang,0812-0000-0983,K-2,07-09-2026,2026-09-08,1,daily,250000,OTA,agoda,ota,2,PAID_OFF,Standar
+33H-2026-0984,9,  Budi Saputra  ,Anyer,081200000984,K5,2026-09-05,2026-09-06,1,daily,250000,wa,,QRIS,2,PAID_OFF,
+33H-2026-0985,9,  Vina Kurniawan  ,serang ,+62 812-0000-0985,kamar 5,2026-09-07,2026-09-08,1,daily,250000,Walkin,,cash,1,PAID_OFF,Standar
+33H-2026-0986,9,  Bayu Fauzi  ,clg,+62 812-0000-0986,TH-1,2026-09-12,13/09/2026,1,daily,150000,whatsapp ,,-,6,PAID_OFF,Transit istirahat
+33H-2026-0987,9,  Dewi Kurniawan  ,Anyer,+62 812-0000-0987,kamar 1,2026-09-24,2026-09-24,0,transit,180000,Walk-In,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-0988,9,  Dewi Hidayat  ,Merak,+62 812-0000-0988,K-2,2026-09-24,2026-09-25,1,daily,250000,walk in,,transfer,1,PAID_OFF,Standar
+33H-2026-0989,9,  Vina Kusuma  ,Cikande,0812-0000-0989,k2,2026-09-27,2026-09-28,1,daily,250000,walk in,,QRIS,2,PAID_OFF,-
+33H-2026-0990,9,  Fitri Siregar  ,jkt,081200000990,K1,2026-09-13,2026-09-13,0,transit,200000,Walkin,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-0991,9,  Lestari Suryanto  ,serang ,081200000991,K5,2026-09-19,19/09/2026,0,transit,220000,WhatsApp,,Transfer Bank,1,PAID_OFF,
+33H-2026-0992,9,  Yudi Purnama  ,Serang,+62 812-0000-0992,K1,2026-09-27,28-09-2026,1,daily,250000,walk in,,-,1,PAID_OFF,-
+33H-2026-0993,9,  Budi Siregar  ,serang ,+62 812-0000-0993,K-3,16/09/2026,17/09/2026,1,daily,300000,WhatsApp,,Tunai,2,PAID_OFF,Standar
+33H-2026-0994,9,  Hendra Kusuma  ,Tangerang,081200000994,K-2,2026-09-06,2026-09-06,0,transit,180000,Walk-In,,QRIS,1,PAID_OFF,
+33H-2026-0995,9,  Dian Nugroho  ,jkt,+62 812-0000-0995,K-1,20/09/2026,2026-09-20,0,transit,150000,WhatsApp,,Tunai,2,PAID_OFF,Transit istirahat
+33H-2026-0996,9,  Joko Nugroho  ,Serang,081200000996,kamar 1,17-09-2026,2026-09-17,0,transit,180000,wa,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0997,9,  Zahra Kurniawan  ,tgr,081200000997,K-5,2026-09-19,19/09/2026,0,transit,180000,WhatsApp,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-0998,9,  Gita Hidayat  ,Serang,081200000998,K-5,2026-09-12,2026-09-13,1,daily,250000,WhatsApp,,transfer,2,PAID_OFF,Standar
+33H-2026-0999,9,  Hani Siregar  ,Merak,081200000999,K-5,2026-09-28,29/09/2026,1,daily,250000,Walkin,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-1000,10,  Dewi Lestari  ,Bekasi,+62 812-0000-1000,kamar 1,11/10/2026,2026-10-12,1,daily,265000,walk in,,Tunai,2,PAID_OFF,Transit istirahat
+33H-2026-1001,10,  Sari Permana  ,Serang,081200001001,K-5,2026-10-15,2026-10-15,0,transit,150000,whatsapp ,,QRIS,2,PAID_OFF,
+33H-2026-1002,10,  Zahra Hidayat  ,Serang,081200001002,K5,2026-10-04,04-10-2026,0,transit,Rp.250.000,wa,,Transfer Bank,1,PAID_OFF,
+33H-2026-1003,10,  Citra Saputra  ,Cilegon,081200001003,K-5,2026-10-19,19-10-2026,0,transit,250000,Walk-In,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-1004,10,  Vina Fauzi  ,Tangerang,+62 812-0000-1004,K2,2026-10-16,2026-10-16,0,transit,250000,WhatsApp,,QRIS,1,PAID_OFF,Standar
+33H-2026-1005,10,  Andi Setiawan  ,Cilegon,081200001005,tera house,2026-10-28,2026-10-28,0,transit,180000,wa,,Transfer Bank,4,PAID_OFF,Setoran ke pengelola
+33H-2026-1006,10,  Vina Siregar  ,-,081200001006,Tera House,2026-10-17,2026-10-19,2,daily,365000,WhatsApp,,QRIS,4,PAID_OFF,-
+33H-2026-1007,10,  Rama Wibowo  ,Bekasi,081200001007,TH1,07-10-2026,07/10/2026,0,transit,Rp.180.000,Walkin,,cash,4,PAID_OFF,Setoran ke pengelola
+33H-2026-1008,10,  Fitri Setiawan  ,clg,081200001008,kamar 2,09/10/2026,10/10/2026,1,daily,265000,whatsapp ,,cash,2,PAID_OFF,Standar
+33H-2026-1009,10,  Eko Kusuma  ,Tangerang,081200001009,tera house,23/10/2026,23/10/2026,0,transit,Rp.200.000,walk in,,QRIS,3,PAID_OFF,
+33H-2026-1010,10,  Yudi Lestari  ,serang ,081200001010,kamar 5,2026-10-24,25/10/2026,1,daily,265000,WhatsApp,,cash,2,PAID_OFF,-
+33H-2026-1011,10,  Indra Lestari  ,Anyer,+62 812-0000-1011,kamar 2,10/10/2026,12/10/2026,2,daily,565000,whatsapp ,,-,2,PAID_OFF,
+33H-2026-1012,10,  Indra Utami  ,Tangerang,081200001012,TH1,2026-10-16,2026-10-16,0,transit,180000,whatsapp ,,Tunai,5,PAID_OFF,-
+33H-2026-1013,10,  Agus Saputra  ,Tangerang,081200001013,K5,2026-10-11,12-10-2026,1,daily,265000,Walkin,,QRIS,1,PAID_OFF,Standar
+33H-2026-1014,10,  Hendra Hakim  ,Cilegon,081200001014,Tera House,10-10-2026,10-10-2026,0,transit,150000,Walkin,,Transfer Bank,1,PAID_OFF,
+33H-2026-1015,10,  Budi Lestari  ,tgr,+62 812-0000-1015,tera house,2026-10-31,2026-10-31,0,transit,Rp.180.000,whatsapp ,,cash,3,PAID_OFF,Transit istirahat
+33H-2026-1016,10,  Yudi Lestari  ,Serang,081200001016,K-1,12-10-2026,2026-10-13,1,daily,265000,wa,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-1017,10,  Kartika Rahmawati  ,Serang,0812-0000-1017,kamar 5,2026-10-23,2026-10-24,1,daily,265000,wa,,-,1,PAID_OFF,
+33H-2026-1018,10,  Oki Fauzi  ,,+62 812-0000-1018,K-5,13-10-2026,2026-10-14,1,daily,Rp.265.000,Walkin,,-,2,PAID_OFF,
+33H-2026-1019,10,  Citra Fauzi  ,-,-,kamar 2,2026-10-04,04/10/2026,0,transit,250000,wa,,transfer,2,PAID_OFF,Check-in malam
+33H-2026-1020,10,  Citra Kusuma  ,Serang,-,kamar 2,2026-10-29,30-10-2026,1,daily,265000,walk in,,-,1,PAID_OFF,Transit istirahat
+33H-2026-1021,10,  Umar Hidayat  ,Serang,0812-0000-1021,kamar 5,2026-10-01,01/10/2026,0,transit,220000,Walkin,,transfer,2,PAID_OFF,-
+33H-2026-1022,10,  Dian Ramadhan  ,Serang,+62 812-0000-1022,kamar 5,2026-10-11,11-10-2026,0,transit,Rp.250.000,WhatsApp,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-1023,10,  Wahyu Hakim  ,Serang,081200001023,kamar 2,05/10/2026,07/10/2026,2,daily,565000,whatsapp ,,-,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1024,10,  Joko Santoso  ,Cilegon,0812-0000-1024,kamar 1,2026-10-04,2026-10-04,0,transit,220000,whatsapp ,,cash,1,PAID_OFF,-
+33H-2026-1025,10,  Bayu Rahmawati  ,Cilegon,-,k2,2026-10-28,28-10-2026,0,transit,220000,Walk-In,,-,1,PAID_OFF,
+33H-2026-1026,10,  Eko Utami  ,Bekasi,081200001026,Mezanin K3,2026-10-24,24-10-2026,0,transit,250000,wa,,cash,2,PAID_OFF,
+33H-2026-1027,10,  Dewi Siregar  ,Serang,081200001027,Tera House,31/10/2026,31-10-2026,0,transit,220000,walk in,,cash,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1028,10,  Indra Permana  ,-,+62 812-0000-1028,K-3,12-10-2026,2026-10-13,1,daily,315000,whatsapp ,,transfer,1,PAID_OFF,Standar
+33H-2026-1029,10,  Putri Utami  ,Cikande,081200001029,K-2,03-10-2026,2026-10-04,1,daily,265000,Walk-In,,Tunai,1,PAID_OFF,-
+33H-2026-1030,10,  Bayu Kusuma  ,Serang,+62 812-0000-1030,TH1,11/10/2026,12/10/2026,1,daily,165000,Walk-In,,cash,3,PAID_OFF,
+33H-2026-1031,10,  Agus Saputra  ,clg,0812-0000-1031, K1 ,2026-10-18,20/10/2026,2,daily,565000,whatsapp ,,transfer,2,PAID_OFF,-
+33H-2026-1032,10,  Bayu Siregar  ,clg,+62 812-0000-1032,kamar 5,30/10/2026,2026-10-31,1,daily,265000,walk in,,transfer,1,PAID_OFF,-
+33H-2026-1033,10,  Teguh Siregar  ,Cilegon,081200001033,K-2,2026-10-04,2026-10-04,0,transit,220000,WhatsApp,,QRIS,1,PAID_OFF,Standar
+33H-2026-1034,10,  Irfan Fauzi  ,Tangerang,081200001034,K5,2026-10-24,2026-10-24,0,transit,200000,wa,,-,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1035,10,  Citra Siregar  ,clg,081200001035,Tera House,10-10-2026,2026-10-11,1,daily,165000,whatsapp ,,Transfer Bank,5,PAID_OFF,Transit istirahat
+33H-2026-1036,10,  Fitri Kurniawan  ,Cikande,081200001036,k2,2026-10-22,2026-10-22,0,transit,180000,whatsapp ,,Tunai,1,PAID_OFF,Standar
+33H-2026-1037,10,  Joko Suryanto  ,Serang,0812-0000-1037,mezanin,11/10/2026,2026-10-12,1,daily,315000,whatsapp ,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-1038,10,  Hani Utami  ,Serang,+62 812-0000-1038,K1,2026-10-24,24/10/2026,0,transit,180000,WhatsApp,,cash,2,PAID_OFF,-
+33H-2026-1039,10,  Oki Wibowo  ,Serang,+62 812-0000-1039,Tera House,23-10-2026,2026-10-24,1,daily,165000,Walk-In,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-1040,10,  Agus Utami  ,Cilegon,081200001040,kamar 5,2026-10-18,19-10-2026,1,daily,265000,Walkin,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1041,10,  Hendra Wibowo  ,Cilegon,+62 812-0000-1041,k2,04/10/2026,04-10-2026,0,transit,180000,Walk-In,,-,2,PAID_OFF,Transit istirahat
+33H-2026-1042,10,  Eko Lestari  ,Serang,+62 812-0000-1042,k2,2026-10-21,21-10-2026,0,transit,250000,Walk-In,,transfer,1,PAID_OFF,Standar
+33H-2026-1043,10,  Citra Ramadhan  ,Bogor,081200001043,mezanin,25-10-2026,25/10/2026,0,transit,Rp.220.000,Walk-In,,-,4,PAID_OFF,Setoran ke pengelola
+33H-2026-1044,10,  Nadia Saputra  ,,0812-0000-1044,K-1,18-10-2026,2026-10-19,1,daily,265000,whatsapp ,,cash,2,PAID_OFF,Standar
+33H-2026-1045,10,  Oki Lestari  ,Tangerang,-,mezanin,01/10/2026,02/10/2026,1,daily,315000,Walk-In,,-,2,PAID_OFF,Transit istirahat
+33H-2026-1046,10,  Sari Suryanto  ,Bogor,-,Mezanin K3,2026-10-11,2026-10-11,0,transit,200000,whatsapp ,,Transfer Bank,4,PAID_OFF,Transit istirahat
+33H-2026-1047,10,  Rama Nugroho  ,Rangkasbitung,-,K-3,2026-10-15,15-10-2026,0,transit,150000,WhatsApp,,-,1,PAID_OFF,
+33H-2026-1048,10,  Dian Permana  ,Cilegon,+62 812-0000-1048,kamar 5,2026-10-27,2026-10-27,0,transit,220000,whatsapp ,,transfer,1,PAID_OFF,
+33H-2026-1049,10,  Eko Santoso  ,Serang,081200001049,K-2,2026-10-08,08/10/2026,0,transit,250000,Walkin,,Tunai,2,PAID_OFF,-
+33H-2026-1050,10,  Teguh Wibowo  ,bks,081200001050,K2,17/10/2026,2026-10-18,1,daily,Rp.265.000,WhatsApp,,transfer,2,PAID_OFF,Check-in malam
+33H-2026-1051,10,  Dewi Hidayat  ,serang ,0812-0000-1051,K-4,31/10/2026,31-10-2026,0,transit,220000,OTA,agoda,ota,1,PAID_OFF,Standar
+33H-2026-1052,10,  Agus Saputra  ,-,081200001052,K-5,2026-10-02,2026-10-03,1,daily,265000,WhatsApp,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-1053,10,  Citra Purnama  ,Serang,081200001053,k2,2026-10-19,20/10/2026,1,daily,265000,whatsapp ,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1054,10,  Agus Saputra  ,Anyer,-,Tera House,2026-10-20,20-10-2026,0,transit,220000,Walkin,,-,6,PAID_OFF,Check-in malam
+33H-2026-1055,10,  Wahyu Wibowo  ,Tangerang,081200001055,K-5,19/10/2026,20/10/2026,1,daily,Rp.265.000,walk in,,-,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1056,10,  Citra Siregar  ,Serang,+62 812-0000-1056,tera house,2026-10-02,02-10-2026,0,transit,180000,walk in,,-,3,PAID_OFF,-
+33H-2026-1057,10,  Oki Lestari  ,Tangerang,081200001057,K-5,2026-10-29,2026-10-30,1,daily,265000,walk in,,-,2,PAID_OFF,-
+33H-2026-1058,10,  Gita Wibowo  ,jkt,081200001058,K3,2026-10-20,2026-10-20,0,transit,200000,whatsapp ,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-1059,10,  Fajar Hidayat  ,Serang,081200001059,kamar 1,01-10-2026,2026-10-01,0,transit,220000,OTA,agoda,OTA Payment,1,PAID_OFF,Transit istirahat
+33H-2026-1060,10,  Fajar Purnama  ,Serang,081200001060,K1,21/10/2026,2026-10-21,0,transit,150000,Walkin,,transfer,1,PAID_OFF,-
+33H-2026-1061,10,  Teguh Rahmawati  ,Tangerang,081200001061,K1,2026-10-29,2026-10-30,1,daily,265000,WhatsApp,,Tunai,2,PAID_OFF,Transit istirahat
+33H-2026-1062,10,  Hani Santoso  ,Tangerang,081200001062,TH1,2026-10-15,17/10/2026,2,daily,465000,walk in,,QRIS,3,PAID_OFF,
+33H-2026-1063,10,  Vina Hidayat  ,Jakarta,-,K-2,2026-10-25,2026-10-25,0,transit,180000,Walk-In,,Transfer Bank,1,PAID_OFF,
+33H-2026-1064,10,  Teguh Utami  ,Tangerang,+62 812-0000-1064,TH-1,17/10/2026,17/10/2026,0,transit,150000,whatsapp ,,transfer,2,PAID_OFF,Standar
+33H-2026-1065,10,  Agus Ramadhan  ,bks,081200001065,mezanin,2026-10-15,16-10-2026,1,daily,315000,walk in,,QRIS,1,PAID_OFF,
+33H-2026-1066,10,  Indra Setiawan  ,Serang,0812-0000-1066,K5,2026-10-17,17/10/2026,0,transit,200000,walk in,,-,1,PAID_OFF,Transit istirahat
+33H-2026-1067,10,  Dewi Suryanto  ,bks,+62 812-0000-1067,k2,10/10/2026,2026-10-11,1,daily,265000,WhatsApp,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-1068,10,  Oki Permana  ,Cikande,081200001068, K1 ,2026-10-11,2026-10-12,1,daily,Rp.265.000,Walkin,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-1069,10,  Umar Pratama  ,Serang,081200001069,tera house,04-10-2026,2026-10-04,0,transit,180000,whatsapp ,,-,3,PAID_OFF,Transit istirahat
+33H-2026-1070,10,  Dewi Lestari  ,Bekasi,-,K1,08/10/2026,2026-10-08,0,transit,Rp.150.000,wa,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-1071,10,  Rizky Purnama  ,Cikande,081200001071,mezanin,2026-10-03,2026-10-04,1,daily,315000,walk in,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-1072,10,  Gilang Pratama  ,serang ,+62 812-0000-1072,k2,29/10/2026,2026-10-29,0,transit,Rp.200.000,wa,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-1073,10,  Lestari Purnama  ,Serang,0812-0000-1073,K2,2026-10-11,2026-10-11,0,transit,180000,whatsapp ,,-,2,PAID_OFF,Transit istirahat
+33H-2026-1074,10,  Agus Siregar  ,Cilegon,081200001074,K1,2026-10-18,18-10-2026,0,transit,250000,Walkin,,Transfer Bank,2,PAID_OFF,
+33H-2026-1075,10,  Rama Santoso  ,Serang,-,K-2,2026-10-30,31/10/2026,1,daily,265000,wa,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-1076,10,  Dewi Rahmawati  ,Serang,+62 812-0000-1076,kamar 2,30/10/2026,31-10-2026,1,daily,265000,whatsapp ,,QRIS,2,PAID_OFF,-
+33H-2026-1077,10,  Vina Hakim  ,tgr,0812-0000-1077,TH1,2026-10-15,2026-10-15,0,transit,200000,WhatsApp,,transfer,2,PAID_OFF,Standar
+33H-2026-1078,10,  Rama Wijaya  ,Tangerang,+62 812-0000-1078,K5,2026-10-03,03/10/2026,0,transit,200000,walk in,,QRIS,2,PAID_OFF,Check-in malam
+33H-2026-1079,10,  Hendra Wijaya  ,serang ,+62 812-0000-1079,Tera House,2026-10-25,2026-10-25,0,transit,220000,WhatsApp,,cash,1,PAID_OFF,
+33H-2026-1080,10,  Gita Lestari  ,Jakarta,0812-0000-1080,K2,2026-10-18,19/10/2026,1,daily,265000,WhatsApp,,-,1,PAID_OFF,Standar
+33H-2026-1081,10,  Rama Rahmawati  ,Jakarta,0812-0000-1081,K-1,25/10/2026,2026-10-25,0,transit,250000,whatsapp ,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-1082,10,  Fitri Wibowo  ,serang ,081200001082,mezanin,2026-10-30,30/10/2026,0,transit,250000,Walkin,,cash,3,PAID_OFF,Setoran ke pengelola
+33H-2026-1083,10,  Budi Siregar  ,serang ,081200001083,kamar 1,2026-10-19,2026-10-19,0,transit,250000,WhatsApp,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1084,10,  Agus Santoso  ,clg,081200001084,TH-1,2026-10-12,2026-10-12,0,transit,Rp.150.000,wa,,QRIS,5,PAID_OFF,
+33H-2026-1085,10,  Hendra Purnama  ,Cikande,081200001085,kamar 1,28-10-2026,2026-10-30,2,daily,565000,whatsapp ,,-,2,PAID_OFF,
+33H-2026-1086,10,  Maulana Hidayat  ,Serang,0812-0000-1086,K1,10/10/2026,2026-10-10,0,transit,200000,whatsapp ,,-,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1087,10,  Yudi Fauzi  ,Serang,+62 812-0000-1087, K1 ,2026-10-14,14/10/2026,0,transit,150000,WhatsApp,,-,2,PAID_OFF,Standar
+33H-2026-1088,10,  Wahyu Siregar  ,Merak,0812-0000-1088,mezanin,2026-10-27,2026-10-29,2,daily,665000,WhatsApp,,transfer,3,PAID_OFF,-
+33H-2026-1089,10,  Joko Hakim  ,jkt,+62 812-0000-1089,kamar 1,31/10/2026,2026-10-31,0,transit,200000,whatsapp ,,transfer,1,PAID_OFF,-
+33H-2026-1090,10,  Fitri Nugroho  ,Serang,+62 812-0000-1090,K1,18/10/2026,2026-10-18,0,transit,150000,Walk-In,,-,1,PAID_OFF,Standar
+33H-2026-1091,10,  Sari Kusuma  ,tgr,081200001091,mezanin,04/10/2026,04/10/2026,0,transit,180000,Walkin,,cash,1,PAID_OFF,Check-in malam
+33H-2026-1092,10,  Citra Saputra  ,Tangerang,+62 812-0000-1092,tera house,14/10/2026,14/10/2026,0,transit,Rp.180.000,Walk-In,,-,1,PAID_OFF,Check-in malam
+33H-2026-1093,10,  Lestari Kusuma  ,Cilegon,081200001093,K2,2026-10-24,2026-10-25,1,daily,265000,whatsapp ,,cash,1,PAID_OFF,Standar
+33H-2026-1094,10,  Budi Nugroho  ,Bekasi,+62 812-0000-1094,K-2,04-10-2026,06/10/2026,2,daily,Rp.565.000,walk in,,QRIS,2,PAID_OFF,Standar
+33H-2026-1095,10,  Andi Siregar  ,Cilegon,081200001095,K2,30-10-2026,2026-10-31,1,daily,265000,Walkin,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1096,10,  Sari Hidayat  ,Tangerang,-,mezanin,2026-10-04,2026-10-04,0,transit,150000,wa,,Transfer Bank,4,PAID_OFF,Check-in malam
+33H-2026-1097,10,  Andi Suryanto  ,Serang,081200001097,K5,03/10/2026,2026-10-04,1,daily,265000,whatsapp ,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-1098,10,  Dewi Purnama  ,Serang,-,tera house,2026-10-01,01-10-2026,0,transit,220000,whatsapp ,,transfer,4,PAID_OFF,
+33H-2026-1099,10,  Irfan Santoso  ,clg,+62 812-0000-1099,K-2,2026-10-23,2026-10-24,1,daily,Rp.265.000,Walkin,,cash,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1100,10,  Dewi Setiawan  ,Serang,+62 812-0000-1100,TH-1,31/10/2026,2026-10-31,0,transit,180000,Walkin,,transfer,4,PAID_OFF,-
+33H-2026-1101,10,  Hendra Nugroho  ,Serang,081200001101,TH1,31-10-2026,01/11/2026,1,daily,215000,wa,,cash,6,PAID_OFF,Transit istirahat
+33H-2026-1102,10,  Umar Hidayat  ,Pandeglang,+62 812-0000-1102,Tera House,19/10/2026,19-10-2026,0,transit,180000,Walk-In,,transfer,4,PAID_OFF,Setoran ke pengelola
+33H-2026-1103,10,  Dewi Hidayat  ,-,+62 812-0000-1103,kamar 1,08/10/2026,2026-10-09,1,daily,265000,WhatsApp,,Transfer Bank,1,PAID_OFF,Check-in malam
+33H-2026-1104,10,  Fajar Saputra  ,Cilegon,081200001104,kamar 5,2026-10-29,2026-10-29,0,transit,150000,wa,,Transfer Bank,2,PAID_OFF,Standar
+33H-2026-1105,10,  Indra Purnama  ,serang ,+62 812-0000-1105, K1 ,2026-10-27,2026-10-28,1,daily,265000,WhatsApp,,-,2,PAID_OFF,Check-in malam
+33H-2026-1106,10,  Rizky Hakim  ,Tangerang,081200001106,K-3,2026-10-17,2026-10-17,0,transit,250000,wa,,cash,2,PAID_OFF,Standar
+33H-2026-1107,10,  Sari Nugroho  ,Pandeglang,081200001107,kamar 2,25/10/2026,26/10/2026,1,daily,Rp.265.000,whatsapp ,,cash,1,PAID_OFF,Transit istirahat
+33H-2026-1108,10,  Hani Kusuma  ,Anyer,081200001108,K5,31/10/2026,01/11/2026,1,daily,265000,walk in,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-1109,10,  Irfan Suryanto  ,tgr,0812-0000-1109,mezanin,03/10/2026,2026-10-04,1,daily,315000,whatsapp ,,QRIS,2,PAID_OFF,-
+33H-2026-1110,10,  Bayu Fauzi  ,Tangerang,081200001110,TH1,14-10-2026,2026-10-15,1,daily,165000,whatsapp ,,Tunai,2,PAID_OFF,
+33H-2026-1111,10,  Wahyu Wibowo  ,Tangerang,-,K-5,2026-10-27,27/10/2026,0,transit,180000,WhatsApp,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-1112,10,  Indra Ramadhan  ,Serang,081200001112,K-5,2026-10-22,2026-10-22,0,transit,220000,wa,,-,2,PAID_OFF,
+33H-2026-1113,10,  Putri Kurniawan  ,clg,081200001113,tera house,2026-10-05,06-10-2026,1,daily,165000,Walkin,,QRIS,4,PAID_OFF,Standar
+33H-2026-1114,10,  Agus Permana  ,clg,081200001114,K3,2026-10-13,14/10/2026,1,daily,315000,wa,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1115,10,  Rama Kurniawan  ,Bekasi,081200001115,K-2,2026-10-12,2026-10-13,1,daily,265000,whatsapp ,,-,2,PAID_OFF,
+33H-2026-1116,10,  Umar Rahmawati  ,Serang,+62 812-0000-1116,K-1,2026-10-27,27-10-2026,0,transit,250000,Walkin,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-1117,10,  Gilang Lestari  ,Bekasi,+62 812-0000-1117,kamar 5,2026-10-16,2026-10-17,1,daily,265000,walk in,,cash,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1118,10,  Gita Kusuma  ,Serang,081200001118,kamar 1,2026-10-22,2026-10-23,1,daily,266000,wa,,-,2,PAID_OFF,Check-in malam
+33H-2026-1119,10,  Sari Santoso  ,Cilegon,081200001119,K-2,2026-10-10,2026-10-11,1,daily,266000,WhatsApp,,-,1,PAID_OFF,
+33H-2026-1120,10,  Budi Purnama  ,Anyer,0812-0000-1120,Mezanin K3,17-10-2026,17-10-2026,0,transit,220000,wa,,Tunai,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1121,10,  Oki Fauzi  ,Bogor,+62 812-0000-1121,kamar 2,20/10/2026,2026-10-21,1,daily,266000,WhatsApp,,QRIS,2,PAID_OFF,Standar
+33H-2026-1122,10,  Kartika Kusuma  ,tgr,-,K-3,03-10-2026,2026-10-03,0,transit,220000,WhatsApp,,-,4,PAID_OFF,Setoran ke pengelola
+33H-2026-1123,10,  Hendra Purnama  ,jkt,081200001123,K2,21-10-2026,21-10-2026,0,transit,Rp.150.000,Walkin,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-1124,10,  Maulana Nugroho  ,Cilegon,+62 812-0000-1124,Tera House,17-10-2026,2026-10-18,1,daily,266000,WhatsApp,,transfer,6,PAID_OFF,
+33H-2026-1125,10,  Sari Ramadhan  ,Serang,+62 812-0000-1125,K-3,03/10/2026,2026-10-03,0,transit,250000,WhatsApp,,Tunai,1,PAID_OFF,Standar
+33H-2026-1126,10,  Sari Suryanto  ,jkt,+62 812-0000-1126,kamar 2,09/10/2026,2026-10-10,1,daily,266000,walk in,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1127,10,  Rama Wibowo  ,Serang,0812-0000-1127,tera house,23-10-2026,23/10/2026,0,transit,180000,wa,,cash,3,PAID_OFF,Transit istirahat
+33H-2026-1128,10,  Zahra Kurniawan  ,Serang,-,K5,2026-10-07,2026-10-08,1,daily,266000,WhatsApp,,Tunai,1,PAID_OFF,Transit istirahat
+33H-2026-1129,10,  Umar Siregar  ,serang ,081200001129,k2,24-10-2026,24-10-2026,0,transit,180000,Walkin,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1130,10,  Lestari Wijaya  ,clg,081200001130,kamar 2,03-10-2026,04/10/2026,1,daily,266000,Walkin,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1131,10,  Sari Ramadhan  ,Cilegon,081200001131,K-5,17/10/2026,18/10/2026,1,daily,266000,whatsapp ,,transfer,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1132,10,  Gilang Rahmawati  ,Tangerang,+62 812-0000-1132,Tera House,16/10/2026,2026-10-17,1,daily,216000,wa,,transfer,4,PAID_OFF,Standar
+33H-2026-1133,10,  Agus Fauzi  ,bks,0812-0000-1133,tera house,10-10-2026,10/10/2026,0,transit,220000,WhatsApp,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-1134,10,  Hendra Santoso  ,tgr,+62 812-0000-1134,TH-1,2026-10-29,2026-10-30,1,daily,266000,Walk-In,,transfer,5,PAID_OFF,Transit istirahat
+33H-2026-1135,10,  Rizky Siregar  ,Cilegon,0812-0000-1135,k2,16/10/2026,16/10/2026,0,transit,220000,Walk-In,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1136,10,  Gita Siregar  ,Serang,081200001136,K5,18/10/2026,19/10/2026,1,daily,266000,Walk-In,,cash,1,PAID_OFF,Check-in malam
+33H-2026-1137,10,  Andi Nugroho  ,Serang,081200001137,TH-1,06/10/2026,2026-10-06,0,transit,180000,wa,,-,5,PAID_OFF,Setoran ke pengelola
+33H-2026-1138,10,  Nadia Lestari  ,,+62 812-0000-1138,tera house,2026-10-31,2026-11-01,1,daily,266000,walk in,,Tunai,1,PAID_OFF,Standar
+33H-2026-1139,10,  Nadia Siregar  ,,+62 812-0000-1139,TH-1,2026-10-18,19/10/2026,1,daily,166000,wa,,Transfer Bank,5,PAID_OFF,Standar
+33H-2026-1140,10,  Rama Kusuma  ,Cilegon,+62 812-0000-1140,K-5,2026-10-28,2026-10-30,2,daily,566000,Walkin,,transfer,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1141,10,  Hendra Permana  ,Serang,081200001141,kamar 1,01/10/2026,2026-10-01,0,transit,Rp.220.000,wa,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-1142,10,  Kartika Suryanto  ,Cilegon,+62 812-0000-1142,kamar 2,2026-10-04,2026-10-04,0,transit,220000,WhatsApp,,cash,2,PAID_OFF,Check-in malam
+33H-2026-1143,10,  Lestari Ramadhan  ,tgr,081200001143,K2,25/10/2026,26/10/2026,1,daily,266000,WhatsApp,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1144,10,  Indra Utami  ,Cilegon,0812-0000-1144,K5,31/10/2026,2026-10-31,0,transit,200000,WhatsApp,,cash,2,PAID_OFF,
+33H-2026-1145,10,  Zahra Permana  ,Cilegon,081200001145,K5,2026-10-31,01/11/2026,1,daily,Rp.266.000,OTA,Traveloka,ota,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1146,10,  Dian Wijaya  ,Serang,081200001146,kamar 5,2026-10-25,2026-10-25,0,transit,Rp.180.000,WhatsApp,,QRIS,1,PAID_OFF,
+33H-2026-1147,10,  Lestari Wibowo  ,-,-, K1 ,2026-10-04,05/10/2026,1,daily,266000,wa,,cash,2,PAID_OFF,Check-in malam
+33H-2026-1148,10,  Bayu Wibowo  ,Jakarta,081200001148,K1,2026-10-25,2026-10-25,0,transit,220000,WhatsApp,,QRIS,2,PAID_OFF,Standar
+33H-2026-1149,10,  Agus Purnama  ,Tangerang,+62 812-0000-1149,Tera House,2026-10-31,02/11/2026,2,daily,366000,WhatsApp,,QRIS,1,PAID_OFF,Standar
+33H-2026-1150,10,  Lestari Rahmawati  ,Cilegon,081200001150,Tera House,24/10/2026,24/10/2026,0,transit,250000,whatsapp ,,QRIS,4,PAID_OFF,-
+33H-2026-1151,10,  Fajar Wijaya  ,Tangerang,+62 812-0000-1151,kamar 5,2026-10-24,24/10/2026,0,transit,180000,WhatsApp,,QRIS,1,PAID_OFF,Transit istirahat
+33H-2026-1152,10,  Oki Hakim  ,Serang,081200001152,K-5,20/10/2026,2026-10-20,0,transit,Rp.150.000,WhatsApp,,-,2,PAID_OFF,Standar
+33H-2026-1153,10,  Oki Lestari  ,Anyer,-,kamar 5,2026-10-02,2026-10-03,1,daily,266000,OTA,Agoda,OTA Payment,1,PAID_OFF,Transit istirahat
+33H-2026-1154,10,  Indra Siregar  ,Tangerang,+62 812-0000-1154,K-5,02-10-2026,2026-10-02,0,transit,150000,whatsapp ,,transfer,1,PAID_OFF,
+33H-2026-1155,10,  Gilang Saputra  ,Tangerang,081200001155,K-4,2026-10-05,2026-10-05,0,transit,Rp.220.000,walk in,,-,2,PAID_OFF,
+33H-2026-1156,10,  Lestari Rahmawati  ,Serang,081200001156, K1 ,25/10/2026,2026-10-25,0,transit,250000,walk in,,Tunai,2,PAID_OFF,
+33H-2026-1157,10,  Agus Purnama  ,Pandeglang,+62 812-0000-1157,K3,2026-10-19,2026-10-19,0,transit,Rp.250.000,whatsapp ,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-1158,10,  Lestari Nugroho  ,Serang,081200001158,K2,08/10/2026,10/10/2026,2,daily,566000,WhatsApp,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-1159,10,  Andi Ramadhan  ,jkt,081200001159,K-5,2026-10-30,30-10-2026,0,transit,220000,whatsapp ,,transfer,1,PAID_OFF,-
+33H-2026-1160,11,  Hendra Fauzi  ,Anyer,081200001160,TH1,2026-11-07,08/11/2026,1,daily,359000,walk in,,Transfer Bank,5,PAID_OFF,Standar
+33H-2026-1161,11,  Vina Kusuma  ,Anyer,081200001161,tera house,2026-11-09,2026-11-09,0,transit,200000,walk in,,QRIS,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1162,11,  Nadia Pratama  ,Tangerang,0812-0000-1162,mezanin,2026-11-14,14-11-2026,0,transit,Rp.180.000,whatsapp ,,-,1,PAID_OFF,Transit istirahat
+33H-2026-1163,11,  Rama Hidayat  ,jkt,-,TH1,2026-11-07,2026-11-08,1,daily,Rp.409.000,whatsapp ,,cash,2,PAID_OFF,Check-in malam
+33H-2026-1164,11,  Dewi Fauzi  ,serang ,0812-0000-1164,k2,01-11-2026,2026-11-01,0,transit,Rp.220.000,walk in,,QRIS,2,PAID_OFF,
+33H-2026-1165,11,  Yudi Fauzi  ,serang ,+62 812-0000-1165,K-5,04-11-2026,05/11/2026,1,daily,409000,wa,,QRIS,1,PAID_OFF,-
+33H-2026-1166,11,  Rama Wibowo  ,tgr,081200001166,K5,2026-11-07,2026-11-07,0,transit,250000,WhatsApp,,cash,2,PAID_OFF,Standar
+33H-2026-1167,11,  Gita Permana  ,Tangerang,081200001167,K1,2026-11-15,16-11-2026,1,daily,Rp.409.000,WhatsApp,,transfer,2,PAID_OFF,
+33H-2026-1168,11,  Gilang Hidayat  ,,+62 812-0000-1168,K1,15/11/2026,16/11/2026,1,daily,409000,Walkin,,QRIS,2,PAID_OFF,-
+33H-2026-1169,11,  Nadia Pratama  ,tgr,081200001169,kamar 2,11/11/2026,12/11/2026,1,daily,409000,wa,,transfer,1,PAID_OFF,Check-in malam
+33H-2026-1170,11,  Gilang Wijaya  ,Serang,081200001170, K1 ,10/11/2026,10/11/2026,0,transit,150000,Walkin,,transfer,1,PAID_OFF,
+33H-2026-1171,11,  Indra Suryanto  ,Serang,081200001171,K5,14/11/2026,14-11-2026,0,transit,200000,walk in,,transfer,2,PAID_OFF,Transit istirahat
+33H-2026-1172,11,  Sari Fauzi  ,Serang,+62 812-0000-1172,TH1,2026-11-08,09-11-2026,1,daily,409000,Walk-In,,-,5,PAID_OFF,
+33H-2026-1173,11,  Yudi Purnama  ,Cilegon,081200001173,TH-1,11/11/2026,2026-11-11,0,transit,180000,whatsapp ,,QRIS,4,PAID_OFF,Transit istirahat
+33H-2026-1174,11,  Agus Setiawan  ,-,081200001174,K-1,2026-11-01,2026-11-01,0,transit,220000,WhatsApp,,Tunai,1,PAID_OFF,Check-in malam
+33H-2026-1175,11,  Oki Purnama  ,Pandeglang,0812-0000-1175, K1 ,2026-11-07,2026-11-08,1,daily,409000,wa,,Transfer Bank,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1176,11,  Zahra Hakim  ,Serang,081200001176,k2,15-11-2026,2026-11-15,0,transit,220000,Walkin,,-,2,PAID_OFF,Transit istirahat
+33H-2026-1177,11,  Teguh Saputra  ,Rangkasbitung,+62 812-0000-1177,kamar 1,05/11/2026,06-11-2026,1,daily,409000,whatsapp ,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1178,11,  Indra Wijaya  ,Serang,+62 812-0000-1178, K1 ,2026-11-05,2026-11-06,1,daily,409000,WhatsApp,,cash,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1179,11,  Budi Wijaya  ,clg,0812-0000-1179,K-3,2026-11-05,2026-11-06,1,daily,458000,Walkin,,Transfer Bank,3,PAID_OFF,Standar
+33H-2026-1180,11,  Umar Pratama  ,Tangerang,0812-0000-1180,K-1,2026-11-07,08/11/2026,1,daily,408000,wa,,-,2,PAID_OFF,-
+33H-2026-1181,11,  Umar Utami  ,Serang,081200001181,tera house,08-11-2026,08/11/2026,0,transit,180000,whatsapp ,,Transfer Bank,2,PAID_OFF,Transit istirahat
+33H-2026-1182,11,  Wahyu Setiawan  ,Serang,0812-0000-1182,Tera House,05/11/2026,2026-11-05,0,transit,180000,Walk-In,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1183,11,  Hendra Kusuma  ,Serang,+62 812-0000-1183,TH1,08/11/2026,2026-11-08,0,transit,Rp.180.000,Walk-In,,transfer,4,PAID_OFF,Setoran ke pengelola
+33H-2026-1184,11,  Citra Hakim  ,Serang,081200001184,kamar 1,2026-11-01,2026-11-01,0,transit,200000,wa,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-1185,11,  Citra Siregar  ,Anyer,+62 812-0000-1185,TH-1,2026-11-02,03/11/2026,1,daily,408000,whatsapp ,,Tunai,6,PAID_OFF,Standar
+33H-2026-1186,11,  Dian Fauzi  ,Bekasi,+62 812-0000-1186,TH-1,2026-11-03,04/11/2026,1,daily,Rp.308.000,whatsapp ,,transfer,6,PAID_OFF,Transit istirahat
+33H-2026-1187,11,  Bayu Purnama  ,Cilegon,081200001187,K-5,07/11/2026,07/11/2026,0,transit,250000,whatsapp ,,transfer,2,PAID_OFF,-
+33H-2026-1188,11,  Hendra Wijaya  ,Jakarta,081200001188,TH-1,12/11/2026,12/11/2026,0,transit,150000,WhatsApp,,QRIS,1,PAID_OFF,-
+33H-2026-1189,11,  Dian Wibowo  ,Anyer,081200001189,Tera House,05/11/2026,05/11/2026,0,transit,250000,wa,,cash,6,PAID_OFF,Transit istirahat
+33H-2026-1190,11,  Vina Hidayat  ,Pandeglang,081200001190,k2,2026-11-03,2026-11-03,0,transit,180000,walk in,,cash,1,PAID_OFF,-
+33H-2026-1191,11,  Vina Setiawan  ,Serang,+62 812-0000-1191,TH-1,2026-11-03,03-11-2026,0,transit,150000,WhatsApp,,-,1,PAID_OFF,Check-in malam
+33H-2026-1192,11,  Lestari Hidayat  ,clg,-,kamar 5,2026-11-08,2026-11-08,0,transit,Rp.220.000,whatsapp ,,QRIS,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1193,11,  Citra Siregar  ,tgr,+62 812-0000-1193,k2,2026-11-15,17-11-2026,2,daily,708000,OTA,Tiket.com,ota,1,PAID_OFF,-
+33H-2026-1194,11,  Hendra Rahmawati  ,Serang,0812-0000-1194,mezanin,2026-11-04,04-11-2026,0,transit,200000,walk in,,QRIS,4,PAID_OFF,Setoran ke pengelola
+33H-2026-1195,11,  Bayu Pratama  ,Cikande,-,kamar 2,2026-11-11,11/11/2026,0,transit,220000,Walk-In,,cash,2,PAID_OFF,Transit istirahat
+33H-2026-1196,11,  Dewi Santoso  ,clg,0812-0000-1196,kamar 1,15/11/2026,15/11/2026,0,transit,200000,walk in,,cash,1,PAID_OFF,
+33H-2026-1197,11,  Rama Utami  ,serang ,081200001197,kamar 1,06-11-2026,07-11-2026,1,daily,408000,Walkin,,QRIS,1,PAID_OFF,-
+33H-2026-1198,11,  Oki Setiawan  ,Pandeglang,0812-0000-1198,K-5,11/11/2026,12-11-2026,1,daily,408000,whatsapp ,,cash,1,PAID_OFF,Check-in malam
+33H-2026-1199,11,  Teguh Purnama  ,Serang,+62 812-0000-1199,Tera House,13/11/2026,13/11/2026,0,transit,220000,Walkin,,-,6,PAID_OFF,-
+33H-2026-1200,11,  Gilang Nugroho  ,Cilegon,081200001200,K-2,01-11-2026,01/11/2026,0,transit,220000,wa,,-,1,PAID_OFF,Transit istirahat
+33H-2026-1201,11,  Lestari Purnama  ,Tangerang,+62 812-0000-1201,K-5,06/11/2026,06-11-2026,0,transit,220000,wa,,Transfer Bank,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1202,11,  Indra Hidayat  ,serang ,+62 812-0000-1202,K-2,2026-11-15,15/11/2026,0,transit,Rp.220.000,Walkin,,-,1,PAID_OFF,Transit istirahat
+33H-2026-1203,11,  Bayu Setiawan  ,Tangerang,081200001203,K3,2026-11-15,2026-11-15,0,transit,250000,whatsapp ,,-,2,PAID_OFF,Check-in malam
+33H-2026-1204,11,  Dian Utami  ,Serang,081200001204,K-3,2026-11-06,2026-11-07,1,daily,458000,WhatsApp,,transfer,4,PAID_OFF,Check-in malam
+33H-2026-1205,11,  Budi Hidayat  ,Cikande,081200001205,tera house,07/11/2026,07-11-2026,0,transit,250000,walk in,,cash,2,PAID_OFF,Setoran ke pengelola
+33H-2026-1206,11,  Joko Rahmawati  ,,-,K5,07/11/2026,07-11-2026,0,transit,220000,walk in,,-,1,PAID_OFF,
+33H-2026-1207,11,  Umar Siregar  ,Pandeglang,-, K1 ,2026-11-01,02/11/2026,1,daily,408000,Walk-In,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-1208,11,  Wahyu Permana  ,Tangerang,081200001208,K3,15/11/2026,15/11/2026,0,transit,180000,whatsapp ,,Tunai,2,PAID_OFF,
+33H-2026-1209,11,  Nadia Kusuma  ,Cilegon,-,K-1,2026-11-07,2026-11-07,0,transit,150000,walk in,,-,1,PAID_OFF,Transit istirahat
+33H-2026-1210,11,  Dewi Permana  ,Jakarta,081200001210,K-1,2026-11-08,08/11/2026,0,transit,200000,WhatsApp,,-,1,PAID_OFF,Standar
+33H-2026-1211,11,  Bayu Fauzi  ,Serang,081200001211,kamar 2,05/11/2026,06/11/2026,1,daily,408000,wa,,Tunai,1,PAID_OFF,Setoran ke pengelola
+33H-2026-1212,11,  Maulana Fauzi  ,-,081200001212,K-5,2026-11-15,2026-11-15,0,transit,Rp.250.000,whatsapp ,,Transfer Bank,1,PAID_OFF,Transit istirahat
+33H-2026-1213,11,  Eko Santoso  ,Serang,-,Tera House,2026-11-13,2026-11-13,0,transit,180000,WhatsApp,,Transfer Bank,4,PAID_OFF,Transit istirahat
+33H-2026-1214,11,  Andi Kurniawan  ,Tangerang,081200001214,Tera House,2026-11-04,2026-11-04,0,transit,250000,WhatsApp,,QRIS,2,PAID_OFF,Transit istirahat
+33H-2026-0001,1,  Fitri Setiawan  ,Tangerang,-,kamar 1,04/01/2026,04-01-2026,0,transit,220000,walk in,,-,2,PAID_OFF,-
+33H-2026-0101,2,  Hendra Saputra  ,Jakarta,081200000101,Tera House,06/02/2026,07/02/2026,1,daily,173000,wa,,cash,4,PAID_OFF,Check-in malam
+33H-2026-0201,3,  Rama Pratama  ,Serang,081200000201,K-2,2026-03-31,2026-03-31,0,transit,200000,Walk-In,,Transfer Bank,2,PAID_OFF,-
+33H-2026-0301,4,  Hendra Hakim  ,Rangkasbitung,+62 812-0000-0301,K-1,2026-04-17,17/04/2026,0,transit,180000,WhatsApp,,cash,1,PAID_OFF,Standar
+33H-2026-0401,4,  Gita Kusuma  ,Tangerang,-,K5,2026-04-21,2026-04-22,1,daily,270000,Walkin,,Transfer Bank,2,PAID_OFF,Check-in malam
+33H-2026-0501,5,  Joko Siregar  ,Jakarta,081200000501,K-5,02-05-2026,03/05/2026,1,daily,Rp.320.000,wa,,cash,2,PAID_OFF,
+33H-2026-0601,6,  Teguh Kurniawan  ,Serang,0812-0000-0601,K-1,07/06/2026,2026-06-08,1,daily,Rp.309.000,whatsapp ,,QRIS,1,PAID_OFF,Check-in malam
+33H-2026-0701,7,  Rizky Pratama  ,serang ,+62 812-0000-0701,kamar 2,2026-07-14,15-07-2026,1,daily,278000,Walkin,,-,2,PAID_OFF,-
+33H-2026-0801,8,  Nadia Pratama  ,Rangkasbitung,081200000801,K-2,01/08/2026,2026-08-02,1,daily,273000,Walk-In,,Transfer Bank,1,PAID_OFF,Standar
+33H-2026-0901,9,  Oki Saputra  ,Serang,0812-0000-0901,K-5,30-09-2026,2026-09-30,0,transit,220000,walk in,,-,1,PAID_OFF,
+33H-2026-1001,10,  Sari Permana  ,Serang,081200001001,K-5,2026-10-15,2026-10-15,0,transit,150000,whatsapp ,,QRIS,2,PAID_OFF,

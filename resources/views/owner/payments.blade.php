@@ -16,11 +16,15 @@
         <select name="user" class="{{ $inp }} mt-1 w-full"><option value="">Semua</option>
             @foreach ($staff as $u)<option value="{{ $u->id }}" @selected((string) request('user') === (string) $u->id)>{{ $u->name }}</option>@endforeach
         </select></label>
-    <div class="flex items-end gap-2">
+    <div class="flex flex-wrap items-end gap-2">
         <button class="rounded-xl bg-forest-800 px-5 py-2 text-sm font-bold text-white hover:bg-forest-900 transition">Terapkan</button>
-        <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 transition">
+        <a href="{{ request()->fullUrlWithQuery(['export' => 'xlsx']) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3.5 py-2 text-sm font-bold text-emerald-800 ring-1 ring-inset ring-emerald-600/25 hover:bg-emerald-100 transition">
+            <x-icon name="file-check" class="h-4 w-4 text-emerald-700" />
+            <span>Excel (.xlsx)</span>
+        </a>
+        <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 transition">
             <x-icon name="clipboard-list" class="h-4 w-4 text-slate-400" />
-            <span>Ekspor CSV</span>
+            <span>CSV</span>
         </a>
     </div>
 </form>
@@ -43,7 +47,14 @@
                 <tr class="hover:bg-slate-50">
                     <td class="whitespace-nowrap px-4 py-3">{{ $p->paid_at->translatedFormat('d M Y H:i') }}</td>
                     <td class="px-4 py-3 font-mono text-xs">@if ($p->invoice)<a href="{{ route('invoices.pdf', $p->invoice) }}" class="text-brand-700 hover:underline">{{ $p->invoice->number }}</a>@endif</td>
-                    <td class="px-4 py-3"><a href="{{ route('reservations.show', $p->reservation) }}" class="font-semibold text-slate-800 hover:text-brand-700">{{ $p->reservation->code }}</a><p class="text-xs text-slate-400">{{ $p->reservation->guest_name }} · {{ $p->reservation->room->code }}</p></td>
+                    <td class="px-4 py-3">
+                        @if ($p->reservation)
+                            <a href="{{ route('reservations.show', $p->reservation) }}" class="font-semibold text-slate-800 hover:text-brand-700">{{ $p->reservation->code }}</a>
+                            <p class="text-xs text-slate-400">{{ $p->reservation->guest_name }} · {{ $p->reservation->room?->code ?? '—' }}</p>
+                        @else
+                            <span class="text-slate-400">—</span>
+                        @endif
+                    </td>
                     <td class="px-4 py-3">{{ $p->typeLabel() }}</td>
                     <td class="px-4 py-3">{{ $p->methodLabel() }}</td>
                     <td class="whitespace-nowrap px-4 py-3 text-right font-bold">{{ rupiah($p->amount) }}</td>
