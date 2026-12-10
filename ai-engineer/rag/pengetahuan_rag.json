@@ -470,17 +470,14 @@
     "tampil": true,
     "diperbarui": "2026-12-09",
     "tanya": [
-      "parkir mobil muat berapa",
       "ada parkir motor",
       "tempat parkir",
       "bisa bawa mobil",
       "parkir gratis",
-      "parkiran luas",
-      "parkirnya luas",
       "lahan parkir",
       "parkir bayar"
     ],
-    "isi": "Halo Kak 😊 Parkir mobil hanya tersedia untuk 1 mobil, dan parkir motor terbatas. Parkir gratis."
+    "isi": "Halo Kak 😊 Parkir gratis."
   },
   {
     "id": "layanan",

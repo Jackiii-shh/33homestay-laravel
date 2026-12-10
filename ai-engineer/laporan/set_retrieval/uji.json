@@ -1,0 +1,613 @@
+[
+{
+"q": "minimal dp brp persen ya",
+"ok": [
+"dp"
+]
+},
+{
+"q": "dp wajib ga sih",
+"ok": [
+"dp"
+]
+},
+{
+"q": "berapa lama saya punya waktu buat transfer dp",
+"ok": [
+"dp"
+]
+},
+{
+"q": "uang muka nya berapa",
+"ok": [
+"dp"
+]
+},
+{
+"q": "metode bayar apa yg diterima",
+"ok": [
+"bayar"
+]
+},
+{
+"q": "terima pembayaran qris ga",
+"ok": [
+"bayar"
+]
+},
+{
+"q": "boleh transfer bank",
+"ok": [
+"bayar"
+]
+},
+{
+"q": "rekening bca nya berapa",
+"ok": [
+"rekening"
+]
+},
+{
+"q": "kasih nomor rekening utk bayar",
+"ok": [
+"rekening"
+]
+},
+{
+"q": "kalo udah tf bukti dikirim ke siapa",
+"ok": [
+"bukti"
+]
+},
+{
+"q": "abis dp diverifikasi lanjut apa",
+"ok": [
+"bukti"
+]
+},
+{
+"q": "prosedur booking gimana",
+"ok": [
+"data_reservasi"
+]
+},
+{
+"q": "saya mau pesan, apa yg disiapkan",
+"ok": [
+"data_reservasi"
+]
+},
+{
+"q": "data pemesan yg dibutuhkan apa",
+"ok": [
+"data_reservasi"
+]
+},
+{
+"q": "bisa pesan lewat wa",
+"ok": [
+"data_reservasi"
+]
+},
+{
+"q": "jumlah kamar di 33homestay",
+"ok": [
+"kamar"
+]
+},
+{
+"q": "apa bedanya mezanin sama tera house",
+"ok": [
+"kamar",
+"kapasitas",
+"fasilitas"
+]
+},
+{
+"q": "kamar kipas itu nomor berapa",
+"ok": [
+"kamar"
+]
+},
+{
+"q": "macam macam kamarnya apa",
+"ok": [
+"kamar"
+]
+},
+{
+"q": "max tamu per kamar",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "kalo kami berempat muat di mezanin",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "biaya tambahan orang ekstra",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "kasur tambahan ada ga",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "kapasitas kamar kipas",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "di kamar ada netflix",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "internet nya ada",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "apakah kamar dilengkapi ac",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "dapur nya privat ga",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "mezanin ada dapurnya",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "yg kipas pakai ac atau kipas angin",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "kamar mandi dalam ga",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "fasilitas apa saja yang tersedia",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "ada hairdryer ga",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada lemari es",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada peralatan mandi ga",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "boleh masak sendiri",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "berapa harga per malam",
+"ok": [
+"harga"
+]
+},
+{
+"q": "harga di hari sabtu minggu",
+"ok": [
+"harga"
+]
+},
+{
+"q": "tarif kamar ac",
+"ok": [
+"harga"
+]
+},
+{
+"q": "harga kamar yg paling mahal",
+"ok": [
+"harga"
+]
+},
+{
+"q": "biaya nginap semalam",
+"ok": [
+"harga"
+]
+},
+{
+"q": "sewa kamar beberapa jam saja ada",
+"ok": [
+"transit"
+]
+},
+{
+"q": "paket transit berapa",
+"ok": [
+"transit"
+]
+},
+{
+"q": "bisa per jam",
+"ok": [
+"transit"
+]
+},
+{
+"q": "jam masuk kamar kapan",
+"ok": [
+"jam"
+]
+},
+{
+"q": "batas checkout jam berapa",
+"ok": [
+"jam"
+]
+},
+{
+"q": "boleh masuk lebih cepat dari jam 2",
+"ok": [
+"jam"
+]
+},
+{
+"q": "checkout molor bisa ga",
+"ok": [
+"jam"
+]
+},
+{
+"q": "tarif kalau check in lebih awal",
+"ok": [
+"jam"
+]
+},
+{
+"q": "perpanjang nginap caranya gimana",
+"ok": [
+"perpanjang"
+]
+},
+{
+"q": "saya mau tambah 1 hari menginap",
+"ok": [
+"perpanjang"
+]
+},
+{
+"q": "kamar masih ready",
+"ok": [
+"ketersediaan"
+]
+},
+{
+"q": "ada kamar yg kosong",
+"ok": [
+"ketersediaan"
+]
+},
+{
+"q": "apakah boleh merokok di kamar",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "perlu menunjukkan ktp",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "boleh bawa hewan peliharaan",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "ada denda kalo merusak barang",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "boleh menginap berdua tanpa nikah",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "kalau cancel dpnya hangus",
+"ok": [
+"batal"
+]
+},
+{
+"q": "bisa ganti tanggal booking",
+"ok": [
+"batal"
+]
+},
+{
+"q": "dp balik ga kalo kamar bentrok",
+"ok": [
+"batal"
+]
+},
+{
+"q": "kebijakan kalau tidak datang",
+"ok": [
+"batal"
+]
+},
+{
+"q": "alamat homestay dimana",
+"ok": [
+"lokasi"
+]
+},
+{
+"q": "share lokasi dong",
+"ok": [
+"lokasi"
+]
+},
+{
+"q": "arah ke 33homestay gimana",
+"ok": [
+"lokasi"
+]
+},
+{
+"q": "bandulu anyar serang itu",
+"ok": [
+"lokasi"
+]
+},
+{
+"q": "lingkungannya aman ga",
+"ok": [
+"aman"
+]
+},
+{
+"q": "bisa parkir mobil di sana",
+"ok": [
+"parkir"
+]
+},
+{
+"q": "parkir motor aman",
+"ok": [
+"parkir",
+"aman"
+]
+},
+{
+"q": "berapa mobil yg muat parkir",
+"ok": [
+"parkir"
+]
+},
+{
+"q": "ada makan pagi",
+"ok": [
+"layanan"
+]
+},
+{
+"q": "disediakan antar jemput",
+"ok": [
+"layanan"
+]
+},
+{
+"q": "ada gym atau kolam",
+"ok": [
+"layanan"
+]
+},
+{
+"q": "bisa pesan makanan",
+"ok": [
+"layanan"
+]
+},
+{
+"q": "pantai terdekat apa namanya",
+"ok": [
+"sekitar"
+]
+},
+{
+"q": "warung makan sekitar sini",
+"ok": [
+"sekitar"
+]
+},
+{
+"q": "ada minimarket di dekat situ",
+"ok": [
+"sekitar"
+]
+},
+{
+"q": "kendaraan umum ke sana",
+"ok": [
+"sekitar"
+]
+},
+{
+"q": "nomor wa pengelola",
+"ok": [
+"kontak"
+]
+},
+{
+"q": "akun ig homestay",
+"ok": [
+"kontak"
+]
+},
+{
+"q": "tiktok nya apa",
+"ok": [
+"kontak"
+]
+},
+{
+"q": "admin online 24 jam",
+"ok": [
+"kontak"
+]
+},
+{
+"q": "harga bisa dinego ga",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "minta potongan harga",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada voucher",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "saya kecewa mau komplain",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "mau refund uang saya",
+"ok": [
+"NONE",
+"batal"
+]
+},
+{
+"q": "ada penitipan barang",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "boleh bawa speaker karaoke",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "jarak ke pantai jalan kaki berapa menit",
+"ok": [
+"NONE",
+"sekitar"
+]
+},
+{
+"q": "biaya masuk pantai",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "bisa lewat agoda",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada kasur untuk bayi",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada pemanas air",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada guide wisata",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "resep kue bolu",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "siapa juara liga inggris",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "bagaimana cara belajar python",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "berapa harga bitcoin",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "tolong buatkan puisi",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "jelaskan fotosintesis",
+"ok": [
+"NONE"
+]
+}
+]

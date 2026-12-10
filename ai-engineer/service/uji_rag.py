@@ -5,7 +5,7 @@ m = MesinRAG()
 # Set UJI (ditulis setelah ambang dibekukan; tidak dipakai menyetel apa pun). Tulis ulang jika kebijakan berubah.
 ADA = [('check out jam berapa kak','jam'),('dp nya 50 persen ya?','dp'),('wifi nya ada gak','fasilitas'),('kamar mandi dalam apa luar','fasilitas'),('tarif weekday berapa','harga'),
  ('bisa bayar tunai pas datang','bayar'),('ada kamar yang pake kipas?','kamar'),('maksimal tamu berapa','kapasitas'),('extra bed berapa','kapasitas'),('alamat lengkapnya mana','lokasi'),
- ('muat berapa mobil di parkiran','parkir'),('ada laundry gak','layanan'),('kalau gak jadi nginap dp hilang?','batal'),('bisa nambah 1 malam lagi','perpanjang'),('dikirim kemana bukti tf nya','bukti'),
+ ('ada laundry gak','layanan'),('kalau gak jadi nginap dp hilang?','batal'),('bisa nambah 1 malam lagi','perpanjang'),('dikirim kemana bukti tf nya','bukti'),
  ('apa aja yang harus saya kirim buat booking','data_reservasi'),('pantai terdekat apa','sekitar'),('ada netflix?','fasilitas'),('boleh early check in','jam'),
  ('minta nomor rekening dong','rekening'),('lokasinya aman gak','aman'),('kamar mezanin pakai ac atau kipas','fasilitas'),('kapasitas teras house berapa orang','kapasitas'),('transit standard ac berapa','transit'),
  ('ada kolam renang atau gym','layanan'),('bisa pesan makanan ke kamar','layanan')]

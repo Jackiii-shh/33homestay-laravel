@@ -184,6 +184,42 @@ class ChatbotService
             ]),
         ];
 
+        // Untuk intent 'lainnya', coba RAG lebih dulu sebelum eskalasi WA atau penolakan sopan.
+        // Bila ditemukan di dokumen, kembalikan jawaban RAG dengan intent dilaporkan 'tanya_info'.
+        if ($intent === 'lainnya') {
+            $ditemukan = false;
+            try {
+                $ragRes = Http::withHeaders($headers)->timeout($timeout)
+                    ->post($baseUrl.'/api/v1/rag/answer', [
+                        'question' => AiLog::sanitizePhone(Str::limit(trim($message), 600, '')),
+                        'text' => AiLog::sanitizePhone(Str::limit(trim($message), 600, '')),
+                        'history' => $this->sanitizeHistory($history),
+                    ]);
+
+                if ($ragRes->successful()) {
+                    $rag = $ragRes->json();
+                    $found = is_array($rag) && ($rag['found_in_docs'] ?? false) === true;
+                    $answer = is_array($rag) ? trim((string) ($rag['answer'] ?? $rag['reply'] ?? '')) : '';
+
+                    if ($found && $answer !== '') {
+                        $ditemukan = true;
+                        Log::info('chatbot.lainnya_rag', ['ditemukan' => true]);
+
+                        return [
+                            'reply' => $answer,
+                            'actions' => [],
+                            'mode' => 'fastapi',
+                            'intent' => 'tanya_info',
+                        ];
+                    }
+                }
+            } catch (\Throwable) {
+                // Jangan melempar galat; lanjutkan ke perilaku lama di bawah.
+            }
+
+            Log::info('chatbot.lainnya_rag', ['ditemukan' => $ditemukan]);
+        }
+
         // Pemicu eskalasi 1: confidence di bawah ambang keyakinan
         $ragDulu = $intent === 'tanya_info'
             && $confidence >= $threshold

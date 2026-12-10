@@ -112,6 +112,7 @@ from datetime import date as _date
 from service.rag import MesinRAG
 from service.ekstrak import ekstrak as _ekstrak
 from service import generasi as GEN
+from service import retrieval as RT
 from service.pahami import pahami as _pahami
 
 STATE['rag'] = None
@@ -146,8 +147,16 @@ def jawab_rag(masukan: MasukanRAG):
     pertanyaan = _teks(masukan.question, masukan.text)
     h = STATE['rag'].cari(pertanyaan)
     h['answer_source'] = 'extractive'
+    h['retrieval'], h['konteks'] = None, []
     if not (h.get('found_in_docs') and h.get('skor', 0) >= RAG_LANGSUNG):
-        g = GEN.jawab(pertanyaan, STATE['rag'].kb)   # None bila Gemini mati, gagal, atau keluarannya ditolak validasi
+        kb, mode, info = None, 'dokumen_penuh', 'generasi nonaktif'
+        if GEN.aktif():
+            kb, mode, info = RT.pilih_konteks(STATE['rag'], pertanyaan)   # embedding + FAISS + TF-IDF; None bila tidak tersedia
+        konteks = [e['id'] for e in kb] if kb else [e['id'] for e in STATE['rag'].kb if e.get('tampil')]
+        if GEN.aktif():
+            print(f"[RAG] retrieval={mode} konteks={konteks if kb else 'semua'} ket={info if not kb else '-'}", flush=True)
+        g = GEN.jawab(pertanyaan, kb or STATE['rag'].kb)   # None bila Gemini mati, gagal, atau keluarannya ditolak validasi
+        h['retrieval'], h['konteks'] = mode, konteks
         if g is not None:
             h = {**h, 'found_in_docs': g['found_in_docs'], 'answer': g['answer'], 'sumber': g['sumber_id'],
                  'answer_source': g['answer_source'], 'model': g['model'], 'alasan': None if g['found_in_docs'] else 'tidak ada di dokumen'}

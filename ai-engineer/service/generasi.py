@@ -222,6 +222,11 @@ def _dokumen(kb):
     return '\n'.join(f"[{k['id']}] {k['isi']}" for k in kb if k.get('tampil', True))
 
 
+def _tanpa_merek(teks):
+    """Buang nama usaha (33HomeStay) sebelum memeriksa angka; angka 33 yang berdiri sendiri tetap diperiksa."""
+    return re.sub(r'33\s*home\s*stay', ' ', teks, flags=re.I)
+
+
 def _validasi_jawaban_factory(pertanyaan, kb):
     peta = {k['id']: k['isi'] for k in kb if k.get('tampil', True)}
 
@@ -241,7 +246,7 @@ def _validasi_jawaban_factory(pertanyaan, kb):
             raise ValueError('id entri tidak valid')
         acuan = ' '.join(peta[i] for i in ids)
         boleh_angka = _angka_set(acuan) | _angka_set(pertanyaan)
-        liar = _angka_set(jawaban) - boleh_angka
+        liar = _angka_set(_tanpa_merek(jawaban)) - boleh_angka   # nama usaha "33HomeStay" bukan angka klaim
         if liar:
             raise ValueError('angka tidak ada di dokumen: ' + ','.join(sorted(liar)))
         for tautan in re.findall(r'(?:https?://|www\.)\S+|@\w+', jawaban):
