@@ -1,0 +1,112 @@
+﻿python.exe : C:\Users\LENOVO\AppData\Local\Temp\rag_venv\Lib\site-packages\fastapi\testclient.py:1: 
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+At line:9 char:11
++ $genOut = & "$env:TEMP\rag_venv\Scripts\python.exe" service\uji_gener ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\LENOVO...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from starlette.testclient import TestClient as TestClient  # noqa
+[GEN] jawab sumber=gemini model=model-utama ms=1 jejak=[]
+[GEN] jawab sumber=gemini_cadangan model=model-cadangan ms=0 jejak=['model-utama: server']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: server', 'model-utama: server (percobaan ulang)', 'model-cadangan: server', 'model-cadangan: server (percobaan ulang)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: kuota']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: timeout', 'model-utama: timeout (percobaan ulang)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: kosong', 'model-utama: kosong (percobaan ulang)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: format']
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=[]
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=[]
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: ditolak validasi (angka tidak ada di dokumen: 33)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: ditolak validasi (angka tidak ada di dokumen: 50000)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: ditolak validasi (angka tidak ada di dokumen: 10)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: ditolak validasi (tautan atau akun tidak ada di dokumen)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: ditolak validasi (id entri tidak valid)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: ditolak validasi (id entri tidak valid)']
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=[]
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=[]
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=['model-utama: server']
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=['model-utama: timeout']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: kuota', 'model-cadangan: kuota']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: klien']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: server', 'model-utama: server (percobaan ulang)', 'model-utama: server (percobaan ulang)', 'model-utama: server (percobaan ulang)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: timeout', 'model-utama: timeout (percobaan ulang)', 'batas waktu total habis']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: server']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: server']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: server']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: dilewati (pemutus)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: dilewati (pemutus)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: server']
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=[]
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=[]
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: dilewati (batas per menit)']
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: dilewati (batas per menit)']
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=[]
+[RAG] retrieval=dokumen_penuh konteks=semua ket=jaringan
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=[]
+[RAG] retrieval=dokumen_penuh konteks=semua ket=jaringan
+[GEN] jawab sumber=gemini model=model-utama ms=0 jejak=[]
+[RAG] retrieval=dokumen_penuh konteks=semua ket=jaringan
+[GEN] jawab sumber=extractive model=None ms=0 jejak=['model-utama: server', 'model-utama: server (percobaan ulang)']
+[GEN] pahami sumber=gemini model=model-utama ms=0 jejak=[]
+[GEN] pahami sumber=aturan model=None ms=0 jejak=['model-utama: ditolak validasi (tgl_masuk tidak ada di teks pelanggan)']
+[GEN] pahami sumber=aturan model=None ms=0 jejak=['model-utama: server', 'model-utama: server (percobaan ulang)']
+LOLOS tanpa kunci -> None (pakai ekstraktif)
+LOLOS sukses: sumber gemini
+LOLOS prompt berisi dokumen dan pertanyaan sebagai data
+LOLOS nego (tampil=false) tidak dikirim ke Gemini
+LOLOS 503 di utama (tanpa coba ulang) -> pindah ke cadangan
+LOLOS semua 503 -> None
+LOLOS 429 kuota -> None
+LOLOS timeout -> None
+LOLOS respons kosong -> None
+LOLOS JSON rusak -> None
+LOLOS bagian thought dibuang
+LOLOS nama usaha 33HomeStay di jawaban bukan angka liar (tidak ditolak)
+LOLOS angka 33 yang berdiri sendiri tetap ditolak
+LOLOS angka karangan ditolak
+LOLOS kata diskon tanpa dasar dokumen ditolak
+LOLOS tautan karangan ditolak
+LOLOS id entri tidak dikenal ditolak
+LOLOS tanpa id entri ditolak
+LOLOS angka yang ada di dokumen lolos
+LOLOS ditemukan=false diteruskan
+LOLOS 503 sesaat: coba ulang pada model yang sama berhasil
+LOLOS lonjakan lambat (timeout): coba ulang berhasil
+LOLOS 429 kuota tidak dicoba ulang, langsung ke model berikutnya
+LOLOS galat klien (kunci salah) tidak dicoba ulang
+LOLOS 503 terus: berhenti setelah batas coba ulang (1 + 3)
+LOLOS batas waktu total: berhenti walau coba ulang masih tersisa
+LOLOS pemutus: setelah 3 gagal, utama dilewati tanpa memanggil jaringan
+LOLOS pemutus: setelah jeda dicoba lagi
+LOLOS pembatas per menit: permintaan ke-3 dst tidak dikirim
+LOLOS nomor telepon dan e-mail tidak ikut terkirim
+LOLOS kecocokan sempurna: teks owner apa adanya, Gemini tidak dipanggil
+LOLOS kecocokan sedang (skor < 0,90): Gemini yang menilai
+LOLOS parafrasa: Gemini menjawab, answer_source=gemini
+LOLOS Gemini mati: kembali ke perilaku ekstraktif lama
+LOLOS tanpa kunci: ekstraktif tetap menjawab
+LOLOS pesan biasa: tipe terbaca, tidak minta apa-apa
+LOLOS tipe terbawa dari pesan sebelumnya + tanggal lintas tahun
+LOLOS tanggal tanpa bulan: minta bulan
+LOLOS contoh balik memakai angka pelanggan
+LOLOS hanya bulan: minta tanggal
+LOLOS besok sampai lusa
+LOLOS besok + 2 malam
+LOLOS weekend: tidak menebak dan tidak memanggil Gemini
+LOLOS pertanyaan lain: tidak diganggu
+LOLOS check-in saja: minta check-out
+LOLOS check-in + malam
+LOLOS Gemini membaca angka dalam kata
+LOLOS tanggal karangan Gemini (tidak ada di teks) ditolak, bot bertanya ulang
+LOLOS angka tanpa bulan tidak pernah sampai ke Gemini
+LOLOS Gemini mati: bot bertanya ulang dengan sopan
+LOLOS bot menunggu tanggal tetapi pesan bukan tanggal: tidak membajak, Gemini tidak dipanggil
+LOLOS pertanyaan umum "ada kamar kosong?" membatalkan tipe kamar dari pesan lama
+LOLOS tipe dari pesan sebelumnya tetap terbawa bila tidak ada pertanyaan umum baru
+LOLOS "12-13" lalu "desember": digabung menjadi 12-13 Desember
+LOLOS angka dalam kata dibaca benar
+LOLOS endpoint wajib kunci
+LOLOS today salah -> 422
+LOLOS teks kosong -> 422
+
+58/58 lolos

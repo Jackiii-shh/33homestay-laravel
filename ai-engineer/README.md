@@ -165,6 +165,8 @@ Penyusun jawaban memakai **template tetap** (`service/generasi.py`, `SISTEM_JAWA
 
 Prompt ini berupa template dengan aturan, tanpa contoh few-shot. Nomor telepon dan email pada pertanyaan disamarkan (`[nomor]`, `[email]`) sebelum dikirim ke Gemini.
 
+**Percobaan few-shot (tidak diterapkan).** Prompt jawaban berupa template terstruktur: enam aturan bernomor dan keluaran JSON yang divalidasi. Kami menguji penambahan tiga contoh format (satu dijawab, satu tidak ada di dokumen, satu upaya mengubah aturan) dengan konfigurasi Gemini yang sama sebelum dan sesudah. Hasil: uji luar konteks ujung ke ujung tetap 20/20, uji generasi offline tetap 58/58, uji RAG lapisan tidak berubah, dan tidak ada kata contoh yang bocor ke jawaban. Namun pada 10 pertanyaan dalam konteks, satu pertanyaan ("makan malam") yang sebelumnya dijawab benar menjadi ditolak. Karena kriteria penerimaan yang ditetapkan sebelum pengujian melarang penurunan seperti itu, few-shot tidak diterapkan dan prompt tetap seperti semula. Berkas hasil: `laporan/fewshot_baseline_*` dan `laporan/fewshot_sesudah_*`. Keterbatasan: satu kali pengujian per kondisi dan keluaran Gemini tidak sepenuhnya deterministik, sehingga selisih satu pertanyaan tidak membuktikan penyebabnya.
+
 ## 11. Penolakan pertanyaan di luar konteks
 
 Tamu yang bertanya di luar urusan penginapan tidak boleh dijawab dengan karangan. Penolakan terjadi di tiga lapis: (a) classifier memberi `lainnya`, (b) mesin RAG tidak menemukan dokumen (`found_in_docs: false`), (c) Gemini diperintahkan `ditemukan=false` dan jawabannya divalidasi.
