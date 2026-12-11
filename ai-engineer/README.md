@@ -233,6 +233,8 @@ Contoh `/intent/classify`: request `{"text": "Mau booking kamar AC tanggal 12-14
 
 Kontrak API lengkap (request, response, kode galat, konfigurasi Laravel): [KONTRAK_API.md](KONTRAK_API.md)
 
+Dokumentasi interaktif (Swagger): https://three3homestay-laravel.onrender.com/docs. Contoh uji `/rag/answer` yang berhasil: [laporan/bukti_swagger_rag_answer.png](laporan/bukti_swagger_rag_answer.png)
+
 ## 13. Setup environment
 
 Python 3.13 (Render memakai 3.13.18 sesuai `render.yaml`; pengembangan lokal 3.13.4). Versi pustaka dikunci karena berkas `.joblib` dibuat dengan scikit-learn 1.6.1.
