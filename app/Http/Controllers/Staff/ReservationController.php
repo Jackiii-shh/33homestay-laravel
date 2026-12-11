@@ -168,6 +168,7 @@ class ReservationController extends Controller
             'guest_city' => ['nullable', 'string', 'max:80'],
             'guest_phone' => ['nullable', 'string', 'max:25'],
             'guest_count' => ['required', 'integer', 'min:1', 'max:10'],
+            'extra_beds' => ['nullable', 'integer', 'min:0', 'max:5'],
             'room_id' => ['required', 'integer', 'exists:rooms,id'],
             'check_in' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'check_in_time' => ['required', 'date_format:H:i'],
@@ -219,6 +220,7 @@ class ReservationController extends Controller
             'guest_city' => ['nullable', 'string', 'max:80'],
             'guest_phone' => ['nullable', 'string', 'max:25'],
             'guest_count' => ['required', 'integer', 'min:1', 'max:10'],
+            'extra_beds' => ['nullable', 'integer', 'min:0', 'max:5'],
             'check_out' => ['required', 'date_format:Y-m-d'],
             'notes' => ['nullable', 'string', 'max:500'],
         ];

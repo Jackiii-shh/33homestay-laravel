@@ -51,7 +51,7 @@ class WhatsAppLink
             : '(isi tanggal check-out)';
 
         $ciTime = $data['check_in_time'] ?? config('homestay.checkin_time', '14:00');
-        $coTime = $data['check_out_time'] ?? config('homestay.checkout_time', '12:00');
+        $coTime = $data['check_out_time'] ?? config('homestay.checkout_time', '11:00');
 
         $lines = [
             'Halo Admin '.config('homestay.name').', saya ingin memesan / menanyakan reservasi dengan data berikut:',

@@ -43,9 +43,12 @@ class ReservationService
                 $weekdayRate = null;
                 $weekendRate = null;
 
+                $extraBeds = max(0, (int) ($data['extra_beds'] ?? 0));
+                $extraFees = $this->calculateExtraFees($room, (int) $data['guest_count'], $nights, $extraBeds);
+
                 if ($rentalType === Reservation::RENTAL_TYPE_TRANSIT) {
                     $defaultTransitRate = self::transitRate($room->type->slug ?? '');
-                    $totalPrice = (int) ($data['total_price'] ?? $defaultTransitRate);
+                    $totalPrice = (int) ($data['total_price'] ?? ($defaultTransitRate + $extraFees['total_extra_fee']));
                     $price = $totalPrice;
                 } else {
                     $pricing = $room->type->calculateStayPricing($in, $out);
@@ -53,8 +56,14 @@ class ReservationService
                     $weekendNights = $pricing['weekend_nights'];
                     $weekdayRate = $pricing['weekday_rate'];
                     $weekendRate = $pricing['weekend_rate'];
-                    $totalPrice = (int) ($data['total_price'] ?? $pricing['total_price']);
+                    $totalPrice = (int) ($data['total_price'] ?? ($pricing['total_price'] + $extraFees['total_extra_fee']));
                     $price = $nights > 0 ? (int) round($totalPrice / $nights) : $weekdayRate;
+                }
+
+                $notes = trim((string) ($data['notes'] ?? ''));
+                if ($extraBeds > 0) {
+                    $bedNote = 'Extra bed: '.$extraBeds.' unit';
+                    $notes = $notes !== '' ? $notes.' | '.$bedNote : $bedNote;
                 }
 
                 $checkInTime = $this->normalizeTime($data['check_in_time'] ?? null);
@@ -80,8 +89,8 @@ class ReservationService
                     'cash_flow_status' => $data['cash_flow_status'] ?? 'settled',
                     'status' => $isOta ? Reservation::STATUS_CONFIRMED : Reservation::STATUS_PENDING,
                     'channel' => $channel,
-                    'dp_deadline' => $isOta ? null : now()->addHours((int) config('homestay.dp_deadline_hours', 6)),
-                    'notes' => $data['notes'] ?? null,
+                    'dp_deadline' => $isOta ? null : now()->addHours((int) config('homestay.dp_deadline_hours', 24)),
+                    'notes' => $notes !== '' ? $notes : null,
                     'created_by' => $user?->id,
                     'updated_by' => $user?->id,
                 ]);
@@ -152,11 +161,16 @@ class ReservationService
                 $weekdayRate = $r->weekday_rate;
                 $weekendRate = $r->weekend_rate;
 
+                $extraBeds = max(0, (int) ($data['extra_beds'] ?? 0));
+                $extraFees = $this->calculateExtraFees($room, $guests, $nights, $extraBeds);
+                $extraChanged = $guests !== (int) $r->guest_count || $extraBeds > 0;
+
                 if ($rentalType === Reservation::RENTAL_TYPE_TRANSIT) {
-                    $price = (int) $room->room_type_id === (int) $r->room->room_type_id && $r->rental_type === Reservation::RENTAL_TYPE_TRANSIT
+                    $baseTransit = (int) $room->room_type_id === (int) $r->room->room_type_id && $r->rental_type === Reservation::RENTAL_TYPE_TRANSIT && ! $extraChanged
                         ? (int) $r->total_price
-                        : self::transitRate($room->type->slug ?? '');
-                    $total = (int) ($data['total_price'] ?? $price);
+                        : self::transitRate($room->type->slug ?? '') + $extraFees['total_extra_fee'];
+                    $total = (int) ($data['total_price'] ?? $baseTransit);
+                    $price = $total;
                     $weekdayNights = null;
                     $weekendNights = null;
                     $weekdayRate = null;
@@ -167,13 +181,13 @@ class ReservationService
                         || $r->check_in->toDateString() !== $in
                         || $r->check_out->toDateString() !== $out;
 
-                    if ($stayChanged) {
+                    if ($stayChanged || $extraChanged) {
                         $pricing = $room->type->calculateStayPricing($in, $out);
                         $weekdayNights = $pricing['weekday_nights'];
                         $weekendNights = $pricing['weekend_nights'];
                         $weekdayRate = $pricing['weekday_rate'];
                         $weekendRate = $pricing['weekend_rate'];
-                        $total = (int) ($data['total_price'] ?? $pricing['total_price']);
+                        $total = (int) ($data['total_price'] ?? ($pricing['total_price'] + $extraFees['total_extra_fee']));
                         $price = $nights > 0 ? (int) round($total / $nights) : $weekdayRate;
                     } else {
                         $price = (int) $r->price_per_night;
@@ -494,13 +508,28 @@ class ReservationService
         if ($nights > (int) config('homestay.max_stay_nights', 14)) {
             throw ValidationException::withMessages(['check_out' => 'Maksimal menginap '.config('homestay.max_stay_nights', 14).' malam per reservasi.']);
         }
-        if ($guests > $room->type->capacity) {
-            throw ValidationException::withMessages([
-                'guest_count' => 'Kapasitas '.$room->type->name.' maksimal '.$room->type->capacity.' orang.',
-            ]);
-        }
 
         return $nights;
+    }
+
+    /**
+     * Hitung biaya tamu tambahan (Rp25.000/orang/malam) & extra bed (Rp50.000/unit/malam).
+     *
+     * @return array{extra_guests: int, extra_guest_fee: int, extra_bed_fee: int, total_extra_fee: int}
+     */
+    private function calculateExtraFees(Room $room, int $guests, int $nights, int $extraBeds = 0): array
+    {
+        $effectiveNights = max(1, $nights);
+        $extraGuests = max(0, $guests - (int) $room->type->capacity);
+        $extraGuestFee = $extraGuests * (int) config('homestay.extra_guest_fee', 25000) * $effectiveNights;
+        $extraBedFee = max(0, $extraBeds) * (int) config('homestay.extra_bed_fee', 50000) * $effectiveNights;
+
+        return [
+            'extra_guests' => $extraGuests,
+            'extra_guest_fee' => $extraGuestFee,
+            'extra_bed_fee' => $extraBedFee,
+            'total_extra_fee' => $extraGuestFee + $extraBedFee,
+        ];
     }
 
     private function assertNoConflict(Room $room, string $in, string $out, ?int $ignoreReservationId = null): void

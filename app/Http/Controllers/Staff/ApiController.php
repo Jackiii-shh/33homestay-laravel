@@ -19,26 +19,46 @@ class ApiController extends Controller
             'check_in' => ['required', 'date_format:Y-m-d'],
             'check_out' => ['required', 'date_format:Y-m-d', 'after_or_equal:check_in'],
             'guests' => ['nullable', 'integer', 'min:1', 'max:10'],
+            'extra_beds' => ['nullable', 'integer', 'min:0', 'max:5'],
             'ignore' => ['nullable', 'integer'],
         ]);
 
         $isTransit = $data['check_in'] === $data['check_out'];
         $nights = $isTransit ? 0 : AvailabilityService::nights($data['check_in'], $data['check_out']);
+        $guests = ! empty($data['guests']) ? (int) $data['guests'] : null;
+        $extraBeds = max(0, (int) ($data['extra_beds'] ?? 0));
+        $effectiveNights = $isTransit ? 1 : max(1, $nights);
+        $extraGuestRate = (int) config('homestay.extra_guest_fee', 25000);
+        $extraBedRate = (int) config('homestay.extra_bed_fee', 50000);
 
         $rooms = $availability
             ->availableRooms($data['check_in'], $data['check_out'], null, $data['ignore'] ?? null)
-            ->filter(fn (Room $r) => empty($data['guests']) || $r->type->capacity >= (int) $data['guests'])
-            ->map(function (Room $r) use ($isTransit, $data) {
+            ->map(function (Room $r) use ($isTransit, $data, $guests, $extraBeds, $effectiveNights, $extraGuestRate, $extraBedRate) {
+                $extraGuests = $guests !== null ? max(0, $guests - $r->type->capacity) : 0;
+                $extraGuestFee = $extraGuests * $extraGuestRate * $effectiveNights;
+                $extraBedFee = $extraBeds * $extraBedRate * $effectiveNights;
+
                 if ($isTransit) {
-                    $rate = ReservationService::transitRate($r->type->slug ?? '');
+                    $baseRate = ReservationService::transitRate($r->type->slug ?? '');
                     $breakdown = 'Paket Transit (Day-Use)';
-                    $label = $r->code.' - '.$r->type->name.' (TRANSIT Day-Use) - '.rupiah($rate);
+                    $label = $r->code.' - '.$r->type->name.' (TRANSIT Day-Use)';
                 } else {
                     $pricing = $r->type->calculateStayPricing($data['check_in'], $data['check_out']);
-                    $rate = $pricing['total_price'];
+                    $baseRate = $pricing['total_price'];
                     $breakdown = $pricing['breakdown_text'];
-                    $label = $r->code.' - '.$r->type->name.' (maks. '.$r->type->capacity.' org) - '.rupiah($rate);
+                    $label = $r->code.' - '.$r->type->name.' (kap. '.$r->type->capacity.' org)';
                 }
+
+                if ($extraGuests > 0) {
+                    $breakdown .= ' + '.$extraGuests.' tamu tambahan ('.rupiah($extraGuestFee).')';
+                    $label .= ' + '.$extraGuests.' tamu';
+                }
+                if ($extraBeds > 0) {
+                    $breakdown .= ' + '.$extraBeds.' extra bed ('.rupiah($extraBedFee).')';
+                }
+
+                $total = $baseRate + $extraGuestFee + $extraBedFee;
+                $label .= ' - '.rupiah($total);
 
                 return [
                     'id' => $r->id,
@@ -46,10 +66,13 @@ class ApiController extends Controller
                     'type' => $r->type->name,
                     'type_slug' => $r->type->slug,
                     'capacity' => $r->type->capacity,
+                    'extra_guests' => $extraGuests,
+                    'extra_guest_fee' => $extraGuestFee,
+                    'extra_bed_fee' => $extraBedFee,
                     'price_per_night' => $r->type->price_per_night,
                     'weekend_price_per_night' => $r->type->effectiveWeekendPrice(),
                     'breakdown' => $breakdown,
-                    'total' => $rate,
+                    'total' => $total,
                     'is_transit' => $isTransit,
                     'label' => $label,
                 ];

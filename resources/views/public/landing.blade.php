@@ -214,7 +214,10 @@
                 </p>
                 <div class="grid gap-5 md:grid-cols-2">
                     @foreach ($results as $row)
-                        @php $ok = $row['available_units'] > 0 && $row['fits_guests']; @endphp
+                        @php
+                            $ok = $row['available_units'] > 0;
+                            $extraGuests = $row['extra_guests'] ?? max(0, ((int) ($input['guests'] ?? 0)) - $row['type']->capacity);
+                        @endphp
                         <div class="flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 {{ $ok ? 'ring-forest-200' : 'ring-slate-200' }}">
                             <div class="flex items-start justify-between gap-2">
                                 <h3 class="font-serif text-lg font-bold text-slate-900">{{ $row['type']->name }}</h3>
@@ -234,12 +237,12 @@
                             <p class="mt-4 font-serif text-2xl font-bold text-slate-900">{{ rupiah($row['total_price']) }}</p>
                             <p class="text-xs text-slate-500">{{ $row['price_breakdown'] }}</p>
 
-                            @unless ($row['fits_guests'])
-                                <p class="mt-3 flex items-center gap-2 rounded-lg bg-amber-50 p-2.5 text-xs text-amber-800">
-                                    <x-icon name="alert-triangle" class="h-4 w-4 flex-shrink-0" />
-                                    <span>Kapasitas tidak cukup untuk {{ $input['guests'] }} tamu.</span>
+                            @if ($extraGuests > 0)
+                                <p class="mt-3 flex items-start gap-2 rounded-lg bg-amber-50 p-2.5 text-xs text-amber-800">
+                                    <x-icon name="info" class="mt-0.5 h-4 w-4 flex-shrink-0" />
+                                    <span>Melebihi kapasitas standar ({{ $row['type']->capacity }} org): +{{ $extraGuests }} tamu tambahan ({{ rupiah(config('homestay.extra_guest_fee')) }}/org/malam). Tersedia opsi extra bed {{ rupiah(config('homestay.extra_bed_fee')) }}/malam via WhatsApp.</span>
                                 </p>
-                            @endunless
+                            @endif
 
                             <div class="mt-auto pt-5">
                                 @if ($ok)
@@ -463,7 +466,7 @@
                 ['timer', 'Batas waktu DP', 'Bila DP belum masuk sampai batas waktu, pemesanan dibatalkan otomatis dan tanggal dibuka kembali untuk tamu lain.'],
                 ['user-x', 'Tidak datang (no-show)', 'Bila tamu tidak datang melewati batas check-in tanpa kabar, DP dinyatakan hangus dan kamar dibuka kembali.'],
                 ['calendar-range', 'Perubahan jadwal', 'Ubah tanggal, perpanjang inap, atau pembatalan diajukan melalui WhatsApp dan bergantung pada ketersediaan kamar.'],
-                ['users', 'Kapasitas', 'Jumlah tamu tidak boleh melebihi kapasitas tipe kamar yang dipesan.'],
+                ['users', 'Kapasitas & tamu tambahan', 'Kapasitas standar sesuai tipe kamar. Tamu tambahan dikenakan biaya '.rupiah(config('homestay.extra_guest_fee')).'/orang/malam (opsional extra bed '.rupiah(config('homestay.extra_bed_fee')).'/malam).'],
             ] as [$icon, $title, $desc])
                 <div class="flex gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
                     <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-forest-50 text-forest-700">
