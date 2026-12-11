@@ -654,7 +654,7 @@ PROMPT;
         $line = fn (array $s) => sprintf(
             '- %s: %s (%s — %s)',
             $s['type']->name,
-            $s['available_units'] > 0 ? 'tersedia' : 'tidak tersedia',
+            $s['available_units'] > 0 ? $s['available_units'].' unit tersedia' : 'penuh',
             rupiah($s['total_price']),
             $s['price_breakdown']
         );
