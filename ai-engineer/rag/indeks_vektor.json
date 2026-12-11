@@ -1,7 +1,7 @@
 {
  "model": "gemini-embedding-001",
  "dim": 768,
- "sidik_kb": "e396e38510e56e61",
+ "sidik_kb": "c208cd06966d2d80",
  "jumlah": 295,
  "entri": [
   {
@@ -1147,7 +1147,7 @@
   {
    "id": "lokasi",
    "jenis": "isi",
-   "teks": "lokasi: Halo Kak 😊 33HomeStay berada di Kampung Tambang Ayam, Desa Tambang Ayam, dengan patokan tanjakan di sebelah kanan bila datang dari pertigaan. Di Google Maps lokasinya tercatat di Bandulu, Anyar, Kabupaten Serang, Banten 42166. Tautan peta: https://maps.app.goo.gl/x6YJ1inznBM5KM7W7. Tera House berada di lokasi yang berbeda, petunjuk arahnya dikonfirmasi admin."
+   "teks": "lokasi: Halo Kak 😊 33HomeStay berada di Kampung Tambang Ayam, Desa Tambang Ayam, dengan patokan tanjakan di sebelah kiri bila datang dari pertigaan. Di Google Maps lokasinya tercatat di Bandulu, Anyar, Kabupaten Serang, Banten 42166. Tautan peta: https://maps.app.goo.gl/x6YJ1inznBM5KM7W7. Tera House berada di lokasi yang berbeda, petunjuk arahnya dikonfirmasi admin."
   },
   {
    "id": "aman",
