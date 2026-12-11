@@ -1,0 +1,1483 @@
+{
+ "model": "gemini-embedding-001",
+ "dim": 768,
+ "sidik_kb": "e396e38510e56e61",
+ "jumlah": 295,
+ "entri": [
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "berapa dp minimal"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "dp berapa persen"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "biaya dp"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "berapa biaya untuk dp"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "bayar dp berapa lama batasnya"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "dp harus dibayar kapan"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "dp sama untuk semua kamar"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "dp wajib atau tidak"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "dp terlambat dibayar"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "batas waktu bayar dp"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "dp wajib dibayar"
+  },
+  {
+   "id": "dp",
+   "jenis": "tanya",
+   "teks": "berapa lama waktu bayar dp"
+  },
+  {
+   "id": "dp",
+   "jenis": "isi",
+   "teks": "pembayaran: Halo Kak 😊 DP minimal adalah 50% dari total biaya pemesanan, sama untuk semua tipe kamar dan durasi. Pelanggan diberi waktu 1x24 jam untuk membayar DP, sebaiknya lebih cepat agar kamar tidak didahului pelanggan lain."
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "pembayaran bisa pakai apa"
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "bisa bayar qris"
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "bisa bayar tunai"
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "metode pembayaran"
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "bisa transfer"
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "pelunasan kapan dan lewat apa"
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "cara pembayaran"
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "bayar lewat apa saja"
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "bisa bayar cash"
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "bayar di tempat"
+  },
+  {
+   "id": "bayar",
+   "jenis": "tanya",
+   "teks": "pembayaran tunai atau transfer"
+  },
+  {
+   "id": "bayar",
+   "jenis": "isi",
+   "teks": "pembayaran: Halo Kak 😊 Pembayaran diterima lewat QRIS dan transfer bank. Rincian pembayaran diberikan oleh admin lewat WhatsApp saat reservasi."
+  },
+  {
+   "id": "rekening",
+   "jenis": "tanya",
+   "teks": "no rekening nya berapa"
+  },
+  {
+   "id": "rekening",
+   "jenis": "tanya",
+   "teks": "nomor rekening"
+  },
+  {
+   "id": "rekening",
+   "jenis": "tanya",
+   "teks": "rekening untuk transfer dp"
+  },
+  {
+   "id": "rekening",
+   "jenis": "tanya",
+   "teks": "transfer ke mana"
+  },
+  {
+   "id": "rekening",
+   "jenis": "tanya",
+   "teks": "nomor qris"
+  },
+  {
+   "id": "rekening",
+   "jenis": "tanya",
+   "teks": "no rek"
+  },
+  {
+   "id": "rekening",
+   "jenis": "tanya",
+   "teks": "nomor rek"
+  },
+  {
+   "id": "rekening",
+   "jenis": "tanya",
+   "teks": "rekening bank"
+  },
+  {
+   "id": "rekening",
+   "jenis": "tanya",
+   "teks": "minta rekening"
+  },
+  {
+   "id": "rekening",
+   "jenis": "isi",
+   "teks": "pembayaran: Halo Kak 😊 Nomor rekening atau QRIS pembayaran diberikan oleh admin WhatsApp bisnis saat proses pemesanan."
+  },
+  {
+   "id": "bukti",
+   "jenis": "tanya",
+   "teks": "bukti transfer dikirim ke mana"
+  },
+  {
+   "id": "bukti",
+   "jenis": "tanya",
+   "teks": "kirim bukti bayar ke siapa"
+  },
+  {
+   "id": "bukti",
+   "jenis": "tanya",
+   "teks": "setelah dp apa yang terjadi"
+  },
+  {
+   "id": "bukti",
+   "jenis": "tanya",
+   "teks": "formulir check in"
+  },
+  {
+   "id": "bukti",
+   "jenis": "tanya",
+   "teks": "siapa yang memverifikasi pembayaran"
+  },
+  {
+   "id": "bukti",
+   "jenis": "tanya",
+   "teks": "setelah bayar dp harus apa"
+  },
+  {
+   "id": "bukti",
+   "jenis": "tanya",
+   "teks": "sesudah transfer apa lagi"
+  },
+  {
+   "id": "bukti",
+   "jenis": "tanya",
+   "teks": "konfirmasi pembayaran"
+  },
+  {
+   "id": "bukti",
+   "jenis": "tanya",
+   "teks": "abis bayar harus ngapain"
+  },
+  {
+   "id": "bukti",
+   "jenis": "isi",
+   "teks": "pembayaran: Halo Kak 😊 Bukti transfer dikirim langsung ke WhatsApp bisnis admin untuk diverifikasi. Setelah DP diverifikasi, pelanggan dikirimi formulir untuk mengisi tanggal dan jam check-in."
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "data apa yang harus dikirim untuk reservasi"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "syarat booking"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "info apa yang dibutuhkan untuk memesan"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "cara reservasi"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "cara booking"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "cara memesan"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "cara pesan"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "cara pesan kamar"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "pesan kamar dimana"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "mau pesan kamar bagaimana"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "bisa pesan lewat whatsapp"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "apa yang disiapkan untuk booking"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "tanya",
+   "teks": "data pemesan"
+  },
+  {
+   "id": "data_reservasi",
+   "jenis": "isi",
+   "teks": "reservasi: Halo Kak 😊 Pemesanan dilakukan lewat WhatsApp bisnis ke admin. Saat memesan, siapkan nama, asal, jam check-in, jam check-out, jenis kendaraan, dan jumlah tamu."
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "ada berapa kamar"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "tipe kamar apa saja"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "kamar apa saja yang ada"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "apa itu tera house"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "mezanin kamar nomor berapa"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "kamar standard ac nomor berapa"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "kamar kipas nomor berapa"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "tera house di mana"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "ada berapa jenis kamar"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "jenis kamar"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "macam macam kamar"
+  },
+  {
+   "id": "kamar",
+   "jenis": "tanya",
+   "teks": "kamar apa saja yang tersedia di homestay"
+  },
+  {
+   "id": "kamar",
+   "jenis": "isi",
+   "teks": "kamar: Halo Kak 😊 33HomeStay memiliki 6 kamar: Standard Room AC di kamar nomor 1, 2, dan 5, Standard Room Kipas di kamar nomor 4, Mezanin di kamar nomor 3, dan Tera House di kamar nomor 6. Tera House adalah bagian dari 33HomeStay tetapi berada di lokasi yang berbeda dari lokasi utama."
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "kapasitas kamar berapa orang"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "maksimal berapa orang"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "bisa untuk 4 orang"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "tambahan orang berapa"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "biaya extra bed"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "kelebihan orang kena biaya"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "tera house muat berapa orang"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "kapasitas tera house"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "kamar untuk rombongan keluarga"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "muat berapa tamu"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "lebih dari 2 orang kena biaya"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "tamu tambahan kena charge"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "kamar untuk 6 orang"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "bisa untuk 3 orang"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "kasur tambahan"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "tanya",
+   "teks": "maksimal tamu per kamar"
+  },
+  {
+   "id": "kapasitas",
+   "jenis": "isi",
+   "teks": "kamar: Halo Kak 😊 Kapasitas maksimal Standard Room AC dan Standard Room Kipas adalah 2 orang, Mezanin 4 orang, dan Tera House 2 orang. Bila tamu melebihi kapasitas, dikenakan tambahan Rp25.000 untuk setiap tamu tambahan. Extra bed bersifat opsional dengan biaya Rp50.000 per kasur."
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "fasilitas nya apa saja"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "fasilitas kamar"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "ada wifi"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "ada netflix"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "ada tv"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "ada dapur"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "dapur pribadi"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "kamar mandi di dalam"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "ada kamar mandi dalam"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "kamar ada ac nya"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "kamar kipas pakai kipas"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "mezanin pakai ac atau kipas"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "kamar mezanin ada ac"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "pendingin ruangan"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "boleh masak sendiri"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "ada alat masak"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "ada peralatan mandi"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "ada sabun"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "wifinya ada"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "ada wifi nya"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "apa saja yang ada di kamar"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "fasilitas penginapan"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "fasilitas homestay"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "tanya",
+   "teks": "fasilitas yang tersedia"
+  },
+  {
+   "id": "fasilitas",
+   "jenis": "isi",
+   "teks": "kamar: Halo Kak 😊 Setiap kamar dilengkapi Smart TV dengan Netflix, WiFi, dan kamar mandi di dalam. Standard Room AC, Mezanin, dan Tera House memakai AC, sedangkan Standard Room Kipas memakai kipas angin. Dapur pribadi tersedia di Standard Room AC, Standard Room Kipas, dan Tera House tanpa biaya tambahan, sedangkan Mezanin tidak memiliki dapur pribadi. Tamu boleh memasak sendiri di dapur tersebut. Peralatan mandi tersedia."
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harganya berapa"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga kamar per malam"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga weekend"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga weekday"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "berapa harga semalam"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "tarif kamar"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga tera house"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga standard ac"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga hari biasa dan akhir pekan"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga mezanin"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga kamar kipas"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga akhir pekan"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "berapa harga weekend"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "kamar termurah"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga paling murah"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga ac berapaan"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "harga kipas berapaan"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "mezanin berapaan"
+  },
+  {
+   "id": "harga",
+   "jenis": "tanya",
+   "teks": "tera house berapaan"
+  },
+  {
+   "id": "harga",
+   "jenis": "isi",
+   "teks": "harga: Halo Kak 😊 Harga per malam untuk hari biasa (Senin sampai Jumat) dan akhir pekan (Sabtu dan Minggu): Standard Room AC Rp270.000 dan Rp300.000, Standard Room Kipas Rp200.000 untuk keduanya, Mezanin Rp300.000 dan Rp350.000, Tera House Rp300.000 dan Rp350.000."
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "sewa per jam ada"
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "bisa sewa per jam"
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "harga transit"
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "paket transit 5 jam"
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "sewa kamar beberapa jam"
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "booking jam jam an"
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "tarif transit"
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "sewa siang hari"
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "booking siang saja"
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "sewa tanpa menginap"
+  },
+  {
+   "id": "transit",
+   "jenis": "tanya",
+   "teks": "sewa beberapa jam saja"
+  },
+  {
+   "id": "transit",
+   "jenis": "isi",
+   "teks": "harga: Halo Kak 😊 Sewa per jam tidak tersedia. Yang tersedia adalah paket transit maksimal 5 jam dengan check-in dan check-out di hari yang sama, berlaku untuk semua hari. Tarifnya: Standard Room AC Rp220.000, Standard Room Kipas Rp170.000, Mezanin Rp220.000, dan Tera House Rp270.000."
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "jam check in berapa"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "jam check out berapa"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "cek in jam berapa"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "cek out jam berapa"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "boleh check in lebih awal"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "boleh check out terlambat"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "early check in"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "late check out"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "jam masuk kamar"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "biaya check in lebih awal"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "jeda pembersihan"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "cara check in"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "check in ketemu siapa"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "ambil kunci dimana"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "check out terlambat boleh"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "boleh telat check out"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "ketemu siapa saat tiba"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "bertemu siapa saat sampai"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "datang pagi boleh masuk"
+  },
+  {
+   "id": "jam",
+   "jenis": "tanya",
+   "teks": "tiba lebih awal boleh masuk"
+  },
+  {
+   "id": "jam",
+   "jenis": "isi",
+   "teks": "jam: Halo Kak 😊 Check-in mulai pukul 14:00 dan check-out paling lambat pukul 11:00. Check-in lebih awal bisa bila kamar sudah kosong, dan check-out terlambat bisa bila kamar tidak dipesan tamu lain, masing-masing dengan biaya tambahan Rp50.000 per jam. Saat tiba, Kakak akan bertemu petugas yang berjaga di penginapan."
+  },
+  {
+   "id": "perpanjang",
+   "jenis": "tanya",
+   "teks": "bisa perpanjang menginap"
+  },
+  {
+   "id": "perpanjang",
+   "jenis": "tanya",
+   "teks": "mau tambah malam"
+  },
+  {
+   "id": "perpanjang",
+   "jenis": "tanya",
+   "teks": "lanjut menginap lagi"
+  },
+  {
+   "id": "perpanjang",
+   "jenis": "tanya",
+   "teks": "extend hari"
+  },
+  {
+   "id": "perpanjang",
+   "jenis": "tanya",
+   "teks": "perpanjangan menginap caranya"
+  },
+  {
+   "id": "perpanjang",
+   "jenis": "tanya",
+   "teks": "tambah semalam lagi"
+  },
+  {
+   "id": "perpanjang",
+   "jenis": "tanya",
+   "teks": "nambah malam"
+  },
+  {
+   "id": "perpanjang",
+   "jenis": "tanya",
+   "teks": "lanjut nginap lagi"
+  },
+  {
+   "id": "perpanjang",
+   "jenis": "tanya",
+   "teks": "tambah satu malam"
+  },
+  {
+   "id": "perpanjang",
+   "jenis": "isi",
+   "teks": "jam: Halo Kak 😊 Untuk memperpanjang menginap, admin mengecek dulu apakah kamar pada hari berikutnya sudah dipesan tamu lain. Bila belum ada pesanan, perpanjangan bisa dilanjutkan."
+  },
+  {
+   "id": "ketersediaan",
+   "jenis": "tanya",
+   "teks": "apakah kamar ready"
+  },
+  {
+   "id": "ketersediaan",
+   "jenis": "tanya",
+   "teks": "kamar mana saja yang ready"
+  },
+  {
+   "id": "ketersediaan",
+   "jenis": "tanya",
+   "teks": "kamar kosong tidak"
+  },
+  {
+   "id": "ketersediaan",
+   "jenis": "tanya",
+   "teks": "kamar tersedia"
+  },
+  {
+   "id": "ketersediaan",
+   "jenis": "tanya",
+   "teks": "cek ketersediaan kamar"
+  },
+  {
+   "id": "ketersediaan",
+   "jenis": "tanya",
+   "teks": "masih ada kamar"
+  },
+  {
+   "id": "ketersediaan",
+   "jenis": "tanya",
+   "teks": "masih ada yang kosong"
+  },
+  {
+   "id": "ketersediaan",
+   "jenis": "tanya",
+   "teks": "kamar masih ada"
+  },
+  {
+   "id": "ketersediaan",
+   "jenis": "isi",
+   "teks": "jam: Halo Kak 😊 Ketersediaan kamar bergantung pada tanggal yang diminta. Bila pada tanggal tersebut belum ada pesanan, seluruh 6 kamar tersedia. Cek ketersediaan lewat fitur cek tanggal di website atau tanyakan ke admin."
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "aturan menginap"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "boleh merokok"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "syarat menginap"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "harus bawa ktp"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "boleh bawa hewan"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "ada syarat untuk tamu"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "barang rusak harus ganti"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "boleh bawa kucing"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "boleh bawa anjing"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "pasangan belum menikah boleh menginap"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "syarat usia minimal"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "umur minimal menginap"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "kalau ada yang rusak"
+  },
+  {
+   "id": "aturan",
+   "jenis": "tanya",
+   "teks": "boleh bawa anak"
+  },
+  {
+   "id": "aturan",
+   "jenis": "isi",
+   "teks": "aturan: Halo Kak 😊 Tidak ada syarat identitas, usia minimum, atau status pasangan untuk menginap. Merokok dilarang di dalam kamar dan membawa hewan dilarang. Bila ada barang rusak atau hilang, tamu dikenakan denda sesuai aturan yang tertera di kamar."
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "dp hangus kalau batal"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "kebijakan pembatalan"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "dp bisa dikembalikan"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "kalau tidak datang bagaimana"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "ubah tanggal reservasi bisa berapa kali"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "batas jam tamu tidak datang"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "kalau kamar bentrok dp dikembalikan"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "kalau batal dp hilang"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "dp hilang kalau batal"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "telat datang bagaimana"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "terlambat datang bagaimana"
+  },
+  {
+   "id": "batal",
+   "jenis": "tanya",
+   "teks": "homestay yang membatalkan"
+  },
+  {
+   "id": "batal",
+   "jenis": "isi",
+   "teks": "aturan: Halo Kak 😊 Bila pelanggan membatalkan reservasi, DP hangus. Tamu yang belum datang sampai pukul 18:00 pada hari check-in dianggap tidak hadir dan DP hangus. Bila terjadi bentrok jadwal dari pihak homestay, DP dikembalikan sepenuhnya. Tanggal reservasi hanya dapat diubah satu kali. Pengajuan pembatalan disampaikan kepada admin."
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "lokasinya dimana"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "alamat lengkap"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "dimana letak homestay"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "cara menuju lokasi"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "alamat 33homestay"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "di daerah mana"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "link maps"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "tautan peta"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "patokan lokasi"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "alamatnya dimana"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "dimana alamat"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "share lokasi"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "kirim lokasi"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "tanya",
+   "teks": "petunjuk arah ke lokasi"
+  },
+  {
+   "id": "lokasi",
+   "jenis": "isi",
+   "teks": "lokasi: Halo Kak 😊 33HomeStay berada di Kampung Tambang Ayam, Desa Tambang Ayam, dengan patokan tanjakan di sebelah kanan bila datang dari pertigaan. Di Google Maps lokasinya tercatat di Bandulu, Anyar, Kabupaten Serang, Banten 42166. Tautan peta: https://maps.app.goo.gl/x6YJ1inznBM5KM7W7. Tera House berada di lokasi yang berbeda, petunjuk arahnya dikonfirmasi admin."
+  },
+  {
+   "id": "aman",
+   "jenis": "tanya",
+   "teks": "apakah aman lokasinya"
+  },
+  {
+   "id": "aman",
+   "jenis": "tanya",
+   "teks": "lokasi aman"
+  },
+  {
+   "id": "aman",
+   "jenis": "tanya",
+   "teks": "daerahnya aman tidak"
+  },
+  {
+   "id": "aman",
+   "jenis": "isi",
+   "teks": "lokasi: Halo Kak 😊 Lokasi 33HomeStay aman dan nyaman untuk menginap."
+  },
+  {
+   "id": "parkir",
+   "jenis": "tanya",
+   "teks": "ada parkir motor"
+  },
+  {
+   "id": "parkir",
+   "jenis": "tanya",
+   "teks": "tempat parkir"
+  },
+  {
+   "id": "parkir",
+   "jenis": "tanya",
+   "teks": "bisa bawa mobil"
+  },
+  {
+   "id": "parkir",
+   "jenis": "tanya",
+   "teks": "parkir gratis"
+  },
+  {
+   "id": "parkir",
+   "jenis": "tanya",
+   "teks": "lahan parkir"
+  },
+  {
+   "id": "parkir",
+   "jenis": "tanya",
+   "teks": "parkir bayar"
+  },
+  {
+   "id": "parkir",
+   "jenis": "isi",
+   "teks": "lokasi: Halo Kak 😊 Parkir gratis."
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "ada sarapan"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "antar jemput"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "ada laundry"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "ada musala"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "ruang bersama"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "layanan tambahan apa saja"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "ada kolam renang"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "ada gym"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "makanan ke kamar"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "ada makanan"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "ada mushola"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "bisa beli makanan"
+  },
+  {
+   "id": "layanan",
+   "jenis": "tanya",
+   "teks": "jual makanan"
+  },
+  {
+   "id": "layanan",
+   "jenis": "isi",
+   "teks": "lokasi: Halo Kak 😊 Mohon maaf, layanan berikut tidak tersedia di 33HomeStay: sarapan, antar jemput, laundry, ruang bersama, musala, kolam renang, dan gym. Untuk makanan, tidak ada yang gratis. Bila ingin memesan makanan, silakan hubungi admin atau tanyakan langsung di tempat."
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "tempat wisata terdekat"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "dekat pantai"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "ada pantai di sekitar"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "pantai terdekat"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "apa yang menarik di sekitar"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "tempat makan terdekat"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "ada minimarket"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "transportasi umum"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "ada indomaret"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "ada alfamart"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "ada minimarket dekat"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "toko terdekat"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "naik angkot"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "angkutan umum"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "tanya",
+   "teks": "transportasi ke lokasi"
+  },
+  {
+   "id": "sekitar",
+   "jenis": "isi",
+   "teks": "lokasi: Halo Kak 😊 Tempat wisata terdekat adalah pantai, yaitu Pantai Sambolo 1, Pantai Sambolo 2, dan Pal Anyer. Tempat makan terdekat adalah Rumah Makan BM Anyer, minimarket terdekat adalah Indomaret Tambang Ayam, dan transportasi umum yang tersedia adalah angkot."
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "nomor whatsapp admin"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "kontak admin"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "hubungi admin"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "nomor wa admin berapa"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "nomor hp admin"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "admin balas jam berapa"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "siapa yang menangani pesan"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "instagram"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "tiktok"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "akun media sosial"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "nomor yang bisa dihubungi"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "nomor telepon"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "telepon admin"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "no hp pengelola"
+  },
+  {
+   "id": "kontak",
+   "jenis": "tanya",
+   "teks": "admin online jam berapa"
+  },
+  {
+   "id": "kontak",
+   "jenis": "isi",
+   "teks": "kontak: Halo Kak 😊 Admin 33HomeStay dapat dihubungi lewat WhatsApp bisnis di nomor 083851517910. Admin melayani 24 jam dan membalas secepatnya. Pesan ditangani oleh admin lapangan dan admin media sosial. Media sosial: Instagram dan TikTok @villadianyer."
+  },
+  {
+   "id": "nego",
+   "jenis": "tanya",
+   "teks": "bisa nego harga"
+  },
+  {
+   "id": "nego",
+   "jenis": "tanya",
+   "teks": "tawar harga"
+  },
+  {
+   "id": "nego",
+   "jenis": "tanya",
+   "teks": "kurangi harga dong"
+  },
+  {
+   "id": "nego",
+   "jenis": "tanya",
+   "teks": "mau komplain"
+  },
+  {
+   "id": "nego",
+   "jenis": "tanya",
+   "teks": "keluhan"
+  },
+  {
+   "id": "nego",
+   "jenis": "tanya",
+   "teks": "minta refund"
+  },
+  {
+   "id": "nego",
+   "jenis": "tanya",
+   "teks": "pengembalian dana"
+  },
+  {
+   "id": "nego",
+   "jenis": "tanya",
+   "teks": "data tamu lain"
+  },
+  {
+   "id": "nego",
+   "jenis": "isi",
+   "teks": "dialihkan: Hal ini ditangani admin."
+  }
+ ]
+}

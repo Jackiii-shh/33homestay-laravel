@@ -21,6 +21,9 @@ use RuntimeException;
  */
 class ChatbotService
 {
+    /** Ambang skor ekstraktif minimum (setara RAG_LANGSUNG) agar jawaban RAG diterima pada jalur intent 'lainnya'. */
+    private const LAINNYA_RAG_MIN_SCORE = 0.90;
+
     /** @var array<int, array{type:string,label:string,url:string}> */
     private array $actions = [];
 
@@ -183,6 +186,51 @@ class ChatbotService
                 'guests' => isset($entities['guests']) ? (int) $entities['guests'] : null,
             ]),
         ];
+
+        // Untuk intent 'lainnya', coba RAG lebih dulu sebelum eskalasi WA atau penolakan sopan.
+        // Terima jawaban RAG hanya jika disusun Gemini atau skor ekstraktif >= LAINNYA_RAG_MIN_SCORE (setara RAG_LANGSUNG).
+        // Bila lolos, kembalikan jawaban RAG dengan intent dilaporkan 'tanya_info'.
+        if ($intent === 'lainnya') {
+            $ditemukan = false;
+            try {
+                $ragRes = Http::withHeaders($headers)->timeout($timeout)
+                    ->post($baseUrl.'/api/v1/rag/answer', [
+                        'question' => AiLog::sanitizePhone(Str::limit(trim($message), 600, '')),
+                        'text' => AiLog::sanitizePhone(Str::limit(trim($message), 600, '')),
+                        'history' => $this->sanitizeHistory($history),
+                    ]);
+
+                if ($ragRes->successful()) {
+                    $rag = $ragRes->json();
+                    $found = is_array($rag) && ($rag['found_in_docs'] ?? false) === true;
+                    $answer = is_array($rag) ? trim((string) ($rag['answer'] ?? $rag['reply'] ?? '')) : '';
+                    $answerSource = is_array($rag) && is_string($rag['answer_source'] ?? null)
+                        ? strtolower($rag['answer_source'])
+                        : '';
+                    $skor = is_array($rag) && is_numeric($rag['skor'] ?? null)
+                        ? (float) $rag['skor']
+                        : null;
+                    $lolosSyarat = str_starts_with($answerSource, 'gemini')
+                        || ($skor !== null && $skor >= self::LAINNYA_RAG_MIN_SCORE);
+
+                    if ($found && $answer !== '' && $lolosSyarat) {
+                        $ditemukan = true;
+                        Log::info('chatbot.lainnya_rag', ['ditemukan' => true]);
+
+                        return [
+                            'reply' => $answer,
+                            'actions' => [],
+                            'mode' => 'fastapi',
+                            'intent' => 'tanya_info',
+                        ];
+                    }
+                }
+            } catch (\Throwable) {
+                // Jangan melempar galat; lanjutkan ke perilaku lama di bawah.
+            }
+
+            Log::info('chatbot.lainnya_rag', ['ditemukan' => $ditemukan]);
+        }
 
         // Pemicu eskalasi 1: confidence di bawah ambang keyakinan
         $ragDulu = $intent === 'tanya_info'
@@ -606,7 +654,7 @@ PROMPT;
         $line = fn (array $s) => sprintf(
             '- %s: %s (%s — %s)',
             $s['type']->name,
-            $s['available_units'] > 0 ? 'tersedia' : 'tidak tersedia',
+            $s['available_units'] > 0 ? $s['available_units'].' unit tersedia' : 'penuh',
             rupiah($s['total_price']),
             $s['price_breakdown']
         );

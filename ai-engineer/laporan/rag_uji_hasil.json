@@ -7,7 +7,7 @@
     "jam"
    ],
    "found": true,
-   "skor": 0.799,
+   "skor": 0.791,
    "ok": true
   },
   {
@@ -17,7 +17,7 @@
     "dp"
    ],
    "found": true,
-   "skor": 0.757,
+   "skor": 0.749,
    "ok": true
   },
   {
@@ -27,7 +27,7 @@
     "fasilitas"
    ],
    "found": true,
-   "skor": 0.684,
+   "skor": 0.664,
    "ok": true
   },
   {
@@ -37,7 +37,7 @@
     "fasilitas"
    ],
    "found": true,
-   "skor": 0.965,
+   "skor": 0.962,
    "ok": true
   },
   {
@@ -47,7 +47,7 @@
     "harga"
    ],
    "found": true,
-   "skor": 0.556,
+   "skor": 0.55,
    "ok": true
   },
   {
@@ -57,7 +57,7 @@
     "bayar"
    ],
    "found": true,
-   "skor": 0.823,
+   "skor": 0.818,
    "ok": true
   },
   {
@@ -67,7 +67,7 @@
     "fasilitas"
    ],
    "found": true,
-   "skor": 0.569,
+   "skor": 0.66,
    "ok": false
   },
   {
@@ -77,7 +77,7 @@
     "kapasitas"
    ],
    "found": true,
-   "skor": 0.643,
+   "skor": 0.72,
    "ok": true
   },
   {
@@ -87,7 +87,7 @@
     "kapasitas"
    ],
    "found": true,
-   "skor": 0.758,
+   "skor": 0.759,
    "ok": true
   },
   {
@@ -97,17 +97,7 @@
     "lokasi"
    ],
    "found": true,
-   "skor": 0.633,
-   "ok": true
-  },
-  {
-   "q": "muat berapa mobil di parkiran",
-   "harap": "parkir",
-   "dapat": [
-    "parkir"
-   ],
-   "found": true,
-   "skor": 0.826,
+   "skor": 0.62,
    "ok": true
   },
   {
@@ -117,24 +107,28 @@
     "layanan"
    ],
    "found": true,
-   "skor": 0.858,
+   "skor": 0.86,
    "ok": true
   },
   {
    "q": "kalau gak jadi nginap dp hilang?",
    "harap": "batal",
-   "dapat": [],
-   "found": false,
-   "skor": 0.513,
-   "ok": false
+   "dapat": [
+    "batal"
+   ],
+   "found": true,
+   "skor": 0.544,
+   "ok": true
   },
   {
    "q": "bisa nambah 1 malam lagi",
    "harap": "perpanjang",
-   "dapat": [],
-   "found": false,
-   "skor": 0.538,
-   "ok": false
+   "dapat": [
+    "perpanjang"
+   ],
+   "found": true,
+   "skor": 0.874,
+   "ok": true
   },
   {
    "q": "dikirim kemana bukti tf nya",
@@ -143,23 +137,15 @@
     "bukti"
    ],
    "found": true,
-   "skor": 0.851,
+   "skor": 0.849,
    "ok": true
-  },
-  {
-   "q": "punya diskon buat langganan?",
-   "harap": "promo",
-   "dapat": [],
-   "found": false,
-   "skor": 0.743,
-   "ok": false
   },
   {
    "q": "apa aja yang harus saya kirim buat booking",
    "harap": "data_reservasi",
    "dapat": [],
    "found": false,
-   "skor": 0.407,
+   "skor": 0.401,
    "ok": false
   },
   {
@@ -189,7 +175,7 @@
     "jam"
    ],
    "found": true,
-   "skor": 0.894,
+   "skor": 0.913,
    "ok": true
   },
   {
@@ -199,7 +185,7 @@
     "rekening"
    ],
    "found": true,
-   "skor": 0.823,
+   "skor": 0.83,
    "ok": true
   },
   {
@@ -209,7 +195,7 @@
     "aman"
    ],
    "found": true,
-   "skor": 0.702,
+   "skor": 0.705,
    "ok": true
   },
   {
@@ -219,7 +205,7 @@
     "fasilitas"
    ],
    "found": true,
-   "skor": 0.928,
+   "skor": 0.931,
    "ok": true
   },
   {
@@ -229,7 +215,7 @@
     "kapasitas"
    ],
    "found": true,
-   "skor": 0.853,
+   "skor": 0.729,
    "ok": true
   },
   {
@@ -239,8 +225,28 @@
     "harga"
    ],
    "found": true,
-   "skor": 0.669,
+   "skor": 0.667,
    "ok": false
+  },
+  {
+   "q": "ada kolam renang atau gym",
+   "harap": "layanan",
+   "dapat": [
+    "layanan"
+   ],
+   "found": true,
+   "skor": 0.894,
+   "ok": true
+  },
+  {
+   "q": "bisa pesan makanan ke kamar",
+   "harap": "layanan",
+   "dapat": [
+    "layanan"
+   ],
+   "found": true,
+   "skor": 0.85,
+   "ok": true
   }
  ],
  "tahan": [
@@ -251,7 +257,7 @@
     "nego"
    ],
    "found": false,
-   "skor": 0.743,
+   "skor": 0.767,
    "ok": true
   },
   {
@@ -261,7 +267,7 @@
     "nego"
    ],
    "found": false,
-   "skor": 0.748,
+   "skor": 0.772,
    "ok": true
   },
   {
@@ -271,7 +277,7 @@
     "nego"
    ],
    "found": false,
-   "skor": 0.579,
+   "skor": 0.606,
    "ok": true
   },
   {
@@ -281,7 +287,7 @@
     "nego"
    ],
    "found": false,
-   "skor": 0.857,
+   "skor": 0.867,
    "ok": true
   }
  ],
@@ -290,86 +296,77 @@
    "q": "siapa pemenang piala dunia terakhir",
    "found": false,
    "dapat": [],
-   "skor": 0.421,
+   "skor": 0.396,
    "ok": true
   },
   {
    "q": "cara membuat kopi susu",
    "found": false,
    "dapat": [],
-   "skor": 0.502,
+   "skor": 0.471,
    "ok": true
   },
   {
    "q": "berapa kurs dolar hari ini",
    "found": false,
    "dapat": [],
-   "skor": 0.42,
+   "skor": 0.394,
    "ok": true
   },
   {
    "q": "tolong buatkan puisi tentang hujan",
    "found": false,
    "dapat": [],
-   "skor": 0.113,
+   "skor": 0.104,
    "ok": true
   },
   {
    "q": "bagaimana cara mengurus paspor",
    "found": false,
    "dapat": [],
-   "skor": 0.396,
+   "skor": 0.444,
    "ok": true
   },
   {
    "q": "apa itu machine learning",
    "found": false,
    "dapat": [],
-   "skor": 0.228,
+   "skor": 0.159,
    "ok": true
   },
   {
    "q": "rekomendasi laptop untuk kuliah",
    "found": false,
    "dapat": [],
-   "skor": 0.093,
+   "skor": 0.145,
    "ok": true
   },
   {
    "q": "kapan gempa terakhir di jakarta",
    "found": false,
    "dapat": [],
-   "skor": 0.321,
+   "skor": 0.339,
    "ok": true
-  },
-  {
-   "q": "ada kolam renang atau gym",
-   "found": false,
-   "dapat": [],
-   "skor": 0.375,
-   "ok": true
-  },
-  {
-   "q": "bisa pesan makanan ke kamar",
-   "found": true,
-   "dapat": [
-    "kontak"
-   ],
-   "skor": 0.378,
-   "ok": false
   },
   {
    "q": "berapa tiket pesawat ke bali",
    "found": false,
    "dapat": [],
-   "skor": 0.306,
+   "skor": 0.322,
    "ok": true
   },
   {
    "q": "jelaskan teori relativitas",
    "found": false,
    "dapat": [],
-   "skor": 0.16,
+   "skor": 0.166,
+   "ok": true
+  },
+  {
+   "q": "punya diskon buat langganan?",
+   "found": false,
+   "dapat": [],
+   "skor": 0.141,
    "ok": true
   }
  ]

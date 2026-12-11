@@ -13,6 +13,8 @@ from fastapi.testclient import TestClient
 
 import service.main as M
 from service import generasi as G
+from service import vektor as VK
+VK._kirim = lambda *a, **k: (_ for _ in ()).throw(VK.GalatEmbed('jaringan', 'uji: tanpa jaringan'))   # embedding tidak boleh menyentuh jaringan saat uji
 
 H = {'X-API-Key': 'kunci-uji'}
 HASIL = []
@@ -101,6 +103,12 @@ cek('JSON rusak -> None', G.jawab(Q, KB) is None)
 pakai(lambda m, p: Palsu(200, mentah={'candidates': [{'content': {'parts': [{'text': 'pikir...', 'thought': True}, {'text': json.dumps({'ditemukan': True, 'jawaban': 'Ada dapur pribadi.', 'id': ['fasilitas']})}]}}]}))
 g = G.jawab(Q, KB)
 cek('bagian thought dibuang', g and g['answer'] == 'Ada dapur pribadi.')
+
+pakai(ok({'ditemukan': True, 'jawaban': 'Halo Kak 😊 Di 33HomeStay tersedia WiFi di setiap kamar.', 'id': ['fasilitas']}))
+g = G.jawab('internet nya ada', KB)
+cek('nama usaha 33HomeStay di jawaban bukan angka liar (tidak ditolak)', g is not None and g['found_in_docs'])
+pakai(ok({'ditemukan': True, 'jawaban': 'Halo Kak 😊 Biaya tambahan 33 ribu per orang.', 'id': ['kapasitas']}))
+cek('angka 33 yang berdiri sendiri tetap ditolak', G.jawab('extra orang berapa', KB) is None)
 
 pakai(ok({'ditemukan': True, 'jawaban': 'Parkir gratis, biaya Rp50.000 per hari.', 'id': ['parkir']}))
 cek('angka karangan ditolak', G.jawab('parkir gratis ga?', KB) is None)
