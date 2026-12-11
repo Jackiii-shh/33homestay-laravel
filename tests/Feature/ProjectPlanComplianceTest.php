@@ -67,7 +67,7 @@ class ProjectPlanComplianceTest extends TestCase
             'message' => "Cek ketersediaan {$in} sampai {$out}, no saya 081299887766",
         ])->assertOk();
 
-        $this->assertStringContainsString('Mezanin: tersedia', $resBeforeDp->json('reply'));
+        $this->assertStringContainsString('Mezanin: 1 unit tersedia', $resBeforeDp->json('reply'));
 
         // Pastikan riwayat ai_logs tercatat dan nomor telepon disensor
         $log = AiLog::latest('id')->first();
@@ -83,7 +83,7 @@ class ProjectPlanComplianceTest extends TestCase
             'message' => "Cek ketersediaan {$in} sampai {$out}",
         ])->assertOk();
 
-        $this->assertStringContainsString('Mezanin: tidak tersedia', $resAfterDp->json('reply'));
+        $this->assertStringContainsString('Mezanin: penuh', $resAfterDp->json('reply'));
     }
 
     public function test_smart_whatsapp_extractor_extracts_fields_marks_missing_and_rejects_empty(): void
