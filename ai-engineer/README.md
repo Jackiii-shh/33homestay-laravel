@@ -229,7 +229,9 @@ Contoh `/intent/classify`: request `{"text": "Mau booking kamar AC tanggal 12-14
 
 **Kode galat** (badan seragam `{"ok": false, "kode_galat": ..., "pesan": ...}`): `401` kunci salah atau tidak ada, `422` masukan tidak valid (teks bukan string, kosong, atau > 600 karakter; format tanggal salah), `429` melebihi batas permintaan per menit, `503` layanan atau model belum siap.
 
-**Kegagalan layanan AI dan kuota gratis.** Panggilan Gemini memiliki batas waktu per percobaan (4 detik), satu percobaan ulang untuk galat sementara, batas total 9 detik, pembatas 12 permintaan per menit (di bawah batas paket gratis), dan pemutus otomatis (setelah 4 kegagalan berturut-turut model dilewati 60 detik). Panggilan embedding punya batas 2,5 detik. Bila semuanya gagal, sistem memakai jawaban ekstraktif atau mengarahkan tamu ke admin; aplikasi tidak berhenti. Di sisi Laravel, timeout dibatasi (25 detik) dan ada mode cadangan berbasis aturan bila layanan tidak dapat dihubungi.
+**Kegagalan layanan AI dan kuota gratis.** Panggilan Gemini memiliki batas waktu per percobaan (10 detik di Render; bawaan kode 4 detik), satu percobaan ulang untuk galat sementara, batas total 20 detik di Render (bawaan kode 9 detik), pembatas 12 permintaan per menit (di bawah batas paket gratis), dan pemutus otomatis (setelah 4 kegagalan berturut-turut model dilewati 60 detik). Panggilan embedding punya batas 2,5 detik. Bila semuanya gagal, sistem memakai jawaban ekstraktif atau mengarahkan tamu ke admin; aplikasi tidak berhenti. Di sisi Laravel, timeout dibatasi (25 detik) dan ada mode cadangan berbasis aturan bila layanan tidak dapat dihubungi.
+
+Kontrak API lengkap (request, response, kode galat, konfigurasi Laravel): [KONTRAK_API.md](KONTRAK_API.md)
 
 ## 13. Setup environment
 
