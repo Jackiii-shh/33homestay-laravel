@@ -78,7 +78,7 @@ class ProjectPlanComplianceTest extends TestCase
         // 2. Catat pembayaran DP -> status menjadi Terkonfirmasi
         $payments->record($r, ['amount' => $r->minimumDp(), 'method' => 'transfer']);
 
-        // Sekarang di Chatbot unit Mezanin harus tampil penuh
+        // Sekarang di Chatbot unit Mezanin harus tampil tidak tersedia
         $resAfterDp = $this->postJson('/chatbot', [
             'message' => "Cek ketersediaan {$in} sampai {$out}",
         ])->assertOk();
@@ -195,5 +195,49 @@ class ProjectPlanComplianceTest extends TestCase
             ->assertOk()
             ->assertSee('Dasbor Interaktif Pemantauan Bisnis')
             ->assertSee('Riwayat Panggilan Layanan AI');
+    }
+
+    public function test_owner_rules_checkout_11_extra_guests_and_fastapi_threshold(): void
+    {
+        $this->seed(RoomSeeder::class);
+
+        $this->assertSame('11:00', config('homestay.checkout_time'));
+        $this->assertSame(0.50, config('services.fastapi.confidence_threshold'));
+
+        // Melebihi kapasitas standar (Standard AC kap. 2 org -> 4 tamu + 1 extra bed) tidak diblokir
+        $room = Room::where('code', 'K1')->firstOrFail();
+        $in = now()->addDays(10)->toDateString();
+        $out = now()->addDays(12)->toDateString(); // 2 malam
+
+        // Landing page tetap menampilkan tombol WA dan info tamu tambahan
+        $this->get('/?check_in='.$in.'&check_out='.$out.'&guests=4')
+            ->assertOk()
+            ->assertSee('2 tamu tambahan')
+            ->assertSee('Pesan via WhatsApp');
+
+        // Form / API pengelola tetap menampilkan kamar K1 (kap. 2) untuk 4 tamu
+        $staff = $this->user('pengelola');
+        $this->actingAs($staff)
+            ->getJson('/pengelola/api/kamar-tersedia?check_in='.$in.'&check_out='.$out.'&guests=4&extra_beds=1')
+            ->assertOk()
+            ->assertJsonFragment(['code' => 'K1', 'extra_guests' => 2]);
+
+        // ReservationService menghitung biaya dasar + 2 tamu tambahan (2*25rb*2) + 1 extra bed (50rb*2)
+        $base = $room->type->calculateStayPricing($in, $out)['total_price'];
+        $expectedTotal = $base + (2 * 25000 * 2) + (1 * 50000 * 2);
+
+        $res = app(ReservationService::class)->create([
+            'room_id' => $room->id,
+            'guest_name' => 'Tamu Ekstra',
+            'guest_count' => 4,
+            'extra_beds' => 1,
+            'check_in' => $in,
+            'check_out' => $out,
+            'check_in_time' => '14:00',
+            'channel' => 'whatsapp',
+        ], $staff);
+
+        $this->assertSame($expectedTotal, $res->total_price);
+        $this->assertStringContainsString('Extra bed: 1 unit', (string) $res->notes);
     }
 }

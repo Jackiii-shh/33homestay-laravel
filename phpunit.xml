@@ -28,6 +28,8 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="ANTHROPIC_API_KEY" value=""/>
+        <env name="FASTAPI_URL" value=""/>
+        <env name="FASTAPI_KEY" value=""/>
         <env name="HOMESTAY_WHATSAPP" value="6283851517910"/>
     </php>
 </phpunit>

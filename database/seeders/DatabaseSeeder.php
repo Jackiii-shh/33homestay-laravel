@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             RoomSeeder::class,
             ExpenseSeeder::class,
-            ActualReservationsSeeder::class, // Mengimpor seluruh 1.578 transaksi riil buku tamu owner
+            ActualReservationsSeeder::class, // Mengimpor dataset reservasi sintetis terkalibrasi (synthetic_reservations.csv)
         ]);
     }
 }

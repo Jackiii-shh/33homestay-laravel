@@ -1,0 +1,60 @@
+{
+ "set": "dev",
+ "tanggal": "2026-12-11 02:01",
+ "model_embedding": "gemini-embedding-001",
+ "dim": 768,
+ "jumlah_berjawaban": 105,
+ "jumlah_tidak_ada": 19,
+ "metode": {
+  "tfidf": {
+   "hit_at_1": 100,
+   "hit_at_3": 103,
+   "auc_ada_vs_tidak": 0.8679
+  },
+  "embedding": {
+   "hit_at_1": 103,
+   "hit_at_3": 105,
+   "auc_ada_vs_tidak": 0.9083
+  },
+  "gabungan": {
+   "hit_at_1": 104,
+   "hit_at_3": 105,
+   "auc_ada_vs_tidak": 0.9033
+  }
+ },
+ "konteks_produksi": "gabungan (RRF) 4 entri teratas; ditetapkan sebelum set uji dijalankan",
+ "gagal_embedding_peringkat_1": [
+  {
+   "q": "bisa bawa 3 orang ga di kamar ac",
+   "harap": [
+    "kapasitas"
+   ],
+   "embedding_top3": [
+    "fasilitas",
+    "kapasitas",
+    "kamar"
+   ],
+   "tfidf_top3": [
+    "kapasitas",
+    "ketersediaan",
+    "fasilitas"
+   ]
+  },
+  {
+   "q": "berapa semalam kamar ac",
+   "harap": [
+    "harga"
+   ],
+   "embedding_top3": [
+    "fasilitas",
+    "harga",
+    "kamar"
+   ],
+   "tfidf_top3": [
+    "harga",
+    "perpanjang",
+    "fasilitas"
+   ]
+  }
+ ]
+}

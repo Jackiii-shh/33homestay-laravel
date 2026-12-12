@@ -14,15 +14,25 @@
         </p>
     </div>
     <div class="flex flex-wrap gap-2">
-        <a href="{{ route('reservations.export.csv') }}"
+        <a href="{{ route('reservations.export.csv', ['format' => 'xlsx']) }}"
            class="inline-flex items-center gap-2 rounded-xl bg-forest-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow hover:bg-forest-900 transition">
             <x-icon name="file-check" class="h-4 w-4" />
-            <span>Unduh CSV Reservasi Anonim ({{ number_format($totalAnonReservations, 0, ',', '.') }} baris)</span>
+            <span>Excel Reservasi ({{ number_format($totalAnonReservations, 0, ',', '.') }} baris)</span>
+        </a>
+        <a href="{{ route('reservations.export.csv') }}"
+           class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50 transition">
+            <x-icon name="clipboard-list" class="h-4 w-4 text-forest-700" />
+            <span>CSV Reservasi</span>
+        </a>
+        <a href="{{ route('owner.payments', ['export' => 'xlsx']) }}"
+           class="inline-flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2.5 text-xs sm:text-sm font-bold text-emerald-800 ring-1 ring-inset ring-emerald-600/25 hover:bg-emerald-100 transition">
+            <x-icon name="receipt" class="h-4 w-4 text-emerald-700" />
+            <span>Excel Pembayaran</span>
         </a>
         <a href="{{ route('owner.payments', ['export' => 'csv']) }}"
-           class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50 transition">
-            <x-icon name="receipt" class="h-4 w-4 text-forest-700" />
-            <span>Unduh CSV Pembayaran Anonim</span>
+           class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50 transition">
+            <x-icon name="clipboard-list" class="h-4 w-4 text-slate-500" />
+            <span>CSV Pembayaran</span>
         </a>
     </div>
 </div>
