@@ -50,6 +50,9 @@ class ActivityLog extends Model
         'room_status_changed' => 'Status kamar diubah',
         'master_data_changed' => 'Data master diubah',
         'user_changed' => 'Pengguna diubah',
+        'whatsapp_takeover' => 'WhatsApp: percakapan diambil alih',
+        'whatsapp_return_to_ai' => 'WhatsApp: kembali ke mode AI',
+        'whatsapp_auto_handover' => 'WhatsApp: dialihkan otomatis ke Pengelola',
     ];
 
     public function actionLabel(): string
@@ -57,3 +60,4 @@ class ActivityLog extends Model
         return self::ACTION_LABELS[$this->action] ?? $this->action;
     }
 }
+    

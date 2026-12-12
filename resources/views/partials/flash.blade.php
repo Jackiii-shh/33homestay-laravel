@@ -12,6 +12,13 @@
     </div>
 @endif
 
+@if (session('info'))
+    <div class="mb-4 flex items-center gap-2.5 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs sm:text-sm text-sky-800">
+        <x-icon name="info" class="h-4 w-4 flex-shrink-0 text-sky-600" />
+        <span>{{ session('info') }}</span>
+    </div>
+@endif
+
 @if ($errors->any() && ! ($hideErrors ?? false))
     <div class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs sm:text-sm text-rose-800">
         <p class="flex items-center gap-2 font-bold">

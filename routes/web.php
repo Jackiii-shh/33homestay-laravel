@@ -121,6 +121,39 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:pengelola')->group(function () {
         Route::get('/pengelola/dashboard', [Staff\DashboardController::class, 'index'])
             ->name('staff.dashboard');
+        Route::get('/pengelola/whatsapp', [Staff\WhatsAppInboxController::class, 'index'])
+            ->name('staff.whatsapp.index');
+        Route::get('/pengelola/whatsapp/unread', [Staff\WhatsAppInboxController::class, 'unread'])
+            ->middleware('throttle:120,1')
+            ->name('staff.whatsapp.unread');
+        Route::post('/pengelola/whatsapp/integration/embedded-signup', [
+            Staff\WhatsAppIntegrationController::class,
+            'completeEmbeddedSignup',
+        ])->middleware('throttle:5,1')
+            ->name('staff.whatsapp.integration.embedded-signup');
+        Route::post('/pengelola/whatsapp/integration/check', [
+            Staff\WhatsAppIntegrationController::class,
+            'checkConnection',
+        ])->middleware('throttle:10,1')
+            ->name('staff.whatsapp.integration.check');
+        Route::post('/pengelola/whatsapp/integration/sync', [
+            Staff\WhatsAppIntegrationController::class,
+            'requestBusinessAppDataSync',
+        ])->middleware('throttle:4,1')
+            ->name('staff.whatsapp.integration.sync');
+        Route::get('/pengelola/whatsapp/{conversation}', [Staff\WhatsAppInboxController::class, 'show'])
+            ->whereNumber('conversation')
+            ->name('staff.whatsapp.show');
+        Route::post('/pengelola/whatsapp/{conversation}/reply', [Staff\WhatsAppInboxController::class, 'reply'])
+            ->whereNumber('conversation')
+            ->middleware('throttle:10,1')
+            ->name('staff.whatsapp.reply');
+        Route::post('/pengelola/whatsapp/{conversation}/takeover', [Staff\WhatsAppInboxController::class, 'takeover'])
+            ->whereNumber('conversation')
+            ->name('staff.whatsapp.takeover');
+        Route::post('/pengelola/whatsapp/{conversation}/return-to-ai', [Staff\WhatsAppInboxController::class, 'returnToAi'])
+            ->whereNumber('conversation')
+            ->name('staff.whatsapp.return-to-ai');
         Route::get('/pengelola/api/kamar-tersedia', [Staff\ApiController::class, 'availableRooms'])
             ->name('staff.api.rooms');
 

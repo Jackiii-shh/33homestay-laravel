@@ -28,6 +28,13 @@
 </head>
 @php
     $user = auth()->user();
+    $whatsappUnreadTotal = $user->isPengelola()
+        ? \App\Models\Message::query()
+            ->where('direction', \App\Models\Message::DIRECTION_INCOMING)
+            ->where('sender_type', \App\Models\Message::SENDER_CUSTOMER)
+            ->whereNull('read_at')
+            ->count()
+        : 0;
     $nav = $user->isOwner()
         ? [
             ['owner.dashboard', 'Dashboard Owner', 'layout-dashboard', 'owner.dashboard'],
@@ -43,6 +50,7 @@
         ]
         : [
             ['staff.dashboard', 'Dashboard', 'layout-dashboard', 'staff.dashboard'],
+            ['staff.whatsapp.index', 'WhatsApp Inbox', 'whatsapp', 'staff.whatsapp.*'],
             ['reservations.create', 'Reservasi Baru', 'plus-circle', 'reservations.create'],
             ['reservations.index', 'Daftar Reservasi', 'clipboard-list', 'reservations.index'],
             ['calendar', 'Kalender Ketersediaan', 'calendar-days', 'calendar'],
@@ -79,6 +87,13 @@
                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 transition {{ $active ? 'bg-forest-800 text-white font-bold shadow-sm' : 'text-forest-200 hover:bg-white/10 hover:text-white' }}">
                         <x-icon name="{{ $icon }}" class="h-4 w-4 {{ $active ? 'text-sand-300' : 'text-forest-400' }}" />
                         <span>{{ $label }}</span>
+                        @if ($route === 'staff.whatsapp.index')
+                            <span
+                                data-whatsapp-sidebar-unread
+                                data-poll-url="{{ route('staff.whatsapp.unread') }}"
+                                class="ml-auto rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-extrabold text-white {{ $whatsappUnreadTotal > 0 ? '' : 'hidden' }}"
+                            >{{ $whatsappUnreadTotal }}</span>
+                        @endif
                     </a>
                 @endforeach
             </nav>
@@ -139,6 +154,51 @@
                 btn.innerHTML = '<span>Memproses…</span>';
             }
         });
+    </script>
+    <script>
+        (() => {
+            const badge = document.querySelector('[data-whatsapp-sidebar-unread]');
+            if (!badge) return;
+
+            const updateUnreadCounts = async () => {
+                if (document.hidden) return;
+
+                try {
+                    const response = await fetch(badge.dataset.pollUrl, {
+                        headers: { Accept: 'application/json' },
+                        credentials: 'same-origin',
+                    });
+                    if (!response.ok) throw new Error(`Unread polling failed: ${response.status}`);
+
+                    const data = await response.json();
+                    document.querySelectorAll('[data-whatsapp-poll-error]').forEach((item) => {
+                        item.classList.add('hidden');
+                    });
+                    const total = Number(data.total_unread) || 0;
+                    badge.textContent = String(total);
+                    badge.classList.toggle('hidden', total === 0);
+
+                    document.querySelectorAll('[data-whatsapp-total-unread]').forEach((item) => {
+                        item.textContent = `${total} pesan belum dibaca`;
+                    });
+
+                    document.querySelectorAll('[data-whatsapp-conversation-unread]').forEach((item) => {
+                        const count = Number((data.conversations || {})[item.dataset.whatsappConversationUnread]) || 0;
+                        item.textContent = `${count} belum dibaca`;
+                        item.classList.toggle('hidden', count === 0);
+                    });
+                } catch (error) {
+                    document.querySelectorAll('[data-whatsapp-poll-error]').forEach((item) => {
+                        item.classList.remove('hidden');
+                    });
+                    console.error('WhatsApp Inbox unread count could not be refreshed.', error);
+                }
+            };
+
+            updateUnreadCounts();
+            window.setInterval(updateUnreadCounts, 30000);
+            document.addEventListener('visibilitychange', updateUnreadCounts);
+        })();
     </script>
 </body>
 </html>
