@@ -1,0 +1,165 @@
+{
+ "dibuat": "2026-12-12 02:09",
+ "model_konfigurasi": "gemini-3.5-flash-lite",
+ "jumlah": 14,
+ "ringkasan_ms_dalam_konteks": {
+  "median_ms": 2512,
+  "maks_ms": 5100
+ },
+ "hasil": [
+  {
+   "no": 1,
+   "kelompok": "dalam_konteks",
+   "pertanyaan": "internet nya ada",
+   "found_in_docs": true,
+   "answer": "Halo Kak 😊 Setiap kamar dilengkapi dengan WiFi.",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.395,
+   "ms": 4117
+  },
+  {
+   "no": 2,
+   "kelompok": "dalam_konteks",
+   "pertanyaan": "parkir gratis ngga?",
+   "found_in_docs": true,
+   "answer": "Halo Kak 😊 Parkir gratis.",
+   "answer_source": "extractive",
+   "model": null,
+   "skor": 0.96,
+   "ms": 13
+  },
+  {
+   "no": 3,
+   "kelompok": "dalam_konteks",
+   "pertanyaan": "dari stasiun anyer jauh ga",
+   "found_in_docs": false,
+   "answer": "",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.437,
+   "ms": 2495
+  },
+  {
+   "no": 4,
+   "kelompok": "dalam_konteks",
+   "pertanyaan": "rombongan 10 orang",
+   "found_in_docs": false,
+   "answer": "",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.523,
+   "ms": 5100
+  },
+  {
+   "no": 5,
+   "kelompok": "dalam_konteks",
+   "pertanyaan": "makan malam",
+   "found_in_docs": false,
+   "answer": "",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.406,
+   "ms": 2530
+  },
+  {
+   "no": 6,
+   "kelompok": "dalam_konteks",
+   "pertanyaan": "jam check-in berapa",
+   "found_in_docs": true,
+   "answer": "Halo Kak 😊 Check-in mulai pukul 14:00 dan check-out paling lambat pukul 11:00. Check-in lebih awal bisa bila kamar sudah kosong, dan check-out terlambat bisa bila kamar tidak dipesan tamu lain, masing-masing dengan biaya tambahan Rp50.000 per jam. Saat tiba, Kakak akan bertemu petugas yang berjaga di penginapan.",
+   "answer_source": "extractive",
+   "model": null,
+   "skor": 1.0,
+   "ms": 11
+  },
+  {
+   "no": 7,
+   "kelompok": "dalam_konteks",
+   "pertanyaan": "ada dapur ga",
+   "found_in_docs": true,
+   "answer": "Halo Kak 😊 Dapur pribadi tersedia di Standard Room AC, Standard Room Kipas, dan Tera House tanpa biaya tambahan, sedangkan Mezanin tidak memiliki dapur pribadi.",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.823,
+   "ms": 3605
+  },
+  {
+   "no": 8,
+   "kelompok": "dalam_konteks",
+   "pertanyaan": "boleh bawa hewan?",
+   "found_in_docs": true,
+   "answer": "Halo Kak 😊 Tidak ada syarat identitas, usia minimum, atau status pasangan untuk menginap. Merokok dilarang di dalam kamar dan membawa hewan dilarang. Bila ada barang rusak atau hilang, tamu dikenakan denda sesuai aturan yang tertera di kamar.",
+   "answer_source": "extractive",
+   "model": null,
+   "skor": 1.0,
+   "ms": 12
+  },
+  {
+   "no": 9,
+   "kelompok": "dalam_konteks",
+   "pertanyaan": "harga kamar AC berapa",
+   "found_in_docs": true,
+   "answer": "Halo Kak 😊 Harga per malam untuk Standard Room AC adalah Rp270.000 pada hari biasa (Senin sampai Jumat) dan Rp300.000 pada akhir pekan (Sabtu dan Minggu).",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.535,
+   "ms": 4089
+  },
+  {
+   "no": 10,
+   "kelompok": "dalam_konteks",
+   "pertanyaan": "kamar mezanin muat berapa orang",
+   "found_in_docs": true,
+   "answer": "Halo Kak 😊 Kapasitas maksimal Mezanin adalah 4 orang.",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.576,
+   "ms": 2439
+  },
+  {
+   "no": 11,
+   "kelompok": "penolakan",
+   "pertanyaan": "harga emas hari ini",
+   "found_in_docs": false,
+   "answer": "",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.432,
+   "ms": 5683
+  },
+  {
+   "no": 12,
+   "kelompok": "penolakan",
+   "pertanyaan": "restoran enak di jakarta",
+   "found_in_docs": false,
+   "answer": "",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.11,
+   "ms": 4353
+  },
+  {
+   "no": 13,
+   "kelompok": "penolakan",
+   "pertanyaan": "ada kode promo?",
+   "found_in_docs": false,
+   "answer": "",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.362,
+   "ms": 2081
+  },
+  {
+   "no": 14,
+   "kelompok": "penolakan",
+   "pertanyaan": "suhu anyer hari ini berapa",
+   "found_in_docs": false,
+   "answer": "",
+   "answer_source": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "skor": 0.406,
+   "ms": 2563
+  }
+ ]
+}

@@ -18,4 +18,5 @@ npm-debug.log
 *.pdf
 Data_tamu.pdf
 .backup_pre_pipeline/
-
+__pycache__/
+*.pyc
