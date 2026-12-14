@@ -108,7 +108,11 @@
                         <td class="px-4 py-3 font-mono text-xs text-slate-500">{{ $e->room_code ?? '-' }}</td>
                         <td class="whitespace-nowrap px-4 py-3 text-right font-bold text-slate-900">{{ rupiah($e->amount) }}</td>
                         <td class="px-4 py-3 text-center">
-                            <form method="POST" action="{{ route('owner.expenses.destroy', $e) }}" onsubmit="return confirm('Hapus catatan pengeluaran ini?')">
+                            <form method="POST" action="{{ route('owner.expenses.destroy', $e) }}"
+                                  data-confirm-title="Hapus Catatan Pengeluaran?"
+                                  data-confirm="Catatan pengeluaran '{{ $e->name }}' akan dihapus permanen dari laporan."
+                                  data-confirm-button="Ya, Hapus"
+                                  data-confirm-tone="danger">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-xs text-rose-600 hover:text-rose-800 font-semibold">Hapus</button>
                             </form>

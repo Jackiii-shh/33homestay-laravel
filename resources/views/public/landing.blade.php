@@ -290,10 +290,10 @@
             <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-forest-700">
                 <span class="h-px w-8 bg-forest-400"></span> Tentang Kami
             </p>
-            <h2 class="mt-3 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">Hunian nyaman<br>di pesisir Anyer</h2>
+            <h2 class="mt-3 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">Hunian nyaman dan aman<br>di pesisir Anyer</h2>
             <p class="mt-4 leading-relaxed text-slate-600">
-                {{ $name }} berlokasi di Kp. Tambang Ayam, Desa Tambang Ayam, Anyer — dekat dengan Pantai Sambolo 2 Anyer dan berdekatan dengan Hotel Patra Jasa Anyer.
-                Pilihan tepat untuk liburan keluarga, istirahat bersama pasangan, atau santai bersama grup kecil.
+                {{ $name }} berlokasi di Kp. Tambang Ayam, Desa Tambang Ayam, berdekatan dengan Pantai Sambolo 2 Anyer dan Hotel Patra Jasa Anyer.
+                Pilihan tepat dengan pasangan, istirahat dengan pasangan, atau dengan teman.
             </p>
             <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
                 <div class="rounded-2xl border border-slate-100 bg-warm-50 p-4 text-center">

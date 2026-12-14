@@ -184,7 +184,11 @@
                                 </form>
                             @endif
                             @if ($r->checkInCutoff()->isPast())
-                                <form method="POST" action="{{ route('reservations.no-show', $r) }}" onsubmit="return confirm('Tandai NO-SHOW? DP hangus dan kamar dibuka kembali.')">@csrf
+                                <form method="POST" action="{{ route('reservations.no-show', $r) }}"
+                                      data-confirm-title="Tandai No-Show?"
+                                      data-confirm="DP dinyatakan hangus dan unit kamar akan dibuka kembali untuk tamu lain."
+                                      data-confirm-button="Ya, Tandai No-Show"
+                                      data-confirm-tone="warning">@csrf
                                     <button class="{{ $btn }} inline-flex items-center justify-center gap-1.5 bg-orange-100 text-orange-800 hover:bg-orange-200">
                                         <x-icon name="user-x" class="h-4 w-4" /> Tandai No-show
                                     </button>
@@ -198,7 +202,11 @@
                             @if ($balance > 0)
                                 <p class="rounded-xl bg-amber-50 p-3 text-xs text-amber-800">Masih ada sisa tagihan <strong>{{ rupiah($balance) }}</strong>. Selesaikan sebelum check-out.</p>
                             @else
-                                <form method="POST" action="{{ route('reservations.check-out', $r) }}" onsubmit="return confirm('Proses check-out sekarang?')">@csrf
+                                <form method="POST" action="{{ route('reservations.check-out', $r) }}"
+                                      data-confirm-title="Proses Check-out?"
+                                      data-confirm="Pastikan kunci kamar sudah dikembalikan dan kondisi kamar telah diperiksa."
+                                      data-confirm-button="Ya, Check-out"
+                                      data-confirm-tone="primary">@csrf
                                     <button class="{{ $btn }} inline-flex items-center justify-center gap-1.5 bg-slate-800 text-white hover:bg-slate-900">
                                         <x-icon name="plane-takeoff" class="h-4 w-4" /> Check-out
                                     </button>
@@ -209,7 +217,11 @@
                         @if (in_array($r->status, [\App\Models\Reservation::STATUS_PENDING, \App\Models\Reservation::STATUS_CONFIRMED], true))
                             <details class="rounded-xl ring-1 ring-rose-200">
                                 <summary class="cursor-pointer rounded-xl bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700">Batalkan reservasi</summary>
-                                <form method="POST" action="{{ route('reservations.cancel', $r) }}" class="space-y-3 p-4" onsubmit="return confirm('Yakin membatalkan reservasi ini?')">
+                                <form method="POST" action="{{ route('reservations.cancel', $r) }}" class="space-y-3 p-4"
+                                      data-confirm-title="Batalkan Reservasi?"
+                                      data-confirm="Status reservasi {{ $r->code }} akan diubah menjadi dibatalkan dan unit kamar dibuka kembali. Tindakan ini tidak dapat dibatalkan."
+                                      data-confirm-button="Ya, Batalkan Reservasi"
+                                      data-confirm-tone="danger">
                                     @csrf
                                     <label class="block text-sm font-semibold text-slate-700">Alasan *
                                         <input type="text" name="reason" required maxlength="200" class="{{ $inp }}" placeholder="mis. tamu membatalkan / double booking">
