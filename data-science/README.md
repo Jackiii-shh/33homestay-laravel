@@ -43,11 +43,11 @@ data-science/
 │   └── LAPORAN_DATA_QUALITY_ASSURANCE.md     # Berita acara audit kualitas data (100% Lolos Audit)
 │
 ├── 4_ai_dataset_intent/                      # [TAMBAHAN/OPSIONAL] Dataset Intent AI Chatbot
-│   ├── intent_dataset_full.csv               # Dataset pesan sintetis 5 kelas (225 baris, metadata source_group/split)
-│   ├── train.csv                             # Split latih (sekitar 70%, berbasis grup template)
-│   ├── val.csv                               # Split validasi (sekitar 15%, berbasis grup template)
-│   ├── test.csv                              # Split uji (sekitar 15%, berbasis grup template)
-│   ├── generate_intent_dataset.py            # Generator data & split per source_group untuk cegah leakage
+│   ├── intent_dataset_full.csv               # Dataset pesan WhatsApp 5 kelas (225 baris)
+│   ├── train.csv                             # Split latih (70%)
+│   ├── val.csv                               # Split validasi (15%)
+│   ├── test.csv                              # Split uji (15%)
+│   ├── generate_intent_dataset.py            # Skrip generator dataset & stratified split
 │   ├── annotation_guidelines.md              # Pedoman tertulis aturan pelabelan intent
 │   ├── calculate_cohens_kappa.py             # Skrip evaluasi kesepakatan antar-anotator
 │   └── cohens_kappa_report.md                # Laporan Cohen's Kappa (Skor: 0.9245 - Almost Perfect)
