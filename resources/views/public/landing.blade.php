@@ -121,24 +121,26 @@
 </section>
 
 {{-- ============================ INFO STRIP ============================ --}}
-<section class="border-b border-slate-200/80 bg-white">
-    <div class="mx-auto grid max-w-6xl divide-y sm:divide-y-0 sm:divide-x divide-slate-100 sm:grid-cols-2 lg:grid-cols-4">
-        @foreach ([
-            ['info', 'bg-forest-50 text-forest-700', 'Info saja', 'Website ini hanya menampilkan informasi kamar & ketersediaan.'],
-            ['bot', 'bg-emerald-50 text-emerald-700', 'Asisten virtual', 'Tanyakan apapun ke asisten di pojok kanan bawah.'],
-            ['message-circle', 'bg-emerald-50 text-emerald-700', 'Pesan via WA', 'Pengelola memandu pemesanan lewat WhatsApp Business.'],
-            ['file-check', 'bg-forest-50 text-forest-700', 'Invoice resmi', 'Setiap pembayaran mendapat invoice PDF terverifikasi.'],
-        ] as [$icon, $iconStyle, $title, $desc])
-            <div class="flex items-start gap-4 p-5 sm:p-6">
-                <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl {{ $iconStyle }} border border-current/15">
-                    <x-icon name="{{ $icon }}" class="h-5 w-5" />
+<section class="border-b border-slate-200/80 bg-white py-8 sm:py-10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            @foreach ([
+                ['info', 'bg-forest-50 text-forest-700', 'Info saja', 'Website ini hanya menampilkan informasi kamar & ketersediaan.'],
+                ['bot', 'bg-emerald-50 text-emerald-700', 'Asisten virtual', 'Tanyakan apapun ke asisten di pojok kanan bawah.'],
+                ['message-circle', 'bg-emerald-50 text-emerald-700', 'Pesan via WA', 'Pengelola memandu pemesanan lewat WhatsApp Business.'],
+                ['file-check', 'bg-forest-50 text-forest-700', 'Invoice resmi', 'Setiap pembayaran mendapat invoice PDF terverifikasi.'],
+            ] as [$icon, $iconStyle, $title, $desc])
+                <div class="flex items-start gap-3.5 rounded-2xl border border-slate-200/70 bg-slate-50/50 p-4 sm:p-5 transition hover:border-slate-300 hover:bg-white">
+                    <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl {{ $iconStyle }} border border-current/15">
+                        <x-icon name="{{ $icon }}" class="h-5 w-5" />
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-slate-900">{{ $title }}</p>
+                        <p class="mt-1 text-xs leading-relaxed text-slate-500">{{ $desc }}</p>
+                    </div>
                 </div>
-                <div>
-                    <p class="text-sm font-bold text-slate-900">{{ $title }}</p>
-                    <p class="mt-1 text-xs leading-relaxed text-slate-500">{{ $desc }}</p>
-                </div>
-            </div>
-        @endforeach
+            @endforeach
+        </div>
     </div>
 </section>
 
@@ -346,35 +348,55 @@
 
                     <div class="flex flex-1 flex-col p-5">
                         <h3 class="font-serif text-lg font-bold text-slate-900">{{ $t->name }}</h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-slate-500 line-clamp-2">{{ $t->description }}</p>
+                        <p class="mt-2 text-xs leading-relaxed text-slate-500">{{ $t->description }}</p>
 
                         @if (!empty($t->facilities))
-                            <ul class="mt-3 flex flex-wrap gap-1.5">
+                            <ul class="mt-4 mb-5 flex flex-wrap gap-1.5">
                                 @foreach ($t->facilities as $f)
-                                    <li class="rounded-full bg-forest-50 px-2.5 py-0.5 text-[11px] font-semibold text-forest-800">{{ $f }}</li>
+                                    <li class="flex-grow rounded-lg bg-forest-50/90 px-2.5 py-1 text-center text-[11px] font-medium text-forest-800 ring-1 ring-forest-200/60 whitespace-nowrap">{{ $f }}</li>
                                 @endforeach
                             </ul>
                         @endif
 
-                        <div class="mt-auto pt-5 border-t border-slate-100">
+                        <div class="mt-auto border-t border-slate-100 pt-4">
                             @if ($t->hasDifferentWeekendPrice())
-                                <div class="space-y-1">
-                                    <div class="flex items-baseline justify-between gap-2">
-                                        <span class="text-[11px] font-medium text-slate-500">Weekday <span class="text-slate-400">(Sen–Jum)</span></span>
-                                        <span class="font-serif text-lg font-bold text-slate-900">{{ rupiah($t->price_per_night) }}<span class="text-[11px] font-normal text-slate-400"> /malam</span></span>
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2">
+                                        <div class="leading-tight">
+                                            <p class="text-[11px] font-semibold text-slate-700">Weekday</p>
+                                            <p class="text-[10px] text-slate-400">Sen–Jum</p>
+                                        </div>
+                                        <div class="text-right whitespace-nowrap">
+                                            <span class="font-serif text-base font-bold text-slate-900">{{ rupiah($t->price_per_night) }}</span>
+                                            <span class="text-[10px] text-slate-400">/malam</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-baseline justify-between gap-2">
-                                        <span class="text-[11px] font-medium text-amber-700">Weekend <span class="text-amber-600/80">(Sab–Min)</span></span>
-                                        <span class="font-serif text-base font-bold text-amber-700">{{ rupiah($t->effectiveWeekendPrice()) }}<span class="text-[11px] font-normal text-amber-600/80"> /malam</span></span>
+                                    <div class="flex items-center justify-between gap-2 rounded-xl bg-amber-50/80 px-3 py-2 ring-1 ring-amber-200/60">
+                                        <div class="leading-tight">
+                                            <p class="text-[11px] font-semibold text-amber-800">Weekend</p>
+                                            <p class="text-[10px] text-amber-600">Sab–Min</p>
+                                        </div>
+                                        <div class="text-right whitespace-nowrap">
+                                            <span class="font-serif text-base font-bold text-amber-800">{{ rupiah($t->effectiveWeekendPrice()) }}</span>
+                                            <span class="text-[10px] text-amber-700/80">/malam</span>
+                                        </div>
                                     </div>
                                 </div>
                             @else
-                                <p class="text-[11px] text-slate-400">Weekday &amp; Weekend (Sen–Min)</p>
-                                <p class="font-serif text-xl font-bold text-slate-900">{{ rupiah($t->price_per_night) }}<span class="text-xs font-normal text-slate-400"> /malam</span></p>
+                                <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5">
+                                    <div class="leading-tight">
+                                        <p class="text-[11px] font-semibold text-slate-700">Semua Hari</p>
+                                        <p class="text-[10px] text-slate-400">Sen–Min</p>
+                                    </div>
+                                    <div class="text-right whitespace-nowrap">
+                                        <span class="font-serif text-base font-bold text-slate-900">{{ rupiah($t->price_per_night) }}</span>
+                                        <span class="text-[10px] text-slate-400">/malam</span>
+                                    </div>
+                                </div>
                             @endif
 
                             <a href="{{ \App\Services\WhatsAppLink::inquiry(['room_type' => $t->name]) }}" target="_blank" rel="noopener"
-                               class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-800 py-2.5 text-xs sm:text-sm font-bold text-white shadow transition hover:bg-forest-900">
+                               class="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-800 py-2.5 text-xs sm:text-sm font-bold text-white shadow transition hover:bg-forest-900">
                                 <x-icon name="message-circle" class="h-4 w-4" />
                                 <span>Tanya via WhatsApp</span>
                             </a>

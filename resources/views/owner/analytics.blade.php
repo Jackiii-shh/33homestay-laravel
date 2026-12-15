@@ -7,31 +7,29 @@
     $card = 'rounded-2xl bg-white p-4 sm:p-6 shadow-sm ring-1 ring-slate-200/80 transition-all duration-200 hover:shadow-md hover:ring-slate-300/80';
 @endphp
 
-<div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <div>
-        <p class="text-sm text-slate-600">
-            Integrasi Dasbor Pemantauan Bisnis Tim Data Science (Streamlit) serta audit panggilan layanan AI (tanpa data pribadi tamu).
-        </p>
-    </div>
-    <div class="flex flex-wrap gap-2">
+<div class="mb-6 space-y-3">
+    <p class="text-sm text-slate-600">
+        Integrasi Dasbor Pemantauan Bisnis Tim Data Science (Streamlit) serta audit panggilan layanan AI (tanpa data pribadi tamu).
+    </p>
+    <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
         <a href="{{ route('reservations.export.csv', ['format' => 'xlsx']) }}"
-           class="inline-flex items-center gap-2 rounded-xl bg-forest-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest-900 hover:shadow-md">
-            <x-icon name="file-check" class="h-4 w-4" />
-            <span>Excel Reservasi ({{ number_format($totalAnonReservations, 0, ',', '.') }} baris)</span>
+           class="inline-flex items-center justify-center gap-2 rounded-xl bg-forest-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest-900 hover:shadow-md whitespace-nowrap">
+            <x-icon name="file-check" class="h-4 w-4 flex-shrink-0" />
+            <span>Excel Reservasi ({{ number_format($totalAnonReservations, 0, ',', '.') }})</span>
         </a>
         <a href="{{ route('reservations.export.csv') }}"
-           class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50 hover:ring-slate-300 hover:shadow">
-            <x-icon name="clipboard-list" class="h-4 w-4 text-forest-700" />
+           class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50 hover:ring-slate-300 hover:shadow whitespace-nowrap">
+            <x-icon name="clipboard-list" class="h-4 w-4 flex-shrink-0 text-forest-700" />
             <span>CSV Reservasi</span>
         </a>
         <a href="{{ route('owner.payments', ['export' => 'xlsx']) }}"
-           class="inline-flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2.5 text-xs sm:text-sm font-bold text-emerald-800 ring-1 ring-inset ring-emerald-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-100 hover:shadow">
-            <x-icon name="receipt" class="h-4 w-4 text-emerald-700" />
+           class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-4 py-2.5 text-xs sm:text-sm font-bold text-emerald-800 ring-1 ring-inset ring-emerald-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-100 hover:shadow whitespace-nowrap">
+            <x-icon name="receipt" class="h-4 w-4 flex-shrink-0 text-emerald-700" />
             <span>Excel Pembayaran</span>
         </a>
         <a href="{{ route('owner.payments', ['export' => 'csv']) }}"
-           class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50 hover:ring-slate-300 hover:shadow">
-            <x-icon name="clipboard-list" class="h-4 w-4 text-slate-500" />
+           class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50 hover:ring-slate-300 hover:shadow whitespace-nowrap">
+            <x-icon name="clipboard-list" class="h-4 w-4 flex-shrink-0 text-slate-500" />
             <span>CSV Pembayaran</span>
         </a>
     </div>
