@@ -84,8 +84,12 @@
                        class="{{ $inp }}">
             </label>
             <label class="block text-sm font-semibold text-slate-700">No. HP / WhatsApp
-                <input type="text" name="guest_phone" x-model="guestPhone" maxlength="25" placeholder="08xxxxxxxxxx" class="{{ $inp }}">
-                <span class="mt-1 block text-xs font-normal text-slate-400">Untuk mengirim invoice via WhatsApp. Jangan isi data identitas sensitif (KTP, dll).</span>
+                <input type="tel" name="guest_phone" x-model="guestPhone"
+                       @input="guestPhone = guestPhone.replace(/[^0-9]/g, '')"
+                       inputmode="numeric" pattern="[0-9]{8,15}" maxlength="15"
+                       title="Masukkan hanya angka (8–15 digit, contoh: 081234567890)"
+                       placeholder="08xxxxxxxxxx" class="{{ $inp }}">
+                <span class="mt-1 block text-xs font-normal text-slate-400">Hanya angka (8–15 digit), untuk mengirim invoice via WhatsApp. Jangan isi data identitas sensitif (KTP, dll).</span>
             </label>
         </div>
 
@@ -315,7 +319,7 @@ function roomPicker(cfg) {
                 // Isi hanya yang ditemukan; yang tidak disebut dikosongkan (tidak ditebak)
                 this.guestName = ex.guest_name || '';
                 this.guestCity = ex.guest_city || '';
-                if (ex.guest_phone) this.guestPhone = ex.guest_phone;
+                if (ex.guest_phone) this.guestPhone = String(ex.guest_phone).replace(/[^0-9]/g, '').slice(0, 15);
                 if (ex.guest_count) this.guests = ex.guest_count;
                 if (ex.rental_type) this.rentalType = ex.rental_type;
                 if (ex.check_in) this.ci = ex.check_in;

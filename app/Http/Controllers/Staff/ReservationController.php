@@ -198,7 +198,7 @@ class ReservationController extends Controller
         $data = $request->validate([
             'guest_name' => ['required', 'string', 'max:100'],
             'guest_city' => ['nullable', 'string', 'max:80'],
-            'guest_phone' => ['nullable', 'string', 'max:25'],
+            'guest_phone' => ['nullable', 'string', 'regex:/^[0-9]{8,15}$/'],
             'guest_count' => ['required', 'integer', 'min:1', 'max:10'],
             'extra_beds' => ['nullable', 'integer', 'min:0', 'max:5'],
             'room_id' => ['required', 'integer', 'exists:rooms,id'],
@@ -210,6 +210,7 @@ class ReservationController extends Controller
             'total_price' => ['nullable', 'integer', 'min:50000'],
             'notes' => ['nullable', 'string', 'max:500'],
         ], [
+            'guest_phone.regex' => 'Nomor HP / WhatsApp hanya boleh berisi angka (8–15 digit).',
             'check_in_time.required' => 'Jam check-in wajib diisi agar pengelola mengetahui perkiraan waktu kedatangan tamu.',
             'check_in_time.date_format' => 'Format jam check-in harus HH:MM (contoh: 14:00).',
         ]);
@@ -250,7 +251,7 @@ class ReservationController extends Controller
         $rules = [
             'guest_name' => ['required', 'string', 'max:100'],
             'guest_city' => ['nullable', 'string', 'max:80'],
-            'guest_phone' => ['nullable', 'string', 'max:25'],
+            'guest_phone' => ['nullable', 'string', 'regex:/^[0-9]{8,15}$/'],
             'guest_count' => ['required', 'integer', 'min:1', 'max:10'],
             'extra_beds' => ['nullable', 'integer', 'min:0', 'max:5'],
             'check_out' => ['required', 'date_format:Y-m-d'],
