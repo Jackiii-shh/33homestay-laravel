@@ -69,7 +69,7 @@
 <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-forest-950 pt-24 pb-16 lg:py-32">
     {{-- Background image --}}
     <div class="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1920&q=80"
+        <img src="{{ asset('images/hero-bg.jpg') }}"
              alt="33 Homestay Anyer" class="h-full w-full object-cover" loading="eager">
         <div class="hero-overlay absolute inset-0"></div>
     </div>
@@ -313,10 +313,10 @@
             </div>
         </div>
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
-            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80"
-                 alt="Eksterior villa" class="h-60 sm:h-72 w-full rounded-2xl object-cover shadow-md" loading="lazy">
-            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80"
-                 alt="Interior homestay" class="mt-6 sm:mt-8 h-60 sm:h-72 w-full rounded-2xl object-cover shadow-md" loading="lazy">
+            <img src="{{ asset('images/about/about-1.jpg') }}"
+                 alt="Standard Room AC {{ $name }}" class="h-60 sm:h-72 w-full rounded-2xl object-cover shadow-md" loading="lazy">
+            <img src="{{ asset('images/about/about-2.jpg') }}"
+                 alt="Tera House {{ $name }}" class="mt-6 sm:mt-8 h-60 sm:h-72 w-full rounded-2xl object-cover shadow-md" loading="lazy">
         </div>
     </div>
 </section>
@@ -336,10 +336,10 @@
                     $photoUrl = $t->photoUrl();
                 @endphp
                 <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg">
-                    <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+                    <div class="relative w-full overflow-hidden bg-slate-100">
                         <img src="{{ $photoUrl }}" alt="{{ $t->name }}"
                              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80';"
-                             class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy">
+                             class="block h-auto w-full transition duration-500 hover:scale-105" loading="lazy">
                         <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow backdrop-blur">
                             <x-icon name="users" class="h-3.5 w-3.5 text-forest-700" />
                             <span>Maks. {{ $t->capacity }} orang</span>

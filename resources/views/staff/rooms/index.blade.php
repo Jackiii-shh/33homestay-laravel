@@ -43,9 +43,9 @@
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         @foreach ($roomTypes as $type)
             <div class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-                <div class="relative h-40 w-full overflow-hidden bg-slate-100">
+                <div class="relative w-full overflow-hidden bg-slate-100">
                     <img src="{{ $type->photoUrl() }}" alt="{{ $type->name }}"
-                         class="h-full w-full object-cover" loading="lazy">
+                         class="block h-auto w-full" loading="lazy">
                     <span class="absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow {{ $type->hasCustomPhoto() ? 'bg-emerald-600 text-white' : 'bg-white/95 text-slate-700' }}">
                         {{ $type->hasCustomPhoto() ? 'Foto Kustom' : 'Foto Bawaan' }}
                     </span>
