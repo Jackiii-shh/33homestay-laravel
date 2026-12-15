@@ -14,8 +14,6 @@ use Illuminate\Database\Seeder;
  * - K4 = Standard Room Kipas (kamar mitra — skema bagi hasil)
  * - K5 = Standard Room AC
  *
- * Catatan: Tera House / TH-1 TIDAK termasuk dalam scope proyek ini
- *          (dikecualikan oleh owner Pak Taufiq).
  */
 class RoomSeeder extends Seeder
 {
