@@ -335,7 +335,7 @@
                 @php
                     $photoUrl = $t->photoUrl();
                 @endphp
-                <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80 transition hover:shadow-lg">
+                <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg">
                     <div class="relative h-48 w-full overflow-hidden bg-slate-100">
                         <img src="{{ $photoUrl }}" alt="{{ $t->name }}"
                              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80';"
@@ -528,7 +528,10 @@
                             <span x-show="open === {{ $i + 1 }}" x-cloak><x-icon name="minus" class="h-4 w-4" /></span>
                         </span>
                     </button>
-                    <div x-show="open === {{ $i + 1 }}" x-cloak>
+                    <div x-show="open === {{ $i + 1 }}" x-cloak
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 -translate-y-1"
+                         x-transition:enter-end="opacity-100 translate-y-0">
                         <p class="pb-4 text-xs sm:text-sm leading-relaxed text-slate-600">{{ $a }}</p>
                     </div>
                 </div>
@@ -589,7 +592,7 @@
 </section>
 </main>
 
-<footer class="border-t border-forest-900 bg-forest-950 py-10 text-center text-xs sm:text-sm text-forest-400">
+<footer class="border-t border-forest-900 bg-forest-950 px-4 pt-10 pb-24 sm:pb-12 text-center text-xs sm:text-sm text-forest-400">
     <div class="mx-auto flex flex-col items-center justify-center">
         <img src="{{ asset('images/logo.jpg') }}" alt="{{ $name }}" class="h-14 w-14 rounded-full object-cover shadow-lg ring-2 ring-white/20 mb-3">
         <p class="font-bold text-white text-base">{{ $name }}</p>
