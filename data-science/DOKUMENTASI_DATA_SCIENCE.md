@@ -86,7 +86,7 @@ Untuk melindungi privasi tamu asli (*PII*) sekaligus mendokumentasikan proses *d
 
 ## 3. Side Quest: Dataset Intent AI Chatbot
 * **Lokasi:** [4_ai_dataset_intent/](4_ai_dataset_intent/)
-* **Cakupan Dataset:** [intent_dataset_full.csv](4_ai_dataset_intent/intent_dataset_full.csv) berisi **225 pesan WhatsApp** dalam 5 kelas *intent*, dibagi secara *stratified* menjadi `train.csv` (70%), `val.csv` (15%), dan `test.csv` (15%), disertai pedoman anotasi tertulis di [annotation_guidelines.md](4_ai_dataset_intent/annotation_guidelines.md).
+* **Cakupan Dataset:** [intent_dataset_full.csv](4_ai_dataset_intent/intent_dataset_full.csv) berisi **225 pesan sintetis** dalam 5 kelas *intent*. Dataset dibagi sekitar 70/15/15 berdasarkan grup template (`source_group`), sehingga template dan variasinya tidak tersebar lintas `train.csv`, `val.csv`, dan `test.csv`. Skema kolom, aturan penggunaan fitur, dan keterbatasan sumber dijelaskan di [annotation_guidelines.md](4_ai_dataset_intent/annotation_guidelines.md).
 * **Evaluasi Kesepakatan Anotator:** [calculate_cohens_kappa.py](4_ai_dataset_intent/calculate_cohens_kappa.py) menguji 50 sampel anotasi ganda dengan hasil **47/50 sepakat**, *Observed Agreement* **94,00%**, dan skor **Cohen's Kappa ($\kappa$) = 0.9245** (*Almost Perfect Agreement*), terdokumentasi di [cohens_kappa_report.md](4_ai_dataset_intent/cohens_kappa_report.md).
 
 ---

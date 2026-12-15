@@ -7,9 +7,10 @@ Kategori: Tambahan / Opsional (Penyediaan & Formatisasi Data untuk Model AI)
 import os
 import random
 import pandas as pd
-from sklearn.model_selection import train_test_split
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+RANDOM_SEED = 42
+TARGET_COUNT_PER_INTENT = 45
 
 messages_by_intent = {
     "reservasi": [
@@ -129,58 +130,142 @@ messages_by_intent = {
     ]
 }
 
-# Expand to reach 200+ samples with realistic variations
-extended_records = []
-annotator_agreement_sample = []
+def normalize_text(text):
+    return " ".join(text.casefold().split())
 
+
+def split_template_groups(group_count, class_index):
+    group_indices = list(range(group_count))
+    random.Random(RANDOM_SEED + class_index).shuffle(group_indices)
+
+    train_count = max(1, round(group_count * 0.70))
+    val_count = max(1, round(group_count * 0.15))
+    if train_count + val_count >= group_count:
+        train_count = group_count - 2
+        val_count = 1
+
+    assignments = {}
+    for group_index in group_indices[:train_count]:
+        assignments[group_index] = "train"
+    for group_index in group_indices[train_count:train_count + val_count]:
+        assignments[group_index] = "val"
+    for group_index in group_indices[train_count + val_count:]:
+        assignments[group_index] = "test"
+    return assignments
+
+
+def make_unique_variation(base_message, rng, used_texts, base_texts):
+    prefixes = ["Permisi ", "Halo ", "Siang kak, ", "Malam min, ", "Pagi, ", ""]
+    suffixes = [" ya kak", " terimakasih", " min", " tolong infonya", " 🙏", ""]
+    variations = [
+        (prefix, suffix)
+        for prefix in prefixes
+        for suffix in suffixes
+        if prefix or suffix
+    ]
+    rng.shuffle(variations)
+
+    for prefix, suffix in variations:
+        candidate = (prefix + base_message.lower() + suffix).strip()
+        normalized = normalize_text(candidate)
+        if normalized not in used_texts and normalized not in base_texts:
+            used_texts.add(normalized)
+            return candidate
+
+    raise ValueError(f"Tidak dapat membuat variasi unik untuk: {base_message}")
+
+
+def validate_splits(full_df, split_frames):
+    expected_labels = set(messages_by_intent)
+    for split_name, split_df in split_frames.items():
+        if set(split_df["intent"]) != expected_labels:
+            raise ValueError(f"Split {split_name} tidak mencakup semua label intent.")
+
+    split_names = list(split_frames)
+    for index, first_name in enumerate(split_names):
+        first_df = split_frames[first_name]
+        first_groups = set(first_df["source_group"])
+        first_texts = {normalize_text(text) for text in first_df["text"]}
+        for second_name in split_names[index + 1:]:
+            second_df = split_frames[second_name]
+            if first_groups & set(second_df["source_group"]):
+                raise ValueError(f"Source group bocor antara {first_name} dan {second_name}.")
+            if first_texts & {normalize_text(text) for text in second_df["text"]}:
+                raise ValueError(f"Teks duplikat bocor antara {first_name} dan {second_name}.")
+
+    if len(full_df) != sum(len(split_df) for split_df in split_frames.values()):
+        raise ValueError("Jumlah baris split tidak sama dengan dataset penuh.")
+
+
+# Assign each base prompt to one split before generating its variations.
+extended_records = []
+used_texts = set()
+base_texts = {
+    normalize_text(message)
+    for messages in messages_by_intent.values()
+    for message in messages
+}
+variation_rng = random.Random(RANDOM_SEED)
 sample_id = 1
-for intent, msg_list in messages_by_intent.items():
-    # Multiply with slight natural variations to reach balanced distribution
-    target_count = 45 # 45 * 5 = 225 samples
+
+for class_index, (intent, msg_list) in enumerate(messages_by_intent.items()):
     base_len = len(msg_list)
-    for i in range(target_count):
-        base_msg = msg_list[i % base_len]
-        if i >= base_len:
-            # variations
-            prefixes = ["Permisi ", "Halo ", "Siang kak, ", "Malam min, ", "Pagi, ", ""]
-            suffixes = [" ya kak", " terimakasih", " min", " tolong infonya", " 🙏", ""]
-            var_msg = random.choice(prefixes) + base_msg.lower() + random.choice(suffixes)
-            var_msg = var_msg.strip()
+    group_splits = split_template_groups(base_len, class_index)
+
+    for index in range(TARGET_COUNT_PER_INTENT):
+        base_index = index % base_len
+        base_message = msg_list[base_index]
+        source_group = f"{intent}-{base_index + 1:02d}"
+        split_name = group_splits[base_index]
+
+        if index < base_len:
+            message = base_message
+            normalized = normalize_text(message)
+            if normalized in used_texts:
+                raise ValueError(f"Template pesan duplikat ditemukan: {message}")
+            used_texts.add(normalized)
         else:
-            var_msg = base_msg
-            
+            message = make_unique_variation(
+                base_message,
+                variation_rng,
+                used_texts,
+                base_texts,
+            )
+
         extended_records.append({
             "message_id": f"MSG-{sample_id:04d}",
-            "text": var_msg,
+            "source_group": source_group,
+            "split": split_name,
+            "text": message,
             "intent": intent,
-            "char_length": len(var_msg),
-            "word_count": len(var_msg.split())
+            "char_length": len(message),
+            "word_count": len(message.split()),
         })
         sample_id += 1
 
 df = pd.DataFrame(extended_records)
-df = df.sample(frac=1.0, random_state=42).reset_index(drop=True)
+df = df.sample(frac=1.0, random_state=RANDOM_SEED).reset_index(drop=True)
+split_frames = {
+    split_name: df[df["split"] == split_name].copy().reset_index(drop=True)
+    for split_name in ("train", "val", "test")
+}
+validate_splits(df, split_frames)
 
-# Save full dataset
 full_path = os.path.join(CURRENT_DIR, "intent_dataset_full.csv")
 df.to_csv(full_path, index=False)
 print(f"Dataset intent lengkap tersimpan: {full_path} ({len(df)} baris)")
 
-# Stratified Split: Train (70%), Val (15%), Test (15%)
-train_df, temp_df = train_test_split(df, test_size=0.30, random_state=42, stratify=df["intent"])
-val_df, test_df = train_test_split(temp_df, test_size=0.50, random_state=42, stratify=temp_df["intent"])
-
-train_path = os.path.join(CURRENT_DIR, "train.csv")
-val_path = os.path.join(CURRENT_DIR, "val.csv")
-test_path = os.path.join(CURRENT_DIR, "test.csv")
-
-train_df.to_csv(train_path, index=False)
-val_df.to_csv(val_path, index=False)
-test_df.to_csv(test_path, index=False)
-
-print(f"Train split: {len(train_df)} baris (70%) -> {train_path}")
-print(f"Val split  : {len(val_df)} baris (15%) -> {val_path}")
-print(f"Test split : {len(test_df)} baris (15%) -> {test_path}")
+for split_name, filename in (
+    ("train", "train.csv"),
+    ("val", "val.csv"),
+    ("test", "test.csv"),
+):
+    output_path = os.path.join(CURRENT_DIR, filename)
+    split_frames[split_name].to_csv(output_path, index=False)
+    print(
+        f"{split_name.title()} split: {len(split_frames[split_name])} baris "
+        f"({len(split_frames[split_name]) / len(df):.1%}) -> {output_path}"
+    )
 
 print("\nDistribusi Kelas pada Dataset:")
 print(df["intent"].value_counts())

@@ -75,7 +75,7 @@
                         URL Streamlit Cloud belum diisi pada variabel <code>STREAMLIT_URL</code> di file <code>.env</code>.
                     </p>
                     <p class="mt-1 text-xs text-slate-500">
-                        Saat URL Streamlit diisi (contoh: <code class="break-all">STREAMLIT_URL=https://33homestay-ds.streamlit.app/?embed=true</code>), dasbor interaktif akan otomatis disematkan di panel ini.
+                        Saat URL Streamlit diisi (contoh: <code class="break-all">STREAMLIT_URL=https://33homestay.streamlit.app/?embed=true</code>), dasbor interaktif akan otomatis disematkan di panel ini.
                     </p>
                 </div>
             </div>

@@ -9,7 +9,7 @@
 ---
 
 ## 1. Tujuan Pelabelan
-Pedoman ini disusun sebagai acuan formal bagi seluruh anotator (Data Science & AI Engineer) dalam memberikan label kategori maksud (*intent*) pada setiap pesan teks yang dikirimkan oleh calon pelanggan 33HomeStay melalui saluran WhatsApp atau widget website.
+Pedoman ini disusun sebagai acuan formal bagi seluruh anotator (Data Science & AI Engineer) dalam memberikan label kategori maksud (*intent*) pada contoh pesan berbahasa Indonesia yang mewakili pertanyaan calon pelanggan melalui WhatsApp atau widget website. Contoh dalam dataset yang menyertai pedoman ini bersifat sintetis, bukan salinan percakapan pelanggan.
 
 ---
 
@@ -71,3 +71,30 @@ Untuk memastikan objektivitas pelabelan dan mencegah bias individu:
 3. Sampel acak sebanyak 50 pesan independen diperiksa silang secara *blind annotation* (tanpa saling melihat hasil anotasi rekan).
 4. Tingkat kesepakatan dihitung menggunakan statistik **Cohen's Kappa ($\kappa$)**.
 5. Nilai $\kappa \ge 0.81$ dikategorikan sebagai *Almost Perfect Agreement* (Konsistensi Sangat Tinggi) dan memenuhi syarat untuk dilatihkan ke model NLP.
+
+---
+
+## 4. Kamus Data Dataset Intent
+
+`intent_dataset_full.csv`, `train.csv`, `val.csv`, dan `test.csv` menggunakan kolom berikut:
+
+| Kolom | Tipe | Definisi | Aturan penggunaan |
+|---|---|---|---|
+| `message_id` | String | ID unik untuk setiap baris pesan, misalnya `MSG-0001`. | Identitas baris; bukan fitur model. |
+| `source_group` | String | ID template pesan dasar beserta variasinya, misalnya `reservasi-01`. | Metadata untuk audit pemisahan data; jangan digunakan sebagai fitur model. |
+| `split` | Kategori | Penempatan baris ke `train`, `val`, atau `test`. | Ada di dataset penuh dan berisi nilai yang sama dengan nama berkas split; bukan fitur model. |
+| `text` | String | Isi pesan sintetis berbahasa Indonesia. | Masukan utama classifier. |
+| `intent` | Kategori | Label tujuan pesan sesuai taksonomi pada Bagian 2. | Target klasifikasi; bukan fitur masukan. |
+| `char_length` | Integer | Jumlah karakter pada `text`, dihitung dengan Python `len()`. | Statistik deskriptif; bukan fitur model pada pipeline saat ini. |
+| `word_count` | Integer | Jumlah potongan teks hasil `text.split()` yang dipisahkan spasi. | Statistik deskriptif; bukan fitur model pada pipeline saat ini. |
+
+Setiap berkas split memiliki skema kolom yang sama. `message_id`, `source_group`, `split`, `char_length`, dan `word_count` adalah metadata atau statistik; model hanya boleh memakai `text` sebagai masukan dan `intent` sebagai target, kecuali ada eksperimen fitur yang terdokumentasi.
+
+## 5. Sumber Data, Pembentukan Variasi, dan Pemisahan Dataset
+
+- Pesan dalam dataset ini **sintetis**, disusun dari template contoh di `generate_intent_dataset.py`; dataset bukan ekspor percakapan WhatsApp pelanggan dan tidak berisi chat pelanggan asli.
+- Variasi sapaan/penutup dibuat untuk memperkaya contoh, tetapi bukan pengganti variasi bahasa nyata. Hasil evaluasi pada dataset ini tidak boleh dianggap sebagai estimasi kinerja pada percakapan pelanggan produksi.
+- Pembagian train/validation/test dilakukan **berdasarkan `source_group`**. Template dasar dan semua variasinya hanya masuk ke satu split, sehingga satu keluarga pesan tidak tersebar ke beberapa split.
+- Persentase split ditargetkan sekitar 70/15/15 berdasarkan jumlah kelompok template. Jumlah baris aktual dapat sedikit berbeda karena setiap kelompok menghasilkan jumlah variasi yang berbeda.
+- Generator memeriksa bahwa setiap label ada di tiap split dan tidak ada `source_group` atau teks ternormalisasi yang sama lintas split. Jika pemeriksaan gagal, generator berhenti dengan galat.
+- Saat mengembangkan fitur atau memilih model, gunakan validation untuk keputusan pengembangan dan sisihkan test sampai evaluasi akhir. Jangan memakai kolom `source_group` atau `split` sebagai fitur prediksi.

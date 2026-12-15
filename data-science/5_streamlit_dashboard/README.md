@@ -23,8 +23,9 @@ streamlit run data-science/5_streamlit_dashboard/app.py
    - **Branch:** `second`
    - **Main file path:** `data-science/5_streamlit_dashboard/app.py`
 4. Klik **Deploy!** dan tunggu proses instalasi `requirements.txt` selesai.
-5. Salin URL aplikasi yang terbit (misalnya `https://33homestay-ds.streamlit.app`), lalu tambahkan `?embed=true` pada file `.env` Laravel:
+5. URL produksi saat ini adalah `https://33homestay.streamlit.app`. Untuk tampilan yang disematkan, tambahkan `?embed=true` dan atur variabel berikut pada `.env` Laravel:
    ```env
-   STREAMLIT_URL=https://33homestay-ds.streamlit.app/?embed=true
+   STREAMLIT_URL=https://33homestay.streamlit.app/?embed=true
    ```
-6. Buka menu **Analitik** di dashboard Owner Laravel untuk melihat dasbor Streamlit tersemat langsung.
+   `embed=true` mengaktifkan mode embed Streamlit; URL tersebut tetap dapat dibuka langsung di browser.
+6. Buka menu **Analitik** di dashboard Owner Laravel untuk melihat dasbor Streamlit tersemat langsung. Pastikan `STREAMLIT_URL` tersedia pada environment deployment Laravel juga, bukan hanya `.env` lokal.

@@ -1,35 +1,38 @@
-message_id,text,intent,char_length,word_count
-MSG-0089,Halo mau nanya kamar untuk 4 orang dewasa tanggal 15 masih ready? terimakasih,cek_ketersediaan,77,13
-MSG-0124,Permisi apakah ada kolam renang atau view pantai dari balkon homestay?,tanya_info,70,11
-MSG-0211,"Permisi selamat pagi kak, salam kenal ya kak",lainnya,44,8
-MSG-0097,Kapasitas kamar Tera House maksimal bisa muat berapa orang?,tanya_info,59,9
-MSG-0199,Halo halo selamat siang ya kak,lainnya,30,6
-MSG-0051,"Kak, tanggal 12 Desember homestay nya masih ada unit yang kosong?",cek_ketersediaan,65,11
-MSG-0049,Apakah ada kamar yang kosong untuk malam ini? Kami butuh 1 kamar AC,cek_ketersediaan,67,13
-MSG-0187,"Oke kak, nanti kalau jadi saya hubungi lagi",lainnya,43,8
-MSG-0224,"Halo walaikumsalam, halo min",lainnya,28,4
-MSG-0111,"Malam min, fasilitas di kamar mezanin dapat apa saja ya kak? terimakasih",tanya_info,72,12
-MSG-0033,"Malam min, saya mau pesan kamar mezanin 1 malam untuk hari sabtu ini, atas nama budi terimakasih",reservasi,96,17
-MSG-0178,Permisi tolong sambungkan ke admin reservasi dong,hubungi_admin,49,7
-MSG-0122,"Siang kak, berapa tarif extra bed kalau nambah 1 orang di kamar ac? terimakasih",tanya_info,79,14
-MSG-0179,"Siang kak, ada kontak whatsapp lain yang aktif gak min selain bot ini? terimakasih",hubungi_admin,82,14
-MSG-0046,"Halo kak, apakah tanggal 17 Agustus kamar AC masih ada yang kosong?",cek_ketersediaan,67,12
-MSG-0038,"Siang kak, tolong buatkan pesanan untuk kamar mezanin check in jumat check out minggu terimakasih",reservasi,97,15
-MSG-0024,"Kak mau booking homestaynya dong, yang kamar Mezanin tgl 19-20 Oktober",reservasi,70,11
-MSG-0008,Tolong buatkan pesanan untuk kamar Mezanin check in jumat check out minggu,reservasi,74,12
-MSG-0071,"Pagi, halo kak, apakah tanggal 17 agustus kamar ac masih ada yang kosong? terimakasih",cek_ketersediaan,85,14
-MSG-0036,"Halo saya fix ambil tera house ya kak buat tgl 12-14 september, mohon kirim nomor rekening 🙏",reservasi,92,17
-MSG-0221,"Malam min, baik kak, noteds terimakasih",lainnya,39,6
-MSG-0202,"Pagi, oke kak, nanti kalau jadi saya hubungi lagi tolong infonya",lainnya,64,11
-MSG-0155,"Pagi, halo saya mau ngomong sama mas taufiq pengelola 33homestay 🙏",hubungi_admin,66,11
-MSG-0145,Ada nomor kontak penginapan yang bisa dihubungi lewat telepon biasa?,hubungi_admin,68,10
-MSG-0137,Bisa bicara langsung dengan owner atau pengelola homestay?,hubungi_admin,58,8
-MSG-0103,Parkiran mobilnya luas gak kak? Muat untuk mobil elf rombongan?,tanya_info,63,10
-MSG-0023,Mau book kamar kipas buat transit 1 malam bisa gak ya kak?,reservasi,58,12
-MSG-0154,minta kontak staf lapangan yang jaga di anyer hari ini dong min,hubungi_admin,63,12
-MSG-0062,Apakah tanggal 1-2 Januari homestay sudah full booked?,cek_ketersediaan,54,8
-MSG-0045,"Siang kak, saya konfirmasi ambil 1 kamar kipas untuk tanggal 10 ya min tolong infonya",reservasi,85,15
-MSG-0078,"Pagi, cek kamar kosong dong kak buat weekend besok, buat 4 orang 🙏",cek_ketersediaan,66,13
-MSG-0153,"Permisi admin tolong telepon saya ya, nomor ini penting mau konfirmasi tolong infonya",hubungi_admin,85,13
-MSG-0217,"Pagi, oke kak, nanti kalau jadi saya hubungi lagi tolong infonya",lainnya,64,11
-MSG-0099,Lokasi homestay persisnya di sebelah mana ya? Boleh share loc?,tanya_info,62,10
+message_id,source_group,split,text,intent,char_length,word_count
+MSG-0031,reservasi-01,test,"Halo halo admin, saya mau booking kamar standard ac untuk tanggal 15 agustus ya tolong infonya",reservasi,94,16
+MSG-0080,cek_ketersediaan-10,test,"Siang kak, bisa tolong cek apakah tera house sudah terisi di hari sabtu ini? 🙏",cek_ketersediaan,78,15
+MSG-0173,hubungi_admin-08,test,"Pagi, minta nomor wa admin yang pegang kunci kamar ya 🙏",hubungi_admin,55,11
+MSG-0202,lainnya-07,test,"Pagi, oke kak, nanti kalau jadi saya hubungi lagi min",lainnya,53,10
+MSG-0142,hubungi_admin-07,test,Bisa hubungi saya via telepon sekarang kak?,hubungi_admin,43,7
+MSG-0143,hubungi_admin-08,test,Minta nomor WA admin yang pegang kunci kamar ya,hubungi_admin,47,9
+MSG-0068,cek_ketersediaan-23,test,"Kak, homestay nya tanggal 9 kosong gak ya?",cek_ketersediaan,42,8
+MSG-0128,tanya_info-18,test,"Malam min, di kamar ada fasilitas handuk dan sabun mandi gak ya? tolong infonya",tanya_info,79,14
+MSG-0210,lainnya-15,test,"Pagi, baik terimakasih kak infonya ya kak",lainnya,41,7
+MSG-0039,reservasi-09,test,Halo booking kamar kipas untuk 1 malam hari ini bisa?,reservasi,53,10
+MSG-0195,lainnya-15,test,Baik terimakasih kak infonya,lainnya,28,4
+MSG-0182,lainnya-02,test,"Terima kasih banyak atas informasinya ya min, sangat membantu",lainnya,61,9
+MSG-0157,hubungi_admin-07,test,"Malam min, bisa hubungi saya via telepon sekarang kak? terimakasih",hubungi_admin,66,10
+MSG-0127,tanya_info-17,test,"Pagi, apakah dekat dengan tempat makan seafood atau minimarket? tolong infonya",tanya_info,78,11
+MSG-0001,reservasi-01,test,"Halo admin, saya mau booking kamar Standard AC untuk tanggal 15 Agustus ya",reservasi,74,13
+MSG-0047,cek_ketersediaan-02,test,Untuk weekend ini kamar Mezanin masih available gak ya min?,cek_ketersediaan,59,10
+MSG-0034,reservasi-04,test,"Pagi, mau booking 2 kamar ac untuk rombongan keluarga 4 orang tgl 20 november ya kak",reservasi,84,16
+MSG-0140,hubungi_admin-05,test,Halo saya mau ngomong sama mas Taufiq pengelola 33HomeStay,hubungi_admin,58,9
+MSG-0217,lainnya-07,test,"Malam min, oke kak, nanti kalau jadi saya hubungi lagi 🙏",lainnya,56,11
+MSG-0155,hubungi_admin-05,test,"Pagi, halo saya mau ngomong sama mas taufiq pengelola 33homestay min",hubungi_admin,68,11
+MSG-0124,tanya_info-14,test,Halo apakah ada kolam renang atau view pantai dari balkon homestay? ya kak,tanya_info,74,13
+MSG-0024,reservasi-24,test,"Kak mau booking homestaynya dong, yang kamar Mezanin tgl 19-20 Oktober",reservasi,70,11
+MSG-0172,hubungi_admin-07,test,"Siang kak, bisa hubungi saya via telepon sekarang kak? ya kak",hubungi_admin,61,11
+MSG-0004,reservasi-04,test,Mau booking 2 kamar AC untuk rombongan keluarga 4 orang tgl 20 November,reservasi,71,13
+MSG-0187,lainnya-07,test,"Oke kak, nanti kalau jadi saya hubungi lagi",lainnya,43,8
+MSG-0009,reservasi-09,test,Booking kamar kipas untuk 1 malam hari ini bisa?,reservasi,48,9
+MSG-0197,lainnya-02,test,"Permisi terima kasih banyak atas informasinya ya min, sangat membantu 🙏",lainnya,71,11
+MSG-0055,cek_ketersediaan-10,test,Bisa tolong cek apakah Tera House sudah terisi di hari Sabtu ini?,cek_ketersediaan,65,12
+MSG-0108,tanya_info-18,test,Di kamar ada fasilitas handuk dan sabun mandi gak ya?,tanya_info,53,10
+MSG-0170,hubungi_admin-05,test,"Pagi, halo saya mau ngomong sama mas taufiq pengelola 33homestay terimakasih",hubungi_admin,76,11
+MSG-0158,hubungi_admin-08,test,Halo minta nomor wa admin yang pegang kunci kamar ya ya kak,hubungi_admin,59,12
+MSG-0212,lainnya-02,test,"Pagi, terima kasih banyak atas informasinya ya min, sangat membantu",lainnya,67,10
+MSG-0104,tanya_info-14,test,Apakah ada kolam renang atau view pantai dari balkon homestay?,tanya_info,62,10
+MSG-0225,lainnya-15,test,"Malam min, baik terimakasih kak infonya min",lainnya,43,7
+MSG-0021,reservasi-21,test,Saya mau sewa kamar Mezanin untuk 4 orang tgl 30 November ini,reservasi,61,12
+MSG-0072,cek_ketersediaan-02,test,"Siang kak, untuk weekend ini kamar mezanin masih available gak ya min?",cek_ketersediaan,70,12
+MSG-0107,tanya_info-17,test,Apakah dekat dengan tempat makan seafood atau minimarket?,tanya_info,57,8
