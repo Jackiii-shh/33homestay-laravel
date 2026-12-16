@@ -298,12 +298,13 @@ def build_chart_1(df: pd.DataFrame, date_min: pd.Timestamp, date_max: pd.Timesta
     fig, ax = plt.subplots(figsize=(8.5, 5))
     labels = ["Hari Kerja (Senin-Jumat)", "Akhir Pekan (Sabtu-Minggu)"]
     vals = [avg_wday, avg_wend]
+    avg_decimals = 2 if max(vals) < 1 else 1
     bars = ax.bar(labels, vals, color=hilite(vals), width=0.5)
     for bar, v, c, d in zip(bars, vals, [cnt_wday, cnt_wend], [n_wday_days, n_wend_days]):
         ax.text(
             bar.get_x() + bar.get_width() / 2,
             v + max(vals) * 0.02 if max(vals) > 0 else 0.1,
-            f"{id_num(v, 1)} reservasi/hari\n(total {id_num(c)} reservasi dalam {d} hari)",
+            f"{id_num(v, avg_decimals)} reservasi/hari\n(total {id_num(c)} reservasi dalam {d} hari)",
             ha="center", va="bottom", fontsize=10, fontweight="bold", color=TEXT,
         )
     ax.set_ylim(0, max(vals) * 1.3 if max(vals) > 0 else 1)
