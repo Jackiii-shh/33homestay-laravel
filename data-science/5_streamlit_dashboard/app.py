@@ -218,7 +218,15 @@ def validate_and_normalize_df(raw_df: pd.DataFrame) -> tuple[pd.DataFrame | None
     # Normalisasi channel & ota_name (mendukung format sintetis & ekspor Laravel)
     raw_ch = df["channel"].fillna("Tidak tercatat").astype(str).str.strip()
     ch_lower = raw_ch.str.lower()
-    ota_map = {"agoda": "Agoda", "traveloka": "Traveloka", "tiketcom": "Tiket.com", "tiket.com": "Tiket.com"}
+    ota_map = {
+        "agoda": "Agoda",
+        "agoda (ota)": "Agoda",
+        "traveloka": "Traveloka",
+        "traveloka (ota)": "Traveloka",
+        "tiketcom": "Tiket.com",
+        "tiket.com": "Tiket.com",
+        "tiket.com (ota)": "Tiket.com",
+    }
 
     norm_channels = []
     norm_ota_names = []
@@ -230,7 +238,7 @@ def validate_and_normalize_df(raw_df: pd.DataFrame) -> tuple[pd.DataFrame | None
         elif c_low == "ota":
             norm_channels.append("OTA")
             norm_ota_names.append(o_ex if o_ex and o_ex not in ("nan", "None", "Non-OTA") else "Lainnya")
-        elif c_low == "whatsapp":
+        elif c_low in ("whatsapp", "whatsapp business"):
             norm_channels.append("WhatsApp")
             norm_ota_names.append("Non-OTA")
         elif c_low in ("walk_in", "walk-in"):
@@ -474,6 +482,16 @@ def build_chart_5_dynamic(df: pd.DataFrame, source_note: str):
     monthly = df_m.groupby("ym")["total_price"].sum().sort_index() / 1e6
     x = list(range(len(monthly)))
     labels = [f"{MONTHS_ID[p.month - 1]} {str(p.year)[2:]}" for p in monthly.index]
+    last_check_in = df_m["dt_in"].max()
+    month_may_be_partial = last_check_in < last_check_in + pd.offsets.MonthEnd(0)
+    if month_may_be_partial:
+        labels[-1] += "*"
+        coverage_note = (
+            f"Bulan terakhir mungkin belum lengkap; tanggal check-in terakhir dalam file "
+            f"{last_check_in.day} {MONTHS_FULL[last_check_in.month - 1]} {last_check_in.year}."
+        )
+    else:
+        coverage_note = "Total setiap bulan dihitung dari nilai tagihan reservasi berdasarkan tanggal check-in."
 
     fig, ax = plt.subplots(figsize=(10.5, 5.2))
     ax.plot(x, monthly.values, marker="o", color=DARK, linewidth=2.5, zorder=3, label="Pendapatan Reservasi")
@@ -494,7 +512,7 @@ def build_chart_5_dynamic(df: pd.DataFrame, source_note: str):
     return style_figure(
         fig, ax,
         "Tren Pendapatan Reservasi Bulanan (Data Terfilter / Unggahan)",
-        "Menampilkan agregasi pendapatan reservasi per bulan sesuai filter atau CSV unggahan aktif.",
+        f"Menampilkan agregasi nilai tagihan reservasi per bulan. {coverage_note}",
         source_note, grid_axis="y",
     )
 
