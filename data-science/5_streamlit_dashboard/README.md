@@ -7,7 +7,9 @@
 1. **Indikator Bisnis (KPI):** Tingkat okupansi, estimasi pendapatan harian & bulanan, serta rasio Lunas vs DP.
 2. **5 Grafik EDA Konsisten:** Identik secara tata letak, palet warna, catatan sumber, dan perhitungan dengan `2_business_insights/eda_analysis.py`.
 3. **Filter Interaktif:** Periode tanggal *check-in*, tipe kamar, dan kanal pemesanan.
-4. **Unggah CSV Baru:** Mendukung `synthetic_reservations.csv` maupun ekspor CSV anonim dari Laravel (`reservasi-anonim-*.csv`), disertai validasi ketat terhadap CSV yang tidak valid.
+4. **Unggah CSV Baru:** Mendukung `synthetic_reservations.csv` maupun ekspor CSV anonim dari Laravel (`laporan-reservasi-anonim-*.csv`), disertai validasi struktur dan tanggal.
+
+Dataset sintetis tetap menjadi sumber bawaan dan tidak ditimpa oleh unggahan. CSV Laravel dipakai sebagai sumber analisis untuk sesi unggahan tersebut saja; file tidak diimpor kembali ke database Laravel. Ekspor Laravel berformat laporan (header Indonesia, pemisah `;`, tanggal `DD/MM/YYYY`, dan baris total) dinormalisasi saat dibaca.
 
 ## Menjalankan Secara Lokal
 ```powershell

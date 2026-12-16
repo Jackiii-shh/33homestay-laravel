@@ -49,6 +49,27 @@ MUTED = "#6B7480"
 SRC_SYN = "Sumber: dataset sintetis terkalibrasi pola rekap owner (synthetic_reservations.csv)."
 SRC_UPLOAD = "Sumber: data CSV unggahan pengguna (reservasi teranonimkan)."
 SRC_PNL = "Sumber: rekap bulanan owner (data aktual)."
+UPLOAD_COLUMN_ALIASES = {
+    "no": "row_number",
+    "kode reservasi": "reservation_code",
+    "id tamu (anonim)": "guest_id",
+    "asal kota": "guest_city",
+    "jml tamu": "guest_count",
+    "unit kamar": "room_code",
+    "tipe kamar": "room_type",
+    "tgl check-in": "check_in",
+    "jam check-in": "check_in_time",
+    "tgl check-out": "check_out",
+    "durasi (malam)": "nights",
+    "tipe sewa": "rental_type",
+    "status reservasi": "status",
+    "kanal pemesanan": "channel",
+    "status pembayaran": "payment_status",
+    "tarif dasar (rp)": "price_per_night",
+    "total tagihan (rp)": "total_price",
+    "sudah dibayar (rp)": "paid_amount",
+    "sisa tagihan (rp)": "balance",
+}
 MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
 MONTHS_FULL = [
     "Januari", "Februari", "Maret", "April", "Mei", "Juni",
@@ -115,7 +136,28 @@ def validate_and_normalize_df(raw_df: pd.DataFrame) -> tuple[pd.DataFrame | None
         return None, "CSV tidak valid: berkas kosong dan tidak memiliki baris data."
 
     df = raw_df.copy()
-    df.columns = [str(c).strip() for c in df.columns]
+    normalized_columns = []
+    for column in df.columns:
+        clean_column = str(column).replace("\ufeff", "").strip()
+        normalized_columns.append(UPLOAD_COLUMN_ALIASES.get(clean_column.casefold(), clean_column))
+    df.columns = normalized_columns
+
+    if not df.columns.is_unique:
+        return None, "CSV tidak valid: terdapat nama kolom duplikat setelah normalisasi."
+
+    total_marker = df.astype("string").apply(
+        lambda column: column.str.strip().str.casefold().isin({"total", "total keseluruhan"})
+    ).any(axis=1)
+    if "reservation_code" in df.columns:
+        no_reservation_code = (
+            df["reservation_code"].isna()
+            | df["reservation_code"].astype("string").str.strip().eq("")
+        )
+        total_marker &= no_reservation_code
+    df = df.loc[~total_marker].copy()
+
+    if df.empty:
+        return None, "CSV tidak valid: tidak ditemukan baris reservasi setelah baris ringkasan diabaikan."
 
     required_cols = {"check_in", "check_out", "total_price", "room_type", "channel"}
     missing = sorted(required_cols - set(df.columns))
@@ -125,13 +167,15 @@ def validate_and_normalize_df(raw_df: pd.DataFrame) -> tuple[pd.DataFrame | None
             f"{', '.join(missing)}. Gunakan format dataset reservasi 33HomeStay."
         )
 
-    dt_in = pd.to_datetime(df["check_in"], errors="coerce")
-    dt_out = pd.to_datetime(df["check_out"], errors="coerce")
+    dt_in = pd.to_datetime(df["check_in"], errors="coerce", format="%Y-%m-%d")
+    dt_in = dt_in.fillna(pd.to_datetime(df["check_in"], errors="coerce", format="%d/%m/%Y"))
+    dt_out = pd.to_datetime(df["check_out"], errors="coerce", format="%Y-%m-%d")
+    dt_out = dt_out.fillna(pd.to_datetime(df["check_out"], errors="coerce", format="%d/%m/%Y"))
     if dt_in.isna().any() or dt_out.isna().any():
         bad_rows = int((dt_in.isna() | dt_out.isna()).sum())
         return None, (
             f"CSV tidak valid: ditemukan {bad_rows} baris dengan format tanggal "
-            "`check_in` atau `check_out` yang tidak dapat dibaca (harus YYYY-MM-DD)."
+            "`check_in` atau `check_out` yang tidak dapat dibaca (gunakan YYYY-MM-DD atau DD/MM/YYYY)."
         )
 
     df["dt_in"] = dt_in
@@ -168,7 +212,7 @@ def validate_and_normalize_df(raw_df: pd.DataFrame) -> tuple[pd.DataFrame | None
     else:
         df["rental_type"] = (
             df["rental_type"].astype(str).str.strip().str.lower()
-            .replace({"harian": "daily"})
+            .replace({"harian": "daily", "transit (day-use)": "transit", "day-use": "transit"})
         )
 
     # Normalisasi channel & ota_name (mendukung format sintetis & ekspor Laravel)
@@ -477,7 +521,7 @@ def main():
 
         if uploaded is not None:
             try:
-                raw_up = pd.read_csv(uploaded)
+                raw_up = pd.read_csv(uploaded, sep=None, engine="python", encoding="utf-8-sig")
                 parsed_up, err_msg = validate_and_normalize_df(raw_up)
                 if err_msg:
                     st.error(err_msg)
