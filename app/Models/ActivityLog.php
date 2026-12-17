@@ -53,6 +53,7 @@ class ActivityLog extends Model
         'whatsapp_takeover' => 'WhatsApp: percakapan diambil alih',
         'whatsapp_return_to_ai' => 'WhatsApp: kembali ke mode AI',
         'whatsapp_auto_handover' => 'WhatsApp: dialihkan otomatis ke Pengelola',
+        'whatsapp_ai_mode_changed' => 'WhatsApp: mode AI global diubah',
     ];
 
     public function actionLabel(): string

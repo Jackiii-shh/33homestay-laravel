@@ -199,11 +199,26 @@ Diuji pada Python -. Pasang pustaka runtime dengan `pip install -r requirements.
 Berkas model (3230 KB, md5 `6729a8e1edbb`) juga ada di repo pada `model/model_produksi.joblib`. Tautan unduhan: [model_produksi.joblib](https://drive.google.com/file/d/1ayVvMyH0unvFEkB4x9DBy56PY1o9k6hS/view?usp=sharing) (akses dibuka untuk capstone@student.devacademy.id)
 
 ## 15. Cara menjalankan
-1. Dari folder ini: `pip install -r requirements.txt`.
+1. Dari folder ini, siapkan environment dan pasang dependensi layanan:
+   ```powershell
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install -r requirements-layanan.txt
+   ```
 2. Klasifikasi satu pesan: lihat contoh pada bagian 9 (`IC.muat` lalu `IC.classify`). Keluaran memuat `intent`, `confidence`, `escalate`, `alasan_dialih`, `versi_model`.
 3. Mengulang evaluasi: buka `notebook/` di Google Colab dan jalankan berurutan; data mentah A, B, C, D, E tidak disertakan di sini (hanya `processed/`).
-4. Layanan FastAPI: `pip install -r requirements-layanan.txt`, lalu dari folder ini `AI_API_KEY=<kunci> uvicorn service.main:app --host 0.0.0.0 --port 8000`. Dokumentasi Swagger di `/docs`. Endpoint: `POST /api/v1/intent/classify` (header `X-API-Key`, body `{"text": "..."}`) dan `GET /api/v1/health`. Kode galat: 401 kunci salah, 422 masukan tidak valid, 429 melewati batas (120 per menit, `AI_RATE_LIMIT_PER_MENIT`), 503 model belum termuat. Aplikasi memakai `escalate` untuk mengalihkan ke admin; `entities` sama dengan `extracted_entities` (saat ini null).
-5. Uji otomatis layanan: `AI_API_KEY=uji python service/uji_layanan.py normal` (juga `batas` dan `tanpa_model`). `/api/v1/rag/answer` dan `/api/v1/booking/extract` dari project plan belum termasuk di layanan ini.
+4. Jalankan API lokal di Windows PowerShell. Buat kunci sementara dan jalankan Uvicorn dari folder ini:
+   ```powershell
+   $env:AI_API_KEY = python -c "import secrets; print(secrets.token_urlsafe(32))"
+   python -m uvicorn service.main:app --host 127.0.0.1 --port 8000
+   ```
+   Biarkan terminal tetap berjalan. Health check: `http://127.0.0.1:8000/api/v1/health`; Swagger: `http://127.0.0.1:8000/docs`. Endpoint terproteksi memakai header `X-API-Key` dengan nilai `AI_API_KEY`: `POST /api/v1/intent/classify` (`{"text":"..."}`), `POST /api/v1/rag/answer` (`{"question":"..."}`), dan `POST /api/v1/booking/extract` (`{"text":"..."}`). Batas default 120 permintaan per menit (`AI_RATE_LIMIT_PER_MENIT`). Model yang tidak dapat dimuat menghasilkan HTTP 503.
+5. Uji otomatis layanan di terminal PowerShell lain dengan environment yang sama dan kunci uji:
+   ```powershell
+   $env:AI_API_KEY = 'uji'
+   python service/uji_layanan.py normal
+   ```
+   Mode tambahan: `batas` dan `tanpa_model`.
 
 ## 16. Pemetaan ke checklist Gen AI
 | butir | status | letak |

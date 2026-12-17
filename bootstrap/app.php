@@ -24,9 +24,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureRole::class,
         ]);
 
-        // Pengecualian CSRF khusus webhook WhatsApp dari Meta
+        // Webhook eksternal Meta dan WAHA tidak mengirim token CSRF Laravel.
         $middleware->validateCsrfTokens(except: [
             'webhooks/whatsapp',
+            'webhooks/waha',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

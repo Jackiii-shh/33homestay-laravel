@@ -7,6 +7,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\Staff;
 use App\Http\Controllers\WhatsAppWebhookController;
+use App\Http\Controllers\WahaWebhookController;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -52,6 +53,9 @@ Route::post('/webhooks/whatsapp', [
     WhatsAppWebhookController::class,
     'receive',
 ]);
+
+Route::post('/webhooks/waha', [WahaWebhookController::class, 'receive'])
+    ->name('waha.webhook');
 
 
 /*
@@ -126,6 +130,15 @@ Route::middleware('auth')->group(function () {
         Route::get('/pengelola/whatsapp/unread', [Staff\WhatsAppInboxController::class, 'unread'])
             ->middleware('throttle:120,1')
             ->name('staff.whatsapp.unread');
+        Route::get('/pengelola/whatsapp/ai-status', [Staff\WhatsAppInboxController::class, 'aiStatus'])
+            ->middleware('throttle:30,1')
+            ->name('staff.whatsapp.ai-status');
+        Route::post('/pengelola/whatsapp/ai-mode', [Staff\WhatsAppInboxController::class, 'toggleAiMode'])
+            ->middleware('throttle:30,1')
+            ->name('staff.whatsapp.ai-mode');
+        Route::post('/pengelola/whatsapp/ai-mode/disable', [Staff\WhatsAppInboxController::class, 'disableAiMode'])
+            ->middleware('throttle:10,1,whatsapp-ai-mode-disable')
+            ->name('staff.whatsapp.ai-mode.disable');
         Route::post('/pengelola/whatsapp/integration/embedded-signup', [
             Staff\WhatsAppIntegrationController::class,
             'completeEmbeddedSignup',
@@ -148,6 +161,12 @@ Route::middleware('auth')->group(function () {
             ->whereNumber('conversation')
             ->middleware('throttle:10,1')
             ->name('staff.whatsapp.reply');
+        Route::post('/pengelola/whatsapp/{conversation}/messages/{message}/retry', [
+            Staff\WhatsAppInboxController::class,
+            'retryWahaReply',
+        ])->whereNumber(['conversation', 'message'])
+            ->middleware('throttle:5,1')
+            ->name('staff.whatsapp.reply.retry');
         Route::post('/pengelola/whatsapp/{conversation}/takeover', [Staff\WhatsAppInboxController::class, 'takeover'])
             ->whereNumber('conversation')
             ->name('staff.whatsapp.takeover');
@@ -159,6 +178,20 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/pengelola/api/ekstrak-wa', [Staff\ApiController::class, 'extractWhatsApp'])
             ->name('staff.api.extract-wa');
+
+        // WAHA session management (QR Code, status, disconnect)
+        Route::get('/pengelola/waha/status', [Staff\WahaSessionController::class, 'status'])
+            ->middleware('throttle:60,1')
+            ->name('staff.waha.status');
+        Route::post('/pengelola/waha/connect', [Staff\WahaSessionController::class, 'connect'])
+            ->middleware('throttle:10,1')
+            ->name('staff.waha.connect');
+        Route::get('/pengelola/waha/qr', [Staff\WahaSessionController::class, 'qr'])
+            ->middleware('throttle:30,1')
+            ->name('staff.waha.qr');
+        Route::post('/pengelola/waha/disconnect', [Staff\WahaSessionController::class, 'disconnect'])
+            ->middleware('throttle:5,1')
+            ->name('staff.waha.disconnect');
 
 
         // Reservasi

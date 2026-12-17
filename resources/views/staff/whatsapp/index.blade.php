@@ -16,7 +16,6 @@
         'pending' => 'Menunggu admin',
         'closed' => 'Ditutup',
     ];
-    $historySyncWindowOpen = $whatsappIntegration?->coexistence_connected_at?->gt(now()->subHours(24)) ?? false;
     $maskWaId = static function (string $waId): string {
         $length = strlen($waId);
         if ($length <= 4) {
@@ -29,121 +28,292 @@
     };
 @endphp
 
+{{-- ============================================================ --}}
+{{-- Panel WAHA — Koneksi WhatsApp via QR Code (self-hosted)      --}}
+{{-- ============================================================ --}}
 <section
+    id="waha-panel"
     class="mb-5 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80 sm:p-5"
-    data-whatsapp-integration
-    data-app-id="{{ $whatsappEmbeddedSignupAppId }}"
-    data-config-id="{{ $whatsappEmbeddedSignupConfigId }}"
-    data-api-version="{{ $whatsappGraphApiVersion }}"
-    data-app-url="{{ config('app.url') }}"
-    data-onboarding-url="{{ route('staff.whatsapp.integration.embedded-signup', [], false) }}"
-    data-check-url="{{ route('staff.whatsapp.integration.check', [], false) }}"
-    data-sync-url="{{ route('staff.whatsapp.integration.sync', [], false) }}"
-    data-state="{{ $whatsappIntegrationState }}"
+    data-waha-status-url="{{ route('staff.waha.status') }}"
+    data-waha-connect-url="{{ route('staff.waha.connect') }}"
+    data-waha-qr-url="{{ route('staff.waha.qr') }}"
+    data-waha-disconnect-url="{{ route('staff.waha.disconnect') }}"
 >
-    <div class="flex flex-wrap items-start justify-between gap-4">
+    {{-- Header --}}
+    <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0">
-            <h2 class="text-sm font-extrabold text-slate-900">Integrasi WhatsApp Business</h2>
+            <h2 class="text-sm font-extrabold text-slate-900">Koneksi WhatsApp via QR Code</h2>
             <p class="mt-1 text-xs leading-relaxed text-slate-500">
-                Hubungkan nomor WhatsApp Business App yang sama melalui Embedded Signup Coexistence.
+                Hubungkan WhatsApp pribadi atau Business menggunakan WAHA (self-hosted) — seperti WhatsApp Web.
             </p>
         </div>
-        <span data-integration-status class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
-            {{ $whatsappIntegration?->status ?? 'Belum diperiksa' }}
-        </span>
+        <span
+            id="waha-status-badge"
+            class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700"
+        >Memeriksa…</span>
     </div>
 
-    <dl class="mt-4 grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-            <dt class="text-slate-500">Nama bisnis</dt>
-            <dd data-integration-business class="mt-1 font-semibold text-slate-800">{{ $whatsappIntegration?->business_name ?? 'Belum diverifikasi' }}</dd>
-        </div>
-        <div>
-            <dt class="text-slate-500">Nomor WhatsApp</dt>
-            <dd data-integration-phone class="mt-1 font-semibold text-slate-800">{{ $whatsappIntegration?->display_phone_number ?? 'Belum diverifikasi' }}</dd>
-        </div>
-        <div>
-            <dt class="text-slate-500">WABA ID</dt>
-            <dd data-integration-waba class="mt-1 break-all font-semibold text-slate-800">{{ $whatsappIntegration?->waba_id ?? config('services.whatsapp.waba_id') }}</dd>
-        </div>
-        <div>
-            <dt class="text-slate-500">Phone Number ID</dt>
-            <dd data-integration-phone-id class="mt-1 break-all font-semibold text-slate-800">{{ $whatsappIntegration?->phone_number_id ?? config('services.whatsapp.phone_number_id', 'Belum dikonfigurasi') }}</dd>
-        </div>
-    </dl>
-
-    <p class="mt-3 text-[11px] text-slate-500">
-        Terakhir diperiksa: <time data-integration-checked>{{ $whatsappIntegration?->last_checked_at?->translatedFormat('d M Y, H:i') ?? 'Belum pernah' }}</time>
-        <span class="mx-1">·</span>
-        Webhook terakhir: <time data-integration-webhook>{{ $whatsappIntegration?->last_webhook_received_at?->translatedFormat('d M Y, H:i') ?? 'Belum ada' }}</time>
-    </p>
-    <p data-integration-message role="status" aria-live="polite" class="mt-3 hidden rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-700"></p>
-
-    <dl class="mt-3 grid gap-2 rounded-xl bg-slate-50 p-3 text-[11px] sm:grid-cols-2" aria-label="Diagnostik Embedded Signup">
-        <div><dt class="text-slate-500">Origin halaman</dt><dd data-whatsapp-origin class="break-all font-mono text-slate-700">Memeriksa…</dd></div>
-        <div><dt class="text-slate-500">APP_URL</dt><dd data-whatsapp-app-url class="break-all font-mono text-slate-700">{{ config('app.url') }}</dd></div>
-        <div><dt class="text-slate-500">Facebook App ID</dt><dd class="font-mono text-slate-700">{{ $whatsappEmbeddedSignupAppId ?: 'Belum dikonfigurasi' }}</dd></div>
-        <div><dt class="text-slate-500">Configuration ID</dt><dd class="font-mono text-slate-700">{{ $whatsappEmbeddedSignupConfigId ?: 'Belum dikonfigurasi' }}</dd></div>
-        <div><dt class="text-slate-500">Facebook SDK</dt><dd data-whatsapp-sdk-status class="text-slate-700">Memuat</dd></div>
-        <div><dt class="text-slate-500">Pemanggilan FB.login()</dt><dd data-whatsapp-login-status class="text-slate-700">Belum dipanggil</dd></div>
-    </dl>
-    <div class="mt-2 rounded-xl bg-slate-950 p-3 text-[10px] text-emerald-200">
-        <p class="font-bold">Urutan diagnostik sementara (tanpa code, token, atau cookie)</p>
-        <ol data-whatsapp-diagnostic-log aria-live="polite" class="mt-1 space-y-0.5 font-mono">
-            <li>Menunggu aksi</li>
-        </ol>
+    {{-- Info akun (tampil saat Connected) --}}
+    <div id="waha-account-info" class="mt-3 hidden rounded-xl bg-emerald-50 px-4 py-3 text-xs text-emerald-800">
+        <p class="font-bold">Terhubung</p>
+        <p id="waha-account-name" class="mt-0.5"></p>
+        <p id="waha-account-id" class="font-mono text-[11px] text-emerald-600"></p>
     </div>
 
+    {{-- Area QR Code --}}
+    <div id="waha-qr-area" class="mt-4 hidden">
+        <div id="waha-qr-loading" class="flex items-center gap-2 text-xs text-slate-500">
+            <svg class="h-4 w-4 animate-spin text-forest-700" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+            </svg>
+            Mengambil QR Code…
+        </div>
+        <div id="waha-qr-container" class="hidden">
+            <p class="mb-2 text-xs text-slate-600">
+                Pindai QR Code ini menggunakan <strong>WhatsApp</strong> di HP →
+                <strong>Perangkat Tertaut</strong> → <strong>Tautkan Perangkat</strong>.
+            </p>
+            <img
+                id="waha-qr-image"
+                src=""
+                alt="QR Code WhatsApp"
+                class="h-56 w-56 rounded-xl border border-slate-200 object-contain p-1 shadow-sm"
+            >
+            <p class="mt-2 text-[11px] text-slate-400">
+                QR tetap ditampilkan sampai WAHA menerbitkan QR baru. Masa berlaku tidak disediakan oleh WAHA.
+            </p>
+        </div>
+        <p id="waha-qr-error" class="hidden text-xs text-rose-700"></p>
+    </div>
+
+    {{-- Pesan status/error --}}
+    <p
+        id="waha-message"
+        role="status"
+        aria-live="polite"
+        class="mt-3 hidden rounded-xl px-3 py-2 text-xs"
+    ></p>
+    <p
+        id="waha-webhook-warning"
+        role="status"
+        aria-live="polite"
+        class="mt-3 hidden rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800"
+    >QR dapat dipindai, tetapi pesan belum akan tersinkron ke Inbox sampai URL webhook HTTPS dan secret HMAC WAHA dikonfigurasi.</p>
+
+    {{-- Tombol aksi --}}
     <div class="mt-4 flex flex-wrap gap-2">
         <button
+            id="waha-connect-btn"
             type="button"
-            data-connect-whatsapp
-            @disabled(!$whatsappEmbeddedSignupAppId || !$whatsappEmbeddedSignupConfigId)
-            class="rounded-xl bg-[#1877f2] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-        >Hubungkan WhatsApp Business</button>
+            class="rounded-xl bg-forest-800 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-forest-900 disabled:cursor-not-allowed disabled:opacity-50"
+        >Hubungkan WhatsApp</button>
         <button
+            id="waha-disconnect-btn"
             type="button"
-            data-check-whatsapp
+            class="hidden rounded-xl border border-rose-300 px-4 py-2.5 text-xs font-bold text-rose-700 transition hover:bg-rose-50"
+        >Putuskan Koneksi</button>
+        <button
+            id="waha-refresh-btn"
+            type="button"
             class="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
-        >Periksa Koneksi</button>
+        >Periksa Status</button>
     </div>
+</section>
+{{-- ============================================================ --}}
+{{-- Akhir panel WAHA                                             --}}
+{{-- ============================================================ --}}
 
-    <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
-        <p class="text-xs font-bold text-slate-800">Sinkronisasi WhatsApp Business App</p>
-        <p class="mt-1 text-[11px] leading-relaxed text-slate-600">
-            Setiap permintaan hanya dapat dimulai sekali. Riwayat chat dapat berisi data pribadi; pemilik bisnis mungkin perlu menyetujui pembagian di aplikasi WhatsApp Business.
-        </p>
-        <p class="mt-2 text-[11px] text-slate-600">
-            Kontak: <span data-sync-status="contacts" class="font-semibold">{{ $whatsappIntegration?->contacts_sync_status ?? 'not_requested' }}</span>
-            <span class="mx-1">·</span>
-            Riwayat: <span data-sync-status="history" class="font-semibold">{{ $whatsappIntegration?->history_sync_status ?? 'not_requested' }}</span>
-            <span data-history-sync-progress>{{ $whatsappIntegration?->history_sync_progress !== null ? '('.$whatsappIntegration->history_sync_progress.'%)' : '' }}</span>
-        </p>
-        <div class="mt-3 flex flex-wrap gap-2">
-            <button type="button" data-sync-whatsapp="contacts"
-                @disabled(!$whatsappIntegration || $whatsappIntegration->status !== 'CONNECTED' || !$whatsappIntegration->is_on_biz_app || $whatsappIntegration->platform_type !== 'CLOUD_API' || $whatsappIntegration->contacts_sync_status !== 'not_requested')
-                class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">
-                Sinkronkan kontak
-            </button>
-            <button type="button" data-sync-whatsapp="history"
-                @disabled(!$whatsappIntegration || $whatsappIntegration->status !== 'CONNECTED' || !$whatsappIntegration->is_on_biz_app || $whatsappIntegration->platform_type !== 'CLOUD_API' || !$historySyncWindowOpen || $whatsappIntegration->history_sync_status !== 'not_requested')
-                class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">
-                Minta sinkronisasi riwayat
-            </button>
+<section
+    id="whatsapp-ai-controls"
+    class="mb-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80 sm:p-5"
+    data-status-url="{{ route('staff.whatsapp.ai-status') }}"
+>
+    <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+            <h2 class="text-sm font-extrabold text-slate-900">AI WhatsApp Assistant</h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-500">
+                Status memakai FastAPI health check. Saat global ON, percakapan mode Admin tetap manual dan tidak dibalas AI.
+            </p>
         </div>
-        @if ($whatsappIntegration && !$historySyncWindowOpen && $whatsappIntegration->history_sync_status === 'not_requested')
-            <p class="mt-2 text-[11px] text-amber-800">Jendela 24 jam untuk meminta riwayat setelah onboarding sudah lewat atau waktunya tidak tercatat.</p>
-        @endif
+        <span
+            id="whatsapp-ai-service-status"
+            class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700"
+            aria-live="polite"
+        >Memeriksa AI Service…</span>
     </div>
-
-    <p class="mt-3 text-[11px] leading-relaxed text-slate-500">
-        Untuk Coexistence, selesaikan flow WhatsApp Business App pada Meta. Laravel tidak meminta OTP/PIN dan tidak mendaftarkan ulang nomor.
-        Pastikan webhook Meta berlangganan ke <code>messages</code>, <code>account_update</code>, <code>history</code>,
-        <code>smb_app_state_sync</code>, dan <code>smb_message_echoes</code>.
-    </p>
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs text-slate-600">
+            AI Mode global:
+            <strong>{{ $whatsappAiModeEnabled ? 'ON' : 'OFF' }}</strong>
+            @if ($whatsappAiModeEnabled)
+                · AI hanya membalas percakapan yang sedang berada di Mode AI.
+            @else
+                · Pesan tetap masuk ke Inbox tanpa balasan otomatis.
+            @endif
+        </p>
+        <form id="whatsapp-ai-mode-form" method="POST" action="{{ $whatsappAiModeEnabled ? route('staff.whatsapp.ai-mode.disable') : route('staff.whatsapp.ai-mode') }}">
+            @csrf
+            <input type="hidden" name="enabled" value="{{ $whatsappAiModeEnabled ? '0' : '1' }}">
+            <button
+                type="submit"
+                class="rounded-xl px-4 py-2.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-50 {{ $whatsappAiModeEnabled ? 'border border-rose-300 text-rose-700 hover:bg-rose-50' : 'bg-forest-800 text-white hover:bg-forest-900' }}"
+            >{{ $whatsappAiModeEnabled ? 'Matikan AI Mode' : 'Aktifkan AI Mode' }}</button>
+        </form>
+    </div>
+    <p id="whatsapp-ai-mode-feedback" class="mt-2 hidden text-xs text-amber-800" role="status" aria-live="polite"></p>
 </section>
 
-<div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+<script>
+(() => {
+    const panel = document.getElementById('whatsapp-ai-controls');
+    const badge = document.getElementById('whatsapp-ai-service-status');
+    if (!panel || !badge) return;
+
+    const pollIntervalMs = 60_000;
+    const maxPollBackoffMs = 5 * 60_000;
+    const maxSubmitBackoffMs = 60_000;
+    let statusFailureCount = 0;
+    let statusRequestInFlight = false;
+    let statusTimer = null;
+
+    const backoffDelay = (response, attempt, baseDelay, maxDelay) => {
+        const retryAfter = response?.headers?.get('Retry-After');
+        if (retryAfter) {
+            const seconds = Number(retryAfter);
+            const retryAt = Date.parse(retryAfter);
+            const requestedDelay = Number.isFinite(seconds) ? seconds * 1000 : retryAt - Date.now();
+            if (requestedDelay > 0) return Math.min(maxDelay, requestedDelay);
+        }
+
+        return Math.min(maxDelay, baseDelay * (2 ** Math.min(attempt - 1, 8)));
+    };
+
+    const setBadge = (text, tone) => {
+        const colors = {
+            green: 'bg-emerald-50 text-emerald-800',
+            amber: 'bg-amber-50 text-amber-800',
+            red: 'bg-rose-50 text-rose-800',
+        };
+        badge.textContent = text;
+        badge.className = `rounded-full px-3 py-1 text-xs font-bold ${colors[tone] || colors.red}`;
+    };
+
+    const scheduleStatusCheck = (delay) => {
+        if (statusTimer) window.clearTimeout(statusTimer);
+        statusTimer = window.setTimeout(checkStatus, delay);
+    };
+
+    const checkStatus = async () => {
+        if (statusRequestInFlight) return;
+        statusRequestInFlight = true;
+        let response = null;
+
+        try {
+            response = await fetch(panel.dataset.statusUrl, {
+                credentials: 'same-origin',
+                headers: { 'Accept': 'application/json' },
+            });
+
+            if (response.status === 429) {
+                statusFailureCount += 1;
+                setBadge('AI Service dibatasi sementara', 'amber');
+                scheduleStatusCheck(backoffDelay(response, statusFailureCount, pollIntervalMs, maxPollBackoffMs));
+                return;
+            }
+            if (!response.ok) throw new Error('Status tidak tersedia.');
+
+            const data = await response.json();
+            statusFailureCount = 0;
+            setBadge(
+                data.connected ? 'AI Service Connected' : 'AI Service Disconnected',
+                data.connected ? 'green' : 'red'
+            );
+            scheduleStatusCheck(pollIntervalMs);
+        } catch {
+            statusFailureCount += 1;
+            setBadge('Status AI tidak tersedia', 'red');
+            scheduleStatusCheck(backoffDelay(response, statusFailureCount, pollIntervalMs, maxPollBackoffMs));
+        } finally {
+            statusRequestInFlight = false;
+        }
+    };
+
+    const modeForm = document.getElementById('whatsapp-ai-mode-form');
+    const modeButton = modeForm?.querySelector('button[type="submit"]');
+    const modeFeedback = document.getElementById('whatsapp-ai-mode-feedback');
+
+    if (modeForm && modeButton && modeFeedback) {
+        const buttonLabel = modeButton.textContent.trim();
+        let modeSubmitInFlight = false;
+        let modeRateLimitCount = 0;
+        let modeRetryTimer = null;
+
+        modeForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (modeSubmitInFlight || modeButton.disabled) return;
+
+            modeSubmitInFlight = true;
+            modeButton.disabled = true;
+            modeButton.textContent = 'Memproses…';
+            modeFeedback.classList.add('hidden');
+
+            try {
+                const response = await fetch(modeForm.action, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(modeForm),
+                });
+
+                if (response.status === 429) {
+                    modeSubmitInFlight = false;
+                    modeRateLimitCount += 1;
+                    const delay = backoffDelay(response, modeRateLimitCount, 1_000, maxSubmitBackoffMs);
+                    const seconds = Math.ceil(delay / 1000);
+                    modeButton.textContent = 'Menunggu batas permintaan';
+                    modeFeedback.textContent = `Terlalu banyak permintaan. Coba lagi dalam ${seconds} detik.`;
+                    modeFeedback.classList.remove('hidden');
+                    modeRetryTimer = window.setTimeout(() => {
+                        modeButton.disabled = false;
+                        modeButton.textContent = buttonLabel;
+                        modeFeedback.classList.add('hidden');
+                    }, delay);
+                    return;
+                }
+
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    modeSubmitInFlight = false;
+                    modeButton.disabled = false;
+                    modeButton.textContent = buttonLabel;
+                    modeFeedback.textContent = data.message || 'AI Mode gagal diperbarui.';
+                    modeFeedback.classList.remove('hidden');
+                    return;
+                }
+
+                window.location.reload();
+            } catch {
+                modeSubmitInFlight = false;
+                if (modeRetryTimer) window.clearTimeout(modeRetryTimer);
+                modeButton.disabled = false;
+                modeButton.textContent = buttonLabel;
+                modeFeedback.textContent = 'Permintaan gagal. Periksa koneksi lalu coba lagi.';
+                modeFeedback.classList.remove('hidden');
+            }
+        });
+    }
+
+    void checkStatus();
+})();
+</script>
+
+<div
+    class="mb-4 flex flex-wrap items-end justify-between gap-3"
+    data-whatsapp-inbox-poll
+    data-whatsapp-unread-url="{{ route('staff.whatsapp.unread') }}"
+    data-whatsapp-latest-message-id="{{ $latestMessageId }}"
+>
     <div>
         <p class="text-sm text-slate-500">Percakapan pelanggan WhatsApp tersimpan</p>
         <p class="mt-1 text-xs text-slate-400">
@@ -152,7 +322,10 @@
             <span data-whatsapp-total-unread>{{ $unreadTotal }} pesan belum dibaca</span>
         </p>
         <p data-whatsapp-poll-error role="status" aria-live="polite" class="mt-1 hidden text-xs text-rose-700">
-            Jumlah pesan belum dibaca gagal diperbarui. Coba muat ulang halaman.
+            Pembaruan Inbox gagal. Periksa koneksi lalu coba lagi.
+        </p>
+        <p data-whatsapp-new-message role="status" aria-live="polite" class="mt-1 hidden text-xs text-amber-800">
+            Pesan baru tersedia. Inbox akan diperbarui setelah draf yang sedang ditulis dikosongkan.
         </p>
     </div>
     <div class="flex flex-wrap gap-2 text-xs">
@@ -285,7 +458,11 @@
             @if ($selectedConversation->status !== \App\Models\Conversation::STATUS_CLOSED)
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-2.5 sm:px-5">
                     <p class="text-xs text-slate-500">
-                        {{ $selectedConversation->handling_mode === 'human' ? 'Admin sedang menangani percakapan.' : 'AI sedang menangani percakapan.' }}
+                        @if (!$whatsappAiModeEnabled)
+                            AI Mode global OFF. Pesan tetap tersimpan; balasan otomatis tidak dikirim.
+                        @else
+                            {{ $selectedConversation->handling_mode === 'human' ? 'Admin sedang menangani percakapan.' : 'AI sedang menangani percakapan.' }}
+                        @endif
                     </p>
                     @if ($selectedConversation->handling_mode === 'human')
                         <form method="POST" action="{{ route('staff.whatsapp.return-to-ai', $selectedConversation) }}"
@@ -328,11 +505,21 @@
                 </div>
             @endif
 
-            <div class="flex-1 space-y-3 overflow-y-auto px-3 py-4 sm:px-6 sm:py-6">
+            <div data-whatsapp-message-list class="flex-1 space-y-3 overflow-y-auto px-3 py-4 sm:px-6 sm:py-6">
                 @forelse ($selectedConversation->messages as $message)
                     @php
                         $outgoing = $message->direction === \App\Models\Message::DIRECTION_OUTGOING;
                         $failed = $outgoing && $message->status === 'failed';
+                        $deliveryError = $message->metadata['delivery_error'] ?? null;
+                        $canRetryWahaMessage = $outgoing
+                            && $message->sender_type === \App\Models\Message::SENDER_ADMIN
+                            && ($message->metadata['provider'] ?? null) === 'waha'
+                            && $message->status === \App\Models\Message::STATUS_FAILED
+                            && $message->whatsapp_message_id === null
+                            && ($deliveryError['safe_to_retry'] ?? false) === true
+                            && (int) ($message->metadata['retry_count'] ?? 0) < 3
+                            && $selectedConversation->status !== \App\Models\Conversation::STATUS_CLOSED
+                            && $selectedConversation->handling_mode === \App\Models\Conversation::HANDLING_HUMAN;
                         $bubble = $failed
                             ? 'bg-rose-50 text-rose-950 rounded-br-md ring-1 ring-rose-200'
                             : match ($message->sender_type) {
@@ -391,6 +578,25 @@
                                     </span>
                                 @endif
                             </div>
+                            @if ($outgoing && ($message->metadata['provider'] ?? null) === 'waha' && is_array($deliveryError))
+                                <div class="mt-2 border-t border-current/15 pt-2 text-xs {{ $failed ? 'text-rose-800' : ($outgoing ? 'text-white/80' : 'text-slate-600') }}">
+                                    <p>{{ $deliveryError['title'] ?? 'Status pengiriman WAHA belum dapat dipastikan.' }}</p>
+                                    @if (!empty($deliveryError['response_reason']))
+                                        <p class="mt-1 break-words">{{ $deliveryError['response_reason'] }}</p>
+                                    @endif
+                                    @if (($deliveryError['delivery_unknown'] ?? false) === true)
+                                        <p class="mt-1 font-semibold">Jangan kirim ulang sebelum memeriksa WhatsApp; status penerimaan belum pasti.</p>
+                                    @endif
+                                    @if ($canRetryWahaMessage)
+                                        <form method="POST" action="{{ route('staff.whatsapp.reply.retry', [$selectedConversation, $message]) }}" class="mt-2">
+                                            @csrf
+                                            <button type="submit" class="rounded-lg border border-rose-300 bg-white px-3 py-1.5 font-bold text-rose-700 transition hover:bg-rose-100">
+                                                Kirim ulang pesan
+                                            </button>
+                                        </form>
+                                    @endif
+                                </div>
+                            @endif
                         </article>
                     </div>
                 @empty
@@ -414,7 +620,8 @@
                         Template WhatsApp resmi belum dikonfigurasi, jadi pesan tidak dapat dikirim.
                     </p>
                 @else
-                    <form method="POST" action="{{ route('staff.whatsapp.reply', $selectedConversation) }}" class="space-y-2">
+                    <form method="POST" action="{{ route('staff.whatsapp.reply', $selectedConversation) }}" class="space-y-2"
+                        onsubmit="const button = this.querySelector('button[type=submit]'); if (button.disabled) return false; button.disabled = true;">
                         @csrf
                         <input type="hidden" name="client_request_id" value="{{ $replyRequestId }}">
                         <label class="sr-only" for="whatsapp-manual-reply">Tulis balasan WhatsApp</label>
@@ -431,7 +638,13 @@
                             <p class="text-xs text-rose-700">{{ $message }}</p>
                         @enderror
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <p class="text-[11px] text-slate-400">Balasan bebas tersedia sampai {{ $customerWindowExpiresAt?->translatedFormat('d M Y, H:i') }}.</p>
+                            <p class="text-[11px] text-slate-400">
+                                @if ($replyProvider === 'waha')
+                                    Pesan akan dikirim melalui WAHA.
+                                @else
+                                    Balasan bebas tersedia sampai {{ $customerWindowExpiresAt?->translatedFormat('d M Y, H:i') }}.
+                                @endif
+                            </p>
                             <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-forest-800 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-forest-900">
                                 <x-icon name="send" class="h-4 w-4" />
                                 Kirim balasan
@@ -457,532 +670,444 @@
 
 @push('scripts')
 <script>
+// ============================================================
+// WAHA QR Code — session management (self-hosted)
+// API key tidak pernah dikirim ke browser.
+// ============================================================
 (() => {
-    const panel = document.querySelector('[data-whatsapp-integration]');
+    const panel       = document.getElementById('waha-panel');
     if (!panel) return;
 
-    const status = panel.querySelector('[data-integration-status]');
-    const message = panel.querySelector('[data-integration-message]');
-    const connectButton = panel.querySelector('[data-connect-whatsapp]');
-    const checkButton = panel.querySelector('[data-check-whatsapp]');
-    const syncButtons = panel.querySelectorAll('[data-sync-whatsapp]');
-    const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
-    const originDiagnostic = panel.querySelector('[data-whatsapp-origin]');
-    const sdkDiagnostic = panel.querySelector('[data-whatsapp-sdk-status]');
-    const loginDiagnostic = panel.querySelector('[data-whatsapp-login-status]');
-    const diagnosticLog = panel.querySelector('[data-whatsapp-diagnostic-log]');
-    let sessionResult = null;
-    let authorizationCode = null;
-    let submitted = false;
-    let facebookSdkReady = false;
-    let configuredOrigin = null;
+    const csrf        = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+    const statusUrl   = panel.dataset.wahaStatusUrl;
+    const connectUrl  = panel.dataset.wahaConnectUrl;
+    const qrUrl       = panel.dataset.wahaQrUrl;
+    const disconnectUrl = panel.dataset.wahaDisconnectUrl;
 
-    try {
-        configuredOrigin = new URL(panel.dataset.appUrl).origin;
-    } catch {
-        configuredOrigin = null;
-    }
+    const badge       = document.getElementById('waha-status-badge');
+    const accountInfo = document.getElementById('waha-account-info');
+    const accountName = document.getElementById('waha-account-name');
+    const accountId   = document.getElementById('waha-account-id');
+    const qrArea      = document.getElementById('waha-qr-area');
+    const qrLoading   = document.getElementById('waha-qr-loading');
+    const qrContainer = document.getElementById('waha-qr-container');
+    const qrImage     = document.getElementById('waha-qr-image');
+    const qrError     = document.getElementById('waha-qr-error');
+    const msgEl       = document.getElementById('waha-message');
+    const webhookWarning = document.getElementById('waha-webhook-warning');
+    const connectBtn  = document.getElementById('waha-connect-btn');
+    const disconnectBtn = document.getElementById('waha-disconnect-btn');
+    const refreshBtn  = document.getElementById('waha-refresh-btn');
 
-    const signupOriginIsValid = window.location.protocol === 'https:'
-        && configuredOrigin === window.location.origin;
-    const canStartSignup = signupOriginIsValid
-        && Boolean(panel.dataset.appId && panel.dataset.configId);
-    const setConnectButtonDisabled = (disabled) => {
-        if (connectButton) connectButton.disabled = disabled || !canStartSignup;
+    let statusPollInterval = null;
+    let startingSince = null;
+    let lastSessionStatus = null;
+    let lastQrRevision = null;
+    let lastQrRequestKey = null;
+    let currentQrContent = null;
+    let qrFetchInFlight = false;
+    let queuedQrRevision = null;
+
+    // ----------------------------------------------------------------
+    // UI helpers
+    // ----------------------------------------------------------------
+    const setBadge = (text, color) => {
+        const cls = {
+            green  : 'bg-emerald-50 text-emerald-800',
+            red    : 'bg-rose-50 text-rose-800',
+            amber  : 'bg-amber-50 text-amber-800',
+            slate  : 'bg-slate-100 text-slate-700',
+        };
+        badge.textContent = text;
+        badge.className = `rounded-full px-3 py-1 text-xs font-bold ${cls[color] ?? cls.slate}`;
     };
 
-    const logSignupDiagnostic = (event, details = {}) => {
-        console.info('[WhatsApp Embedded Signup]', event, details);
-        const detailText = Object.entries(details)
-            .map(([key, value]) => `${key}=${String(value)}`)
-            .join(' ');
-        const item = document.createElement('li');
-        item.textContent = `${new Date().toLocaleTimeString()} ${event}${detailText ? ` ${detailText}` : ''}`;
-        diagnosticLog.prepend(item);
-        while (diagnosticLog.childElementCount > 20) {
-            diagnosticLog.lastElementChild.remove();
-        }
+    const showMsg = (text, isError = false) => {
+        msgEl.textContent = text;
+        msgEl.className = `mt-3 rounded-xl px-3 py-2 text-xs ${isError ? 'bg-rose-50 text-rose-800' : 'bg-slate-50 text-slate-700'}`;
+        msgEl.classList.remove('hidden');
+    };
+    const hideMsg = () => msgEl.classList.add('hidden');
+
+    const clearQr = () => {
+        currentQrContent = null;
+        lastQrRevision = null;
+        lastQrRequestKey = null;
+        queuedQrRevision = null;
+        qrImage.removeAttribute('src');
+        qrContainer.classList.add('hidden');
+        qrLoading.classList.remove('hidden');
+        qrError.classList.add('hidden');
     };
 
-    const showMessage = (text, isError = false) => {
-        message.textContent = text;
-        message.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'bg-slate-50', 'text-slate-700');
-        message.classList.add(isError ? 'bg-rose-50' : 'bg-slate-50', isError ? 'text-rose-800' : 'text-slate-700');
+    const setConnected = (me) => {
+        setBadge('Terhubung', 'green');
+        accountInfo.classList.remove('hidden');
+        const name = me?.pushName ?? '';
+        const id   = me?.id ?? '';
+        accountName.textContent = name ? `Nama: ${name}` : '';
+        accountId.textContent   = id   ? `ID: ${id}`   : '';
+        qrArea.classList.add('hidden');
+        clearQr();
+        connectBtn.classList.add('hidden');
+        disconnectBtn.classList.remove('hidden');
+        disconnectBtn.textContent = 'Putuskan Koneksi';
+        disconnectBtn.disabled = false;
+        startingSince = null;
+        hideMsg();
     };
 
-    logSignupDiagnostic('page initialized', {
-        origin: window.location.origin,
-        configuredOrigin,
-        secureOrigin: window.location.protocol === 'https:',
-        appIdConfigured: Boolean(panel.dataset.appId),
-        configurationIdConfigured: Boolean(panel.dataset.configId),
-    });
+    const setDisconnected = (statusText = 'Tidak Terhubung', isError = false) => {
+        setBadge(statusText, isError ? 'red' : 'slate');
+        accountInfo.classList.add('hidden');
+        qrArea.classList.add('hidden');
+        clearQr();
+        connectBtn.classList.remove('hidden');
+        connectBtn.disabled = false;
+        disconnectBtn.classList.add('hidden');
+        disconnectBtn.textContent = 'Putuskan Koneksi';
+        startingSince = null;
+    };
 
-    window.addEventListener('error', (event) => {
-        let sourceHost = 'unknown';
+    const setScanning = () => {
+        setBadge('Menunggu Scan QR', 'amber');
+        accountInfo.classList.add('hidden');
+        qrArea.classList.remove('hidden');
+        const hasQr = currentQrContent !== null;
+        qrLoading.classList.toggle('hidden', hasQr);
+        qrContainer.classList.toggle('hidden', !hasQr);
+        if (hasQr) qrError.classList.add('hidden');
+        connectBtn.classList.add('hidden');
+        disconnectBtn.classList.remove('hidden');
+        disconnectBtn.textContent = 'Batalkan';
+        startingSince = null;
+    };
+
+    const setStarting = () => {
+        setBadge('Memulai…', 'amber');
+        accountInfo.classList.add('hidden');
+        qrArea.classList.remove('hidden');
+        clearQr();
+        qrLoading.classList.remove('hidden');
+        qrContainer.classList.add('hidden');
+        connectBtn.disabled = true;
+        connectBtn.classList.remove('hidden');
+        disconnectBtn.classList.remove('hidden');
+        disconnectBtn.textContent = 'Batalkan';
+    };
+
+    // ----------------------------------------------------------------
+    // Fetch helpers (semua request ke Laravel backend)
+    // ----------------------------------------------------------------
+    const apiFetch = async (url, method = 'GET') => {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 20_000);
+        const opts = {
+            method,
+            credentials: 'same-origin',
+            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+            signal: controller.signal,
+        };
         try {
-            if (event.filename) sourceHost = new URL(event.filename).hostname;
-        } catch {
-            sourceHost = 'unknown';
-        }
-        console.error('[WhatsApp Embedded Signup] browser JavaScript error', {
-            sourceHost,
-            line: event.lineno || null,
-            column: event.colno || null,
-        });
-    });
-
-    window.addEventListener('unhandledrejection', (event) => {
-        console.error('[WhatsApp Embedded Signup] unhandled promise rejection', {
-            reasonType: event.reason instanceof Error ? event.reason.name : typeof event.reason,
-        });
-    });
-
-    originDiagnostic.textContent = window.location.origin;
-    if (!signupOriginIsValid) {
-        showMessage('Buka halaman WhatsApp melalui URL APP_URL publik ber-HTTPS sebelum menghubungkan akun Meta.', true);
-    }
-    setConnectButtonDisabled(false);
-
-    const setStatus = (value) => {
-        status.textContent = value || 'Belum diperiksa';
-        status.className = 'rounded-full px-3 py-1 text-xs font-bold ' +
-            (value === 'CONNECTED'
-                ? 'bg-emerald-50 text-emerald-800'
-                : value === 'DISCONNECTED' || value === 'ERROR'
-                    ? 'bg-rose-50 text-rose-800'
-                    : 'bg-slate-100 text-slate-700');
-    };
-
-    const updateDetails = (data) => {
-        if (data.business_name) panel.querySelector('[data-integration-business]').textContent = data.business_name;
-        if (data.display_phone_number) panel.querySelector('[data-integration-phone]').textContent = data.display_phone_number;
-        if (data.waba_id) panel.querySelector('[data-integration-waba]').textContent = data.waba_id;
-        if (data.phone_number_id) panel.querySelector('[data-integration-phone-id]').textContent = data.phone_number_id;
-        if (data.last_checked_at) panel.querySelector('[data-integration-checked]').textContent = new Date(data.last_checked_at).toLocaleString();
-        if (data.last_webhook_received_at) panel.querySelector('[data-integration-webhook]').textContent = new Date(data.last_webhook_received_at).toLocaleString();
-        if (data.contacts_sync_status) {
-            panel.querySelector('[data-sync-status="contacts"]').textContent = data.contacts_sync_status;
-        }
-        if (data.history_sync_status) {
-            panel.querySelector('[data-sync-status="history"]').textContent = data.history_sync_status;
-        }
-        if (data.history_sync_progress !== undefined) {
-            panel.querySelector('[data-history-sync-progress]').textContent = data.history_sync_progress === null
-                ? ''
-                : `(${data.history_sync_progress}%)`;
-        }
-        setStatus(data.status);
-        syncButtons.forEach((button) => {
-            const syncType = button.dataset.syncWhatsapp;
-            const syncStatus = panel.querySelector(`[data-sync-status="${syncType}"]`).textContent;
-            const coexistenceConnected = data.status === 'CONNECTED'
-                && data.is_on_biz_app === true
-                && data.platform_type === 'CLOUD_API';
-            const historyWindowOpen = syncType !== 'history'
-                || (data.coexistence_connected_at
-                    && Date.now() - new Date(data.coexistence_connected_at).getTime() < 24 * 60 * 60 * 1000);
-            button.disabled = !coexistenceConnected || !historyWindowOpen || syncStatus !== 'not_requested';
-        });
-    };
-
-    const submitOnboarding = async () => {
-        if (submitted) return;
-        const hasAuthorizationCode = typeof authorizationCode === 'string' && authorizationCode.length > 0;
-        const hasSessionResult = Boolean(sessionResult);
-        if (!hasAuthorizationCode || !hasSessionResult) {
-            logSignupDiagnostic('waiting for Embedded Signup result', {
-                hasAuthorizationCode,
-                hasSessionResult,
-            });
-            if (hasAuthorizationCode && !hasSessionResult) {
-                showMessage('Facebook Login mengembalikan authorization code. Menunggu hasil Coexistence dari Meta; backend belum dipanggil.');
+            const res = await fetch(url, opts);
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(data.message || `HTTP ${res.status}`);
             }
-            return;
-        }
-
-        submitted = true;
-        connectButton.disabled = true;
-        showMessage('Memvalidasi hasil onboarding dengan Meta. Jangan tutup halaman.');
-
-        // v5: waba_id diganti dengan messaging_account_ids[0]; waba_id tetap didukung sebagai fallback.
-        const resolvedWabaId = sessionResult.data?.waba_id
-            ?? sessionResult.data?.messaging_account_ids?.[0]
-            ?? null;
-        const resolvedPhoneNumberId = sessionResult.data?.phone_number_id ?? null;
-
-        let failureMessage = 'Tidak dapat mengirim hasil onboarding ke Laravel. Periksa Console untuk status aman.';
-        try {
-            logSignupDiagnostic('backend request sent', {
-                method: 'POST',
-                url: panel.dataset.onboardingUrl,
-                hasCsrfToken: Boolean(csrf),
-                hasWabaId: Boolean(resolvedWabaId),
-                hasPhoneNumberId: Boolean(resolvedPhoneNumberId),
-                event: sessionResult.event,
-            });
-            const response = await fetch(panel.dataset.onboardingUrl, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    Accept: 'application/json',
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrf,
-                },
-                body: JSON.stringify({
-                    code: authorizationCode,
-                    waba_id: resolvedWabaId,
-                    phone_number_id: resolvedPhoneNumberId,
-                    event: sessionResult.event,
-                    state: panel.dataset.state,
-                }),
-            });
-            const isJson = (response.headers.get('content-type') || '').includes('application/json');
-            if (!isJson) {
-                logSignupDiagnostic('backend response received', {
-                    httpStatus: response.status,
-                    ok: response.ok,
-                    redirected: response.redirected,
-                    isJson: false,
-                });
-                failureMessage = `Laravel mengembalikan respons non-JSON (HTTP ${response.status}). Periksa sesi dan CSRF.`;
-                throw new Error('backend_invalid_response');
+            return data;
+        } catch (e) {
+            if (e.name === 'AbortError') {
+                throw new Error('Permintaan ke WAHA timeout. Periksa koneksi lalu coba lagi.');
             }
-
-            let data;
-            try {
-                data = await response.json();
-            } catch {
-                logSignupDiagnostic('backend response received', {
-                    httpStatus: response.status,
-                    ok: response.ok,
-                    redirected: response.redirected,
-                    isJson: true,
-                    validJson: false,
-                });
-                failureMessage = `Laravel mengembalikan JSON tidak valid (HTTP ${response.status}).`;
-                throw new Error('backend_invalid_json');
-            }
-
-            logSignupDiagnostic('backend response received', {
-                httpStatus: response.status,
-                ok: response.ok,
-                redirected: response.redirected,
-                isJson: true,
-                validJson: true,
-                integrationStatus: typeof data?.status === 'string' ? data.status : null,
-            });
-            if (response.redirected) {
-                failureMessage = 'Sesi login Laravel berakhir. Login kembali melalui URL HTTPS publik lalu mulai ulang flow.';
-                throw new Error('backend_redirected');
-            }
-            if (!isJson || !data) {
-                failureMessage = `Laravel mengembalikan respons non-JSON (HTTP ${response.status}). Periksa sesi dan CSRF.`;
-                throw new Error('backend_invalid_response');
-            }
-            if (!response.ok) {
-                failureMessage = data.message || `Laravel menolak hasil onboarding (HTTP ${response.status}).`;
-                throw new Error('backend_rejected_request');
-            }
-            updateDetails(data);
-            showMessage(data.message);
-        } catch (error) {
-            console.error('[WhatsApp Embedded Signup] backend request failed', {
-                errorType: error instanceof Error ? error.name : typeof error,
-            });
-            showMessage(failureMessage, true);
+            throw e;
         } finally {
-            setConnectButtonDisabled(false);
+            clearTimeout(timeout);
         }
     };
 
-    window.addEventListener('message', (event) => {
-        let host;
-        try {
-            host = new URL(event.origin).hostname;
-        } catch {
-            host = 'unknown';
+    const fetchQr = async (revisionKey) => {
+        if (qrFetchInFlight) {
+            queuedQrRevision = revisionKey;
+            return;
         }
 
-        let data;
-        const rawDataType = typeof event.data;
+        qrFetchInFlight = true;
         try {
-            data = rawDataType === 'string' ? JSON.parse(event.data) : event.data;
-        } catch {
-            // Parse JSON gagal. Coba deteksi apakah ini query string internal Facebook SDK.
-            // Tidak mencatat nilai sensitif — hanya key-key yang ada.
-            let qsKeys = '(unparseable)';
-            let isInternalSdkMessage = false;
-            if (rawDataType === 'string') {
-                try {
-                    const qs = new URLSearchParams(event.data);
-                    const keys = Array.from(qs.keys());
-                    qsKeys = keys.join(',');
-                    // Message internal SDK Facebook mengandung key 'cb' atau 'domain' — bukan WA_EMBEDDED_SIGNUP.
-                    isInternalSdkMessage = keys.includes('cb') || keys.includes('domain');
-                } catch {
-                    qsKeys = '(qs-parse-failed)';
+            const data = await apiFetch(qrUrl);
+
+            if (data.connected) {
+                setConnected(data.me);
+                return;
+            }
+
+            if (typeof data.qr_revision === 'string' && data.qr_revision !== '') {
+                lastQrRevision = data.qr_revision;
+            }
+
+            if (data.qr) {
+                if (currentQrContent !== data.qr) {
+                    currentQrContent = data.qr;
+                    qrImage.src = data.qr;
+                }
+                qrLoading.classList.add('hidden');
+                qrContainer.classList.remove('hidden');
+                qrError.classList.add('hidden');
+                hideMsg();
+            } else {
+                if (currentQrContent === null) {
+                    qrLoading.classList.add('hidden');
+                    qrContainer.classList.add('hidden');
+                }
+                if (data.message) {
+                    qrError.textContent = data.message;
+                    qrError.classList.remove('hidden');
+                } else {
+                    qrError.classList.add('hidden');
                 }
             }
-            logSignupDiagnostic('message event data could not be parsed as JSON', {
-                originHost: host,
-                dataType: rawDataType,
-                queryStringKeys: qsKeys,
-                isInternalSdkMessage,
-            });
-            // data tetap undefined — filter type/origin di bawah akan menolaknya.
+        } catch (e) {
+            qrLoading.classList.add('hidden');
+            qrError.textContent = e.message || 'Gagal mengambil QR Code.';
+            qrError.classList.remove('hidden');
+            showMsg(qrError.textContent, true);
+        } finally {
+            qrFetchInFlight = false;
+            if (queuedQrRevision !== null) {
+                const nextRevision = queuedQrRevision;
+                queuedQrRevision = null;
+                void fetchQr(nextRevision);
+            }
         }
-
-        // --- Diagnostik payload aman (tidak mencatat nilai sensitif) ---
-        const topLevelKeys = data !== null && typeof data === 'object'
-            ? Object.keys(data).join(',')
-            : '(none)';
-        const innerDataKeys = data?.data !== null && typeof data?.data === 'object'
-            ? Object.keys(data.data).join(',')
-            : '(none)';
-        logSignupDiagnostic('message event payload inspection', {
-            originHost: host,
-            rawDataType,
-            parsedDataType: typeof data,
-            topLevelKeys,
-            typeValue: typeof data?.type === 'string' ? data.type.slice(0, 60) : '(absent)',
-            eventValue: typeof data?.event === 'string' ? data.event.slice(0, 60) : '(absent)',
-            innerDataKeys,
-            hasPhoneNumberId: Boolean(data?.data?.phone_number_id),
-            hasWabaId: Boolean(data?.data?.waba_id),
-            hasMessagingAccountIds: Boolean(data?.data?.messaging_account_ids?.length),
-            isOnBizApp: data?.data?.is_on_biz_app ?? '(absent)',
-        });
-        // --- Akhir diagnostik payload ---
-
-        const messageType = typeof data?.type === 'string' && data.type.length <= 60
-            ? data.type
-            : 'other';
-        const knownFlowEvent = [
-            'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING',
-            'CANCEL',
-            'ERROR',
-        ].includes(data?.event);
-        const sourceWindow = event.source === window
-            ? 'same-window'
-            : event.source === window.parent
-                ? 'parent-window'
-                : event.source
-                    ? 'other-window'
-                    : 'none';
-        const trustedMetaOrigin = host === 'facebook.com' || host.endsWith('.facebook.com');
-        logSignupDiagnostic('message event received', {
-            originHost: host,
-            messageType,
-            flowEvent: knownFlowEvent ? data?.event : 'other',
-            sourceWindow,
-        });
-        if (!trustedMetaOrigin) {
-            logSignupDiagnostic('message event rejected', {
-                reason: 'untrusted_origin',
-                originHost: host,
-            });
-            return;
-        }
-        if (data?.type !== 'WA_EMBEDDED_SIGNUP') {
-            logSignupDiagnostic('message event ignored', {
-                reason: 'unexpected_message_type',
-                messageType,
-            });
-            return;
-        }
-        logSignupDiagnostic('WA_EMBEDDED_SIGNUP message accepted', {
-            flowEvent: knownFlowEvent ? data.event : 'other',
-            sourceWindow,
-        });
-
-        if (data.event === 'CANCEL') {
-            loginDiagnostic.textContent = 'Flow dibatalkan';
-            sessionResult = null;
-            authorizationCode = null;
-            submitted = false;
-            showMessage('Flow dibatalkan. Tidak ada perubahan pada koneksi WhatsApp.');
-            return;
-        }
-        if (data.event === 'ERROR') {
-            loginDiagnostic.textContent = 'Meta melaporkan kegagalan';
-            sessionResult = null;
-            authorizationCode = null;
-            submitted = false;
-            showMessage('Meta melaporkan kegagalan onboarding. Periksa konfigurasi dan izin di Meta.', true);
-            return;
-        }
-        if (data.event !== 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING') {
-            loginDiagnostic.textContent = 'Flow bukan Coexistence';
-            showMessage('Flow yang selesai bukan Coexistence WhatsApp Business App. Nomor tidak diaktifkan.', true);
-            return;
-        }
-
-        loginDiagnostic.textContent = 'Session Coexistence diterima';
-        sessionResult = data;
-        void submitOnboarding();
-    });
-    logSignupDiagnostic('message listener registered');
-
-    window.fbAsyncInit = () => {
-        FB.init({
-            appId: panel.dataset.appId,
-            autoLogAppEvents: true,
-            xfbml: false,
-            version: panel.dataset.apiVersion,
-        });
-        facebookSdkReady = true;
-        sdkDiagnostic.textContent = 'Siap';
-        logSignupDiagnostic('Facebook SDK initialized', {
-            apiVersion: panel.dataset.apiVersion,
-            appIdConfigured: Boolean(panel.dataset.appId),
-        });
     };
 
-    const sdk = document.createElement('script');
-    sdk.src = 'https://connect.facebook.net/en_US/sdk.js';
-    sdk.async = true;
-    sdk.defer = true;
-    sdk.crossOrigin = 'anonymous';
-    sdk.addEventListener('load', () => {
-        logSignupDiagnostic('Facebook SDK script loaded');
-    });
-    sdk.addEventListener('error', () => {
-        sdkDiagnostic.textContent = 'Gagal dimuat';
-        logSignupDiagnostic('Facebook SDK script failed to load');
-        showMessage('Facebook SDK gagal dimuat. Periksa koneksi jaringan atau pemblokir konten, lalu muat ulang halaman.', true);
-    });
-    document.head.appendChild(sdk);
+    const requestQrForRevision = (revision) => {
+        const requestKey = typeof revision === 'string' && revision !== '' ? revision : 'initial';
+        if (requestKey === lastQrRequestKey) return;
 
-    connectButton?.addEventListener('click', () => {
-        if (!canStartSignup) {
-            showMessage('Embedded Signup hanya dapat dimulai dari origin HTTPS yang sama dengan APP_URL.', true);
+        lastQrRequestKey = requestKey;
+        void fetchQr(requestKey);
+    };
+
+    // ----------------------------------------------------------------
+    // Status tetap dipantau saat terhubung agar koneksi terputus terdeteksi.
+    // ----------------------------------------------------------------
+    const checkStatus = async () => {
+        try {
+            const data = await apiFetch(statusUrl);
+            applyStatus(data);
+        } catch (e) {
+            setBadge('Error', 'red');
+            showMsg('Gagal memperbarui status WAHA: ' + (e.message || 'Koneksi gagal.'), true);
+        }
+    };
+
+    const startStatusPolling = () => {
+        if (statusPollInterval) return;
+        statusPollInterval = setInterval(checkStatus, 5_000);
+    };
+
+    const stopStatusPolling = () => {
+        if (statusPollInterval) { clearInterval(statusPollInterval); statusPollInterval = null; }
+    };
+
+    // ----------------------------------------------------------------
+    // Terapkan respons status ke UI
+    // ----------------------------------------------------------------
+    const applyStatus = (data) => {
+        const st = data.status ?? 'UNKNOWN';
+        webhookWarning.classList.toggle('hidden', data.webhook_configured !== false);
+
+        if (data.connected || st === 'WORKING') {
+            lastSessionStatus = st;
+            setConnected(data.me);
             return;
         }
-        if (!window.FB || !facebookSdkReady) {
-            showMessage('Facebook SDK sedang dimuat. Tunggu sebentar lalu coba lagi.', true);
+
+        if (st === 'SCAN_QR_CODE') {
+            setScanning();
+            const qrRevision = typeof data.qr_revision === 'string' && data.qr_revision !== ''
+                ? data.qr_revision
+                : null;
+            const revisionChanged = qrRevision !== null && qrRevision !== lastQrRevision;
+
+            if (lastSessionStatus !== st || revisionChanged) {
+                requestQrForRevision(qrRevision);
+            }
+
+            if (qrRevision !== null) lastQrRevision = qrRevision;
+            lastSessionStatus = st;
             return;
         }
-        sessionResult = null;
-        authorizationCode = null;
-        submitted = false;
-        showMessage('Membuka Embedded Signup Meta. Selesaikan flow Coexistence dan pilih Finish.');
-        loginDiagnostic.textContent = 'FB.login() dipanggil';
-        logSignupDiagnostic('FB.login called', {
-            configurationIdConfigured: Boolean(panel.dataset.configId),
-            responseType: 'code',
-            embeddedSignupVersion: 'v5',
-        });
+
+        if (st === 'STARTING') {
+            if (startingSince === null) startingSince = Date.now();
+            if (Date.now() - startingSince >= 60_000) {
+                lastSessionStatus = st;
+                setDisconnected('Timeout', true);
+                showMsg('Session terlalu lama memulai. Periksa WAHA lalu coba hubungkan kembali.', true);
+                stopStatusPolling();
+                return;
+            }
+            setStarting();
+            lastSessionStatus = st;
+            return;
+        }
+
+        const labels = {
+            NOT_FOUND : 'Belum Dibuat',
+            STOPPED   : 'Berhenti',
+            FAILED    : 'Terputus',
+            PASSKEY_REQUIRED : 'Perlu Passkey',
+            PASSKEY_CONFIRMATION_REQUIRED : 'Konfirmasi Passkey',
+        };
+        const isError = st === 'FAILED' || st === 'UNKNOWN';
+        setDisconnected(labels[st] ?? 'Tidak Terhubung', isError);
+        lastSessionStatus = st;
+        if (st === 'FAILED') {
+            showMsg('Session WAHA gagal atau terputus. Klik Hubungkan untuk mencoba kembali.', true);
+        } else if (st === 'PASSKEY_REQUIRED' || st === 'PASSKEY_CONFIRMATION_REQUIRED') {
+            showMsg('WhatsApp meminta konfirmasi passkey yang belum didukung pada halaman ini.', true);
+        } else if (st === 'UNKNOWN') {
+            showMsg('WAHA mengembalikan status yang tidak dikenali. Periksa layanan WAHA.', true);
+        }
+    };
+
+    // ----------------------------------------------------------------
+    // Periksa status saat halaman dimuat
+    // ----------------------------------------------------------------
+    const initStatus = async () => {
+        setBadge('Memeriksa…', 'slate');
         try {
-            FB.login((response) => {
-                const hasAuthorizationResponse = Boolean(response?.authResponse);
-                const hasAuthorizationCode = typeof response?.authResponse?.code === 'string'
-                    && response.authResponse.code.length > 0;
-                logSignupDiagnostic('FB.login callback received', {
-                    status: typeof response?.status === 'string' ? response.status : 'unknown',
-                    hasAuthorizationResponse,
-                    hasAuthorizationCode,
-                    hasTopLevelCode: typeof response?.code === 'string',
-                    hasError: Boolean(response?.error),
-                });
-                if (!hasAuthorizationCode) {
-                    loginDiagnostic.textContent = 'Dibatalkan atau code tidak diterima';
-                    showMessage('Login dibatalkan atau Meta tidak mengembalikan authorization code. Belum ada koneksi yang diubah.', true);
-                    return;
-                }
-                loginDiagnostic.textContent = 'Authorization code diterima';
-                authorizationCode = response.authResponse.code;
-                // Jadwalkan cek diagnostik: kalau 3 detik setelah authorization code diterima
-                // sessionResult masih belum ada, berarti WA_EMBEDDED_SIGNUP tidak dikirim Meta.
-                // Ini menandakan Configuration ID tidak memiliki produk WhatsApp Coexistence.
-                setTimeout(() => {
-                    if (!sessionResult) {
-                        logSignupDiagnostic('DIAGNOSIS: WA_EMBEDDED_SIGNUP not received after 3s', {
-                            hasAuthorizationCode: true,
-                            hasSessionResult: false,
-                            likelyCause: 'configuration_id_missing_coexistence_product',
-                        });
-                    }
-                }, 3000);
-                void submitOnboarding();
-            }, {
-                config_id: panel.dataset.configId,
-                response_type: 'code',
-                override_default_response_type: true,
-                extras: {
-                    setup: {},
-                    version: 'v5',
-                    // featureType tidak diperlukan di v5 — WhatsApp Business App onboarding aktif secara default.
-                    // sessionInfoVersion diabaikan sejak v4 (deprecated 15 Okt 2026).
-                },
-            });
-        } catch (error) {
-            loginDiagnostic.textContent = 'FB.login gagal';
-            console.error('[WhatsApp Embedded Signup] FB.login threw an exception', {
-                errorType: error instanceof Error ? error.name : typeof error,
-            });
-            showMessage('Facebook SDK gagal memulai Embedded Signup. Periksa Console browser.', true);
+            const data = await apiFetch(statusUrl);
+            applyStatus(data);
+            startStatusPolling();
+        } catch (e) {
+            setBadge('Error', 'red');
+            showMsg('Tidak dapat memeriksa status WAHA: ' + (e.message || 'Koneksi gagal.'), true);
+        } finally {
+            startStatusPolling();
+        }
+    };
+
+    // ----------------------------------------------------------------
+    // Tombol Hubungkan
+    // ----------------------------------------------------------------
+    connectBtn.addEventListener('click', async () => {
+        connectBtn.disabled = true;
+        hideMsg();
+        setBadge('Menghubungkan…', 'amber');
+
+        try {
+            const data = await apiFetch(connectUrl, 'POST');
+
+            applyStatus(data);
+            startStatusPolling();
+        } catch (e) {
+            showMsg('Gagal menghubungkan ke WAHA: ' + (e.message || 'Periksa apakah Docker WAHA aktif.'), true);
+            setDisconnected('Error', true);
         }
     });
 
-    checkButton?.addEventListener('click', async () => {
-        checkButton.disabled = true;
-        showMessage('Memeriksa status nomor langsung melalui Graph API Meta.');
+    // ----------------------------------------------------------------
+    // Tombol Putuskan Koneksi
+    // ----------------------------------------------------------------
+    disconnectBtn.addEventListener('click', async () => {
+        if (!confirm('Putuskan koneksi WhatsApp? Kamu harus scan ulang QR untuk terhubung kembali.')) return;
+
+        disconnectBtn.disabled = true;
+        stopStatusPolling();
+
         try {
-            const response = await fetch(panel.dataset.checkUrl, {
-                method: 'POST',
+            const data = await apiFetch(disconnectUrl, 'POST');
+            showMsg(data.message || 'Koneksi diputus.', !data.ok);
+            setDisconnected('Tidak Terhubung');
+        } catch (e) {
+            showMsg('Gagal memutus koneksi: ' + (e.message || ''), true);
+            setBadge('Error', 'red');
+        } finally {
+            disconnectBtn.disabled = false;
+            disconnectBtn.textContent = 'Putuskan Koneksi';
+        }
+    });
+
+    // ----------------------------------------------------------------
+    // Tombol Periksa Status
+    // ----------------------------------------------------------------
+    refreshBtn.addEventListener('click', async () => {
+        refreshBtn.disabled = true;
+        hideMsg();
+        await initStatus();
+        refreshBtn.disabled = false;
+    });
+
+    // Jalankan saat halaman load
+    initStatus();
+})();
+</script>
+<script>
+(() => {
+    const panel = document.querySelector('[data-whatsapp-inbox-poll]');
+    if (!panel) return;
+
+    const unreadUrl = panel.dataset.whatsappUnreadUrl;
+    const error = document.querySelector('[data-whatsapp-poll-error]');
+    const newMessage = document.querySelector('[data-whatsapp-new-message]');
+    const totalUnread = document.querySelector('[data-whatsapp-total-unread]');
+    const replyDraft = document.getElementById('whatsapp-manual-reply');
+    let latestMessageId = Number(panel.dataset.whatsappLatestMessageId || 0);
+    let polling = false;
+
+    const refreshInbox = async () => {
+        if (document.visibilityState === 'hidden' || polling) return;
+        polling = true;
+
+        try {
+            const response = await fetch(unreadUrl, {
                 credentials: 'same-origin',
-                headers: { Accept: 'application/json', 'X-CSRF-TOKEN': csrf },
+                headers: { Accept: 'application/json' },
+                cache: 'no-store',
             });
             const data = await response.json();
-            if (!response.ok) throw new Error(data.message || 'Pemeriksaan koneksi gagal.');
-            updateDetails(data);
-            showMessage(data.is_on_biz_app && data.platform_type === 'CLOUD_API'
-                ? 'Meta mengonfirmasi WhatsApp Business App dan Cloud API aktif pada nomor yang sama.'
-                : 'Nomor merespons Graph API, tetapi belum terkonfirmasi memakai Coexistence.');
-        } catch (error) {
-            setStatus('ERROR');
-            showMessage(error.message || 'Pemeriksaan koneksi gagal.', true);
-        } finally {
-            checkButton.disabled = false;
-        }
-    });
 
-    syncButtons.forEach((button) => {
-        button.addEventListener('click', async () => {
-            const syncType = button.dataset.syncWhatsapp;
-            const historySync = syncType === 'history';
-            const confirmation = historySync
-                ? 'Permintaan ini akan meminta Meta menyinkronkan riwayat chat dan dapat membawa data pribadi. Permintaan hanya dapat dimulai sekali. Pemilik mungkin perlu menyetujuinya di WhatsApp Business App. Lanjutkan?'
-                : 'Permintaan ini akan menyinkronkan kontak dari WhatsApp Business App. Data kontak akan disimpan di server dan permintaan hanya dapat dimulai sekali. Lanjutkan?';
-            if (!window.confirm(confirmation)) return;
-
-            button.disabled = true;
-            showMessage('Mengirim permintaan sinkronisasi ke Meta.');
-            try {
-                const response = await fetch(panel.dataset.syncUrl, {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    headers: {
-                        Accept: 'application/json',
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': csrf,
-                    },
-                    body: JSON.stringify({ sync_type: syncType, consent: true }),
-                });
-                const data = await response.json();
-                if (data.sync_status) {
-                    panel.querySelector(`[data-sync-status="${syncType}"]`).textContent = data.sync_status;
-                }
-                if (!response.ok) throw new Error(data.message || 'Permintaan sinkronisasi gagal.');
-                panel.querySelector(`[data-sync-status="${syncType}"]`).textContent = data.status;
-                showMessage(data.message);
-            } catch (error) {
-                showMessage(error.message || 'Permintaan sinkronisasi gagal.', true);
-                button.disabled = true;
+            if (!response.ok) {
+                throw new Error(data.message || `HTTP ${response.status}`);
             }
-        });
-    });
+
+            if (totalUnread) {
+                totalUnread.textContent = `${Number(data.total_unread || 0)} pesan belum dibaca`;
+            }
+
+            document.querySelectorAll('[data-whatsapp-conversation-unread]').forEach((badge) => {
+                const count = Number(data.conversations?.[badge.dataset.whatsappConversationUnread] || 0);
+                badge.textContent = `${count} belum dibaca`;
+                badge.classList.toggle('hidden', count === 0);
+            });
+
+            const currentLatestId = Number(data.latest_message_id || 0);
+            if (currentLatestId > latestMessageId) {
+                if (replyDraft?.value.trim()) {
+                    newMessage?.classList.remove('hidden');
+                    return;
+                }
+
+                const url = new URL(window.location.href);
+                url.searchParams.delete('page');
+                window.location.assign(url.toString());
+                return;
+            }
+
+            latestMessageId = Math.max(latestMessageId, currentLatestId);
+            error?.classList.add('hidden');
+            newMessage?.classList.add('hidden');
+        } catch {
+            error?.classList.remove('hidden');
+        } finally {
+            polling = false;
+        }
+    };
+
+    refreshInbox();
+    setInterval(refreshInbox, 5_000);
 })();
 </script>
 @endpush

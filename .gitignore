@@ -19,3 +19,14 @@ npm-debug.log
 Data_tamu.pdf
 .backup_pre_pipeline/
 
+# Local Python environments and bytecode
+**/.venv/
+**/__pycache__/
+*.py[cod]
+
+# WAHA authentication, browser profile, and local runtime state
+/ai-service/wa-bot/sessions/
+
+# Temporary local Blade inspection helper
+/_blade_check.php
+

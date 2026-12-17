@@ -29,8 +29,8 @@ class WhatsAppInboxDashboardTest extends TestCase
             ->assertSee('Pertanyaan tentang kamar')
             ->assertSee('Mode AI')
             ->assertSee('Pengelola')
-            ->assertSee('Hubungkan WhatsApp Business')
-            ->assertSee('Periksa Koneksi')
+            ->assertSee('Hubungkan WhatsApp')
+            ->assertSee('Periksa Status')
             ->assertSee('1094420696959871')
             ->assertSee('whatsapp_business_app_onboarding')
             ->assertDontSee('6281234567890');
@@ -182,6 +182,21 @@ class WhatsAppInboxDashboardTest extends TestCase
 
         $this->assertNull($firstIncoming->fresh()->read_at);
         $this->assertNull($secondIncoming->fresh()->read_at);
+
+        $this->getJson(route('staff.whatsapp.unread'))
+            ->assertOk()
+            ->assertJsonPath('total_unread', 2)
+            ->assertJsonPath('latest_message_id', $secondIncoming->id);
+    }
+
+    public function test_inbox_polls_for_new_messages_and_unread_counts(): void
+    {
+        $this->actingAs($this->user('pengelola'))
+            ->get(route('staff.whatsapp.index'))
+            ->assertOk()
+            ->assertSee('data-whatsapp-inbox-poll', false)
+            ->assertSee('data-whatsapp-unread-url="'.route('staff.whatsapp.unread').'"', false)
+            ->assertSee('setInterval(refreshInbox, 5_000)', false);
     }
 
     public function test_opening_conversation_marks_only_customer_messages_as_read(): void
@@ -284,12 +299,16 @@ class WhatsAppInboxDashboardTest extends TestCase
     public function test_guests_and_owners_cannot_open_whatsapp_inbox(): void
     {
         $this->get(route('staff.whatsapp.index'))->assertRedirect('/login');
+        $this->get(route('staff.whatsapp.unread'))->assertRedirect('/login');
 
         $owner = $this->user('owner');
         $conversation = $this->conversation();
 
         $this->actingAs($owner)
             ->get(route('staff.whatsapp.index'))
+            ->assertForbidden();
+
+        $this->get(route('staff.whatsapp.unread'))
             ->assertForbidden();
 
         $this->get(route('staff.whatsapp.show', $conversation))

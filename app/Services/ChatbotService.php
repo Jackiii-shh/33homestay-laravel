@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\AiLog;
 use App\Models\RoomType;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -24,6 +25,26 @@ class ChatbotService
     private array $actions = [];
 
     public function __construct(private readonly AvailabilityService $availability) {}
+
+    public function fastApiConnected(): bool
+    {
+        $baseUrl = (string) config('services.fastapi.url', '');
+        $apiKey = (string) config('services.fastapi.key', '');
+
+        if ($baseUrl === '' || $apiKey === '') {
+            return false;
+        }
+
+        try {
+            $response = Http::acceptJson()
+                ->timeout(min(max((int) config('services.fastapi.timeout', 5), 1), 5))
+                ->get($baseUrl.'/api/v1/health');
+        } catch (ConnectionException) {
+            return false;
+        }
+
+        return $response->successful() && $response->json('status') === 'ok';
+    }
 
     /**
      * @param  array<int, array{role:string,content:string}>  $history
@@ -180,28 +201,38 @@ class ChatbotService
                     'history' => $this->sanitizeHistory($history),
                 ]);
 
-            if ($ragRes->successful()) {
-                $rag = $ragRes->json();
-                $found = $rag['found_in_docs'] ?? true;
-                $answer = trim((string) ($rag['answer'] ?? $rag['reply'] ?? ''));
+            if ($ragRes->failed()) {
+                throw new RuntimeException('FastAPI rag/answer error '.$ragRes->status());
+            }
 
-                // Pemicu eskalasi 3: jawaban tidak ditemukan di dokumen RAG
-                if (! $found || $answer === '') {
-                    return [
-                        'reply' => 'Maaf, informasi tersebut belum tercantum di dokumen panduan kami. Silakan tanyakan langsung kepada Admin/Pengelola melalui tombol WhatsApp berikut.',
-                        'actions' => [$waButton],
-                        'mode' => 'fastapi',
-                        'intent' => $intent,
-                    ];
-                }
+            $rag = $ragRes->json();
+            if (! is_array($rag)) {
+                throw new RuntimeException('FastAPI rag/answer returned an invalid response.');
+            }
+            if (($rag['ok'] ?? false) !== true) {
+                throw new RuntimeException('FastAPI rag/answer reported an unsuccessful response.');
+            }
 
+            $found = ($rag['found_in_docs'] ?? false) === true;
+            $rawAnswer = $rag['answer'] ?? $rag['reply'] ?? null;
+            $answer = is_string($rawAnswer) ? trim($rawAnswer) : '';
+
+            // Pemicu eskalasi 3: jawaban tidak ditemukan di dokumen RAG
+            if (! $found || $answer === '') {
                 return [
-                    'reply' => $answer,
-                    'actions' => [],
+                    'reply' => 'Maaf, informasi tersebut belum tercantum di dokumen panduan kami. Silakan tanyakan langsung kepada Admin/Pengelola melalui tombol WhatsApp berikut.',
+                    'actions' => [$waButton],
                     'mode' => 'fastapi',
                     'intent' => $intent,
                 ];
             }
+
+            return [
+                'reply' => $answer,
+                'actions' => [],
+                'mode' => 'fastapi',
+                'intent' => $intent,
+            ];
         }
 
         // Kelas 'lainnya' (di luar konteks usaha)

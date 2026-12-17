@@ -36,7 +36,235 @@ class WhatsAppInboxActionsTest extends TestCase
             'services.fastapi.key' => 'test-fastapi-key',
             'services.fastapi.timeout' => 5,
             'services.fastapi.confidence_threshold' => 0.6,
+            'services.waha.base_url' => 'http://waha.test',
+            'services.waha.api_key' => 'test-waha-api-key',
+            'services.waha.session' => 'test-session',
         ]);
+    }
+
+    public function test_pengelola_can_send_waha_reply_without_meta_window_and_duplicate_click_is_idempotent(): void
+    {
+        $staff = $this->user('pengelola');
+        $conversation = $this->humanConversation();
+        $incoming = $this->incomingWahaMessage($conversation);
+        $incoming->forceFill([
+            'created_at' => now()->subHours(30),
+            'metadata' => null,
+        ])->save();
+        Http::fake(function (ClientRequest $request) {
+            if (str_contains($request->url(), '/api/contacts/check-exists?')) {
+                return Http::response([
+                    'numberExists' => true,
+                    'chatId' => '6281111111111@c.us',
+                ]);
+            }
+
+            if (str_ends_with($request->url(), '/api/sendText')) {
+                return Http::response([
+                    'id' => 'true_6282222222222@c.us_waha-reply-1',
+                ]);
+            }
+
+            return Http::response([], 404);
+        });
+        $payload = [
+            'message' => 'Balasan dikirim melalui WAHA.',
+            'client_request_id' => (string) Str::uuid(),
+        ];
+
+        $response = $this->actingAs($staff)
+            ->post(route('staff.whatsapp.reply', $conversation), $payload);
+
+        $response->assertRedirect(route('staff.whatsapp.show', $conversation));
+        $this->post(route('staff.whatsapp.reply', $conversation), $payload)
+            ->assertRedirect(route('staff.whatsapp.show', $conversation))
+            ->assertSessionHas('info');
+
+        $message = Message::query()
+            ->where('client_request_id', $payload['client_request_id'])
+            ->firstOrFail();
+        $this->assertSame(Message::STATUS_SENT, $message->status);
+        $this->assertSame('true_6282222222222@c.us_waha-reply-1', $message->whatsapp_message_id);
+        $this->assertSame('waha', $message->metadata['provider']);
+        $this->assertStringNotContainsString('test-waha-api-key', $response->getContent());
+
+        Http::assertSentCount(4);
+        Http::assertSent(fn (ClientRequest $request): bool =>
+            str_contains($request->url(), '/api/contacts/check-exists?')
+            && ($request['phone'] ?? null) === '6281111111111'
+        );
+        Http::assertSent(fn (ClientRequest $request): bool =>
+            str_ends_with($request->url(), '/api/sendText')
+            && ($request['session'] ?? null) === 'test-session'
+            && ($request['chatId'] ?? null) === '6281111111111@c.us'
+            && ($request['text'] ?? null) === 'Balasan dikirim melalui WAHA.'
+            && ($request->header('X-Api-Key')[0] ?? null) === 'test-waha-api-key'
+        );
+        Http::assertNotSent(fn (ClientRequest $request): bool =>
+            str_contains($request->url(), 'graph.facebook.com')
+        );
+
+        $this->get(route('staff.whatsapp.show', $conversation))
+            ->assertOk()
+            ->assertSee('Balasan dikirim melalui WAHA.')
+            ->assertSee('Terkirim ke WhatsApp');
+    }
+
+    public function test_manual_waha_reply_uses_the_original_lid_chat_id(): void
+    {
+        $staff = $this->user('pengelola');
+        $conversation = $this->humanConversation();
+        $incoming = $this->incomingWahaMessage($conversation);
+        $incoming->forceFill([
+            'metadata' => [
+                'provider' => 'waha',
+                'waha_chat_id' => '2087654321098@lid',
+            ],
+        ])->save();
+        Http::fake([
+            'http://waha.test/api/sendText' => Http::response([
+                'id' => 'true_2087654321098@lid_admin-reply-1',
+            ]),
+        ]);
+
+        $this->actingAs($staff)
+            ->post(route('staff.whatsapp.reply', $conversation), [
+                'message' => 'Balasan manual.',
+                'client_request_id' => (string) Str::uuid(),
+            ])
+            ->assertRedirect(route('staff.whatsapp.show', $conversation));
+
+        Http::assertSent(fn (ClientRequest $request): bool =>
+            str_ends_with($request->url(), '/api/sendText')
+            && ($request['chatId'] ?? null) === '2087654321098@lid'
+        );
+    }
+
+    public function test_manual_reply_chat_resolution_failure_is_saved_as_failed_without_sending(): void
+    {
+        $staff = $this->user('pengelola');
+        $conversation = $this->humanConversation();
+        $incoming = $this->incomingWahaMessage($conversation);
+        $incoming->forceFill(['metadata' => null])->save();
+        Http::fake(function (ClientRequest $request) {
+            if (str_contains($request->url(), '/api/contacts/check-exists?')) {
+                return Http::response(['numberExists' => false]);
+            }
+
+            return Http::response([], 404);
+        });
+
+        $this->actingAs($staff)
+            ->post(route('staff.whatsapp.reply', $conversation), [
+                'message' => 'Balasan manual.',
+                'client_request_id' => (string) Str::uuid(),
+            ])
+            ->assertRedirect(route('staff.whatsapp.show', $conversation))
+            ->assertSessionHas('error');
+
+        $message = Message::query()
+            ->where('message_body', 'Balasan manual.')
+            ->firstOrFail();
+        $this->assertSame(Message::STATUS_FAILED, $message->status);
+        $this->assertNull($message->whatsapp_message_id);
+        Http::assertNotSent(fn (ClientRequest $request): bool =>
+            str_ends_with($request->url(), '/api/sendText')
+        );
+    }
+
+    public function test_waha_send_failure_is_saved_and_shown_in_the_conversation(): void
+    {
+        $staff = $this->user('pengelola');
+        $conversation = $this->humanConversation();
+        $this->incomingWahaMessage($conversation);
+        Http::fake([
+            'http://waha.test/api/sendText' => Http::response(['error' => 'private API detail'], 503),
+        ]);
+
+        $this->actingAs($staff)
+            ->post(route('staff.whatsapp.reply', $conversation), [
+                'message' => 'Balasan gagal.',
+                'client_request_id' => (string) Str::uuid(),
+            ])
+            ->assertRedirect(route('staff.whatsapp.show', $conversation))
+            ->assertSessionHas('error');
+
+        $message = Message::query()
+            ->where('message_body', 'Balasan gagal.')
+            ->firstOrFail();
+        $this->assertSame(Message::STATUS_FAILED, $message->status);
+        $this->assertSame('waha', $message->metadata['provider']);
+        $this->assertSame('WAHA rejected the sendText request.', $message->metadata['delivery_error']['title']);
+        $this->assertSame('private API detail', $message->metadata['delivery_error']['response_reason']);
+        $this->assertArrayNotHasKey('message', $message->metadata['delivery_error']);
+
+        $this->get(route('staff.whatsapp.show', $conversation))
+            ->assertOk()
+            ->assertSee('Balasan gagal.')
+            ->assertSee('Pengiriman gagal')
+            ->assertSee('private API detail');
+        Http::assertNotSent(fn (ClientRequest $request): bool =>
+            str_contains($request->url(), 'graph.facebook.com')
+        );
+    }
+
+    public function test_pengelola_can_manually_retry_a_confirmed_waha_rejection_after_resolving_recipient_again(): void
+    {
+        $staff = $this->user('pengelola');
+        $conversation = $this->humanConversation();
+        $this->incomingWahaMessage($conversation);
+        $sendCount = 0;
+        Http::fake(function (ClientRequest $request) use (&$sendCount) {
+            if (str_ends_with($request->url(), '/api/sendText')) {
+                $sendCount++;
+
+                return $sendCount === 1
+                    ? Http::response(['error' => 'No LID for user'], 500)
+                    : Http::response(['id' => 'true_2087654321098@lid_manual-retry']);
+            }
+
+            if (str_ends_with($request->url(), '/api/test-session/lids/pn/6281111111111')) {
+                return Http::response([
+                    'lid' => '2087654321098@lid',
+                    'pn' => '6281111111111@c.us',
+                ]);
+            }
+
+            return Http::response([], 404);
+        });
+
+        $this->actingAs($staff)
+            ->post(route('staff.whatsapp.reply', $conversation), [
+                'message' => 'Coba kirim lagi.',
+                'client_request_id' => (string) Str::uuid(),
+            ])
+            ->assertRedirect(route('staff.whatsapp.show', $conversation))
+            ->assertSessionHas('error');
+
+        $message = Message::query()->where('message_body', 'Coba kirim lagi.')->firstOrFail();
+        $this->assertSame(Message::STATUS_FAILED, $message->status);
+        $this->assertTrue($message->metadata['delivery_error']['safe_to_retry']);
+
+        $this->post(route('staff.whatsapp.reply.retry', [$conversation, $message]))
+            ->assertRedirect(route('staff.whatsapp.show', $conversation))
+            ->assertSessionHas('success');
+
+        $message->refresh();
+        $this->assertSame(Message::STATUS_SENT, $message->status);
+        $this->assertSame('true_2087654321098@lid_manual-retry', $message->whatsapp_message_id);
+        $this->assertSame('2087654321098@lid', $message->metadata['waha_chat_id']);
+        $this->assertSame(1, $message->metadata['retry_count']);
+        $this->assertArrayNotHasKey('delivery_error', $message->metadata);
+        Http::assertSentCount(4);
+        Http::assertSent(fn (ClientRequest $request): bool =>
+            str_ends_with($request->url(), '/api/sendText')
+            && ($request['chatId'] ?? null) === '2087654321098@lid'
+        );
+
+        $this->post(route('staff.whatsapp.reply.retry', [$conversation, $message]))
+            ->assertRedirect(route('staff.whatsapp.show', $conversation))
+            ->assertSessionHas('error');
+        Http::assertSentCount(4);
     }
 
     public function test_pengelola_can_send_manual_reply_and_store_provider_status(): void
@@ -346,6 +574,7 @@ class WhatsAppInboxActionsTest extends TestCase
                 'entities' => [],
             ]),
             'https://ai.test/api/v1/rag/answer' => Http::response([
+                'ok' => true,
                 'found_in_docs' => true,
                 'answer' => 'Jawaban chatbot.',
             ]),
@@ -395,6 +624,7 @@ class WhatsAppInboxActionsTest extends TestCase
                 'entities' => [],
             ]),
             'https://ai.test/api/v1/rag/answer' => Http::response([
+                'ok' => true,
                 'found_in_docs' => true,
                 'answer' => 'Jawaban chatbot.',
             ]),
@@ -453,7 +683,15 @@ class WhatsAppInboxActionsTest extends TestCase
             ->assertRedirect('/login');
 
         $this->actingAs($this->user('owner'))
+            ->post(route('staff.whatsapp.reply', $conversation), $payload)
+            ->assertForbidden();
+
+        $this->actingAs($this->user('owner'))
             ->post(route('staff.whatsapp.takeover', $conversation))
+            ->assertForbidden();
+
+        $this->actingAs($this->user('owner'))
+            ->post(route('staff.whatsapp.ai-mode.disable'))
             ->assertForbidden();
     }
 
@@ -485,6 +723,22 @@ class WhatsAppInboxActionsTest extends TestCase
             'message_type' => 'text',
             'message_body' => $body,
             'status' => Message::STATUS_RECEIVED,
+        ]);
+    }
+
+    private function incomingWahaMessage(Conversation $conversation, string $body = 'Halo dari WAHA'): Message
+    {
+        return $conversation->messages()->create([
+            'whatsapp_message_id' => 'true_'.self::SENDER.'@c.us_waha-incoming',
+            'direction' => Message::DIRECTION_INCOMING,
+            'sender_type' => Message::SENDER_CUSTOMER,
+            'message_type' => 'text',
+            'message_body' => $body,
+            'status' => Message::STATUS_RECEIVED,
+            'metadata' => [
+                'provider' => 'waha',
+                'waha_chat_id' => self::SENDER.'@c.us',
+            ],
         ]);
     }
 

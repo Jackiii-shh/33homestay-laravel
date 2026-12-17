@@ -9,24 +9,60 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('conversations', function (Blueprint $table): void {
-            $table->dropUnique('conversations_active_wa_id_unique');
-            $table->dropColumn('active_wa_id');
+        if (
+            !Schema::hasColumn('conversations', 'user_id')
+            && Schema::hasColumn('conversations', 'active_wa_id')
+        ) {
+            Schema::table('conversations', function (Blueprint $table): void {
+                if (Schema::hasIndex('conversations', 'conversations_active_wa_id_unique')) {
+                    $table->dropUnique('conversations_active_wa_id_unique');
+                }
+
+                $table->dropColumn('active_wa_id');
+            });
+        }
+
+        $addUserId = !Schema::hasColumn('conversations', 'user_id');
+        Schema::table('conversations', function (Blueprint $table) use ($addUserId): void {
+            $table->string('wa_id', 32)->nullable()->change();
+            if ($addUserId) {
+                $table->string('user_id', 160)->nullable();
+            }
         });
 
-        Schema::table('conversations', function (Blueprint $table): void {
-            $table->string('wa_id', 32)->nullable()->change();
-            $table->string('user_id', 160)->nullable();
-            $table->string('active_wa_id', 32)
-                ->nullable()
-                ->storedAs("CASE WHEN status <> 'closed' THEN wa_id ELSE NULL END");
-            $table->string('active_user_id', 160)
-                ->nullable()
-                ->storedAs("CASE WHEN status <> 'closed' THEN user_id ELSE NULL END");
-            $table->unique('active_wa_id', 'conversations_active_wa_id_unique');
-            $table->unique('active_user_id', 'conversations_active_user_id_unique');
-            $table->index('user_id');
-        });
+        if (!Schema::hasColumn('conversations', 'active_wa_id')) {
+            Schema::table('conversations', function (Blueprint $table): void {
+                $table->string('active_wa_id', 32)
+                    ->nullable()
+                    ->virtualAs("CASE WHEN status <> 'closed' THEN wa_id ELSE NULL END");
+            });
+        }
+
+        if (!Schema::hasColumn('conversations', 'active_user_id')) {
+            Schema::table('conversations', function (Blueprint $table): void {
+                $table->string('active_user_id', 160)
+                    ->nullable()
+                    ->virtualAs("CASE WHEN status <> 'closed' THEN user_id ELSE NULL END");
+            });
+        }
+
+        if (!Schema::hasIndex('conversations', 'conversations_active_wa_id_unique')) {
+            Schema::table('conversations', function (Blueprint $table): void {
+                $table->unique('active_wa_id', 'conversations_active_wa_id_unique');
+            });
+        }
+
+        if (!Schema::hasIndex('conversations', 'conversations_active_user_id_unique')) {
+            Schema::table('conversations', function (Blueprint $table): void {
+                $table->unique('active_user_id', 'conversations_active_user_id_unique');
+            });
+        }
+
+        if (!Schema::hasIndex('conversations', 'conversations_user_id_index')) {
+            Schema::table('conversations', function (Blueprint $table): void {
+                $table->index('user_id');
+            });
+        }
 
         Schema::table('whatsapp_integrations', function (Blueprint $table): void {
             $table->timestamp('coexistence_connected_at')->nullable();
@@ -133,7 +169,7 @@ return new class extends Migration
             $table->string('wa_id', 32)->nullable(false)->change();
             $table->string('active_wa_id', 32)
                 ->nullable()
-                ->storedAs("CASE WHEN status <> 'closed' THEN wa_id ELSE NULL END");
+                ->virtualAs("CASE WHEN status <> 'closed' THEN wa_id ELSE NULL END");
             $table->unique('active_wa_id', 'conversations_active_wa_id_unique');
         });
 

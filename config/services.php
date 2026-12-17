@@ -32,4 +32,14 @@ return [
         'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
         'api_version' => env('WHATSAPP_API_VERSION'),
     ],
+
+    // WAHA (WhatsApp HTTP API) — self-hosted via Docker
+    'waha' => [
+        'base_url' => rtrim((string) env('WAHA_BASE_URL', 'http://127.0.0.1:3000'), '/'),
+        'api_key'  => env('WAHA_API_KEY', ''),
+        'session'  => env('WAHA_SESSION_NAME', '33homestay'),
+        'webhook_url' => env('WAHA_WEBHOOK_URL', ''),
+        'webhook_secret' => env('WAHA_WEBHOOK_SECRET', ''),
+        'timeout'  => 15,
+    ],
 ];

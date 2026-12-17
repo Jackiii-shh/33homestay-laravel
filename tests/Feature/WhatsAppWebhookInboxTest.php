@@ -259,6 +259,7 @@ class WhatsAppWebhookInboxTest extends TestCase
                 'entities' => [],
             ]),
             'https://ai.test/api/v1/rag/answer' => Http::response([
+                'ok' => true,
                 'found_in_docs' => true,
                 'answer' => 'Jawaban FastAPI',
             ]),
@@ -639,6 +640,7 @@ class WhatsAppWebhookInboxTest extends TestCase
                 'entities' => [],
             ]),
             'https://ai.test/api/v1/rag/answer' => Http::response([
+                'ok' => true,
                 'found_in_docs' => true,
                 'answer' => 'Jawaban FastAPI',
             ]),
