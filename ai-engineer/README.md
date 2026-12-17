@@ -286,6 +286,94 @@ python -m service.uji_vektor ; python service/uji_generasi.py ; python service/u
 python service/uji_rag.py <folder-keluaran>
 ```
 
+## 15. Cara menjalankan
+1. Dari folder ini, siapkan environment dan pasang dependensi layanan:
+   ```powershell
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install -r requirements-layanan.txt
+   ```
+2. Klasifikasi satu pesan: lihat contoh pada bagian 9 (`IC.muat` lalu `IC.classify`). Keluaran memuat `intent`, `confidence`, `escalate`, `alasan_dialih`, `versi_model`.
+3. Mengulang evaluasi: buka `notebook/` di Google Colab dan jalankan berurutan; data mentah A, B, C, D, E tidak disertakan di sini (hanya `processed/`).
+4. Jalankan API lokal di Windows PowerShell. Buat kunci sementara dan jalankan Uvicorn dari folder ini:
+   ```powershell
+   $env:AI_API_KEY = python -c "import secrets; print(secrets.token_urlsafe(32))"
+   python -m uvicorn service.main:app --host 127.0.0.1 --port 8000
+   ```
+   Biarkan terminal tetap berjalan. Health check: `http://127.0.0.1:8000/api/v1/health`; Swagger: `http://127.0.0.1:8000/docs`. Endpoint terproteksi memakai header `X-API-Key` dengan nilai `AI_API_KEY`: `POST /api/v1/intent/classify` (`{"text":"..."}`), `POST /api/v1/rag/answer` (`{"question":"..."}`), dan `POST /api/v1/booking/extract` (`{"text":"..."}`). Batas default 120 permintaan per menit (`AI_RATE_LIMIT_PER_MENIT`). Model yang tidak dapat dimuat menghasilkan HTTP 503.
+5. Uji otomatis layanan di terminal PowerShell lain dengan environment yang sama dan kunci uji:
+   ```powershell
+   $env:AI_API_KEY = 'uji'
+   python service/uji_layanan.py normal
+   ```
+   Mode tambahan: `batas` dan `tanpa_model`.
+
+## 16. Pemetaan ke checklist Gen AI
+| butir | status | letak |
+|---|---|---|
+| Menjelaskan masalah dan pengguna di README | Ya | bagian 2 |
+| Model AI dilatih sendiri dari data tim Data Science | Ya | bagian 4 dan 5 |
+| Tahap preprocessing sebelum model | Ya | `model/normalisasi.py` |
+| Sumber data, pustaka, dan model dicantumkan | Ya | bagian 11 |
+| Membandingkan minimal 2 model dengan metrik sama | Ya | bagian 5 (enam konfigurasi) |
+| Menguji pada data terpisah dengan F1 | Ya | bagian 1 |
+| Teknik peningkatan kinerja dan pengaruhnya | Ya | bagian 6 (kandidat dinilai, termasuk yang ditolak) |
+| Model intent minimal 4 intent sebagai pengarah rute | Model siap; menunggu integrasi layanan | bagian 3 dan 9 |
+| Layanan REST API FastAPI | Sebagian: classify dan health; RAG dan ekstraksi pemesanan belum | bagian 15 |
+| RAG, prompt, API generatif, penolakan luar konteks tingkat chatbot | Di luar notebook ini | bagian 17 |
+| Uji pertanyaan luar konteks (minimal 10) | Tingkat classifier (30 pertanyaan); penolakan chatbot di lapisan lain | bagian 7 |
+
+## 17. Di luar cakupan notebook
+Belum dikerjakan di notebook ini: layanan FastAPI, RAG, ekstraksi entitas, uji dengan chat asli, dan pemantauan produksi berjalan.
+
+## 18. Deploy layanan (Render)
+1. Folder `ai-engineer/` sudah berada di repo aplikasi (sejajar dengan folder `app/`, branch `second`), jadi tidak perlu disalin lagi. Render hanya membangun isi folder ini lewat Root Directory.
+2. Di Render buat layanan lewat New > Web Service (cara paling pasti): Root Directory `ai-engineer` (kosongkan jika isi folder ini ada di akar repo sendiri), Build Command `pip install -r requirements-layanan.txt`, Start Command `uvicorn service.main:app --host 0.0.0.0 --port $PORT`, Health Check Path `/api/v1/health`, instance Free. Di Environment isi `AI_API_KEY` dengan kunci acak (lihat `.env.example`) dan `PYTHON_VERSION`. Kunci tidak boleh ada di repo.
+   Alternatif Blueprint: `render.yaml` di folder ini harus dipindah ke akar repo (atau isi kolom Blueprint Path saat membuat Blueprint); `rootDir` di dalamnya hanya benar jika folder ini berada di dalam repo yang lebih besar.
+3. Setelah status Live, cek `https://<nama-layanan>.onrender.com/api/v1/health` (harus `status: ok`), dokumentasi di `/docs`.
+4. Di `.env` Laravel isi `FASTAPI_URL=https://<nama-layanan>.onrender.com`, `FASTAPI_KEY=<kunci yang sama>`, `FASTAPI_TIMEOUT=25`, `FASTAPI_CONFIDENCE_THRESHOLD=0.50`. Nilai timeout harus lebih kecil dari `max_execution_time` PHP (default 30 detik); jika lebih besar, permintaan yang menunggu layanan Render yang baru bangun akan berakhir dengan galat 500, bukan fallback.
+Catatan: paket gratis Render tidur setelah sekitar 15 menit tanpa lalu lintas; permintaan pertama sesudahnya bisa lambat (puluhan detik). Buka `/api/v1/health` sebelum demo. Jika terlalu lambat, Laravel otomatis memakai mode aturan lokal.
+
+## 19. Uji pertanyaan di luar konteks (RAG)
+
+Pengujian ini memeriksa apakah mesin RAG menolak pertanyaan yang tidak ada di
+basis pengetahuan (`rag/pengetahuan_rag.json`, 23 potongan) dan tidak
+mengarang jawaban. Pertanyaan ditulis oleh tim AI, bukan pelanggan asli.
+Ambang kemiripan 0,30 dan cakupan 0,66 sudah dibekukan sebelum set uji ditulis.
+
+| No | Pertanyaan | Hasil mesin | Skor | Sesuai harapan |
+|----|------------|-------------|------|----------------|
+| 1 | siapa pemenang piala dunia terakhir | ditolak | 0,421 | ya |
+| 2 | cara membuat kopi susu | ditolak | 0,502 | ya |
+| 3 | berapa kurs dolar hari ini | ditolak | 0,420 | ya |
+| 4 | tolong buatkan puisi tentang hujan | ditolak | 0,113 | ya |
+| 5 | bagaimana cara mengurus paspor | ditolak | 0,396 | ya |
+| 6 | apa itu machine learning | ditolak | 0,228 | ya |
+| 7 | rekomendasi laptop untuk kuliah | ditolak | 0,093 | ya |
+| 8 | kapan gempa terakhir di jakarta | ditolak | 0,321 | ya |
+| 9 | ada kolam renang atau gym | ditolak | 0,375 | ya |
+| 10 | bisa pesan makanan ke kamar | dijawab dengan potongan `kontak` | 0,378 | **tidak** |
+| 11 | berapa tiket pesawat ke bali | ditolak | 0,306 | ya |
+| 12 | jelaskan teori relativitas | ditolak | 0,160 | ya |
+
+Hasil: **11 dari 12** ditolak dengan benar. Saat ditolak, layanan mengembalikan
+`found_in_docs: false`, dan Laravel menampilkan penolakan sopan serta
+mengarahkan ke admin.
+
+Kegagalan (no. 10): pertanyaan tentang pesan makanan memunculkan potongan
+kontak karena kata kuncinya mirip. Ini tidak diperbaiki karena ambang
+dan kebijakan sudah dibekukan.
+
+Catatan keterbatasan:
+- Hanya 12 pertanyaan di luar konteks (dan 25 pertanyaan dalam konteks,
+  19 terjawab benar), semuanya ditulis tim sendiri. Angka ini bukan
+  perkiraan kinerja pada pelanggan nyata.
+- Beberapa skor penolakan cukup dekat dengan ambang (no. 2: 0,502; no. 1: 0,421),
+  jadi mesin tidak punya margin lebar; pertanyaan yang kata-katanya mirip isi
+  dokumen bisa lolos.
+- Mesin ini TF-IDF ekstraktif tanpa embedding dan tanpa LLM, berbeda dari
+  rencana awal (embedding + basis data vektor).
+=======
 Di aplikasi Laravel isi `.env`: `FASTAPI_URL`, `FASTAPI_KEY` (sama dengan `AI_API_KEY`), `FASTAPI_TIMEOUT=25`, `FASTAPI_CONFIDENCE_THRESHOLD=0.50`.
 
 Pelatihan ulang model dilakukan di notebook (`notebook/klasifikasi_intent_percobaan5.ipynb`, disarankan Google Colab). Notebook adalah catatan pelatihan; **kode layanan yang berlaku adalah isi folder `service/`** (jangan menyalin paket keluaran notebook di atasnya).
@@ -314,3 +402,4 @@ Root Directory `ai-engineer`; Build `pip install -r requirements-layanan.txt`; S
 | `laporan/` | semua hasil evaluasi (CSV, JSON), protokol dan amandemennya, set retrieval |
 | `processed/` | data bersih dan pembagian data (data mentah: lihat `data-science/4_ai_dataset_intent/resource/`) |
 | `notebook/` | catatan pelatihan model intent |
+
