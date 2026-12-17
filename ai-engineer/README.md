@@ -373,6 +373,292 @@ Catatan keterbatasan:
   dokumen bisa lolos.
 - Mesin ini TF-IDF ekstraktif tanpa embedding dan tanpa LLM, berbeda dari
   rencana awal (embedding + basis data vektor).
+
+---
+
+## 20. Pembaruan: status implementasi layanan
+
+Bagian 1–19 di atas merupakan laporan dan dokumentasi pekerjaan classifier,
+eksperimen model, serta evaluasi notebook dari tim. Isinya dipertahankan sebagai
+catatan kontribusi dan hasil eksperimen; bagian-bagian tersebut tidak
+digantikan oleh panduan operasional ini.
+
+Setelah dokumentasi notebook tersebut ditulis, implementasi layanan diperluas.
+Saat ini source code di `service/main.py` menyediakan:
+
+- `GET /api/v1/health`
+- `POST /api/v1/intent/classify`
+- `POST /api/v1/rag/answer`
+- `POST /api/v1/booking/extract`
+
+Dengan demikian, pernyataan di bagian 16–17 tentang API/RAG/ekstraksi yang
+belum selesai menggambarkan status notebook saat itu, bukan daftar endpoint
+source code layanan saat ini. Integrasi FastAPI ke WhatsApp dan pengiriman
+pesan dikelola aplikasi Laravel/WAHA, bukan oleh proses FastAPI ini.
+
+### Tanggung jawab komponen
+
+| Komponen | Tanggung jawab |
+|---|---|
+| FastAPI AI Service | Klasifikasi intent, pencarian jawaban knowledge base, dan ekstraksi data reservasi |
+| Laravel | Menerima webhook, memeriksa AI Mode dan mode percakapan, memanggil FastAPI, menyimpan Inbox, meneruskan eskalasi |
+| WAHA | Menjaga koneksi WhatsApp dan mengirim/menerima event pesan |
+
+Alur sederhananya: pesan WhatsApp → webhook WAHA → Laravel Inbox → FastAPI jika
+AI Mode aktif → keputusan RAG/ekstraksi/eskalasi → pengiriman yang diatur
+Laravel melalui WAHA. Jika AI Mode OFF, pesan tetap dapat masuk ke Inbox tanpa
+balasan otomatis. Balasan manual Pengelola tidak bergantung pada AI Service.
+
+## 21. Komponen source code dan data runtime
+
+| Path | Keterangan |
+|---|---|
+| `service/main.py` | Aplikasi FastAPI, validasi input, autentikasi API key, dan rate limit |
+| `service/rag.py` | Mesin pencarian TF-IDF atas dokumen knowledge base |
+| `service/ekstrak.py` | Ekstraksi berbasis aturan; tidak mengisi data yang tidak disebut |
+| `model/intent_classifier.py` | Normalisasi dan klasifikasi intent |
+| `model/model_produksi.joblib` | Artefak model yang dimuat oleh layanan |
+| `model/konfigurasi_produksi.json` | Versi dan metadata model produksi |
+| `rag/pengetahuan_rag.json` | Knowledge base jawaban informasi 33HomeStay |
+| `service/uji_rute.py` | Uji classifier, RAG, ekstraksi, dan validasi endpoint dengan TestClient |
+| `service/uji_layanan.py` | Uji health, Swagger, autentikasi, validasi, serta kondisi layanan |
+| `requirements-layanan.txt` | Dependensi untuk menjalankan API |
+| `requirements-pelatihan.txt` | Dependensi untuk eksperimen notebook/pelatihan |
+
+RAG adalah pencarian lokal dari file knowledge base, bukan jawaban dari LLM.
+Ekstraksi booking juga berbasis aturan. Hasil ekstraksi tidak berarti kamar
+tersedia atau reservasi telah dibuat; Laravel/pengelola tetap memeriksa dan
+mencatat reservasi.
+
+## 22. Persyaratan dan instalasi lokal Windows
+
+Python 3.11 direkomendasikan karena artefak model dibuat dengan versi library
+yang dicantumkan pada bagian 13 dan `model/MODEL_CARD.md`. Jalankan perintah
+berikut dari folder `ai-engineer`:
+
+```powershell
+cd "$env:USERPROFILE\Downloads\capstone_asah\33homestay-laravel\ai-engineer"
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements-layanan.txt
+```
+
+Langkah pembuatan virtual environment dan instalasi paket hanya perlu dilakukan
+pertama kali atau ketika dependensi berubah. Hindari memasang dependensi
+pelatihan untuk menjalankan API bila tidak dibutuhkan.
+
+## 23. Menjalankan FastAPI secara lokal
+
+`service/main.py` membaca environment process; file `.env` tidak dimuat otomatis.
+API key harus sama dengan `FASTAPI_KEY` yang digunakan Laravel.
+
+Di terminal PowerShell yang akan menjalankan FastAPI, isi environment variable
+dengan nilai yang sama seperti di `.env` Laravel. Jangan menaruh nilai asli di
+README, source code, Git, atau log:
+
+```powershell
+$env:AI_API_KEY = '<nilai-sama-dengan-FASTAPI_KEY-di-Laravel>'
+.\.venv\Scripts\python.exe -m uvicorn service.main:app --host 127.0.0.1 --port 8000
+```
+
+Biarkan terminal tersebut tetap terbuka. URL lokal:
+
+- Health check: <http://127.0.0.1:8000/api/v1/health>
+- Swagger: <http://127.0.0.1:8000/docs>
+- OpenAPI JSON: <http://127.0.0.1:8000/openapi.json>
+
+Health check tidak memerlukan API key. Endpoint klasifikasi, RAG, dan ekstraksi
+memerlukan header `X-API-Key`. Hentikan server dengan `Ctrl+C`.
+
+### Contoh request dari PowerShell
+
+Jalankan di terminal baru dan set `AI_API_KEY` di terminal itu juga:
+
+```powershell
+$env:AI_API_KEY = '<nilai-sama-dengan-FASTAPI_KEY-di-Laravel>'
+$headers = @{ 'X-API-Key' = $env:AI_API_KEY }
+$body = @{ text = 'Jam check-in pukul berapa?' } | ConvertTo-Json
+
+Invoke-RestMethod `
+  -Uri 'http://127.0.0.1:8000/api/v1/intent/classify' `
+  -Method Post `
+  -Headers $headers `
+  -ContentType 'application/json' `
+  -Body $body
+```
+
+## 24. Kontrak endpoint API saat ini
+
+Semua endpoint menerima JSON. Teks harus berupa string tidak kosong dengan
+panjang maksimum 600 karakter.
+
+| Method dan path | Auth | Fungsi |
+|---|---|---|
+| `GET /api/v1/health` | Tidak | Status model classifier |
+| `POST /api/v1/intent/classify` | `X-API-Key` | Intent, confidence, eskalasi, dan entitas |
+| `POST /api/v1/rag/answer` | `X-API-Key` | Jawaban dari dokumen knowledge base |
+| `POST /api/v1/booking/extract` | `X-API-Key` | Ekstraksi detail reservasi |
+
+### `POST /api/v1/intent/classify`
+
+Request:
+
+```json
+{
+  "text": "Mau booking kamar AC tanggal 12-14 Januari"
+}
+```
+
+Response sukses memuat `ok`, `intent`, `confidence`, `escalate`,
+`alasan_dialih`, metadata/score model, `extracted_entities`, dan `entities`.
+Laravel perlu menghormati `escalate=true` dengan meneruskan percakapan ke
+Pengelola. Jangan menyimpulkan bahwa pesan aman dijawab hanya dari nilai
+confidence.
+
+### `POST /api/v1/rag/answer`
+
+Request menerima `question` atau `text`. Field `history` dapat diterima untuk
+kompatibilitas integrasi, tetapi retrieval knowledge base tidak memakai isi
+history:
+
+```json
+{
+  "question": "Jam check-in pukul berapa?"
+}
+```
+
+Response memuat `found_in_docs`, `answer`, `reply`, `skor`, `sumber`, dan alasan
+jika informasi tidak ditemukan atau perlu ditangani admin. Jika
+`found_in_docs=false`, aplikasi tidak boleh mengarang jawaban pengganti.
+
+### `POST /api/v1/booking/extract`
+
+Request dapat memakai `text` atau `raw_message`. `today` opsional dan, bila
+dikirim, harus berformat `YYYY-MM-DD`:
+
+```json
+{
+  "text": "Nama: Budi. Standard AC tanggal 24-26 Desember, 2 orang.",
+  "today": "2026-12-17"
+}
+```
+
+Response memuat `data` dan `missing_fields`. Nilai yang tidak disebut eksplisit
+tetap `null`. Hasil ini bukan konfirmasi ketersediaan atau pembuatan booking.
+
+### Response error dan rate limit
+
+- `401`: API key tidak ada atau salah.
+- `422`: format JSON, teks, panjang, atau tanggal tidak valid.
+- `429`: batas request per API key tercapai.
+- `503`: `AI_API_KEY` belum dikonfigurasi atau model classifier gagal dimuat.
+
+Rate limit default adalah 120 request per menit per API key, dapat diatur lewat
+`AI_RATE_LIMIT_PER_MENIT`. Jangan mengirim retry rapat ketika mendapat 429.
+
+## 25. Konfigurasi Laravel
+
+Pada `.env` Laravel, gunakan URL layanan dan key yang sama:
+
+```dotenv
+FASTAPI_URL=http://127.0.0.1:8000
+FASTAPI_KEY=<nilai-sama-dengan-AI_API_KEY>
+FASTAPI_TIMEOUT=15
+```
+
+`FASTAPI_CONFIDENCE_THRESHOLD` tersedia pada konfigurasi Laravel sebagai
+pengaturan classifier. `escalate` tetap harus diperlakukan sebagai instruksi
+eskalasi. Setelah perubahan `.env`, bersihkan cache konfigurasi dari root
+Laravel:
+
+```powershell
+& 'C:\php82\php.exe' artisan optimize:clear
+```
+
+Sebelum mengaktifkan AI Mode, pastikan health check FastAPI berhasil dan
+endpoint terproteksi dapat diakses Laravel. Konfigurasi webhook WAHA dijelaskan
+di [`../docs/waha-webhook.md`](../docs/waha-webhook.md).
+
+## 26. Pengujian implementasi layanan
+
+Tes berikut menggunakan FastAPI `TestClient`; tes tersebut tidak mengirim pesan
+WhatsApp nyata.
+
+### Test classifier, RAG, dan ekstraksi
+
+Dari folder `ai-engineer`:
+
+```powershell
+.\.venv\Scripts\python.exe service\uji_rute.py
+```
+
+Skrip mencakup klasifikasi, RAG (termasuk pertanyaan yang harus ditolak),
+ekstraksi data tanpa menebak, validasi input, dan autentikasi.
+
+### Test validasi service
+
+```powershell
+$env:AI_API_KEY = 'uji'
+.\.venv\Scripts\python.exe service\uji_layanan.py normal
+```
+
+Skrip memeriksa request valid, API key hilang/salah, input kosong atau salah
+tipe, batas panjang, health check, dan dokumentasi Swagger. Untuk tes khusus
+rate limit atau model gagal, lihat docstring dan implementasi
+`service/uji_layanan.py`; gunakan environment uji terpisah, bukan konfigurasi
+produksi.
+
+## 27. Batasan dan interpretasi hasil
+
+- Angka evaluasi di bagian 1 dan 19 berasal dari rancangan uji yang dijelaskan
+  pada bagian tersebut; angka itu bukan jaminan akurasi pada pesan produksi.
+- Model produksi memasukkan batch D ke data latih, sehingga hasil batch D tidak
+  boleh disebut sebagai evaluasi independen artefak produksi. Lihat
+  `model/MODEL_CARD.md` dan `model/konfigurasi_produksi.json`.
+- Data model berasal dari data sintetis/kurasi proyek, bukan percakapan asli
+  pelanggan.
+- RAG memakai TF-IDF dan threshold lokal atas dokumen knowledge base; bukan
+  embedding/vector database dan bukan model generatif.
+- Ekstraktor menggunakan aturan dan hanya mengambil informasi yang terdeteksi
+  eksplisit.
+- Service tidak mengakses database Laravel, tidak memeriksa ketersediaan kamar,
+  tidak membuat reservasi, dan tidak mengirim pesan WhatsApp.
+- Informasi harga, ketersediaan, status reservasi, atau kebijakan terbaru harus
+  bersumber dari sistem bisnis/knowledge base yang disetujui, bukan ditebak
+  classifier.
+- Set pertanyaan evaluasi RAG pada bagian 19 memiliki satu kasus yang tidak
+  sesuai harapan; keterbatasan itu tetap perlu diperhitungkan.
+
+## 28. Keamanan
+
+- Jangan commit `.env`, `AI_API_KEY`, `FASTAPI_KEY`, WAHA API key, webhook HMAC,
+  access token, password Swagger/Dashboard, atau kredensial lainnya.
+- `.env.example` hanya untuk nama variabel dan placeholder; isi secret pada
+  environment lokal/secret manager.
+- Jangan menampilkan nilai key di terminal yang direkam, log aplikasi, issue
+  publik, screenshot, atau chat.
+- Health endpoint memang tidak memerlukan autentikasi; endpoint AI lain
+  memerlukan header key dan rate limit.
+- Untuk deployment publik, gunakan HTTPS, rahasia environment, pembatasan
+  jaringan, dan monitoring. Jangan mengekspos server development Uvicorn tanpa
+  perlindungan.
+- Jika secret pernah masuk commit atau dibagikan di luar lingkungan tepercaya,
+  rotasi secret dan perbarui kedua sisi konfigurasi.
+
+## 29. Troubleshooting layanan
+
+| Gejala | Pemeriksaan |
+|---|---|
+| Health check `503` | Periksa log startup Uvicorn, file model, versi Python, dan pemasangan `requirements-layanan.txt`. |
+| Request terproteksi `401` | Cocokkan `AI_API_KEY` process dengan `FASTAPI_KEY` Laravel dan pastikan header tepat `X-API-Key`. |
+| Request `422` | Periksa nama field, format JSON, panjang teks maksimal 600, dan format tanggal. |
+| Request `429` | Tunggu rate limit pulih; jangan membuat loop retry atau menonaktifkan limiter global. |
+| Laravel melaporkan AI Disconnected | Pastikan Uvicorn aktif, URL/port `FASTAPI_URL` benar, API key sama, dan cache Laravel sudah dibersihkan setelah mengubah `.env`. |
+| RAG tidak menemukan jawaban | Periksa apakah informasi benar-benar ada di `rag/pengetahuan_rag.json`; bila tidak ada, arahkan ke Pengelola. |
+| Perubahan knowledge base tidak terlihat | Pastikan JSON valid. Mesin RAG dibuat saat request pertama dalam proses; restart FastAPI setelah perubahan file. |
+
+Dokumentasi WhatsApp runtime berada di
+[`../ai-service/wa-bot/README.md`](../ai-service/wa-bot/README.md).
 =======
 Di aplikasi Laravel isi `.env`: `FASTAPI_URL`, `FASTAPI_KEY` (sama dengan `AI_API_KEY`), `FASTAPI_TIMEOUT=25`, `FASTAPI_CONFIDENCE_THRESHOLD=0.50`.
 
