@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Assalamualaikum, saya sudah pesan kamar 1 untuk tgl 20, tapi kami butuh dapur buat masak anak. Boleh dipindah ke Teras House?",hubungi_admin,-,P2,biasa,pindah ke Teras House karena butuh dapur pada pesanan sendiri
+2,"Selamat siang, mohon pindahkan reservasi saya dari kamar 3 ke Teras House karena kami memerlukan fasilitas dapur.",hubungi_admin,-,P8,biasa,pindah ke Teras House karena butuh dapur pada pesanan sendiri
+3,"hi min, booking saya tgl 15 mau pindah ke teras house soalnya need dapur. btw teras house ada kulkas gak",hubungi_admin,tanya_info,P4,multi_maksud,pindah ke Teras House karena butuh dapur pada pesanan sendiri
+4,min pesenan sy ganti ke teras house aja ya soalnya butuh dapur bs gk,hubungi_admin,-,P1,typo_singkatan,pindah ke Teras House karena butuh dapur pada pesanan sendiri
+5,"Saya telah memesan kamar 2 atas nama Rizky untuk 5 Januari, namun ternyata kami perlu memasak untuk bayi. Apakah pesanan bisa dipindahkan ke Teras House yang ada dapurnya?",hubungi_admin,-,P5,biasa,pindah ke Teras House karena butuh dapur pada pesanan sendiri
+6,"kak maaf, baru nyampe seprainya kok kotor ya ada noda 😅 bisa tolong diganti?",hubungi_admin,-,P7,biasa,seprai atau kasur kotor saat baru tiba dan minta diganti
+7,"Selamat sore. Kami baru check-in, kasur di kamar 4 kotor. Mohon diganti.",hubungi_admin,-,P3,biasa,seprai atau kasur kotor saat baru tiba dan minta diganti
+8,"Kami rombongan baru tiba, 2 kasur di kamar kami kotor dan seprainya bau. Tolong segera diganti. Besok ada sarapan gak?",hubungi_admin,tanya_info,P6,multi_maksud,seprai atau kasur kotor saat baru tiba dan minta diganti
+9,min sprei kmr 5 kotor bgt baru dtg nih tlg ganti dong,hubungi_admin,-,P1,typo_singkatan,seprai atau kasur kotor saat baru tiba dan minta diganti
+10,"Selamat malam, saya baru tiba dan menemukan kasur di kamar 3 ada bercak serta seprai berdebu. Mohon segera diganti dengan yang bersih.",hubungi_admin,-,P5,biasa,seprai atau kasur kotor saat baru tiba dan minta diganti
+11,min aku udh di depan gang tp gak nemu alamatnya bisa dipandu gak,hubungi_admin,-,P1,biasa,sudah di lokasi tetapi tidak menemukan alamat dan minta dipandu
+12,Sudah di lokasi alamat tidak ketemu.,hubungi_admin,-,P8,singkat,sudah di lokasi tetapi tidak menemukan alamat dan minta dipandu
+13,"Assalamualaikum, kami sudah sampai di sekitar Tambang Ayam tapi bingung rumahnya yang mana. Mohon dipandu ya Bu.",hubungi_admin,-,P2,biasa,sudah di lokasi tetapi tidak menemukan alamat dan minta dipandu
+14,hi we're already here tapi gak nemu homestay nya. bisa dipandu? oh ya parkir mobil nya di dalam kan,hubungi_admin,tanya_info,P4,multi_maksud,sudah di lokasi tetapi tidak menemukan alamat dan minta dipandu
+15,"Selamat malam. Saya sudah di titik lokasi namun tidak menemukan homestay. Mohon diarahkan lewat telepon.",hubungi_admin,-,P3,biasa,sudah di lokasi tetapi tidak menemukan alamat dan minta dipandu
+16,"Selamat pagi, saya ingin menanyakan ketentuan early check-in secara umum. Jika kamar kosong, apakah ada biaya tambahan dan bagaimana cara menghitungnya?",tanya_info,-,P5,biasa,biaya early check-in bila kamar kosong secara umum
+17,early cekin brp ya kl kmr kosong,tanya_info,-,P1,typo_singkatan,biaya early check-in bila kamar kosong secara umum
+18,"hai kak, kalau mau masuk lebih awal sebelum jam 2 siang biayanya gimana ya? 😊",tanya_info,-,P7,biasa,biaya early check-in bila kamar kosong secara umum
+19,"Mau tanya biaya early check-in jika kamar kosong. Satu lagi, tiket bus Jakarta ke Merak berapa ya?",tanya_info,lainnya,P3,multi_maksud,biaya early check-in bila kamar kosong secara umum
+20,"hi, kalau early check-in jam 10 pagi ada charge nya gak kalau room nya available?",tanya_info,-,P4,biasa,biaya early check-in bila kamar kosong secara umum
+21,"Selamat siang, bagaimana ketentuan denda apabila ada perlengkapan kamar yang rusak atau hilang selama menginap?",tanya_info,-,P8,biasa,denda bila barang kamar rusak atau hilang
+22,kak kalo barang kamar ada yg pecah atau ilang kena denda gak sih,tanya_info,-,P7,biasa,denda bila barang kamar rusak atau hilang
+23,"Assalamualaikum, kalau anak saya tidak sengaja merusak barang di kamar apakah ada dendanya? Terus angkot dari terminal ke sana ada gak ya?",tanya_info,lainnya,P2,multi_maksud,denda bila barang kamar rusak atau hilang
+24,Denda barang rusak berapa?,tanya_info,-,P6,singkat,denda bila barang kamar rusak atau hilang
+25,"Saya ingin mengetahui kebijakan homestay jika tamu merusak atau menghilangkan barang kamar seperti remote AC atau handuk, apakah dikenakan denda?",tanya_info,-,P5,biasa,denda bila barang kamar rusak atau hilang
+26,"Kami rombongan 3 mobil dan 5 motor. Parkir di homestay muat berapa kendaraan?",tanya_info,-,P6,biasa,kapasitas parkir mobil dan motor
+27,parkirnya muat brp mobil sm motor min,tanya_info,-,P1,typo_singkatan,kapasitas parkir mobil dan motor
+28,"kak parkir di sana luas gak? kami bawa 1 mobil sama 2 motor 😊",tanya_info,-,P7,biasa,kapasitas parkir mobil dan motor
+29,"Mohon info kapasitas parkir mobil dan motor di homestay. Selain itu, jam kereta Jakarta menuju Rangkasbitung bagaimana?",tanya_info,lainnya,P8,multi_maksud,kapasitas parkir mobil dan motor
+30,"hi, parking area nya bisa muat berapa mobil ya? kami datang bawa 2 mobil",tanya_info,-,P4,biasa,kapasitas parkir mobil dan motor
+31,"hi min, mau booking paket transit 6 jam besok siang ya, 2 orang",reservasi,-,P4,biasa,booking paket transit 6 jam besok siang
+32,"Assalamualaikum, saya mau pesan paket transit 6 jam besok mulai jam 12 siang untuk 3 orang atas nama Ibu Ratna.",reservasi,-,P2,biasa,booking paket transit 6 jam besok siang
+33,mau bkg transit 6 jm bsk siang atas nama dito 2 org,reservasi,-,P1,typo_singkatan,booking paket transit 6 jam besok siang
+34,"Saya ingin memesan paket transit 6 jam besok siang untuk dua orang. Sekalian, apakah di kamar boleh merokok?",reservasi,tanya_info,P5,multi_maksud,booking paket transit 6 jam besok siang
+35,"Selamat pagi. Saya pesan paket transit 6 jam besok siang, atas nama Hadi, 2 orang, bawa motor.",reservasi,-,P3,biasa,booking paket transit 6 jam besok siang
+36,"Selamat pagi, apakah paket transit 6 jam pukul 10.00 besok masih tersedia?",cek_ketersediaan,-,P8,biasa,transit 6 jam jam 10 pagi masih kosong
+37,kak transit 6 jam jam 10 pagi masih kosong gak ya,cek_ketersediaan,-,P2,biasa,transit 6 jam jam 10 pagi masih kosong
+38,transit jam 10 pagi kosong? 😊,cek_ketersediaan,-,P7,singkat,transit 6 jam jam 10 pagi masih kosong
+39,"Kami butuh transit 6 jam jam 10 pagi untuk 4 orang, masih kosong? Kalau ada langsung kami booking.",cek_ketersediaan,reservasi,P6,multi_maksud,transit 6 jam jam 10 pagi masih kosong
+40,"hi, for transit 6 jam tomorrow jam 10 pagi masih available gak?",cek_ketersediaan,-,P4,biasa,transit 6 jam jam 10 pagi masih kosong
+41,"Mau tanya, bagaimana cara membayar pajak kendaraan secara online?",lainnya,-,P3,biasa,cara bayar pajak kendaraan secara online
+42,cara byr pajak motor online gmn ya pak,lainnya,-,P3,typo_singkatan,cara bayar pajak kendaraan secara online
+43,cara bayar pajak mobil online?,lainnya,-,P8,singkat,cara bayar pajak kendaraan secara online
+44,"Assalamualaikum, mohon maaf mau tanya, apakah Ibu tahu cara bayar pajak kendaraan lewat aplikasi?",lainnya,-,P2,biasa,cara bayar pajak kendaraan secara online
+45,"Selamat siang, saya ingin menanyakan langkah-langkah pembayaran pajak tahunan kendaraan bermotor secara online, apakah harus melalui aplikasi resmi?",lainnya,-,P5,biasa,cara bayar pajak kendaraan secara online
+46,"eh kak maaf, nanti malam aku ke rumah bu wati ya, jangan lupa bawain titipan 😊",lainnya,-,P7,biasa,pesan salah kirim yang menyebut nama orang lain
+47,"Pak Joko, rapat panitia jadi diundur ke Sabtu. Tolong kabari yang lain.",lainnya,-,P6,biasa,pesan salah kirim yang menyebut nama orang lain
+48,bang jgn lupa tf ke dina ya sdh saya bilangin,lainnya,-,P6,typo_singkatan,pesan salah kirim yang menyebut nama orang lain
+49,mas arif jadi meeting?,lainnya,-,P4,singkat,pesan salah kirim yang menyebut nama orang lain
+50,"Selamat sore Bu Lestari, berkas yang Ibu minta sudah saya kirim melalui email.",lainnya,-,P8,biasa,pesan salah kirim yang menyebut nama orang lain

@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"minta nomor owner langsung",hubungi_admin,-,P1,singkat,minta nomor pemilik untuk urusan mendadak di luar jam admin
+2,"Assalamualaikum, boleh minta nomor HP pemilik homestay buat jaga-jaga kalau ada urusan mendadak tengah malam?",hubungi_admin,-,P2,biasa,minta nomor pemilik untuk urusan mendadak di luar jam admin
+3,"boleh minta kontak owner buat emergency di luar jam admin btw di sini parkir mobil muat berapa",hubungi_admin,tanya_info,P4,multi_maksud,minta nomor pemilik untuk urusan mendadak di luar jam admin
+4,"Untuk antisipasi keperluan mendesak di luar jam operasional admin, apakah tamu diperbolehkan menyimpan nomor kontak pemilik langsung?",hubungi_admin,-,P5,biasa,minta nomor pemilik untuk urusan mendadak di luar jam admin
+5,"Selamat pagi, mohon informasi nomor pemilik 33HomeStay untuk keperluan mendadak apabila admin sedang tidak aktif.",hubungi_admin,-,P8,biasa,minta nomor pemilik untuk urusan mendadak di luar jam admin
+6,"dp kmrn udh diverif blm min",hubungi_admin,-,P1,typo_singkatan,tanya status verifikasi DP yang dikirim kemarin
+7,"Saya sudah kirim bukti transfer DP kemarin sore atas nama Agus, status verifikasinya bagaimana?",hubungi_admin,-,P3,biasa,tanya status verifikasi DP yang dikirim kemarin
+8,"dp yang aku transfer kemarin udah diverifikasi belum ya btw kalau mau ubah tanggal bisa berapa kali",hubungi_admin,tanya_info,P4,multi_maksud,tanya status verifikasi DP yang dikirim kemarin
+9,"Mohon informasi apakah pembayaran DP yang saya kirimkan kemarin siang sudah diverifikasi oleh pihak 33HomeStay?",hubungi_admin,-,P5,biasa,tanya status verifikasi DP yang dikirim kemarin
+10,"Halo kak, bukti DP yang aku kirim kemarin udah dicek dan masuk belum ya? 🙏",hubungi_admin,-,P7,biasa,tanya status verifikasi DP yang dikirim kemarin
+11,"bisa nego hrga nginep 10 mlm",hubungi_admin,-,P1,typo_singkatan,minta harga khusus menginap 10 malam berturut-turut
+12,"Saya ada tugas dinas di Banten sepuluh hari, bisa dapat potongan harga kalau ambil 10 malam?",hubungi_admin,-,P3,biasa,minta harga khusus menginap 10 malam berturut-turut
+13,"kalau stay 10 malam berturut turut bisa kasih special rate gak sekalian cek kamar standard ac tanggal 10 kosong",hubungi_admin,cek_ketersediaan,P4,multi_maksud,minta harga khusus menginap 10 malam berturut-turut
+14,"Tim proyek kami butuh penginapan 10 malam berturut-turut bulan depan, apakah ada penawaran tarif khusus?",hubungi_admin,-,P6,biasa,minta harga khusus menginap 10 malam berturut-turut
+15,"Selamat siang, kami berencana menginap selama 10 malam berturut-turut dan ingin mengajukan permintaan harga khusus.",hubungi_admin,-,P8,biasa,minta harga khusus menginap 10 malam berturut-turut
+16,"tahun baru tarif naik gak",tanya_info,-,P1,singkat,kenaikan harga saat high season tahun baru dan lebaran
+17,"Permisi, kalau pas libur lebaran atau tahun baru biasanya harga kamarnya naik banyak tidak?",tanya_info,-,P2,biasa,kenaikan harga saat high season tahun baru dan lebaran
+18,"saat high season lebaran sama tahun baru harga kamar ikut naik ya btw tiket kapal merak beli di mana",tanya_info,lainnya,P4,multi_maksud,kenaikan harga saat high season tahun baru dan lebaran
+19,"Apakah ada penyesuaian tarif kamar pada periode high season seperti libur tahun baru dan lebaran?",tanya_info,-,P6,biasa,kenaikan harga saat high season tahun baru dan lebaran
+20,"kalau pas tahun baru atau lebaran tarif menginap di sini naik gak ya kak 😊",tanya_info,-,P7,biasa,kenaikan harga saat high season tahun baru dan lebaran
+21,"abis dp dpt form apa isinya apa",tanya_info,-,P1,typo_singkatan,formulir apa yang dikirim setelah DP dan isinya
+22,"Assalamualaikum, setelah tamu bayar DP nanti dikirimi formulir apa ya dan apa saja yang diisi?",tanya_info,-,P2,biasa,formulir apa yang dikirim setelah DP dan isinya
+23,"Setelah pembayaran DP selesai, formulir apa yang akan dikirimkan kepada tamu serta data apa saja isinya?",tanya_info,-,P5,biasa,formulir apa yang dikirim setelah DP dan isinya
+24,"Formulir apa saja yang dikirim setelah DP dan apa isinya, sekalian mau tanya kantor pajak terdekat ada di mana?",tanya_info,lainnya,P6,multi_maksud,formulir apa yang dikirim setelah DP dan isinya
+25,"Selamat sore, mohon penjelasan mengenai jenis formulir yang dikirimkan pasca-DP beserta rincian data yang harus dilengkapi.",tanya_info,-,P8,biasa,formulir apa yang dikirim setelah DP dan isinya
+26,"Nanti waktu kami datang untuk check-in siapa yang menyambut di lokasi, apa ada penjaga tetap?",tanya_info,-,P2,biasa,siapa yang menyambut tamu saat check-in dan adakah check-in mandiri
+27,"check in mandiri bisa gak",tanya_info,-,P3,singkat,siapa yang menyambut tamu saat check-in dan adakah check-in mandiri
+28,"pas check in nanti ketemu siapa ya ada self check in gak btw ongkir jne dari banten ke jakarta berapa",tanya_info,lainnya,P4,multi_maksud,siapa yang menyambut tamu saat check-in dan adakah check-in mandiri
+29,"nanti pas check in disambut siapa ya kak atau bisa check in mandiri aja nih",tanya_info,-,P7,biasa,siapa yang menyambut tamu saat check-in dan adakah check-in mandiri
+30,"Saat tamu tiba untuk check-in, siapa petugas yang menyambut dan apakah tersedia opsi check-in mandiri?",tanya_info,-,P8,biasa,siapa yang menyambut tamu saat check-in dan adakah check-in mandiri
+31,"hrga tkt bus ke sumatra brp",lainnya,-,P1,typo_singkatan,harga tiket bus antarprovinsi ke Sumatra
+32,"Mau tanya kisaran harga tiket bus antarprovinsi dari Terminal Merak menuju Lampung sekarang.",lainnya,-,P3,biasa,harga tiket bus antarprovinsi ke Sumatra
+33,"Apakah Bapak mengetahui tarif terbaru tiket bus eksekutif antarprovinsi jurusan Banten menuju Palembang atau Padang?",lainnya,-,P5,biasa,harga tiket bus antarprovinsi ke Sumatra
+34,"tarif bus merak ke lampung",lainnya,-,P6,singkat,harga tiket bus antarprovinsi ke Sumatra
+35,"Halo kak, tahu harga tiket bus antarprovinsi yang berangkat ke Sumatra gak ya?",lainnya,-,P7,biasa,harga tiket bus antarprovinsi ke Sumatra
+36,"Permisi, mau tanya cara mengembalikan setelan pabrik HP Android yang lemot itu bagaimana ya langkahnya?",lainnya,-,P2,biasa,cara reset HP atau memasang aplikasi
+37,"cra reset hp android gmn ya",lainnya,-,P3,typo_singkatan,cara reset HP atau memasang aplikasi
+38,"cara install aplikasi dari luar play store di hp samsung gimana sih caranya",lainnya,-,P4,biasa,cara reset HP atau memasang aplikasi
+39,"Apakah ada panduan langkah demi langkah untuk mereset ponsel ke pengaturan awal tanpa menghapus kontak?",lainnya,-,P5,biasa,cara reset HP atau memasang aplikasi
+40,"kak tau cara pasang aplikasi perbankan di hp baru yang nggak bisa kebuka gak 😅",lainnya,-,P7,biasa,cara reset HP atau memasang aplikasi
+41,"mau boking kmr kipas 1 mlm 2org",reservasi,-,P1,typo_singkatan,booking Standard Kipas satu malam untuk dua orang
+42,"Assalamualaikum, saya mau pesan kamar Standard Kipas untuk satu malam tanggal 14 besok buat dua orang.",reservasi,-,P2,biasa,booking Standard Kipas satu malam untuk dua orang
+43,"aku mau booking kamar standard kipas 1 malam untuk 2 orang sabtu depan btw di kamar boleh merokok gak",reservasi,tanya_info,P4,multi_maksud,booking Standard Kipas satu malam untuk dua orang
+44,"Saya ingin memesan satu kamar Standard Kipas untuk dua tamu menginap semalam pada tanggal 22.",reservasi,-,P6,biasa,booking Standard Kipas satu malam untuk dua orang
+45,"Selamat siang, saya hendak memesan kamar Standard Kipas satu malam untuk dua orang atas nama Budi.",reservasi,-,P8,biasa,booking Standard Kipas satu malam untuk dua orang
+46,"mezanin wkend dpn kosong ga 4 org",cek_ketersediaan,-,P3,typo_singkatan,kosong Mezanin akhir pekan depan untuk empat orang
+47,"Apakah kamar tipe Mezanin masih tersedia untuk empat orang pada akhir pekan minggu depan?",cek_ketersediaan,-,P5,biasa,kosong Mezanin akhir pekan depan untuk empat orang
+48,"mezanin weekend depan kosong 4 org",cek_ketersediaan,-,P6,singkat,kosong Mezanin akhir pekan depan untuk empat orang
+49,"kamar mezanin buat 4 orang akhir pekan depan masih kosong gak kak kalau kosong aku mau langsung booking",cek_ketersediaan,reservasi,P7,multi_maksud,kosong Mezanin akhir pekan depan untuk empat orang
+50,"Selamat pagi, mohon dicek apakah kamar Mezanin kosong untuk empat tamu akhir pekan depan.",cek_ketersediaan,-,P8,biasa,kosong Mezanin akhir pekan depan untuk empat orang

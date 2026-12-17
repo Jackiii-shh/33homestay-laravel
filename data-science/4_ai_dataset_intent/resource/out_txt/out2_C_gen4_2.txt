@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Min kamar yang ada ac ready gak buat tgl 9? kalo harga sekitar 300an masih bisa dipesan atau sudah penuh semua ya, soalnya lagi cari yang dingin biar nyaman tidur",cek_ketersediaan,lainnya,P8,multi_maksud,ready? disebut lewat harga (mirip tanya fasilitas harga itu)
+2,"Kak kamar yang muat 4 orang kosong gak 25 des?",cek_ketersediaan,-,P7,biasa,tanya kosong per kapasitas
+3,"dp brp?",tanya_info,-,P1,singkat,besaran dp (mirip dp dulu)
+4,"min bukti dp udh trf kmrn bisa dikirim gak ya buat kmr standard ac keluarga kami",hubungi_admin,-,P8,typo_singkatan,bukti dp (mirip tanya dp)
+5,"Mba jarak dari homestay ke Pantai Sambolo berapa ya kira2? soalnya kami rencananya kamis depan mau main ke sana pagi2, mau tau apakah bisa jalan kaki atau harus naik angkot dulu",tanya_info,-,P4,biasa,jarak ke Pantai Sambolo
+6,"Selamat pagi kak, semoga hari ini lancar ya",lainnya,-,P8,biasa,salam pagi/siang
+7,"Min, kami kemungkinan telat datang malam ini karena macet parah dari Jakarta, kira2 masih bisa check in atau harus konfirmasi dulu ke admin?",hubungi_admin,-,P5,biasa,memberi tahu akan telat (mirip tanya batas telat)
+8,"Mau tanya dulu kak",lainnya,-,P7,biasa,pembuka 'mau tanya' tanpa isi
+9,"Kebijakan batal pesanan gimana kak?",tanya_info,-,P3,biasa,kebijakan umum batal (mirip batalkan pesanan sendiri)
+10,"Kak tolong bantu refund pesanan kamar no 1 kami rombongan 5-6 orang yang kemarin, soalnya ada perubahan rencana mendadak dari kantor dan sudah transfer DP, mohon diproses ya",hubungi_admin,-,P6,biasa,refund pesanan sendiri
+11,"Kak mau booking aja yang 300, kami ambil tanggal itu tanpa tanya ready dulu soalnya urgent",reservasi,tanya_info,P4,multi_maksud,booking via harga tanpa tanya
+12,"Kmr no 6 ready?",cek_ketersediaan,-,P1,singkat,ready? lewat fasilitas
+13,"Mau booking rombongan ya",reservasi,-,P7,singkat,booking rombongan dengan basa-basi
+14,"Kamar no berapa yang masih kosong kak?",cek_ketersediaan,-,P6,biasa,tanya kosong per nomor kamar
+15,"Kak minta diskon dong buat kamar no 6 Teras House 2 orang, soalnya kami regular customer dan sering booking di sini, bisa dikurangi dikit gak harganya?",hubungi_admin,-,P7,biasa,minta diskon (mirip tanya promo)
+16,"Makasih kak sudah sampai rumah",lainnya,-,P1,biasa,kabar sudah sampai rumah (ucapan terima kasih)
+17,"Kak aturan batas telat datang jam berapa ya? soalnya kadang macet, terus bank buka sampai jam berapa hari ini?",tanya_info,lainnya,P3,multi_maksud,aturan batas telat datang (mirip memberi tahu akan telat)
+18,"Lokasi teras house dimana kak?",tanya_info,-,P1,biasa,tanya lokasi teras house
+19,"bya tm lebh kpsitas brp?",tanya_info,-,P3,typo_singkatan,biaya tamu lebih kapasitas
+20,"Terima kasih sudah dibantu admin",lainnya,-,P6,biasa,terima kasih sudah dibantu admin
+21,"rfnd psnan sy 3 org bsa?",hubungi_admin,-,P3,typo_singkatan,refund pesanan sendiri
+22,"Kamar no 6 masih kosong gak kak?",cek_ketersediaan,-,P5,biasa,tanya kosong untuk kamar no 6
+23,"Kak bisa minta kwitansi pembayaran kami kemarin gak? butuh untuk laporan kantor",hubungi_admin,-,P7,biasa,minta kwitansi (mirip tanya apakah bisa)
+24,"kmr ksong bs booking gak?",cek_ketersediaan,-,P4,typo_singkatan,tanya kosong dengan kalimat mirip booking
+25,"Makasih sampai ketemu",lainnya,-,P6,singkat,terima kasih + sampai ketemu
+26,"Sudah check out",lainnya,-,P5,singkat,sudah check out
+27,"Kak dp dulu ya buat 25 des 4 orang",reservasi,-,P1,biasa,dp dulu (mirip tanya besaran dp)
+28,"Mau booking lusa rombongan 5-6 ya kak",reservasi,-,P4,biasa,booking dengan basa-basi
+29,"Kak kamar no 6 Teras House kosong gak? soalnya kami lebih dari kapasitas normal, mau tanya apakah bisa tambah orang atau harus cari yang lain, rencana mau booking juga",cek_ketersediaan,reservasi,P3,multi_maksud,tanya kosong tamu lebih dari kapasitas
+30,"Kosong besok?",cek_ketersediaan,-,P1,singkat,tanya kosong per kapasitas
+31,"dp dlu ya malm mnggu",reservasi,-,P6,typo_singkatan,dp dulu (mirip tanya besaran dp)
+32,"kbjkatan batal psnan gmn ya yg 250 lusa?",tanya_info,-,P5,typo_singkatan,kebijakan umum batal (mirip batalkan pesanan sendiri)
+33,"Harga berapa?",tanya_info,-,P5,singkat,tanya harga (mirip nego)
+34,"Kak cara bayar transfer ke rekening mana ya? kami 3 orang mau transfer sekarang, mohon info rekening atas nama siapa dan berapa DP minimalnya biar langsung bisa diproses",tanya_info,-,P1,biasa,cara bayar/rekening (mirip sudah bayar)
+35,"Booking kamar no berapa 25 des ya",reservasi,-,P6,biasa,booking via nomor kamar
+36,"Saya ambil yang 300 aja kak buat 17/12 keluarga, apakah ready atau perlu cek dulu? kami sudah putus, langsung booking saja kalau masih ada",reservasi,tanya_info,P2,multi_maksud,pesan 'saya ambil yang 300' (mirip cek ready)
+37,"Kak tolong ubah tanggal pesanan saya kamar no 5 ya, ada perubahan rencana",hubungi_admin,-,P2,biasa,ubah tanggal pesanan sendiri
+38,"Selamat hari raya kak semoga berkah",lainnya,-,P2,biasa,salam hari raya/ucapan umum
+39,"Selamat malam kak",lainnya,-,P4,biasa,ucapan selamat malam
+40,"dp skrg ya kmr no 2 tgl ttu",reservasi,-,P1,typo_singkatan,dp sekarang untuk tanggal tertentu (mirip sudah bayar)
+41,"Kak mau booking rombongan kamar no 2 tanggal 31 des sampai 2 jan ya, kami sudah siap",reservasi,-,P3,biasa,booking rombongan dengan basa-basi
+42,"Kak boleh perpanjang pesanan saya yang paling murah sampai 5 januari gak? soalnya kami butuh tambahan malam, apakah aturannya bagaimana atau harus bayar ulang",hubungi_admin,tanya_info,P6,multi_maksud,perpanjang pesanan saya (mirip aturan umum)
+43,"Kak mau booking aja rombongan 5-6 orang, kami sudah sepakat tanggalnya, langsung saja ya tanpa tanya banyak",reservasi,tanya_info,P8,multi_maksud,booking dengan basa-basi
+44,"Min kami akan telat datang ke kamar no 6 Teras House, mohon ditunggu ya",hubungi_admin,-,P1,biasa,memberi tahu akan telat (mirip tanya batas telat)
+45,"trma ksh + doa ya",lainnya,-,P2,typo_singkatan,terima kasih + doa
+46,"Ok 👍",lainnya,-,P4,biasa,emoji/stiker saja dengan satu kata
+47,"Kak masih kosong gak 4 orang? kalau ada mau booking tapi tergantung harga finalnya dulu ya",cek_ketersediaan,tanya_info,P7,multi_maksud,tanya kosong + niat booking bersyarat
+48,"Kak aturan bawa makanan dari luar boleh gak? kami 3 orang tgl 18 mau bawa bekal",tanya_info,-,P8,biasa,aturan umum membawa makanan
+49,"Kak status pesanan atas nama keluarga Wijaya di Teras House bagaimana ya? sudah transfer tapi belum ada konfirmasi, mohon dicek",hubungi_admin,-,P4,biasa,status pesanan atas nama tertentu
+50,"Kak minggu depan masih kosong gak 2 orang? soalnya kami mau booking juga kalau ready, sudah rencana dari jauh hari",cek_ketersediaan,reservasi,P8,multi_maksud,tanya kosong dengan basa-basi

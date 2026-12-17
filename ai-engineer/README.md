@@ -56,6 +56,7 @@ Harga, ketersediaan, dan routing tetap berada di kode dan database, **bukan** di
 - **Batch E (pengembangan, 400 pesan, 80 topik tambahan):** Gemini dan Claude, 7 Des 2026, dijalankan AI Engineer.
 - **Dataset intent tim Data Science** (`data-science/4_ai_dataset_intent/`, 225 pesan, 5 kelas seimbang, Cohen's kappa 0,9245 pada 50 sampel): dipakai sebagai data latih tambahan (kandidat K1, diterima).
 - Jumlah: pengembangan A+B+C+E = 2.361 pesan; uji D = 809 pesan dari 413 skenario; latih model beku = 2.361 + 225.
+- Arsip data mentah (batch A–E dan batch D) tersimpan di `data-science/4_ai_dataset_intent/resource/` (lihat `README.md` di dalamnya).
 
 **Dokumen pengetahuan RAG.** `rag/pengetahuan_rag.json` (22 potongan: 21 tampil ke tamu dan 1 internal untuk menahan permintaan nego; 273 frasa pemicu), ditulis dari informasi owner 33HomeStay.
 
@@ -311,5 +312,5 @@ Root Directory `ai-engineer`; Build `pip install -r requirements-layanan.txt`; S
 | `service/` | layanan FastAPI, RAG, retrieval, generasi Gemini, pemahaman pesan, dan uji otomatis |
 | `rag/` | dokumen pengetahuan owner dan indeks vektor FAISS |
 | `laporan/` | semua hasil evaluasi (CSV, JSON), protokol dan amandemennya, set retrieval |
-| `processed/` | data bersih dan pembagian data (data mentah tidak disertakan) |
+| `processed/` | data bersih dan pembagian data (data mentah: lihat `data-science/4_ai_dataset_intent/resource/`) |
 | `notebook/` | catatan pelatihan model intent |

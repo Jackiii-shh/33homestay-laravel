@@ -1,0 +1,53 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Selamat siang, apakah tersedia tempat parkir untuk bus kecil atau elf? Rombongan kami sekitar 15 orang dari Tangerang, rencana datang tgl 17 Januari.",tanya_info,-,N6,biasa,ada tempat parkir bus kecil atau elf
+2,"min ada tmpt parkir elf gak? kita bawa elf 12 org",tanya_info,-,N1,typo_singkatan,ada tempat parkir bus kecil atau elf
+3,"Halo kak, saya mau booking Mezanin tgl 7-8 Januari, kami baru nikah minggu lalu jadi sekalian bulan madu. Atas nama Intan. Nanti DP nya transfer ke mana ya kak?",reservasi,-,N2,biasa,booking Mezanin: pesan untuk bulan madu
+4,"Mezanin dipesan tgl 2 Jan ya, honeymoon, 2 orang. Tolong dikunci",reservasi,-,N5,singkat,booking Mezanin: pesan untuk bulan madu
+5,"Mezanin kosong gak akhir pekan ini? Sabtu 12 sampai Minggu 13 Des, kami 4 orang",cek_ketersediaan,-,N3,biasa,tanya kosong Mezanin: akhir pekan ini
+6,"kak mezanin weekend ini ada yg kosong ga? kalo ada aku lsg dp",cek_ketersediaan,reservasi,N1,multi_maksud,tanya kosong Mezanin: akhir pekan ini
+7,"Teras House kosong tidak Selasa sampai Kamis minggu depan? Kami 6 orang, cuma mau tahu dulu apakah ada.",cek_ketersediaan,-,N6,biasa,tanya kosong Teras House: hari biasa minggu depan
+8,"Assalamualaikum, apakah Teras House masih kosong pada hari biasa minggu depan, kira-kira tanggal 15 sampai 17 Desember? Terima kasih.",cek_ketersediaan,-,N4,biasa,tanya kosong Teras House: hari biasa minggu depan
+9,"Kak, kalau ada temen yg cuma mampir main ke homestay (gak nginep) boleh numpang pakai toilet umum gak ya? Soalnya mereka dtg dr Serang",tanya_info,-,N7,biasa,ada toilet umum untuk tamu yang hanya berkunjung
+10,"Permisi, di area homestay apakah ada toilet umum yang bisa dipakai pengunjung yang tidak menginap?",tanya_info,-,N3,biasa,ada toilet umum untuk tamu yang hanya berkunjung
+11,"kak sewa gedung buat resepsi nikahan di Bandung ada rekomendasi gak? budget sekitar 30 jt",lainnya,-,N1,biasa,tanya sewa gedung pernikahan di kota lain
+12,"Mohon maaf Pak, apakah Bapak tahu gedung pernikahan yang bisa disewa di Serang? Putri saya akan menikah bulan depan.",lainnya,-,N4,biasa,tanya sewa gedung pernikahan di kota lain
+13,"Halo, kami alumni SMA angkatan 2005, mau reunian di Anyer. Booking Mezanin tgl 23-24 Jan ya, nanti sisanya kami cari kamar lain. Mohon no rekening DP nya",reservasi,-,N6,biasa,booking Mezanin: reuni teman sekolah
+14,"min mau booking mezanin buat reuni anak sma, tgl 10 jan 4 org. transfer dp ke mana yaa 😁",reservasi,-,N1,typo_singkatan,booking Mezanin: reuni teman sekolah
+15,"Selamat pagi, saya dari PT Samudra Karya. Mohon dikirimkan penawaran resmi tertulis untuk menginap 10 orang bulan Februari, lengkap dengan kop surat untuk keperluan pengajuan di kantor kami.",hubungi_admin,-,N3,biasa,minta penawaran resmi tertulis untuk kantor
+16,"Permisi kak, kantor kami butuh surat penawaran resmi dgn harga kamar utk acara gathering. Bisa dibuatkan dan dikirim lewat email? Makasih",hubungi_admin,-,N6,typo_singkatan,minta penawaran resmi tertulis untuk kantor
+17,"Halo min, aku turun di stasiun Cilegon naik kereta dari Jogja. Mau booking kamar kipas tgl 9 Jan 1 malam, sendiri. Nama Reza",reservasi,-,N1,biasa,booking Standard Room Kipas: tamu luar kota yang naik kereta
+18,"Assalamualaikum, kami dari Semarang naik kereta api, tiba di stasiun tgl 4 Januari. Mohon dipesankan kamar kipas untuk 2 orang, 1 malam, atas nama Pak Suyitno. Terima kasih",reservasi,-,N4,biasa,booking Standard Room Kipas: tamu luar kota yang naik kereta
+19,"Kak, kamarnya kedap suara gak? Soalnya bayi saya gampang kebangun kalau berisik",tanya_info,-,N2,biasa,apakah kamar kedap suara
+20,"kamar nya kedap suara ga? kalo tetangga sebelah rame kedengeran gak",tanya_info,-,N5,biasa,apakah kamar kedap suara
+21,"Mau investasi emas digital untung 20% per bulan, minat? Hubungi saya sekarang ya kak, slot terbatas",lainnya,-,N3,biasa,tawaran investasi
+22,"Halo kak, peluang investasi saham ini lagi bagus loh, modal kecil profit besar. Daftar lewat link saya yuk",lainnya,-,N7,biasa,tawaran investasi
+23,"Booking kamar kipas buat liburan keluarga, Sabtu-Minggu tgl 19-20 Des, 2 orang dewasa. Mohon info DP ya kak",reservasi,-,N3,biasa,booking Standard Room Kipas: liburan keluarga akhir pekan
+24,"Halo kak, saya mau pesan kamar kipas utk liburan keluarga akhir pekan ini, tgl 12-13 Des. Suami sama anak 1, anaknya masih kecil. Boleh minta no rekening buat DP nya kak",reservasi,-,N2,biasa,booking Standard Room Kipas: liburan keluarga akhir pekan
+25,"Min, saya dapat info dari teman kantor katanya Mezanin di sini bagus. Mau booking tgl 16 Jan, 4 orang. Tolong dibantu ya",reservasi,-,N3,biasa,booking Mezanin: pesan setelah dapat info dari teman
+26,"kata temen gue mezanin di sini asik, booking dong tgl 3-4 jan, kita 4 org",reservasi,-,N1,typo_singkatan,booking Mezanin: pesan setelah dapat info dari teman
+27,"Teras House kosong gak tgl 24 Januari? Mau ajak keluarga besar",cek_ketersediaan,-,N7,biasa,tanya kosong Teras House: satu tanggal bulan depan
+28,"Permisi, apakah Teras House tersedia pada tanggal 30 Januari? Mohon informasinya.",cek_ketersediaan,-,N4,biasa,tanya kosong Teras House: satu tanggal bulan depan
+29,"halo ini bot nya aktif gak? tes",lainnya,-,N1,singkat,tes apakah bot aktif
+30,"tes tes 123",lainnya,-,N5,singkat,tes apakah bot aktif
+31,"Mezanin kosong 5 malam gak tgl 20-25 Jan? Kami 4 orang mau liburan panjang, mohon dicek ya",cek_ketersediaan,-,N6,biasa,tanya kosong Mezanin: untuk lima malam
+32,"min mezanin ada yg kosong 5 mlm gak awal feb? ajak keluarga",cek_ketersediaan,-,N2,typo_singkatan,tanya kosong Mezanin: untuk lima malam
+33,"👍",lainnya,-,N5,singkat,jempol atau tanda ok saja
+34,"ok 👌",lainnya,-,N3,singkat,jempol atau tanda ok saja
+35,"Min, rencananya tgl 14 Des ada acara lamaran kecil2an di kamar 6, boleh gak kami pasang dekorasi balon sama bunga? Nanti dibereskan lagi kok",hubungi_admin,-,N7,biasa,izin memasang dekorasi lamaran di kamar
+36,"Assalamualaikum Pak, saya ingin melamar calon istri saya di homestay Bapak. Apakah diizinkan memasang dekorasi di dalam kamar? Mohon izinnya.",hubungi_admin,-,N4,biasa,izin memasang dekorasi lamaran di kamar
+37,"Kamar kipas harganya berapa ya kak? Bedanya sama kamar AC apa aja, selisih harganya jauh gak?",tanya_info,-,N3,biasa,harga kamar Kipas dan perbedaannya dengan AC
+38,"permisi kak, mau tanya kamar kipas sm AC bedanya apa ya selain kipas hehe. harganya brp masing2? 😅",tanya_info,-,N1,typo_singkatan,harga kamar Kipas dan perbedaannya dengan AC
+39,"Kak anak saya demam tinggi dari tadi, kamar 3 kipas terlalu panas buat dia. Bisa pindah ke kamar AC yg kosong gak? Tolong cepet ya",hubungi_admin,-,N8,biasa,pindah kamar karena ada anak sakit
+40,"Min, anak saya lagi sakit batuk pilek, mohon dipindahkan dari kamar 2 ke kamar yang ada AC-nya kalau ada yang kosong. Terima kasih banyak",hubungi_admin,-,N2,biasa,pindah kamar karena ada anak sakit
+41,"Teras House semalam berapa ya kak? Kami 6 orang",tanya_info,-,N5,singkat,harga Teras House per malam
+42,"Selamat sore, mohon info tarif Teras House per malam untuk hari biasa dan akhir pekan. Rencana menginap bulan depan bersama keluarga besar, sekitar 6 orang.",tanya_info,-,N6,biasa,harga Teras House per malam
+43,"kak atap kamar 4 bocor nih, hujan deres air netes ke kasur. tolong cepet dibenerin!",hubungi_admin,-,N8,typo_singkatan,atap bocor saat hujan
+44,"Selamat malam, mohon maaf. Atap kamar yang saya tempati bocor saat hujan, kasur jadi basah. Mohon segera ditangani.",hubungi_admin,-,N3,biasa,atap bocor saat hujan
+45,"Kamar kipas kosong gak hari biasa minggu depan? Rabu-Kamis tgl 16-17 Des, 2 orang",cek_ketersediaan,-,N3,biasa,tanya kosong Standard Room Kipas: hari biasa minggu depan
+46,"kak kipas ada yg kosong senin selasa minggu dpn gak? mau nyari yg sepi hehe",cek_ketersediaan,-,N1,typo_singkatan,tanya kosong Standard Room Kipas: hari biasa minggu depan
+47,"Halo kak, bisa tolong kirim data pesanan saya atas nama Bu Lina yang bulan lalu? Buat klaim ke kantor, butuh rincian tanggal sama total biayanya",hubungi_admin,-,N2,biasa,minta data pesanan untuk klaim kantor
+48,"Min, minta rekap pesanan a.n Budi Santoso tgl 5-6 Des buat reimburse kantor. Tolong kirim rincian + nota nya",hubungi_admin,-,N3,biasa,minta data pesanan untuk klaim kantor
+49,"Makasih banyak ya kak untuk bantuan kemarin, semuanya lancar. Sehat selalu",lainnya,-,N7,biasa,terima kasih untuk bantuan kemarin
+50,"makasih min bantuannya kmrn 🙏",lainnya,-,N1,singkat,terima kasih untuk bantuan kemarin
+51,"Min, saya sudah lunasi sisa pembayaran tadi pagi atas nama Pak Ridwan, bukti transfer sy kirim di bawah ya. Mohon dikonfirmasi",hubungi_admin,-,N6,biasa,kirim bukti pelunasan dan minta konfirmasi
+52,"Assalamualaikum, ini bukti pelunasan kamar atas nama Ibu Sulastri tanggal 20 Desember. Mohon konfirmasi sudah diterima. Terima kasih",hubungi_admin,-,N4,biasa,kirim bukti pelunasan dan minta konfirmasi

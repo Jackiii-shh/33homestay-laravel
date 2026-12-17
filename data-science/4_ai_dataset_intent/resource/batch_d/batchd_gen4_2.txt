@@ -1,0 +1,45 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"makasih ya min udah dijawab pertanyaan saya",lainnya,-,N2,biasa,terima kasih atas balasannya
+2,"min saya mau booking kamar AC atas nama ibu saya ya, buat tanggal 15 desember. nanti pembayarannya saya yang urus",reservasi,-,N3,biasa,booking Standard Room AC: pesan atas nama orang tua
+3,"halo kak, saya mau nanya teras house buat long weekend tanggal merah nanti masih ada ga? rencananya tanggal 8 sampe 10",cek_ketersediaan,-,N6,biasa,tanya kosong Teras House: long weekend tanggal merah
+4,"permisi mau tanya, kalo dp itu hangus ya kalo kita gak dateng sampe jam berapa? soalnya saya takut telat",tanya_info,-,N2,biasa,DP hangus jika tidak datang sampai jam berapa
+5,"kak saya mau tanya, apakah ada kamar yang ramah lansia? orang tua saya sudah sepuh jadi gak bisa naik tangga",tanya_info,-,N2,biasa,ada kamar ramah lansia tanpa tangga
+6,"min mau tanya harga tiket pesawat jakarta ke bengkulu kisaran berapa ya sekarang",lainnya,-,N1,biasa,tanya harga tiket pesawat
+7,"selamat siang, saya mau memesan Mezanin tiga kamar sekaligus untuk keluarga besar. tanggal 26 desember. mohon dibantu ya",reservasi,-,N4,biasa,booking Mezanin: tiga kamar sekaligus untuk keluarga besar
+8,"halo min, saya mau tanya. Apakah di homestay ada halaman atau gazebo untuk bersantai? Saya bawa orang tua jadi butuh tempat duduk santai.",tanya_info,-,N4,biasa,ada halaman atau gazebo untuk bersantai
+9,"bang minta nomor ojek online langganan yang deket anyer dong, buat jemput ke stasiun",lainnya,-,N5,singkat,tanya nomor ojek online langganan
+10,"min saya mau booking kamar AC buat liburan keluarga akhir pekan ini, tanggal 14 15. langsung transfer dp ya",reservasi,-,N6,biasa,booking Standard Room AC: liburan keluarga akhir pekan
+11,"pak, saya mau minta harga paket kalau ambil tiga kamar sekaligus. bisa lebih murah ga?",hubungi_admin,-,N6,biasa,minta harga paket untuk tiga kamar
+12,"makasih banyak ya min responnya cepet",lainnya,-,N1,singkat,terima kasih atas balasannya
+13,"min mau tanya teras house buat sabtu minggu bulan depan masih kosong ga? rencananya aku sama keluarga mau nginep",cek_ketersediaan,-,N1,biasa,tanya kosong Teras House: Sabtu dan Minggu bulan depan
+14,"kak saya sama rombongan motor, datengnya bertahap. yang 5 orang dulu sampe sore, sisanya malem. tolong dicatat ya",hubungi_admin,-,N6,biasa,rombongan datang bertahap dan minta dicatat
+15,"permisi min, saya mau tanya aturan bawa speaker atau karaoke itu gimana ya? soalnya rencananya mau bawa buat acara keluarga kecil",tanya_info,-,N2,biasa,aturan membawa speaker atau karaoke
+16,"min saya mau booking kamar AC. ini data saya: nama Andi Pratama, dari Tangerang, tanggal 22 desember. langsung dp ya",reservasi,-,N3,biasa,booking Standard Room AC: kirim data format nama, kota, tanggal
+17,"halo, saya mau tanya untuk kamar mezanin yang lantai bawah masih ada ga ya? soalnya orang tua saya gak bisa naik tangga",cek_ketersediaan,-,N2,biasa,tanya kosong Mezanin: tanya kamar lantai bawah
+18,"kak, saya mau pesen kamar kipas atas nama ibu saya, buat tanggal 18 desember. nanti saya yang transfer dp nya",reservasi,-,N3,biasa,booking Standard Room Kipas: pesan atas nama orang tua
+19,"mba saya mau nanya, check out paling akhir jam berapa ya? soalnya saya pengen santai dulu paginya",tanya_info,-,N2,biasa,jam check-out paling akhir
+20,"assalamualaikum, ini pesan berantai ya. semoga kita semua selalu sehat dan dilimpahi rezeki. aamiin",lainnya,-,N2,biasa,pesan berantai atau broadcast
+21,"min saya tadi transfer dua kali buat dp, kelebihan transfernya bisa dikembalikan ga? tolong dicek ya",hubungi_admin,-,N3,biasa,sudah transfer dua kali dan minta kelebihan dikembalikan
+22,"halo min, teras house buat tanggal merah akhir bulan masih kosong ga? rencananya tanggal 29 sampe 1",cek_ketersediaan,-,N6,biasa,tanya kosong Teras House: tanggal merah akhir bulan
+23,"kak mau tanya kamar kipas buat libur sekolah satu minggu, tanggal 20 sampe 27 desember masih ada ga?",cek_ketersediaan,-,N2,biasa,tanya kosong Standard Room Kipas: libur sekolah satu minggu
+24,"min maaf saya batal datang hari ini, soalnya macet parah dari jakarta. mobil gak gerak dari tadi pagi",hubungi_admin,-,N8,biasa,batal datang hari ini karena macet
+25,"halo min, saya mau tanya apakah ada kamar yang gak pake tangga? ibu saya udah lansia soalnya",tanya_info,-,N3,biasa,ada kamar ramah lansia tanpa tangga
+26,"kak saya mau booking kamar AC buat tanggal 21 22 desember, liburan keluarga akhir pekan. langsung transfer dp ya",reservasi,-,N6,biasa,booking Standard Room AC: liburan keluarga akhir pekan
+27,"selamat malam pak, mohon maaf mengganggu. Saya ingin berbicara langsung dengan Pak Taufiq mengenai pesanan saya. Terima kasih.",hubungi_admin,-,N4,biasa,ingin bicara langsung dengan Pak Taufiq
+28,"min kamar saya berbau apek banget, gak nyaman buat tidur. bisa minta diganti ke kamar lain ga?",hubungi_admin,-,N8,biasa,kamar berbau apek dan minta diganti
+29,"mba mau tanya tiket pesawat dari jakarta ke bali sekarang berapa ya? buat liburan akhir tahun",lainnya,-,N2,biasa,tanya harga tiket pesawat
+30,"kak saya mau booking mezanin tiga kamar buat keluarga besar, tanggal 27 28 desember. bisa dibantu?",reservasi,-,N6,biasa,booking Mezanin: tiga kamar sekaligus untuk keluarga besar
+31,"halo min, saya mau tanya soal gazebo atau halaman buat santai. ada ga? soalnya saya bawa keluarga besar",tanya_info,-,N3,biasa,ada halaman atau gazebo untuk bersantai
+32,"pak, saya mau tanya. Kalau rombongan kami datang bertahap, apakah bisa dicatat? Yang pertama datang sekitar 4 orang sore, sisanya malam.",hubungi_admin,-,N4,biasa,rombongan datang bertahap dan minta dicatat
+33,"min mau tanya jam checkout paling akhir jam brp ya? aku pengen sarapan dulu sebelum pulang",tanya_info,-,N1,typo_singkatan,jam check-out paling akhir
+34,"bang saya mau pesen kamar kipas atas nama nyokap saya, tanggal 19 desember. nanti saya tf dp nya",reservasi,-,N1,typo_singkatan,booking Standard Room Kipas: pesan atas nama orang tua
+35,"mba mau tanya, dp hangus kalau tamu gak dateng sampe jam berapa ya? saya takut kena macet",tanya_info,-,N2,biasa,DP hangus jika tidak datang sampai jam berapa
+36,"min teras house buat sabtu minggu bulan depan masih ready ga? aku sm keluarga mau nginep",cek_ketersediaan,-,N1,typo_singkatan,tanya kosong Teras House: Sabtu dan Minggu bulan depan
+37,"kak saya mau nanya kamar mezanin lantai bawah buat tanggal 16 desember masih ada ga? orang tua saya gak bisa naik tangga",cek_ketersediaan,-,N2,biasa,tanya kosong Mezanin: tanya kamar lantai bawah
+38,"halo min, saya mau minta harga paket kalau sewa tiga kamar sekaligus. ada diskon ga?",hubungi_admin,-,N6,biasa,minta harga paket untuk tiga kamar
+39,"terima kasih ya kak atas info nya, sangat membantu",lainnya,-,N2,singkat,terima kasih atas balasannya
+40,"min mau tanya aturan bawa speaker atau karaoke gimana ya? boleh gak buat acara keluarga",tanya_info,-,N1,biasa,aturan membawa speaker atau karaoke
+41,"assalamualaikum pak taufiq, saya mau ngomong langsung sama bapak soal pesanan rombongan saya",hubungi_admin,-,N6,biasa,ingin bicara langsung dengan Pak Taufiq
+42,"min saya mau booking kamar AC atas nama bapak saya, tanggal 17 desember. nanti dp nya saya transfer",reservasi,-,N3,biasa,booking Standard Room AC: pesan atas nama orang tua
+43,"kak mau nanya teras house buat long weekend tanggal merah masih ada ga? rencananya tanggal 9 sampe 11",cek_ketersediaan,-,N6,biasa,tanya kosong Teras House: long weekend tanggal merah
+44,"mba saya

@@ -1,0 +1,53 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"min teras house kosong gak sabtu minggu depan? mau ajak anak2 sm temen2, total 6 orang, kayak dulu lagi",cek_ketersediaan,-,N7,biasa,tanya kosong Teras House: untuk rombongan 6 orang
+2,"udh tf dp 50% dari tadi pagi blm dibales jg ini gmn",hubungi_admin,-,N5,typo_singkatan,DP sudah ditransfer tapi belum ada konfirmasi
+3,"baik kak mengerti, terima kasih ya",lainnya,-,N2,singkat,baik kak mengerti
+4,"Maaf mas, ini betul nomor toko grosir sembako Barokah di Serang? Mau order 20 karung beras buat warung",lainnya,-,N6,biasa,tanya apakah ini nomor toko tertentu
+5,"Assalamualaikum kak, saya mau booking kamar kipas tgl 20 Des 1 malam ya. Kebetulan kami lagi anniversary ke-10, pengen nginep dekat pantai. DP nya berapa persen dan transfer ke mana ya kak?",reservasi,tanya_info,N2,multi_maksud,booking Standard Room Kipas: pasangan merayakan anniversary
+6,"booking atas nama Yoga, saya sampai sekitar jam 00.30. mohon ditunggu",hubungi_admin,-,N5,biasa,akan tiba lewat tengah malam dan minta ditunggu
+7,"Selamat siang, mohon informasi apakah handuk dan sabun sudah disediakan atau harus membawa sendiri? Terima kasih.",tanya_info,-,N4,biasa,handuk dan sabun disediakan atau bawa sendiri
+8,"Nama: Aldi Firmansyah / Kota: Tangerang / Tgl: 14 Des 1 malam / kamar kipas 2 org",reservasi,-,N5,biasa,booking Standard Room Kipas: kirim data format nama, kota, tanggal
+9,"wah keren bgt tempatnya, fotonya bagus2 😍",lainnya,-,N7,biasa,wah keren tempatnya (komentar tanpa pertanyaan)
+10,"Selamat sore, apakah kamar Standard Room Kipas kosong tanggal 23 Januari untuk 2 orang? Kalau ada langsung kami booking.",cek_ketersediaan,reservasi,N6,multi_maksud,tanya kosong Standard Room Kipas: satu tanggal bulan depan
+11,"Untuk menginap beberapa hari, apakah ada petugas yang membersihkan kamar setiap hari?",tanya_info,-,N3,biasa,ada petugas kebersihan setiap hari
+12,"min listrik di kmr 4 mati total dari tadi!! ac gak nyala. tolong cepet dicek",hubungi_admin,-,N8,typo_singkatan,listrik padam di kamar saat ini
+13,"Siang, Mezanin ready tidak tanggal 27 sampai 30 Desember? Untuk 4 orang dewasa, 3 malam. Kalau ada nanti saya kabari lagi",cek_ketersediaan,-,N6,biasa,tanya kosong Mezanin: rentang tanggal tertentu
+14,"bang ada rekomendasi laptop murah gak buat kuliah? budget 4 jutaan",lainnya,-,N1,biasa,tanya rekomendasi laptop murah
+15,"Permisi, apakah ada petugas yang dapat menjemput kami di stasiun? Mohon dikirimkan nomor teleponnya agar dapat kami hubungi.",hubungi_admin,-,N4,biasa,minta nomor orang yang bisa menjemput di stasiun
+16,"bang gue sm 3 temen lg di jalan touring naik motor, mau ambil 2 kamar ac buat malem ini. dp transfer ke mana? cepet ya",reservasi,-,N8,typo_singkatan,booking Standard Room AC: rombongan motor touring
+17,"Siang, rombongan kami 5 orang rencana ambil Mezanin yang maks 4 orang. Kalau nambah kasur utk 1 orang lagi ada biaya tambahan gak, kira2 berapa?",tanya_info,-,N6,biasa,biaya tambahan kasur untuk satu orang
+18,"hahahaha 🤣",lainnya,-,N5,singkat,kirim stiker tertawa
+19,"Assalamualaikum, saya sudah memesan kamar untuk tanggal 28 Desember atas nama Bu Sumarni. Apakah bisa dimajukan menjadi tanggal 26 Desember? Mohon bantuannya.",hubungi_admin,-,N4,biasa,majukan tanggal check-in pesanan saya
+20,"Selamat pagi, bisa minta email atau kontak resmi pengelola? Untuk keperluan administrasi kantor kami.",hubungi_admin,-,N3,biasa,minta email atau kontak resmi untuk keperluan kantor
+21,"Booking kamar kipas 2 malam, check in 18 Des check out 20 Des. 2 orang. Mohon info DP.",reservasi,-,N3,biasa,booking Standard Room Kipas: dua malam berturut-turut
+22,"Kak mau tanya, kalau nginep di sana dapet sarapan gak ya? Soalnya anak-anak suka rewel kalau pagi belum makan",tanya_info,-,N2,biasa,ada sarapan atau tidak
+23,"min kmr ac ready gak senin-selasa minggu dpn? kalo ada lsg booking",cek_ketersediaan,reservasi,N1,multi_maksud,tanya kosong Standard Room AC: hari biasa minggu depan
+24,"Selamat sore, apakah kamar mandinya tersedia air hangat? Saya khawatir kedinginan bila mandi pagi, mohon maaf merepotkan.",tanya_info,-,N4,biasa,ada water heater atau air hangat
+25,"Kak ini Bu Wati yg dulu nginep. Kamar kipas ada yg kosong tgl 3 Januari gak? Kalau ada yang di lantai bawah ya kak, mertua saya sudah sepuh susah naik tangga",cek_ketersediaan,-,N7,biasa,tanya kosong Standard Room Kipas: tanya kamar lantai bawah
+26,"Min DP sudah saya transfer jam 10 tadi atas nama Rizky Pratama tapi belum ada konfirmasi, mohon dicek. Sekalian parkir mobil muat 2 unit kan?",hubungi_admin,tanya_info,N3,multi_maksud,DP sudah ditransfer tapi belum ada konfirmasi
+27,"kamar AC 1 malam sabtu tgl 19 des. honeymoon. booking ya",reservasi,-,N5,biasa,booking Standard Room AC: pesan untuk bulan madu
+28,"wkwkwkwk 😂😂",lainnya,-,N1,singkat,kirim stiker tertawa
+29,"Halo kak, ini data pemesanannya ya. Nama Ratna Wulandari, dari Bekasi, tanggal 9 sampai 10 Januari, kamar kipas 2 orang. Mohon diproses ya kak, makasih",reservasi,-,N2,biasa,booking Standard Room Kipas: kirim data format nama, kota, tanggal
+30,"ini nomor toko bangunan Jaya Abadi bukan?",lainnya,-,N5,biasa,tanya apakah ini nomor toko tertentu
+31,"min booking kipas 1 mlm tgl 12 des yaa, aku sm cewekku mau rayain 2 thn jadian wkwk 🥰",reservasi,-,N1,typo_singkatan,booking Standard Room Kipas: pasangan merayakan anniversary
+32,"Halo kak, ini Pak Hendro yang lagi nginep di kamar 2. Listrik di kamar padam sejak 15 menit lalu, tapi kamar sebelah nyala. Mohon dicek yaa",hubungi_admin,-,N7,biasa,listrik padam di kamar saat ini
+33,"Selamat siang, mohon maaf mengganggu. Kira-kira laptop yang bagus tetapi harganya terjangkau untuk cucu saya yang mana ya?",lainnya,-,N4,biasa,tanya rekomendasi laptop murah
+34,"Permisi, Teras House masih kosong tgl 31 Des sampai 2 Jan? Kami rombongan keluarga 6 orang dari Depok pakai 2 mobil. Sekalian tarif per malamnya berapa ya",cek_ketersediaan,tanya_info,N6,multi_maksud,tanya kosong Teras House: untuk rombongan 6 orang
+35,"ada water heater gak sih kak di kmr nya",tanya_info,-,N1,typo_singkatan,ada water heater atau air hangat
+36,"kipas kosong tgl 16 jan?",cek_ketersediaan,-,N5,singkat,tanya kosong Standard Room Kipas: satu tanggal bulan depan
+37,"Kak mau nanya, kalau nginep 3 malam kamarnya dibersihin tiap hari gak ya? Soalnya bawa anak kecil jadi pengen yang bersih terus",tanya_info,-,N2,biasa,ada petugas kebersihan setiap hari
+38,"saya baru turun di stasiun Cilegon, ada nomor orang yg bisa jemput ke homestay gak? tolong kasih kontaknya",hubungi_admin,-,N8,typo_singkatan,minta nomor orang yang bisa menjemput di stasiun
+39,"Halo, saya mau memajukan check-in pesanan atas nama Bayu dari tanggal 20 jadi 19 Desember. Kamar tanggal 19 masih kosong?",hubungi_admin,cek_ketersediaan,N3,multi_maksud,majukan tanggal check-in pesanan saya
+40,"oke kak sudah paham, makasih infonya",lainnya,-,N8,biasa,baik kak mengerti
+41,"Halo min, ini Dani yg bulan lalu nginep. Mau booking kipas lagi ya, Jumat sama Sabtu tgl 25-26 Des, berdua. Tolong dikunci dulu",reservasi,-,N7,biasa,booking Standard Room Kipas: dua malam berturut-turut
+42,"kak itu handuk sm sabun nya disediain apa bawa sndiri yaa",tanya_info,-,N1,typo_singkatan,handuk dan sabun disediakan atau bawa sendiri
+43,"Min kami masih di jalan kena macet parah, kayaknya baru nyampe jam 1 malam. Tolong ditungguin ya jangan dikunci gerbangnya 🙏",hubungi_admin,-,N8,biasa,akan tiba lewat tengah malam dan minta ditunggu
+44,"kak mezanin kosong gak tgl 2-4 jan? kita 4 org",cek_ketersediaan,-,N1,typo_singkatan,tanya kosong Mezanin: rentang tanggal tertentu
+45,"Permisi, saya ingin bertanya. Bila membawa satu orang tambahan, apakah dikenakan biaya untuk kasurnya? Terima kasih sebelumnya.",tanya_info,-,N4,biasa,biaya tambahan kasur untuk satu orang
+46,"Saya mau pesan kamar AC buat keponakan, mereka baru nikah jadi bulan madu tgl 5-6 Januari. Booking dulu ya kak, sekalian check in nya mulai jam berapa?",reservasi,tanya_info,N2,multi_maksud,booking Standard Room AC: pesan untuk bulan madu
+47,"Masyaallah tempatnya asri banget ya, kelihatannya adem. Semoga makin ramai kak",lainnya,-,N2,biasa,wah keren tempatnya (komentar tanpa pertanyaan)
+48,"Saya dari CV Mitra Bahari, butuh email resmi atau nomor kontak pengelola untuk keperluan surat-menyurat perusahaan. Boleh dikirimkan?",hubungi_admin,-,N6,biasa,minta email atau kontak resmi untuk keperluan kantor
+49,"Kamar AC ada yang kosong hari Selasa sampai Rabu minggu depan?",cek_ketersediaan,-,N3,biasa,tanya kosong Standard Room AC: hari biasa minggu depan
+50,"Assalamualaikum, apakah kamar kipas yang berada di lantai bawah masih kosong pada tanggal 29 Desember? Saya sudah lanjut usia, kurang kuat naik tangga.",cek_ketersediaan,-,N4,biasa,tanya kosong Standard Room Kipas: tanya kamar lantai bawah
+51,"Min, kami komunitas motor dari Bogor, 8 orang touring ke Anyer tgl 12-13 Des. Mau booking 4 kamar AC ya, parkir motornya muat kan? Kirim no rek DP nya.",reservasi,tanya_info,N6,multi_maksud,booking Standard Room AC: rombongan motor touring
+52,"sarapan termasuk gak kak?",tanya_info,-,N7,singkat,ada sarapan atau tidak

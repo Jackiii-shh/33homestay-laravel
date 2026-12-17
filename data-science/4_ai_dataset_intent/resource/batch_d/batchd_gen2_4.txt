@@ -1,0 +1,53 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik\
+1,"Kak, mau tanya kalau dari homestay bisa jalan kaki ke pantai mana aja ya? Yang paling dekat kira-kira berapa menit?",tanya_info,-,N2,biasa,pantai yang bisa dicapai jalan kaki\
+2,"min besok malam Standard Room Kipas masih ada 1 kamar ga?",cek_ketersediaan,-,N1,typo_singkatan,tanya kosong Standard Room Kipas: besok malam\
+3,"Selamat sore Pak, saya ingin memesan Teras House. Saya mendapat rekomendasi dari teman yang pernah menginap di sana.",reservasi,-,N4,biasa,booking Teras House: pesan setelah dapat info dari teman\
+4,"Admin, bisa tolong telepon saya kembali? Ada yang mau saya tanyakan langsung soal penginapan.",hubungi_admin,-,N3,biasa,minta ditelepon balik oleh admin\
+5,"Cara bikin KTP baru karena hilang gimana ya? Harus ke kelurahan dulu atau langsung dukcapil?",lainnya,-,N2,biasa,tanya cara membuat KTP\
+6,"Kak, kalau mau pesan lewat website langkahnya gimana? Setelah pilih tanggal langsung bayar atau tunggu konfirmasi admin dulu?",tanya_info,-,N6,biasa,bagaimana prosedur memesan lewat website\
+7,"Min Mezanin kosong ga sekitar lebaran? rencana bawa keluarga",cek_ketersediaan,-,N1,typo_singkatan,tanya kosong Mezanin: sekitar lebaran\
+8,"Saya mau booking Standard Room AC untuk liburan sekolah anak bulan depan. Tolong dibantu reservasinya untuk dua orang dewasa dan satu anak.",reservasi,-,N2,biasa,booking Standard Room AC: pesan untuk liburan sekolah anak\
+9,"Kalau fotografer dari luar boleh masuk untuk sesi foto keluarga nggak ya kak?",tanya_info,-,N5,biasa,boleh mengundang fotografer sendiri\
+10,"Malam min, ada kamar kipas buat 6 orang ga? Rombongan kami berenam.",cek_ketersediaan,-,N5,typo_singkatan,tanya kosong Standard Room Kipas: untuk rombongan 6 orang\
+11,"Kak, saya mau minta izin mengadakan ulang tahun kecil-kecilan di halaman. Pesertanya keluarga dekat saja, apakah memungkinkan?",hubungi_admin,-,N6,biasa,izin mengadakan ulang tahun kecil di halaman\
+12,"Ada yang tahu harga tiket masuk tempat wisata di sekitar Bandung sekarang? Mau ajak keluarga ke sana.",lainnya,-,N2,biasa,harga tiket masuk wisata di daerah lain\
+13,"Min, bisa dibantu cek pesanan saya? Saya lupa tanggal booking-nya, takut salah ingat. Nama pemesan Rina.",hubungi_admin,-,N7,typo_singkatan,lupa tanggal pesanan dan minta dicek\
+14,"Mau tanya sunset paling bagus dinikmati dari homestay jam berapa ya? Ada spot yang enak buat lihat matahari terbenam?",tanya_info,-,N3,biasa,waktu terbaik menikmati sunset dari homestay\
+15,"Kak mau booking Mezanin untuk malam ini, masih bisa dibantu proses sekarang? Saya berangkat sebentar lagi.",reservasi,-,N5,biasa,booking Mezanin: pesan mendadak untuk malam ini\
+16,"Teman saya nanti menyusul ya kak, kemungkinan datang agak malam. Saya kabari dulu.",lainnya,-,N7,biasa,kabar bahwa teman akan menyusul tanpa permintaan\
+17,"Kalau dari Jakarta mau ke kota lain naik kereta, jadwalnya bisa cek di mana ya?",lainnya,-,N1,biasa,tanya jadwal kereta dari Jakarta ke daerah lain\
+18,"Mau booking Standard Room Kipas untuk tanggal menjelang Lebaran. Mohon dibantu reservasi satu kamar atas nama Dedi.",reservasi,-,N4,biasa,booking Standard Room Kipas: pesan menjelang lebaran\
+19,"Kak, boleh minta tambahan kasur satu? Kalau bisa tanpa biaya tambahan ya, mohon dibantu tanyakan ke pengelola.",hubungi_admin,-,N6,biasa,minta tambahan kasur tanpa biaya\
+20,"Besok saya rencana ke Anyer. Dari pintu tol mana yang paling dekat ke 33HomeStay ya?",tanya_info,-,N3,biasa,dari pintu tol mana paling dekat\
+21,"Kurs dolar hari ini berapa rupiah ya? Lagi mau hitung uang untuk perjalanan.",lainnya,-,N1,singkat,kurs dolar hari ini\
+22,"Min, mau booking Standard AC buat lebaran. Tolong amankan 1 kamar atas nama saya ya.",reservasi,-,N7,typo_singkatan,booking Standard Room AC: pesan menjelang lebaran\
+23,"Pak, apakah memungkinkan saya datang sebelum pukul 14.00 untuk early check-in? Jika ada biaya tambahan mohon diinformasikan.",hubungi_admin,-,N4,biasa,minta early check-in sebelum jam 14.00\
+24,"Mezanin untuk tanggal 18 Januari bulan depan masih kosong tidak ya?",cek_ketersediaan,-,N3,singkat,tanya kosong Mezanin: satu tanggal bulan depan\
+25,"Saya ingin memesan Standard Room AC untuk liburan sekolah anak-anak. Mohon satu kamar untuk tanggal 5–7 Januari, atas nama Maya.",reservasi,-,N2,biasa,booking Standard Room AC: pesan untuk liburan sekolah anak\
+26,"Min, kalau saya bayar pelunasan dicicil dulu bisa nggak? Mohon izin dan konfirmasi ke admin ya.",hubungi_admin,-,N1,typo_singkatan,minta izin mencicil pelunasan\
+27,"Kak, ada rekomendasi pantai yang bisa ditempuh jalan kaki dari penginapan? Bawa orang tua jadi cari yang dekat.",tanya_info,-,N6,biasa,pantai yang bisa dicapai jalan kaki\
+28,"Ada kamar Standard AC yang tersedia sekitar Lebaran? Untuk dua orang, tanggalnya masih menyesuaikan.",cek_ketersediaan,-,N4,biasa,tanya kosong Standard Room AC: sekitar lebaran\
+29,"Bisa tolong telepon balik ke nomor saya ya min? Saya sedang di jalan, nanti lebih mudah dijelaskan lewat telepon.",hubungi_admin,-,N5,typo_singkatan,minta ditelepon balik oleh admin\
+30,"Teman yang kasih rekomendasi bilang Teras House cocok untuk keluarga kami. Saya mau pesan untuk tanggal 20–22 Januari, enam orang.",reservasi,-,N6,biasa,booking Teras House: pesan setelah dapat info dari teman\
+31,"Mau tanya, fotografer pribadi boleh masuk ke area homestay untuk foto prewedding sederhana?",tanya_info,-,N4,biasa,boleh mengundang fotografer sendiri\
+32,"Besok malam kipas masih ready kak?",cek_ketersediaan,-,N1,singkat,tanya kosong Standard Room Kipas: besok malam\
+33,"Saya ingin mengadakan ulang tahun sederhana di halaman, hanya sekitar 8 orang keluarga. Apakah perlu izin khusus dari pengelola?",hubungi_admin,-,N2,biasa,izin mengadakan ulang tahun kecil di halaman\
+34,"Kalau mau bikin KTP pertama kali untuk anak yang sudah 17 tahun, persyaratannya apa saja?",lainnya,-,N3,biasa,tanya cara membuat KTP\
+35,"Ada info jadwal kereta dari Jakarta ke Semarang untuk akhir pekan? Saya mau cari perjalanan yang cocok.",lainnya,-,N2,biasa,tanya jadwal kereta dari Jakarta ke daerah lain\
+36,"Standard kipas buat berenam masih ada ga min? buat rombongan keluarga",cek_ketersediaan,-,N6,typo_singkatan,tanya kosong Standard Room Kipas: untuk rombongan 6 orang\
+37,"Kak, saya mau pesan Mezanin untuk malam ini. Kalau masih tersedia, langsung saya booking sekarang.",reservasi,-,N5,multi_maksud,tanya kosong Mezanin: satu tanggal bulan depan\
+38,"Pak, saya ingin mengajukan izin pelunasan secara bertahap karena ada kendala pencairan dana. Apakah bisa dipertimbangkan?",hubungi_admin,-,N4,biasa,minta izin mencicil pelunasan\
+39,"Ada info harga tiket masuk wisata di daerah Yogyakarta? Bukan Anyer, rencananya mau liburan ke sana.",lainnya,-,N1,biasa,harga tiket masuk wisata di daerah lain\
+40,"Kak, kalau lewat website itu setelah isi formulir reservasi nanti dapat bukti booking otomatis atau harus menunggu admin?",tanya_info,-,N6,biasa,bagaimana prosedur memesan lewat website\
+41,"Saya lupa tanggal menginap yang sudah saya pesan. Bisa bantu cek berdasarkan nama pemesan dan nomor WhatsApp saya?",hubungi_admin,-,N7,biasa,lupa tanggal pesanan dan minta dicek\
+42,"Mau lihat sunset dari homestay, biasanya bagusnya sekitar jam berapa ya?",tanya_info,-,N1,singkat,waktu terbaik menikmati sunset dari homestay\
+43,"Ada kamar Mezanin sekitar Lebaran untuk keluarga? Mohon info ketersediaannya dulu.",cek_ketersediaan,-,N2,biasa,tanya kosong Mezanin: sekitar lebaran\
+44,"Min, mau tambah kasur satu bisa gratis ga? Tolong tanyain ke pengelola ya 🙏",hubungi_admin,-,N1,typo_singkatan,minta tambahan kasur tanpa biaya\
+45,"Kalau dari arah Jakarta menuju Anyer, pintu tol keluar yang paling dekat dengan homestay yang mana, Pak?",tanya_info,-,N4,biasa,dari pintu tol mana paling dekat\
+46,"Saya mau reservasi Standard Room Kipas untuk menginap menjelang Lebaran. Mohon diproses satu kamar untuk dua orang.",reservasi,-,N3,biasa,booking Standard Room Kipas: pesan menjelang lebaran\
+47,"Kurs USD ke rupiah sekarang berapa ya? Penasaran saja mau cek nilai tukarnya.",lainnya,-,N5,singkat,kurs dolar hari ini\
+48,"Kalau teman saya datang menyusul nanti malam, saya kabari lagi ya. Sekarang masih berangkat berdua dulu.",lainnya,-,N7,biasa,kabar bahwa teman akan menyusul tanpa permintaan\
+49,"Mau booking Mezanin untuk tanggal 18 Januari, masih tersedia nggak? Kalau ada saya lanjut pesan.",cek_ketersediaan,-,N3,multi_maksud,tanya kosong Mezanin: satu tanggal bulan depan\
+50,"Tolong dibantu booking Teras House ya kak. Saya dapat info dari teman kantor yang pernah menginap di sana.",reservasi,-,N6,biasa,booking Teras House: pesan setelah dapat info dari teman\
+51,"Ada kamar Standard Room AC yang kosong sekitar Lebaran? Saya mau cek dulu sebelum menentukan tanggal pasti.",cek_ketersediaan,-,N2,biasa,tanya kosong Standard Room AC: sekitar lebaran\
+52,"Malam kak, saya mau pesan Standard Room AC untuk liburan sekolah. Bisa dibantu reservasi tanggal 8–10 Januari?",reservasi,-,N5,typo_singkatan,booking Standard Room AC: pesan untuk liburan sekolah anak

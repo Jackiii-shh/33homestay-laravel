@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"min akhir tahun masih ada kamar kosong buat 1 org ga?",cek_ketersediaan,-,P4,biasa,akhir tahun
+2,"kak minta nota pembayaran teras house buat reimburse kantor dong",hubungi_admin,-,P1,biasa,minta nota untuk reimburse
+3,"bu tgl 20 desember ada kamar kosong gak ya?",cek_ketersediaan,-,P2,biasa,tanggal spesifik
+4,"kak kalo rombongan bisa diskon gak ya?",hubungi_admin,-,P7,biasa,minta diskon rombongan
+5,"pak jam check in terakhir jam berapa? trus bank bca di anyer buka sampe jam berapa ya",tanya_info,lainnya,P3,multi_maksud,batas telat datang
+6,"pak jm buka pasar atay toko dkt sini brp ya?",lainnya,-,P3,typo_singkatan,jam buka toko/pasar umum
+7,"kak teras house itu beneran beda lokasi ya? tgl 25 des mau nanya",tanya_info,-,P6,biasa,teras house beda lokasi
+8,"mau booking yang 300 buat 2 org tgl 15",reservasi,-,P1,biasa,booking langsung tipe+tanggal+orang
+9,"bu maw boking 3 kmr utk rmabongan tgl 12/12 ya",reservasi,-,P2,typo_singkatan,pesan rombongan/beberapa kamar
+10,"min jm buka bank bca brp ya?",lainnya,-,P1,typo_singkatan,jam buka bank umum
+11,"kalo mau ubah tanggal atau batal kebijakan umumnya gmn kak?",tanya_info,-,P4,biasa,kebijakan umum batal/ubah tanggal
+12,"mau booking teras house lusa 1 org, harganya berapa ya?",reservasi,tanya_info,P1,multi_maksud,booking teras house
+13,"yang 250 ready gak? kalo ada mau booking",cek_ketersediaan,reservasi,P1,multi_maksud,per harga
+14,"ini nomor siapa ya?",lainnya,-,P2,biasa,tanya 'ini nomor siapa'
+15,"pak untuk 3 orang apakah harganya masih bisa dinego?",hubungi_admin,-,P8,biasa,nego harga
+16,"mau dp dulu buat rombongan 5-6 orang tgl 22, bank bca buka gak hari ini?",reservasi,lainnya,P5,multi_maksud,niat dp untuk tanggal tertentu
+17,"kmr ac ato kipas yg lbh cool ya?",tanya_info,-,P4,typo_singkatan,AC atau kipas
+18,"pak weekend ini masih ada kamar kosong?",cek_ketersediaan,-,P8,biasa,weekend ini
+19,"kak mau dp sekarang aja ya",reservasi,-,P6,biasa,niat dp sekarang
+20,"bu mau booking mezanin tgl 18 buat keluarga 4 orang",reservasi,-,P2,biasa,booking mezanin keluarga 4 orang
+21,"mau book 2 mlm buat couple ya min",reservasi,-,P4,typo_singkatan,booking 2 malam pasangan
+22,"tgl 10-12 ada?",cek_ketersediaan,-,P3,singkat,rentang tanggal
+23,"pak minta kwitansi resmi untuk keperluan kantor 4 orang",hubungi_admin,-,P3,biasa,minta kwitansi/invoice kantor
+24,"min ada spbu deket sini gak?",lainnya,-,P4,biasa,SPBU/bensin
+25,"bu malam minggu yang ada ac ready gak? kalo ada mau booking rombongan 5-6",cek_ketersediaan,reservasi,P2,multi_maksud,malam minggu
+26,"kak ini nomor pak budi ya? lagi cari dia",lainnya,-,P6,biasa,tanya orang lain (mis. cari seseorang)
+27,"ada promo buat yang sering menginap gak min?",tanya_info,-,P5,biasa,promo langganan
+28,"pak long stay bisa kurang harganya gak? tgl 5-10 masih kosong?",hubungi_admin,cek_ketersediaan,P3,multi_maksud,nego harga long stay
+29,"min tiket kereta ke anyer dari jakarta berapa ya?",lainnya,-,P5,biasa,tiket kereta atau bus
+30,"pak keluhan soal ac yang kemarin sudah diperbaiki belum?",hubungi_admin,-,P3,biasa,tanya keluhan lama sudah diperbaiki
+31,"kak kmr no 1 atau 2 ready gak tgl 17/12?",cek_ketersediaan,-,P7,typo_singkatan,per nomor kamar
+32,"kapasitas kmr brp org trus tpt tidur nya gmn?",tanya_info,-,P6,typo_singkatan,kapasitas dan tempat tidur
+33,"bu yang paling murah bisa early check in atau late check out gak malam minggu?",tanya_info,-,P2,biasa,early check-in/late check-out
+34,"kak mau perpanjang yang 200 tgl 18, ombak pantai lagi bagus gak ya?",tanya_info,lainnya,P7,multi_maksud,perpanjang menginap
+35,"min nomor service ac berapa ya?",lainnya,-,P1,biasa,nomor service AC
+36,"kak minta kontak owner atau admin buat ngomong langsung soal standard kipas",hubungi_admin,-,P4,biasa,minta bicara owner/kontak admin
+37,"bu masih ready gak?",cek_ketersediaan,-,P2,biasa,ready saja tanpa detail
+38,"kak cuaca hari ini gmn ya?",lainnya,-,P6,biasa,cuaca hari ini
+39,"nama: budi; asal jakarta; cekin 14.00; cekout 12.00; motor; 2 orang. dp berapa persen?",reservasi,tanya_info,P5,multi_maksud,formulir booking terisi satu baris
+40,"barang tertinggal",hubungi_admin,-,P6,singkat,barang tertinggal
+41,"ombak hari ini?",lainnya,-,P8,singkat,ombak pantai hari ini
+42,"mau booking kamar no 3 ya kak",reservasi,-,P7,biasa,booking via nomor kamar
+43,"standard ac masih ada gak? kalo iya mau booking",cek_ketersediaan,reservasi,P3,multi_maksud,per tipe
+44,"pak besok ada kosong?",cek_ketersediaan,-,P3,biasa,besok
+45,"bu minta data pribadi admin atau kontak, mau booking yang 270 buat 2 orang",hubungi_admin,reservasi,P2,multi_maksud,minta data pribadi/kontak admin
+46,"dp teras house brp n cara byr gmn tgl 17/12?",tanya_info,-,P1,typo_singkatan,DP dan cara bayar
+47,"andi bandung 15.00 11.00 mobil 2 orang yang 270 akhir bulan",reservasi,-,P8,biasa,formulir terisi tanpa label
+48,"bu jadwal feri merak ke anyer jam berapa ya?",lainnya,-,P2,biasa,jadwal kapal/feri Merak
+49,"bu lokasi aman gak ya tgl 12/12 buat 4 orang? trus bank buka gak hari minggu?",tanya_info,lainnya,P2,multi_maksud,keamanan lokasi
+50,"min mau sewa seluruh kamar yang ada ac buat acara malam minggu",hubungi_admin,-,P5,biasa,sewa seluruh kamar/acara

@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"min buat tahun baruan tgl 31 desember masih available gak ya buat 1 orang aja",cek_ketersediaan,-,P4,biasa,akhir tahun
+2,"kak minta nota dong buat reimburse kantor kemarin nginep di teras house atas nama reza",hubungi_admin,-,P1,biasa,minta nota untuk reimburse
+3,"Assalamualaikum mba, mau tanya nih untuk tanggal 21 November nanti apakah masih ada kamar yang kosong buat keluarga saya?",cek_ketersediaan,-,P2,biasa,tanggal spesifik
+4,"kak kita rencana mau ramean nih ambil 3 kamar, bisa minta diskon rombongan gak ya? 😊",hubungi_admin,-,P7,biasa,minta diskon rombongan
+5,"Selamat sore Pak, mohon informasi batas maksimal jam check-in apabila datang terlambat pukul berapa ya? Sekalian tanya, apakah besok bank di Anyer buka?",tanya_info,lainnya,P3,multi_maksud,batas telat datang
+6,"Slmt pagi pak, mau tny kl psr anyer bukanya dr jm brp ya?",lainnya,-,P3,typo_singkatan,jam buka toko/pasar umum
+7,"min mau tanya. teras house itu lokasinya beda ya sm homestay utama. rencana buat 25 des",tanya_info,-,P6,biasa,teras house beda lokasi
+8,"kak mau booking kamar yg 300 buat tgl 14 desember 2 orang ya",reservasi,-,P1,biasa,booking langsung tipe+tanggal+orang
+9,"Halo mba, sy mau psn 3 kmr skligus buat rombongan kluarga tgl 12/12 nanti ya, tolong dicatet",reservasi,-,P2,typo_singkatan,pesan rombongan/beberapa kamar
+10,"bang bank bri dkt sini bknnya smpe jm brp ya",lainnya,-,P1,typo_singkatan,jam buka bank umum
+11,"min kalau semisal ada halangan terus mau reschedule atau cancel kebijakan homestay gimana ya?",tanya_info,-,P4,biasa,kebijakan umum batal/ubah tanggal
+12,"kak aku mau booking teras house buat lusa 1 orang aja oh iya parkir motor aman kan",reservasi,tanya_info,P1,multi_maksud,booking teras house
+13,"min kamar yg 250 besok masih ready gak kalau ada aku mau booking langsung",cek_ketersediaan,reservasi,P1,multi_maksud,per harga
+14,"Permisi ibu, maaf mau tanya ini nomor siapa ya? Tiba-tiba ada di kontak WA saya.",lainnya,-,P2,biasa,tanya 'ini nomor siapa'
+15,"Selamat siang Bapak atau Ibu pengelola, kami berencana menginap bertiga akhir pekan ini, apakah harganya masih bisa dikurangi sedikit ya?",hubungi_admin,-,P8,biasa,nego harga
+16,"Siang min, saya mau DP untuk 2 kamar tgl 19 Desember buat 6 orang. Oh ya, tahu jadwal kapal feri Merak sore ini?",reservasi,lainnya,P5,multi_maksud,niat dp untuk tanggal tertentu
+17,"kak bedanya kmr yg pke ac sm kipas apa aja ya fasiltasnya",tanya_info,-,P4,typo_singkatan,AC atau kipas
+18,"Selamat pagi pengelola 33HomeStay, saya ingin menanyakan apakah untuk akhir pekan ini hari Sabtu dan Minggu masih tersedia kamar kosong?",cek_ketersediaan,-,P8,biasa,weekend ini
+19,"kak aku mau transfer dp skrg ya. buat ngamanin kamar tgl 22 nanti",reservasi,-,P6,biasa,niat dp sekarang
+20,"Halo mba, saya mau pesan kamar Mezanin untuk tanggal 18 nanti ya, kami sekeluarga berempat ditambah satu anak kecil jadi 5 orang.",reservasi,-,P2,biasa,booking mezanin keluarga 4 orang
+21,"min mau boking kmr ac buat 2 mlm couple ya cekin tgl 20 des",reservasi,-,P4,typo_singkatan,booking 2 malam pasangan
+22,"Tgl 5-7 masih kosong?",cek_ketersediaan,-,P3,singkat,rentang tanggal
+23,"Selamat pagi, saya tamu atas nama Hendra yang menginap 4 orang kemarin. Mohon dikirimkan invoice resmi untuk keperluan administrasi kantor.",hubungi_admin,-,P3,biasa,minta kwitansi/invoice kantor
+24,"bro tau gak SPBU terdekat yang buka 24 jam di jalur Anyer sebelah mana ya?",lainnya,-,P4,biasa,SPBU/bensin
+25,"Mba, malam minggu besok kamar yang ada AC masih kosong 3 kamar gak buat 6 orang? Kalau ada saya mau langsung pesan ya.",cek_ketersediaan,reservasi,P2,multi_maksud,malam minggu
+26,"halo pak. ini bener nomornya pak rt budi ya. sy mau nanya urusan surat",lainnya,-,P6,biasa,tanya orang lain (mis. cari seseorang)
+27,"Siang min, di 33HomeStay ada promo khusus atau potongan untuk tamu langganan gak?",tanya_info,-,P5,biasa,promo langganan
+28,"Selamat sore, apakah minggu depan kamar Standard AC kosong untuk 5 malam? Kalau menginap lama apakah harganya bisa dinego?",hubungi_admin,cek_ketersediaan,P3,multi_maksud,nego harga long stay
+29,"Min, tahu info harga tiket bus jurusan Merak ke Jakarta hari ini gak?",lainnya,-,P5,biasa,tiket kereta atau bus
+30,"Selamat siang Pak, bulan lalu saya menginap di kamar no 2 dan AC-nya kurang dingin. Apakah sekarang sudah diperbaiki?",hubungi_admin,-,P3,biasa,tanya keluhan lama sudah diperbaiki
+31,"kak kmr no 5 yg standard ac tgl 17/12 msh redy gak ya? 😊",cek_ketersediaan,-,P7,typo_singkatan,per nomor kamar
+32,"min mau tny. kmr mezanin muat brp org ya. kasurnya ukuran apa",tanya_info,-,P6,typo_singkatan,kapasitas dan tempat tidur
+33,"Mba mau tanya nih, kalau kami ambil kamar yang paling murah untuk malam minggu, bisa early check-in pagi atau late check-out gak ya?",tanya_info,-,P2,biasa,early check-in/late check-out
+34,"kak kalau misal tgl 18 nanti mau extend semalam lagi di kamar yg 200 bayarnya sama kan? btw ombak di pantai hari ini aman gak ya?",tanya_info,lainnya,P7,multi_maksud,perpanjang menginap
+35,"bang punya nomor tukang service ac panggilan gak di daerah sini",lainnya,-,P1,biasa,nomor service AC
+36,"min boleh minta kontak ownernya gak ya soalnya ada kendala soal pesanan kamar standard kipas saya",hubungi_admin,-,P4,biasa,minta bicara owner/kontak admin
+37,"Assalamualaikum mba, mau nanya hari ini masih ada kamar yang ready gak ya?",cek_ketersediaan,-,P2,biasa,ready saja tanpa detail
+38,"min cuaca di anyer skrg hujan gak ya. mau otw takut kehujanan",lainnya,-,P6,biasa,cuaca hari ini
+39,"Nama: Dimas; Asal: Bekasi; Check-in: 14.00; Check-out: 12.00; Kendaraan: Mobil; Jumlah tamu: 2. Sekalian tanya, parkir mobilnya masuk halaman kan?",reservasi,tanya_info,P5,multi_maksud,formulir booking terisi satu baris
+40,"charger sy ketinggalan kmr",hubungi_admin,-,P6,singkat,barang tertinggal
+41,"Ombak hari ini besar?",lainnya,-,P8,singkat,ombak pantai hari ini
+42,"kak aku mau booking kamar no 1 buat tgl 26 november ya, berdua sama pasangan ✨",reservasi,-,P7,biasa,booking via nomor kamar
+43,"Selamat pagi, apakah kamar tipe Mezanin tersedia untuk tanggal 28 nanti? Jika masih ada, saya bermaksud memesan satu kamar.",cek_ketersediaan,reservasi,P3,multi_maksud,per tipe
+44,"Selamat sore Bapak/Ibu, mohon informasinya apakah untuk besok masih ada kamar yang kosong?",cek_ketersediaan,-,P3,biasa,besok
+45,"Mba, saya mau pesan kamar yang 270 buat 2 orang besok. Boleh minta foto KTP pemilik atau kontak pribadi adminnya buat jaminan gak?",hubungi_admin,reservasi,P2,multi_maksud,minta data pribadi/kontak admin
+46,"min kl mau dp teras house tgl 17/12 min brp persen sm trf kemana",tanya_info,-,P1,typo_singkatan,DP dan cara bayar
+47,"Budi Santoso; Bogor; akhir bulan jam 15.00; besoknya jam 11.00; mobil pribadi; 2 orang; kamar yang 270.",reservasi,-,P8,biasa,formulir terisi tanpa label
+48,"Halo mba, maaf mau tanya kalau jadwal penyeberangan kapal feri dari Pelabuhan Merak ke Bakauheni hari ini jam berapa saja ya?",lainnya,-,P2,biasa,jadwal kapal/feri Merak
+49,"Mba, lingkungan sekitar homestay aman gak ya buat keluarga berempat tanggal 12/12 nanti? Oh iya, SPBU terdekat buka sampai malam gak?",tanya_info,lainnya,P2,multi_maksud,keamanan lokasi
+50,"Siang min, kantor kami mau sewa seluruh kamar yang ada AC untuk acara gathering malam minggu depan, bisa dibantu atur?",hubungi_admin,-,P5,biasa,sewa seluruh kamar/acara

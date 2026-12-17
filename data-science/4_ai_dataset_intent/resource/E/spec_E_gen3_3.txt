@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Selamat siang, saya sedang menginap di kamar 2 dan ingin memperpanjang satu malam lagi. Mohon dicek dan dibantu ya.",hubungi_admin,-,P8,biasa,perpanjang menginap satu malam saat sedang menginap
+2,min aku di kmr 5 mau nambah semalem lg bs gak,hubungi_admin,-,P1,typo_singkatan,perpanjang menginap satu malam saat sedang menginap
+3,"Assalamualaikum, kami masih menginap di kamar 3 dan anak-anak masih betah. Kalau boleh kami mau perpanjang semalam lagi, ada yang kosong gak ya?",hubungi_admin,cek_ketersediaan,P2,multi_maksud,perpanjang menginap satu malam saat sedang menginap
+4,"Perpanjang 1 malam, kamar 4.",hubungi_admin,-,P3,singkat,perpanjang menginap satu malam saat sedang menginap
+5,"kak aku lagi nginep nih, boleh extend 1 malem lagi? tolong dibantu cek ya 😊",hubungi_admin,-,P7,biasa,perpanjang menginap satu malam saat sedang menginap
+6,"Assalamualaikum Bu, suami saya mendadak sakit demam tinggi dan muntah. Mohon bantuannya, bisa dibantu carikan klinik terdekat?",hubungi_admin,-,P2,biasa,tamu sakit mendadak dan butuh bantuan admin
+7,min tlg cepet temen gw tiba2 pingsan di kamar gmn nih,hubungi_admin,-,P1,biasa,tamu sakit mendadak dan butuh bantuan admin
+8,"Selamat malam, anak kami mendadak sesak napas. Mohon segera dihubungi, kami butuh bantuan. Dan apakah ada obat di homestay?",hubungi_admin,tanya_info,P5,multi_maksud,tamu sakit mendadak dan butuh bantuan admin
+9,"tolong min ada tamu sakit parah di kmr 3, butuh bantuan skrg",hubungi_admin,-,P6,typo_singkatan,tamu sakit mendadak dan butuh bantuan admin
+10,Darurat. Istri saya sakit.,hubungi_admin,-,P3,singkat,tamu sakit mendadak dan butuh bantuan admin
+11,"hi min, we're early nih udah di depan jam 10. boleh titip koper dulu sambil nunggu kamar?",hubungi_admin,-,P4,biasa,tiba lebih awal dan minta koper dititipkan sambil menunggu kamar
+12,"Selamat pagi, kami tiba lebih awal dari jadwal check-in. Mohon izin menitipkan koper sementara menunggu kamar siap.",hubungi_admin,-,P8,biasa,tiba lebih awal dan minta koper dititipkan sambil menunggu kamar
+13,kak kami nyampe kepagian 😅 koper boleh dititip dulu gak sambil nunggu jam 2?,hubungi_admin,-,P7,biasa,tiba lebih awal dan minta koper dititipkan sambil menunggu kamar
+14,"Rombongan kami sudah tiba sekarang, 8 orang. Tolong koper-koper dititipkan dulu. Kamar bisa langsung masuk atau tidak? Kalau bisa, ada biaya early check-in?",hubungi_admin,tanya_info,P6,multi_maksud,tiba lebih awal dan minta koper dititipkan sambil menunggu kamar
+15,min udh nyampe nih kepagian titip tas dulu ya,hubungi_admin,-,P1,typo_singkatan,tiba lebih awal dan minta koper dititipkan sambil menunggu kamar
+16,"Selamat siang, saya ingin menanyakan paket transit 6 jam: berapa harganya, mulai jam berapa saja, dan kamar tipe apa yang dipakai?",tanya_info,-,P5,biasa,"paket transit 6 jam: harga, jam mulai, dan tipe kamar"
+17,paket transit 6 jam brp min,tanya_info,-,P1,typo_singkatan,"paket transit 6 jam: harga, jam mulai, dan tipe kamar"
+18,"hi, transit package nya 6 jam itu start jam berapa aja ya dan dapet room yg mana? 😊",tanya_info,-,P4,biasa,"paket transit 6 jam: harga, jam mulai, dan tipe kamar"
+19,"Mau tanya paket transit 6 jam, harganya berapa dan jam mulainya? Satu lagi, jadwal feri Merak ke Bakauheni jam berapa saja?",tanya_info,lainnya,P3,multi_maksud,"paket transit 6 jam: harga, jam mulai, dan tipe kamar"
+20,Info paket transit dong.,tanya_info,-,P7,singkat,"paket transit 6 jam: harga, jam mulai, dan tipe kamar"
+21,"Assalamualaikum, mau tanya, kamar mandinya di dalam kamar semua atau di luar? Kami bawa anak kecil jadi lebih nyaman kalau di dalam.",tanya_info,-,P2,biasa,kamar mandi di dalam kamar untuk tiap tipe
+22,kmr mandi dalem semua gak sih tiap tipe kmr,tanya_info,-,P1,typo_singkatan,kamar mandi di dalam kamar untuk tiap tipe
+23,"Selamat sore, mohon info apakah setiap tipe kamar memiliki kamar mandi dalam, atau ada tipe yang kamar mandinya di luar?",tanya_info,-,P8,biasa,kamar mandi di dalam kamar untuk tiap tipe
+24,"Kamar mandi dalam semua? Kami keluarga, ada lansia, dan apakah ada air panas? Terakhir, ada kolam renang di dekat sana gak?",tanya_info,lainnya,P5,multi_maksud,kamar mandi di dalam kamar untuk tiap tipe
+25,Kamar 4 kamar mandi dalam?,tanya_info,-,P3,singkat,kamar mandi di dalam kamar untuk tiap tipe
+26,"Selamat pagi, kalau pelanggan yang sudah sering menginap, apakah ada harga khusus atau diskon langganan secara umum?",tanya_info,-,P8,biasa,apakah pelanggan langganan dapat harga khusus
+27,ada diskon buat langganan gak kak? aku udh 3x nginep 😊,tanya_info,-,P7,biasa,apakah pelanggan langganan dapat harga khusus
+28,"hi min, ada loyalty price atau member gitu gak buat repeat guest?",tanya_info,-,P4,biasa,apakah pelanggan langganan dapat harga khusus
+29,"Mau tanya ya, apakah ada kebijakan harga khusus untuk pelanggan tetap? Sekalian, tarif extra bed itu terpisah atau sudah termasuk?",tanya_info,-,P5,multi_maksud,apakah pelanggan langganan dapat harga khusus
+30,diskon langganan ada gk,tanya_info,-,P1,typo_singkatan,apakah pelanggan langganan dapat harga khusus
+31,"Selamat siang, saya sedang mencari kontrakan atau kos di Bandung untuk 6 bulan. Ada info?",lainnya,-,P8,biasa,cari kontrakan atau kos di kota lain
+32,kak ada info kos2an murah di jogja gak buat anak kuliah,lainnya,-,P1,biasa,cari kontrakan atau kos di kota lain
+33,"Assalamualaikum, mohon maaf mau tanya, apakah Ibu tahu kontrakan yang disewakan di daerah Serang kota?",lainnya,-,P2,biasa,cari kontrakan atau kos di kota lain
+34,cr kontrakan di bekasi 2 kmr ada gak,lainnya,-,P3,typo_singkatan,cari kontrakan atau kos di kota lain
+35,Cari kos di Surabaya.,lainnya,-,P4,singkat,cari kontrakan atau kos di kota lain
+36,"PINJAMAN ONLINE CAIR 5 JUTA TANPA JAMINAN, proses 10 menit! Klik link ini: bit.ly/xxxx",lainnya,-,P6,biasa,spam pinjaman online atau judi online
+37,"slot gacor hari ini maxwin! daftar sekarang bonus new member 100% www.xxxx88.com",lainnya,-,P1,typo_singkatan,spam pinjaman online atau judi online
+38,"Butuh dana cepat? Kami menyediakan pinjaman tanpa BI checking, bunga rendah, cukup KTP saja. Hubungi 0812-xxxx-xxxx.",lainnya,-,P8,biasa,spam pinjaman online atau judi online
+39,"hai kak 😊 join situs judi online terpercaya, deposit 10rb bisa main, wd cepat!",lainnya,-,P7,biasa,spam pinjaman online atau judi online
+40,Pinjol cair langsung. Daftar sekarang!,lainnya,-,P3,singkat,spam pinjaman online atau judi online
+41,"hi min, mau booking 2 kamar sekaligus buat malam tahun baru ya, kami 6 orang",reservasi,-,P4,biasa,booking dua kamar sekaligus untuk malam tahun baru
+42,"Selamat siang, saya ingin memesan dua kamar (kamar 1 dan kamar 2) untuk menginap malam tahun baru, 31 Desember sampai 1 Januari, atas nama Bambang.",reservasi,-,P5,biasa,booking dua kamar sekaligus untuk malam tahun baru
+43,"Assalamualaikum, kami mau pesan 2 kamar buat tahun baru ya Bu. Sekalian tanya, boleh bawa kompor portable gak?",reservasi,tanya_info,P2,multi_maksud,booking dua kamar sekaligus untuk malam tahun baru
+44,bkg 2 kmr tgl 31 des yaa atas nama rina 5 org bawa mobil,reservasi,-,P1,typo_singkatan,booking dua kamar sekaligus untuk malam tahun baru
+45,"Rombongan kami 9 orang, pesan 2 kamar untuk malam tahun baru. Mohon dikonfirmasi.",reservasi,-,P6,biasa,booking dua kamar sekaligus untuk malam tahun baru
+46,"Selamat pagi, apakah kamar Standard Kipas tersedia pada long weekend tanggal merah, 25 sampai 27 Desember?",cek_ketersediaan,-,P8,biasa,kosong Standard Kipas saat long weekend tanggal merah
+47,kak kamar kipas kosong gak pas long weekend tgl merah nanti 😊,cek_ketersediaan,-,P7,biasa,kosong Standard Kipas saat long weekend tanggal merah
+48,min kmr kipas kosng ga long weekend tgl merah,cek_ketersediaan,-,P1,typo_singkatan,kosong Standard Kipas saat long weekend tanggal merah
+49,"Hi, is the kipas room available di long weekend tanggal merah? Kalau available langsung booking deh",cek_ketersediaan,reservasi,P4,multi_maksud,kosong Standard Kipas saat long weekend tanggal merah
+50,Kamar kipas kosong long weekend?,cek_ketersediaan,-,P3,singkat,kosong Standard Kipas saat long weekend tanggal merah

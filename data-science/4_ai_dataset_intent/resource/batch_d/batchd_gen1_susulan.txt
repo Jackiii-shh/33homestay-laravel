@@ -1,0 +1,4 @@
+1,"halo min untuk tgl 7 sampai 9 september kamar standard room kipas masih tersedia gak",cek_ketersediaan,-,N3,biasa,tanya kosong Standard Room Kipas: rentang tanggal tertentu
+2,"makasih banyak ya kak 👋",lainnya,-,N1,singkat,sampai jumpa dan terima kasih
+3,"Siang kak, rencana pas libur sekolah satu minggu nanti tanggal 29 Juni sampai 5 Juli saya mau ajak keluarga ke Anyer. Apakah Standard Room AC masih ada yang kosong buat seminggu penuh?",cek_ketersediaan,-,N6,biasa,tanya kosong Standard Room AC: libur sekolah satu minggu
+4,"Terima kasih banyak ya Pak Taufiq atas pelayanannya kemarin, kamarnya nyaman sekali. Sampai jumpa lagi di liburan berikutnya 🙏",lainnya,-,N7,biasa,sampai jumpa dan terima kasih

@@ -1,0 +1,53 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik\
+1,"Halo kak, untuk tanggal 31 Desember sampai 1 Januari saya mau booking Teras House buat keluarga 5 orang. Bisa langsung diproses ya?",reservasi,-,N2,biasa,booking Teras House: pesan untuk malam tahun baru\
+2,"min kalau malam tahun baru standard AC masih ready ga? rencana berdua aja tanggal 31",cek_ketersediaan,-,N1,typo_singkatan,tanya kosong Standard Room AC: malam tahun baru\
+3,"Permisi Pak, saya sudah pesan melalui Agoda atas nama Dimas Pratama. Saya ingin mengubah tanggal menginap, apakah bisa dibantu langsung oleh pihak homestay?",hubungi_admin,-,N3,biasa,pesanan lewat OTA ingin diubah langsung lewat admin\
+4,"Assalamualaikum",lainnya,-,N4,singkat,assalamualaikum saja tanpa pertanyaan\
+5,"Kalau bawa kucing kecil satu ekor boleh tidak ya? Kucingnya di dalam pet carrier dan tidak dilepas di kamar.",tanya_info,-,N2,biasa,boleh bawa hewan peliharaan kecil\
+6,"kak mau booking kamar AC buat reuni alumni SMA tgl 20 desember, total 2 orang yang nginep. Tolong dibantu reservasinya",reservasi,-,N7,typo_singkatan,booking Standard Room AC: reuni teman sekolah\
+7,"Permisi, saya mau tanya apakah ada informasi gempa terbaru di sekitar Anyer? Keluarga saya sedang berencana berkunjung.",lainnya,-,N4,biasa,tanya info bencana atau gempa terbaru\
+8,"Mas, saya mau tanya penginapan di Bandung ada rekomendasi nggak?",lainnya,-,N5,singkat,tanya penginapan di kota lain\
+9,"Untuk Mezanin tanggal 28 Desember masih tersedia berapa unit ya? Kalau ada yang kosong saya mau tahu pilihannya dulu.",cek_ketersediaan,-,N6,biasa,tanya kosong Mezanin: tanya sisa unit yang ada\
+10,"Saya sedang menginap di kamar 2, Pak. Rencananya ingin menambah satu malam sampai tanggal 9 Desember. Mohon dibantu perpanjangan pesanannya.",hubungi_admin,-,N4,biasa,tambah satu malam pada pesanan yang sedang berjalan\
+11,"Kak, mau booking Teras House buat weekend ini tanggal 12-13 Desember. Kami sekeluarga berenam dari Serang, kalau bisa langsung dicatat dulu ya.",reservasi,-,N6,biasa,booking Teras House: liburan keluarga akhir pekan\
+12,"Eh maaf kak, udah nemu jawabannya dari website. Gak jadi tanya lagi ya",lainnya,-,N1,typo_singkatan,sudah dapat info, tidak jadi bertanya\
+13,"Kalau pembayaran di tempat pas datang bisa ya? Atau harus transfer dulu sebelumnya?",tanya_info,-,N3,biasa,apakah bisa bayar di tempat saat tiba\
+14,"Kak, saya mau booking Mezanin untuk gathering kantor tanggal 18 Januari. Pesertanya 4 orang, sekalian mau tanya fasilitas kamar yang tersedia apa saja.",reservasi,tanya_info,N6,multi_maksud,booking Mezanin: gathering tim kantor\
+15,"Maaf min, kamar yang saya terima nomor 4 ternyata beda dari pesanan saya yang nomor 2. Bisa dicek dulu?",hubungi_admin,-,N8,typo_singkatan,kamar yang diberikan berbeda dengan pesanan\
+16,"Kak, lokasi 33HomeStay itu menghadap laut langsung atau posisinya di seberang jalan dari pantai?",tanya_info,-,N1,biasa,lokasi homestay di sisi laut atau sisi jalan\
+17,"Selamat menjalankan ibadah puasa, semoga lancar selalu 🙏",lainnya,-,N2,singkat,selamat menjalankan ibadah puasa\
+18,"Pak, saya mau minta nomor WhatsApp admin yang bisa dihubungi langsung. Ada beberapa hal yang ingin saya bicarakan dengan pengelola.",hubungi_admin,-,N4,biasa,minta nomor WhatsApp lain selain bot ini\
+19,"Buat Teras House tgl 31 des masih ada gak min? Kalau kosong saya mau booking sekalian transfer DP hari ini",cek_ketersediaan,reservasi,N5,multi_maksud,tanya kosong Teras House: tanya sisa unit yang ada\
+20,"Boleh tahu DP minimalnya berapa persen dari total harga kamar? Saya sedang membandingkan beberapa penginapan untuk liburan.",tanya_info,-,N3,biasa,DP minimal berapa persen\
+21,"Kakkk saya mau pesen Teras House tanggal 26-27 Desember untuk 6 orang. Langsung kasih rekening aja ya, nanti saya transfer DP 50% malam ini.",reservasi,-,N1,typo_singkatan,booking Teras House: langsung transfer DP\
+22,"Mbak, kamar AC untuk tanggal 31 Desember sudah full semua atau masih ada satu yang tersisa? Saya belum menentukan jadi menginap atau tidak.",cek_ketersediaan,-,N2,biasa,tanya kosong Standard Room AC: tanya apakah sudah penuh\
+23,"Saya ingin meminta izin membawa anjing golden retriever saat menginap tanggal 15 Desember. Ukurannya cukup besar, jadi saya ingin memastikan langsung kepada pengelola apakah diperbolehkan.",hubungi_admin,-,N6,biasa,izin membawa hewan peliharaan besar\
+24,"Spot foto di homestay ada di bagian mana saja ya? Kalau ada area yang bagus buat foto keluarga boleh info kak.",tanya_info,-,N2,biasa,ada spot foto di area homestay\
+25,"Mau tanya penginapan di Yogyakarta dong, bukan yang di Anyer",lainnya,-,N1,singkat,tanya penginapan di kota lain\
+26,"Saya sudah dapat informasi yang dibutuhkan. Terima kasih banyak, tidak perlu dilanjutkan lagi.",lainnya,-,N4,biasa,sudah dapat info, tidak jadi bertanya\
+27,"Kak saya ada booking lewat Traveloka atas nama Rani tgl 20 Desember, mau minta tolong ubah langsung lewat sini bisa? Biar gak perlu proses dari aplikasi lagi.",hubungi_admin,-,N1,typo_singkatan,pesanan lewat OTA ingin diubah langsung lewat admin\
+28,"Permisi, untuk malam pergantian tahun apakah kamar Standard Room AC masih tersedia? Kami berangkat dari Jakarta tanggal 31.",cek_ketersediaan,-,N4,biasa,tanya kosong Standard Room AC: malam tahun baru\
+29,"Assalamualaikum kak, saya ingin memesan kamar Teras House untuk tanggal 31 Desember. Jumlah keluarga kami lima orang, dan kalau masih tersedia mohon sekalian dicatat atas nama Hendra.",reservasi,-,N4,biasa,booking Teras House: pesan untuk malam tahun baru\
+30,"kalo bawa kelinci kecil boleh ga ya kak? cuma satu dan nanti kandangnya dibawa sendiri",tanya_info,-,N1,typo_singkatan,boleh bawa hewan peliharaan kecil\
+31,"Kak, saya kemarin sudah reservasi kamar nomor 3 untuk tanggal 10 Desember. Sekarang teman saya yang akan datang menggantikan saya, bisa tolong dialihkan nama tamunya?",hubungi_admin,-,N7,biasa,alihkan pesanan ke teman sebagai tamu pengganti\
+32,"Ada sisa Mezanin untuk tanggal 31 Desember nggak ya? Kami berempat, kalau tersedia boleh info harga akhir tahunnya juga.",cek_ketersediaan,tanya_info,N2,multi_maksud,tanya kosong Mezanin: malam tahun baru\
+33,"Pak, saya dan teman-teman alumni mau menginap tanggal 19 Desember. Mohon dibantu booking Standard Room AC untuk dua orang, atas nama Fajar.",reservasi,-,N3,biasa,booking Standard Room AC: reuni teman sekolah\
+34,"Selamat sore, apakah ada informasi mengenai bencana alam atau gempa yang baru terjadi hari ini?",lainnya,-,N4,biasa,tanya info bencana atau gempa terbaru\
+35,"min DP buat booking itu paling sedikit brp persen ya? kalau 50% berarti sisanya pas check in?",tanya_info,-,N1,typo_singkatan,DP minimal berapa persen\
+36,"Kami sudah berada di kamar nomor 1, Pak. Karena ada perubahan jadwal perjalanan, kami bermaksud memperpanjang masa menginap satu malam lagi. Mohon bantuannya untuk memperbarui pesanan kami.",hubungi_admin,-,N6,biasa,tambah satu malam pada pesanan yang sedang berjalan\
+37,"Mba, kalau datang bawa mobil parkirnya di dalam area homestay atau di luar ya? Terus lokasinya dekat pantai kan?",tanya_info,-,N2,biasa,lokasi homestay di sisi laut atau sisi jalan\
+38,"Permisi kak, apakah memungkinkan membayar seluruh biaya kamar saat kami tiba nanti? Kami berencana datang sekitar jam 4 sore.",tanya_info,-,N3,biasa,apakah bisa bayar di tempat saat tiba\
+39,"Pak Taufiq bisa dihubungi langsung tidak? Saya ingin bicara dengan beliau, kalau ada nomor WhatsApp pribadinya boleh diberikan.",hubungi_admin,-,N4,biasa,minta nomor WhatsApp lain selain bot ini\
+40,"Ada rekomendasi hotel di Bogor yang dekat stasiun nggak min?",lainnya,-,N5,singkat,tanya penginapan di kota lain\
+41,"kamar yg dikasih ternyata bukan tipe yg saya pesan kak, di konfirmasi saya standard AC tapi yg saya dapat kipas. Tolong dibantu ya",hubungi_admin,-,N8,typo_singkatan,kamar yang diberikan berbeda dengan pesanan\
+42,"Kak, mau reservasi Mezanin buat acara gathering tim kami tanggal 22 Desember. Ada 4 orang yang menginap, kalau bisa saya ambil unitnya sekarang. Sekalian info apakah tersedia area untuk kumpul bersama?",reservasi,tanya_info,N6,multi_maksud,booking Mezanin: gathering tim kantor\
+43,"Kalau tanggal 13-14 Desember Teras House masih kosong berapa unit ya? Kami rombongan dari Tangerang, kemungkinan enam orang.",cek_ketersediaan,-,N6,biasa,tanya kosong Teras House: tanya sisa unit yang ada\
+44,"Waalaikumsalam, selamat sore kak. Apakah ada spot foto yang menarik di sekitar penginapan? Rencananya mau bikin foto keluarga saat liburan nanti.",tanya_info,-,N2,biasa,ada spot foto di area homestay\
+45,"Mohon izin, apabila kami membawa seekor anjing berukuran besar untuk menemani perjalanan, apakah diperkenankan menginap di tempat Bapak? Kami ingin meminta persetujuan terlebih dahulu.",hubungi_admin,-,N4,biasa,izin membawa hewan peliharaan besar\
+46,"Kalau Mezanin buat tanggal 20 Desember masih available berapa kamar kak? Kalau ada yang kosong sekalian mau tahu tarif weekend-nya.",cek_ketersediaan,tanya_info,N1,multi_maksud,tanya kosong Mezanin: tanya sisa unit yang ada\
+47,"Selamat berpuasa ya Pak Taufiq, semoga selalu diberi kesehatan dan kelancaran usahanya.",lainnya,-,N7,biasa,selamat menjalankan ibadah puasa\
+48,"Saya ingin booking Teras House tanggal 27 sampai 28 Desember untuk liburan keluarga. Kami berlima dari Cilegon dan rencana tiba sekitar pukul 15.00. Tolong dibantu proses pemesanannya, Pak.",reservasi,-,N4,biasa,booking Teras House: liburan keluarga akhir pekan\
+49,"kak kalau bayar pas sampe aja bisa? atau wajib dp dulu nih",tanya_info,-,N5,typo_singkatan,apakah bisa bayar di tempat saat tiba\
+50,"Assalamualaikum, saya ingin memastikan apakah penginapan ini berada tepat di tepi laut atau harus menyeberang jalan dahulu untuk menuju pantai?",tanya_info,-,N4,biasa,lokasi homestay di sisi laut atau sisi jalan\
+51,"Permisi min, kalau tanggal 31 Desember untuk Mezanin masih ada unit kosong? Kami berempat dan belum fix mau menginap di sana.",cek_ketersediaan,-,N3,biasa,tanya kosong Mezanin: malam tahun baru\
+52,"Kak, boleh minta kontak admin yang bisa ditelepon? Saya kurang nyaman kalau harus menjelaskan semuanya lewat bot, ingin bicara langsung dengan orangnya.",hubungi_admin,-,N2,biasa,minta nomor WhatsApp lain selain bot ini

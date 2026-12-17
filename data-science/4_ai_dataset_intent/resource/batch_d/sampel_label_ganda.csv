@@ -1,0 +1,81 @@
+id,text,label_kedua,catatan
+gen2_1_29,"Assalamualaikum kak, saya ingin memesan kamar Teras House untuk tanggal 31 Desember. Jumlah keluarga kami lima orang, dan kalau masih tersedia mohon sekalian dicatat atas nama Hendra.",reservasi,
+gen4_1_06,eh iya min makasih yaa info nya,lainnya,
+gen4_3_28,"min saya mau pesen teras house buat ortu saya, tanggal 21 desember. langsung transfer dp ya. minta no rek",reservasi,
+gen2_3_40,"Saya sudah pesan kamar nomor 2 atas nama Lilis untuk tanggal 10 Desember. Nanti yang datang check-in adalah adik saya, Rina Puspita, karena saya berhalangan. Mohon dibantu agar tidak ada kendala saat kedatangan.",hubungi_admin,"Pesanan sudah ada, minta bantuan agar tamu pengganti tidak terkendala (perubahan/permintaan khusus)."
+gen1_1_29,"Selamat pagi semua, semoga hari ini lancar rezekinya 😊🌿",lainnya,
+gen4_4_09,kak mau nanya kamar mezanin buat hari biasa minggu depan masih kosong ga? tanggal 9 sampe 10,cek_ketersediaan,
+gen4_0_ulan_3,"pak saya mau minta tolong dicatat ya, saya minta kamar lantai bawah soalnya bawa anak kecil sama orang tua",hubungi_admin,Permintaan khusus (kamar lantai bawah); bisa juga dibaca sebagai catatan reservasi.
+gen3_1_49,Kamar AC ada yang kosong hari Selasa sampai Rabu minggu depan?,cek_ketersediaan,
+gen2_4_21,Kurs dolar hari ini berapa rupiah ya? Lagi mau hitung uang untuk perjalanan.,lainnya,
+gen4_2_13,min mau tanya teras house buat sabtu minggu bulan depan masih kosong ga? rencananya aku sama keluarga mau nginep,cek_ketersediaan,
+gen4_1_13,"mas mau tanya, biaya kursus bahasa inggris di anyer itu kisaran berapa ya? anak saya mau ikut",lainnya,Kursus bahasa Inggris di luar usaha homestay.
+gen3_3_15,kamar kipas udh penuh blm tgl 3 jan,cek_ketersediaan,
+gen2_0_ulan_8,"Mbak, apakah tersedia dapur atau area memasak yang bisa digunakan bersama oleh tamu?",tanya_info,
+gen1_4_45,"Halo min, saya mau lapor nih mobil bus medium rombongan kami bakal parkir di homestay dua hari penuh dari Sabtu sampai Minggu. Sekalian mau tanya akses jalannya muat kan ya buat bus medium?",tanya_info,"Ada kata lapor, tapi isinya parkir bus dan akses jalan."
+gen2_3_41,"Tolong kasih nomor rekeningnya kak, saya mau booking Standard Kipas tanggal 15 Desember dan langsung bayar DP sekarang.",reservasi,
+gen3_1_46,"Saya mau pesan kamar AC buat keponakan, mereka baru nikah jadi bulan madu tgl 5-6 Januari. Booking dulu ya kak, sekalian check in nya mulai jam berapa?",reservasi,
+gen1_2_14,"Selamat pagi, saya Bu Endang guru dari SMPN 2 Pandeglang. Kami berencana bawa rombongan guru dan panitia studi tur sekitar 15 orang bulan depan, apakah bisa dibantu harga khusus rombongan sekolah ya pak?",hubungi_admin,Minta harga khusus rombongan (nego).
+gen1_4_28,"Kak, remote TV di kmr 2 rusak nih ga bs ganti channel sm sekali, tlg bantu gantiin dong.",hubungi_admin,
+gen1_3_03,"Mas tolong dong ini di kamar 6 ada kecoa gede banget keluar dari kamar mandi, istri saya sampe teriak2. Bisa minta tolong disemprot atau dibersihin sekarang gak ya?",hubungi_admin,
+gen3_3_20,"Mau tanya min, kalo bayar DP pake gopay kena biaya tambahan gak? soalnya sy gak punya m-banking",tanya_info,
+gen4_4_51,"halo min, syarat identitas saat check in apa aja ya? cukup ktp atau perlu sim juga?",tanya_info,
+gen4_1_51,"min mau tanya, ada rekomendasi saham yang bagus ga buat investasi jangka panjang?",lainnya,
+gen1_2_28,"Halo min, di halaman penginapan ada spot atau alat panggangan buat bakar-bakar ikan gak ya? Rencananya malam mau bikin acara barbeque kecil-kecilan.",tanya_info,
+gen1_1_24,"Siang kak, boleh minta video call sebentar gak sama admin di sana? Saya mau liat kondisi asli kamar Teras House nya dulu sebelum saya putusin buat bawa rombongan kantor minggu depan.",hubungi_admin,Minta video call dengan admin.
+gen2_1_11,"Kak, mau booking Teras House buat weekend ini tanggal 12-13 Desember. Kami sekeluarga berenam dari Serang, kalau bisa langsung dicatat dulu ya.",reservasi,
+gen2_1_27,"Kak saya ada booking lewat Traveloka atas nama Rani tgl 20 Desember, mau minta tolong ubah langsung lewat sini bisa? Biar gak perlu proses dari aplikasi lagi.",hubungi_admin,Ubah pesanan yang sudah ada.
+gen4_0_ulan_10,"seru banget nginep disini, anak anak seneng. makasih 33homestay 🙏",lainnya,
+gen4_1_10,ya udah deh min gapapa makasih infonya,lainnya,
+gen4_0_ulan_26,"kak saya mau pesen teras house buat acara kumpul tim kantor, sekitar 6 orang. tanggal 15 november. langsung dp ya",reservasi,
+gen3_1_52,sarapan termasuk gak kak?,tanya_info,
+gen1_2_39,"Waduh maaf banget salah kirim chat, harusnya ke grup kantor 🙏",lainnya,
+gen2_0_ulan_15,mezanin tanggal 15 januari masih kosong?,cek_ketersediaan,
+gen3_3_11,"Assalamualaikum Pak, saya mau pesan Teras House untuk 2 malam berturut-turut, tanggal 3 dan 4 Januari. Rombongan 6 orang keluarga dari Bogor. Mohon dikirimkan nomor rekening untuk DP nya, terima kasih",reservasi,
+gen3_3_50,"Kak, bisa ga yang di rumah bayar pake e-wallet? ada tambahan biaya gak",tanya_info,"Cara bayar umum; frasa ""yang di rumah"" kurang jelas."
+gen3_4_36,"Assalamualaikum Pak, saya ingin melamar calon istri saya di homestay Bapak. Apakah diizinkan memasang dekorasi di dalam kamar? Mohon izinnya.",hubungi_admin,Dekorasi lamaran adalah permintaan khusus; bisa dibaca tanya kebijakan umum.
+gen1_4_47,"Kak, sori bgt DP sy lewat dikit dr 24 jam krn td sibuk di kantor. Msh bs dilanjut ga ya bookingannya? Skrg lsg sy tf nih.",hubungi_admin,"DP terlambat pada pesanan yang sudah ada, minta kelonggaran."
+gen3_1_32,"Halo kak, ini Pak Hendro yang lagi nginep di kamar 2. Listrik di kamar padam sejak 15 menit lalu, tapi kamar sebelah nyala. Mohon dicek yaa",hubungi_admin,
+gen2_0_ulan_13,min bisa check in jam 12 siang ga ya? ada keperluan jadi pengen masuk lebih awal,tanya_info,Tanya jam check-in; bisa juga permintaan khusus check-in awal.
+gen4_2_10,"min saya mau booking kamar AC buat liburan keluarga akhir pekan ini, tanggal 14 15. langsung transfer dp ya",reservasi,
+gen2_3_20,"Pak, apakah ada dua unit Mezanin yang letaknya bersebelahan untuk tanggal 14 Februari? Kami dua keluarga dan ingin kamar yang berdekatan.",cek_ketersediaan,
+gen3_3_17,"Halo min, aku sama 3 temen dari Jogja naik kereta, turun di stasiun Cilegon tgl 8 Jan. Mau booking Mezanin 2 malam ya, atas nama Salsa. Nanti DP nya transfer kemana?",reservasi,
+gen3_2_08,min kmr nya dpt brp bantal sm selimut? kita ber4 di mezanin,tanya_info,
+gen2_1_19,Buat Teras House tgl 31 des masih ada gak min? Kalau kosong saya mau booking sekalian transfer DP hari ini,cek_ketersediaan,Kalau kosong langsung booking tetap cek.
+gen2_1_17,"Selamat menjalankan ibadah puasa, semoga lancar selalu 🙏",lainnya,
+gen2_2_29,"Saya ingin menanyakan apakah tamu dari luar yang tidak menginap diperbolehkan masuk ke area penginapan. Adik saya mungkin akan berkunjung sebentar, sekaligus apakah ada batas waktu kunjungannya?",tanya_info,
+gen4_2_07,"selamat siang, saya mau memesan Mezanin tiga kamar sekaligus untuk keluarga besar. tanggal 26 desember. mohon dibantu ya",reservasi,
+gen2_4_39,"Ada info harga tiket masuk wisata di daerah Yogyakarta? Bukan Anyer, rencananya mau liburan ke sana.",lainnya,Wisata Yogyakarta di luar usaha.
+gen4_2_17,"halo, saya mau tanya untuk kamar mezanin yang lantai bawah masih ada ga ya? soalnya orang tua saya gak bisa naik tangga",cek_ketersediaan,Tanya kamar lantai bawah kosong tanpa tanggal; bisa juga tanya info.
+gen2_4_16,"Teman saya nanti menyusul ya kak, kemungkinan datang agak malam. Saya kabari dulu.",hubungi_admin,"Kabar tamu menyusul malam hari; tanpa permintaan jelas, bisa juga lainnya."
+gen3_4_10,"Permisi, di area homestay apakah ada toilet umum yang bisa dipakai pengunjung yang tidak menginap?",tanya_info,
+gen3_1_10,"Selamat sore, apakah kamar Standard Room Kipas kosong tanggal 23 Januari untuk 2 orang? Kalau ada langsung kami booking.",cek_ketersediaan,Kalau ada langsung booking tetap cek.
+gen4_4_21,"salam buat pak taufiq ya min, saya titip salam dari mas adi yang dulu sering nginep disana",lainnya,
+gen4_1_02,"Halo Pak Taufiq, saya Rina dari Bandung. Saya mau tanya tarif Standard Room AC untuk hari biasa itu berapa ya? Kalau bisa sekalian info fasilitasnya. Terima kasih.",tanya_info,
+gen2_1_49,kak kalau bayar pas sampe aja bisa? atau wajib dp dulu nih,tanya_info,
+gen2_1_06,"kak mau booking kamar AC buat reuni alumni SMA tgl 20 desember, total 2 orang yang nginep. Tolong dibantu reservasinya",reservasi,
+gen2_4_13,"Min, bisa dibantu cek pesanan saya? Saya lupa tanggal booking-nya, takut salah ingat. Nama pemesan Rina.",hubungi_admin,Status pesanan yang sudah ada.
+gen4_1_19,"pak saya mau pesen teras house buat long weekend tanggal merah nanti, tanggal 25 sampe 27. langsung dp ya pak",reservasi,
+gen2_1_09,Untuk Mezanin tanggal 28 Desember masih tersedia berapa unit ya? Kalau ada yang kosong saya mau tahu pilihannya dulu.,cek_ketersediaan,
+gen1_3_25,Di 33HomeStay pembayarannya bisa pakai apa aja ya? Bisa QRIS atau transfer bank aja?,tanya_info,
+gen2_1_23,"Saya ingin meminta izin membawa anjing golden retriever saat menginap tanggal 15 Desember. Ukurannya cukup besar, jadi saya ingin memastikan langsung kepada pengelola apakah diperbolehkan.",hubungi_admin,"Izin bawa anjing, minta dipastikan pengelola (permintaan khusus)."
+gen4_0_ulan_38,bang mezanin minggu depan masih ada ga? kalo kosong lsg ambil,cek_ketersediaan,
+gen2_0_ulan_16,kak masih bisa booking mezanin untuk malam ini? saya mau langsung pesan kalau tersedia 🙏,cek_ketersediaan,
+gen3_1_51,"Min, kami komunitas motor dari Bogor, 8 orang touring ke Anyer tgl 12-13 Des. Mau booking 4 kamar AC ya, parkir motornya muat kan? Kirim no rek DP nya.",reservasi,
+gen3_3_18,"Selamat siang. Kamar kipas ready tidak untuk malam tahun baru, 31 Desember? Kami 2 orang.",cek_ketersediaan,
+gen1_4_09,"Mba, untuk libur sekolah satu minggu dari tanggal 22 sampai 28 Juni nanti kamar Mezanin masih kosong gak ya? Kalau masih ada mau langsung saya booking buat keluarga.",cek_ketersediaan,
+gen1_4_16,"Permisi, apotek terdekat dari jalan raya Anyer bukanya sampai jam berapa ya?",lainnya,Apotek di luar usaha.
+gen3_1_50,"Assalamualaikum, apakah kamar kipas yang berada di lantai bawah masih kosong pada tanggal 29 Desember? Saya sudah lanjut usia, kurang kuat naik tangga.",cek_ketersediaan,
+gen1_4_04,"Halo min, saya mau booking kamar Mezanin buat malam tahun baru tanggal 31 Desember ya. Buat 4 orang temen-temen kuliah dari Serang, tolong di-keep ya kak, nanti malam saya transfer DP nya.",reservasi,
+gen3_1_45,"Permisi, saya ingin bertanya. Bila membawa satu orang tambahan, apakah dikenakan biaya untuk kasurnya? Terima kasih sebelumnya.",tanya_info,
+gen1_3_02,Ok siap noted min 👍,lainnya,
+gen4_1_15,"selamat siang, mohon maaf mengganggu. Saya ingin menanyakan apakah kamar Standard Room AC masih tersedia untuk besok malam? Saya berencana menginap bersama suami.",cek_ketersediaan,
+gen3_1_09,"wah keren bgt tempatnya, fotonya bagus2 😍",lainnya,
+gen2_1_35,min DP buat booking itu paling sedikit brp persen ya? kalau 50% berarti sisanya pas check in?,tanya_info,
+gen2_1_32,"Ada sisa Mezanin untuk tanggal 31 Desember nggak ya? Kami berempat, kalau tersedia boleh info harga akhir tahunnya juga.",cek_ketersediaan,"Ada tanya harga juga, tapi maksud utama cek kamar."
+gen3_1_08,Nama: Aldi Firmansyah / Kota: Tangerang / Tgl: 14 Des 1 malam / kamar kipas 2 org,reservasi,Kirim data pemesanan.
+gen3_3_40,"Min, dompet saya tertinggal di kamar 1 waktu check-out tadi siang. Warna hitam isi KTP sama kartu ATM. Tolong dicek ya, saya udah di jalan pulang ke Bekasi",hubungi_admin,
+gen2_3_13,"Permisi kak, check-in paling pagi bisa jam berapa ya? Kalau kami sampai sekitar jam 11 siang apakah sudah boleh masuk kamar?",tanya_info,
+gen4_4_18,"min tolong segera balas ke nomor saya ya, saya butuh konfirmasi cepat soal kamar. penting banget",hubungi_admin,
+gen4_2_05,"kak saya mau tanya, apakah ada kamar yang ramah lansia? orang tua saya sudah sepuh jadi gak bisa naik tangga",tanya_info,
+gen3_4_30,tes tes 123,lainnya,Pesan uji.

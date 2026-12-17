@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"minta kontak teras house langsung",hubungi_admin,-,P1,singkat,minta nomor Teras House langsung karena lokasinya terpisah
+2,"Assalamualaikum, boleh minta nomor penjaga Teras House langsung supaya nanti tidak bingung cari lokasinya yang terpisah?",hubungi_admin,-,P2,biasa,minta nomor Teras House langsung karena lokasinya terpisah
+3,"bisa share nomor hp pengelola teras house langsung soalnya lokasinya beda tempat kan btw parkir mobil muat berapa",hubungi_admin,tanya_info,P4,multi_maksud,minta nomor Teras House langsung karena lokasinya terpisah
+4,"Karena unit Teras House lokasinya terpisah dari bangunan utama, apakah saya bisa mendapatkan nomor WhatsApp penanggung jawabnya secara langsung?",hubungi_admin,-,P5,biasa,minta nomor Teras House langsung karena lokasinya terpisah
+5,"Selamat siang, mohon informasi nomor kontak langsung pengelola Teras House mengingat lokasinya terpisah dari area utama 33HomeStay.",hubungi_admin,-,P8,biasa,minta nomor Teras House langsung karena lokasinya terpisah
+6,"dp udh msk tp tagihan blm kepotong",hubungi_admin,-,P1,typo_singkatan,DP sudah masuk tetapi total tagihan belum dikurangi DP
+7,"Saya sudah transfer DP kemarin atas nama Hendra, tapi di rincian tagihan yang dikirim totalnya belum dikurangi DP.",hubungi_admin,-,P3,biasa,DP sudah masuk tetapi total tagihan belum dikurangi DP
+8,"Mohon dicek kembali tagihan kamar saya tanggal 18 nanti, DP setengahnya sudah masuk rekening namun sisa pembayaran masih tertulis penuh.",hubungi_admin,-,P5,biasa,DP sudah masuk tetapi total tagihan belum dikurangi DP
+9,"uang dp ku udah masuk ya kak tp tagihannya kok belum dipotong btw check out jam 11 kan",hubungi_admin,tanya_info,P7,multi_maksud,DP sudah masuk tetapi total tagihan belum dikurangi DP
+10,"Selamat pagi, saya ingin konfirmasi bahwa DP atas nama Rina sudah dibayarkan tetapi nominal tagihan belum dipotong.",hubungi_admin,-,P8,biasa,DP sudah masuk tetapi total tagihan belum dikurangi DP
+11,"Permisi, kami dari komunitas ibu-ibu pengajian berencana mengadakan retreat tiga hari, apa bisa menyewa seluruh kamar sekaligus?",hubungi_admin,-,P2,biasa,sewa seluruh kamar untuk retreat komunitas tiga hari
+12,"mau sewa smua kmr buat retreat 3hr",hubungi_admin,-,P3,typo_singkatan,sewa seluruh kamar untuk retreat komunitas tiga hari
+13,"Rencananya komunitas kami mau book semua kamar buat retreat 3 hari bulan depan, sekalian tanya di sini tidak ada sarapan ya?",hubungi_admin,tanya_info,P4,multi_maksud,sewa seluruh kamar untuk retreat komunitas tiga hari
+14,"Saya koordinator komunitas fotografi, ingin mengajukan sewa seluruh unit 33HomeStay selama tiga hari untuk kegiatan retreat akhir bulan nanti.",hubungi_admin,-,P6,biasa,sewa seluruh kamar untuk retreat komunitas tiga hari
+15,"Kami membutuhkan penawaran khusus untuk penyewaan seluruh kamar selama tiga hari dalam rangka kegiatan retreat komunitas kami.",hubungi_admin,-,P8,biasa,sewa seluruh kamar untuk retreat komunitas tiga hari
+16,"beda tarif kipas weekday sm weekend",tanya_info,-,P1,singkat,selisih tarif Standard Kipas hari kerja dan akhir pekan
+17,"Assalamualaikum, mau tanya selisih harga kamar Standard Kipas kalau menginap di hari kerja dibanding akhir pekan itu bagaimana ya?",tanya_info,-,P2,biasa,selisih tarif Standard Kipas hari kerja dan akhir pekan
+18,"slisih trf kmr kipas weekday weekend brp",tanya_info,-,P3,typo_singkatan,selisih tarif Standard Kipas hari kerja dan akhir pekan
+19,"Apakah tarif kamar Standard Kipas pada hari kerja dan akhir pekan berbeda jauh, atau hanya selisih sedikit saja?",tanya_info,-,P5,biasa,selisih tarif Standard Kipas hari kerja dan akhir pekan
+20,"Tarif Standard Kipas hari biasa sama akhir pekan bedanya gimana ya kak, oh iya di sekitar sini tempat beli pulsa listrik dekat gak?",tanya_info,lainnya,P7,multi_maksud,selisih tarif Standard Kipas hari kerja dan akhir pekan
+21,"Kalau nanti sudah bayar DP, pelunasannya apa boleh dibayar tunai waktu sampai di lokasi atau wajib transfer?",tanya_info,-,P2,biasa,pelunasan boleh tunai saat tiba atau harus transfer
+22,"sisa pembayaran nanti boleh cash pas check in atau harus transfer ya btw tarif tol merak sekarang naik gak",tanya_info,lainnya,P4,multi_maksud,pelunasan boleh tunai saat tiba atau harus transfer
+23,"Untuk aturan pelunasan setelah DP, apakah tamu diperbolehkan membayar secara tunai saat tiba atau seluruhnya harus melalui transfer bank?",tanya_info,-,P5,biasa,pelunasan boleh tunai saat tiba atau harus transfer
+24,"pelunasan boleh tunai atau transfer",tanya_info,-,P6,singkat,pelunasan boleh tunai saat tiba atau harus transfer
+25,"Selamat sore, mohon info apakah pelunasan biaya menginap dapat dilakukan tunai saat kedatangan atau harus melalui transfer.",tanya_info,-,P8,biasa,pelunasan boleh tunai saat tiba atau harus transfer
+26,"di kmr ada smart tv netflix",tanya_info,-,P1,typo_singkatan,smart TV dan Netflix di kamar
+27,"Di kamar udah ada smart TV yang support Netflix belum ya, sekalian nanya jadwal bus dari terminal terdekat jam berapa aja?",tanya_info,lainnya,P4,multi_maksud,smart TV dan Netflix di kamar
+28,"Mau memastikan fasilitas kamar, apakah semua unit sudah dilengkapi smart TV dan akses Netflix untuk tamu?",tanya_info,-,P6,biasa,smart TV dan Netflix di kamar
+29,"di kamar tersedia smart tv sama netflix gak ya kak buat nonton santai malem malem 😊",tanya_info,-,P7,biasa,smart TV dan Netflix di kamar
+30,"Apakah fasilitas di dalam kamar mencakup smart TV serta layanan streaming Netflix yang dapat digunakan tamu?",tanya_info,-,P8,biasa,smart TV dan Netflix di kamar
+31,"jdwal kreta lokal merak rangkas brp",lainnya,-,P1,typo_singkatan,jadwal KRL atau kereta lokal antar kota
+32,"Mau tanya jadwal keberangkatan kereta lokal dari Rangkasbitung menuju Merak yang paling pagi jam berapa ya?",lainnya,-,P3,biasa,jadwal KRL atau kereta lokal antar kota
+33,"info jadwal krl atau commuter line dari tanah abang yang nyambung ke kereta lokal sore ini dong",lainnya,-,P4,biasa,jadwal KRL atau kereta lokal antar kota
+34,"jadwal kereta lokal paling malam",lainnya,-,P6,singkat,jadwal KRL atau kereta lokal antar kota
+35,"Halo kak, tahu jadwal kereta lokal antar kota jurusan Merak untuk hari Minggu pagi gak? 🙏",lainnya,-,P7,biasa,jadwal KRL atau kereta lokal antar kota
+36,"rekomen drakor ato film yg seru",lainnya,-,P1,typo_singkatan,rekomendasi drama atau film yang bagus
+37,"Permisi, barangkali punya rekomendasi film keluarga yang bagus dan aman ditonton bersama anak-anak di akhir pekan?",lainnya,-,P2,biasa,rekomendasi drama atau film yang bagus
+38,"Apakah ada rekomendasi drama seri bertema detektif atau misteri yang alurnya rapi dan layak ditonton saat waktu luang?",lainnya,-,P5,biasa,rekomendasi drama atau film yang bagus
+39,"kasih rekomendasi film komedi yang lucu dong kak lagi bingung mau nonton apa malam ini 😂",lainnya,-,P7,biasa,rekomendasi drama atau film yang bagus
+40,"Boleh minta rekomendasi film dokumenter atau drama sejarah yang berkualitas untuk ditonton pada hari libur nanti?",lainnya,-,P8,biasa,rekomendasi drama atau film yang bagus
+41,"Assalamualaikum, saya Bu Dewi mau pesan Teras House untuk dua orang Sabtu ini, rencana check-in jam 15.00.",reservasi,-,P2,biasa,booking Teras House dua orang akhir pekan dengan nama dan jam check-in
+42,"Saya Bambang ingin booking Teras House untuk 2 orang akhir pekan tanggal 19 Desember, perkiraan tiba jam 14.30.",reservasi,-,P3,biasa,booking Teras House dua orang akhir pekan dengan nama dan jam check-in
+43,"mau booking teras house 2 org buat sabtu minggu atas nama dimas check in jam 16.00 btw bayar dp bisa qris kan",reservasi,tanya_info,P4,multi_maksud,booking Teras House dua orang akhir pekan dengan nama dan jam check-in
+44,"Atas nama Nugroho, saya pesan unit Teras House untuk dua tamu akhir pekan depan, jadwal check-in pukul 14.00 tepat.",reservasi,-,P6,biasa,booking Teras House dua orang akhir pekan dengan nama dan jam check-in
+45,"mau booking teras house buat berdua minggu ini atas nama sari check in sekitar jam 3 sore ya",reservasi,-,P7,biasa,booking Teras House dua orang akhir pekan dengan nama dan jam check-in
+46,"standard ac malam ini kosong",cek_ketersediaan,-,P1,singkat,kosong Standard AC malam ini
+47,"kmr std ac mlm ni ada",cek_ketersediaan,-,P3,typo_singkatan,kosong Standard AC malam ini
+48,"Apakah masih ada kamar tipe Standard AC yang kosong untuk menginap satu malam mulai malam ini?",cek_ketersediaan,-,P5,biasa,kosong Standard AC malam ini
+49,"Selamat sore, mohon dicek apakah kamar Standard AC tersedia untuk check-in malam ini.",cek_ketersediaan,-,P6,biasa,kosong Standard AC malam ini
+50,"standard ac buat malam ini masih kosong gak kak kalau ada aku langsung booking sekarang buat 2 orang",cek_ketersediaan,reservasi,P7,multi_maksud,kosong Standard AC malam ini
