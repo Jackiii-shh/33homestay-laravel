@@ -5,22 +5,28 @@
 @section('content')
 @php $inp = 'rounded-xl border-slate-300 text-sm focus:border-brand-500 focus:ring-brand-500'; $card = 'rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200'; @endphp
 
-<form method="GET" class="grid gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:grid-cols-2 lg:grid-cols-5">
-    <label class="text-xs font-semibold text-slate-500">Dari<input type="date" name="from" value="{{ $from->toDateString() }}" class="{{ $inp }} mt-1 w-full"></label>
-    <label class="text-xs font-semibold text-slate-500">Sampai<input type="date" name="to" value="{{ $to->toDateString() }}" class="{{ $inp }} mt-1 w-full"></label>
-    <label class="text-xs font-semibold text-slate-500">Metode
-        <select name="method" class="{{ $inp }} mt-1 w-full"><option value="">Semua</option>
-            @foreach (\App\Models\Payment::METHODS as $k => $l)<option value="{{ $k }}" @selected(request('method') === $k)>{{ $l }}</option>@endforeach
-        </select></label>
-    <label class="text-xs font-semibold text-slate-500">Dicatat oleh
-        <select name="user" class="{{ $inp }} mt-1 w-full"><option value="">Semua</option>
-            @foreach ($staff as $u)<option value="{{ $u->id }}" @selected((string) request('user') === (string) $u->id)>{{ $u->name }}</option>@endforeach
-        </select></label>
-    <div class="flex flex-wrap items-end gap-2">
-        <button class="rounded-xl bg-forest-800 px-5 py-2 text-sm font-bold text-white hover:bg-forest-900 transition">Terapkan</button>
-        <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 transition">
-            <x-icon name="clipboard-list" class="h-4 w-4 text-slate-400" />
-            <span>Ekspor CSV</span>
+<form method="GET" class="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 xl:flex-row xl:items-end">
+    <div class="grid flex-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <label class="text-xs font-semibold text-slate-500">Dari<input type="date" name="from" value="{{ $from->toDateString() }}" class="{{ $inp }} mt-1 w-full"></label>
+        <label class="text-xs font-semibold text-slate-500">Sampai<input type="date" name="to" value="{{ $to->toDateString() }}" class="{{ $inp }} mt-1 w-full"></label>
+        <label class="text-xs font-semibold text-slate-500">Metode
+            <select name="method" class="{{ $inp }} mt-1 w-full"><option value="">Semua</option>
+                @foreach (\App\Models\Payment::METHODS as $k => $l)<option value="{{ $k }}" @selected(request('method') === $k)>{{ $l }}</option>@endforeach
+            </select></label>
+        <label class="text-xs font-semibold text-slate-500">Dicatat oleh
+            <select name="user" class="{{ $inp }} mt-1 w-full"><option value="">Semua</option>
+                @foreach ($staff as $u)<option value="{{ $u->id }}" @selected((string) request('user') === (string) $u->id)>{{ $u->name }}</option>@endforeach
+            </select></label>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 xl:flex-nowrap xl:shrink-0">
+        <button class="rounded-xl bg-forest-800 px-4 py-2 text-sm font-bold text-white hover:bg-forest-900 transition whitespace-nowrap">Terapkan</button>
+        <a href="{{ request()->fullUrlWithQuery(['export' => 'xlsx']) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3.5 py-2 text-sm font-bold text-emerald-800 ring-1 ring-inset ring-emerald-600/25 hover:bg-emerald-100 transition whitespace-nowrap">
+            <x-icon name="file-check" class="h-4 w-4 flex-shrink-0 text-emerald-700" />
+            <span>Excel (.xlsx)</span>
+        </a>
+        <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-sm font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 transition whitespace-nowrap">
+            <x-icon name="clipboard-list" class="h-4 w-4 flex-shrink-0 text-slate-400" />
+            <span>CSV</span>
         </a>
     </div>
 </form>

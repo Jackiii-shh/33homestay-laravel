@@ -1,0 +1,93 @@
+{
+ "set": "uji",
+ "tanggal": "2026-12-11 02:01",
+ "model_embedding": "gemini-embedding-001",
+ "dim": 768,
+ "jumlah_berjawaban": 82,
+ "jumlah_tidak_ada": 19,
+ "metode": {
+  "tfidf": {
+   "hit_at_1": 70,
+   "hit_at_3": 77,
+   "auc_ada_vs_tidak": 0.7709
+  },
+  "embedding": {
+   "hit_at_1": 78,
+   "hit_at_3": 81,
+   "auc_ada_vs_tidak": 0.9005
+  },
+  "gabungan": {
+   "hit_at_1": 75,
+   "hit_at_3": 81,
+   "auc_ada_vs_tidak": 0.8402
+  }
+ },
+ "konteks_produksi": "gabungan (RRF) 4 entri teratas; ditetapkan sebelum set uji dijalankan",
+ "gagal_embedding_peringkat_1": [
+  {
+   "q": "jumlah kamar di 33homestay",
+   "harap": [
+    "kamar"
+   ],
+   "embedding_top3": [
+    "lokasi",
+    "kamar",
+    "kapasitas"
+   ],
+   "tfidf_top3": [
+    "lokasi",
+    "kamar",
+    "fasilitas"
+   ]
+  },
+  {
+   "q": "kalo kami berempat muat di mezanin",
+   "harap": [
+    "kapasitas"
+   ],
+   "embedding_top3": [
+    "harga",
+    "kapasitas",
+    "kamar"
+   ],
+   "tfidf_top3": [
+    "harga",
+    "fasilitas",
+    "kamar"
+   ]
+  },
+  {
+   "q": "kapasitas kamar kipas",
+   "harap": [
+    "kapasitas"
+   ],
+   "embedding_top3": [
+    "fasilitas",
+    "harga",
+    "kamar"
+   ],
+   "tfidf_top3": [
+    "kapasitas",
+    "harga",
+    "fasilitas"
+   ]
+  },
+  {
+   "q": "mau refund uang saya",
+   "harap": [
+    "NONE",
+    "batal"
+   ],
+   "embedding_top3": [
+    "nego",
+    "batal",
+    "aturan"
+   ],
+   "tfidf_top3": [
+    "nego",
+    "layanan",
+    "dp"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"assalamualaikum min, mau tanya kamar standard AC yang 270rb itu masih ada buat hari ini? soalnya aku sama temen mau nginap malam ini juga, tp blm fix banget sih. kalau ada aku langsung booking deh",cek_ketersediaan,reservasi,N1,multi_maksud,tanya kosong Standard Room AC: hari ini masih ada atau tidak
+2,"Halo Pak Taufiq, saya Rina dari Bandung. Saya mau tanya tarif Standard Room AC untuk hari biasa itu berapa ya? Kalau bisa sekalian info fasilitasnya. Terima kasih.",tanya_info,-,N4,biasa,tarif Standard Room AC hari biasa
+3,"min mau tanya, boking kamar harus lewat wa aja ya? apa bisa langsung di tempat",tanya_info,-,N1,typo_singkatan,apakah pemesanan harus lewat WhatsApp
+4,"Selamat ulang tahun 33HomeStay semoga makin ramai tamunya dan berkah selalu ya min",lainnya,-,N2,biasa,ucapan selamat ulang tahun untuk homestay
+5,"selamat malam, saya mau tanya soal jam operasional kantor pos yang di dekat anyer itu buka sampai jam berapa ya?",lainnya,-,N4,biasa,tanya jam operasional kantor pos
+6,"eh iya min makasih yaa info nya",lainnya,-,N1,typo_singkatan,ya sudah makasih
+7,"siang kak, saya mau booking Mezanin untuk tanggal 20 desember, langsung transfer DP ya. minta nomor rekeningnya",reservasi,-,N3,biasa,booking Mezanin: langsung transfer DP
+8,"halo min, mau tanya apakah ada layanan pijat atau spa di homestay? istri saya pengen relaksasi habis nyetir dari jakarta",tanya_info,-,N3,biasa,ada layanan pijat atau spa
+9,"Permisi, saya mau tanya. Untuk pemesanan kamar apakah harus melalui WhatsApp atau bisa datang langsung ke lokasi? Saya belum pernah menginap di sini jadi belum tahu prosedurnya.",tanya_info,-,N4,biasa,apakah pemesanan harus lewat WhatsApp
+10,"ya udah deh min gapapa makasih infonya",lainnya,-,N1,singkat,ya sudah makasih
+11,"bang mau nanya kamar kipas buat malam minggu depan masih ada ga? rencananya aku sama 2 temen mau nginap",cek_ketersediaan,-,N1,typo_singkatan,tanya kosong Standard Room Kipas: malam minggu depan
+12,"Min saya lagi nginep di kamar 3, dari tadi mau pesen makan atau minta tolong apa apa gak ada yang jaga sama sekali. Tolong diperhatikan dong",hubungi_admin,-,N8,biasa,keluhan tidak ada yang melayani saat menginap
+13,"mas mau tanya, biaya kursus bahasa inggris di anyer itu kisaran berapa ya? anak saya mau ikut",lainnya,-,N2,biasa,tanya biaya kursus bahasa Inggris
+14,"mba mau tanya dong tarif kamar AC yang hari biasa itu brp ya? sama kalau weekend beda ga harganya",tanya_info,-,N2,typo_singkatan,tarif Standard Room AC hari biasa
+15,"selamat siang, mohon maaf mengganggu. Saya ingin menanyakan apakah kamar Standard Room AC masih tersedia untuk besok malam? Saya berencana menginap bersama suami.",cek_ketersediaan,-,N4,biasa,tanya kosong Standard Room AC: besok malam
+16,"min saya mau pesen kamar kipas 3 sekaligus buat keluarga besar, tanggal 27 desember. bisa dibantu? langsung transfer dp aja",reservasi,-,N6,biasa,booking Standard Room Kipas: tiga kamar sekaligus untuk keluarga besar
+17,"Permisi min, saya mau tanya perbedaan lokasi antara Teras House dengan bangunan utama itu seperti apa ya? Apakah jauh atau masih dalam satu area?",tanya_info,-,N4,biasa,perbedaan lokasi Teras House dengan bangunan utama
+18,"kak mau nanya kamar AC yang 270 rebu hari ini ready gak? aku butuh buat malem ini, kalau kosong lsg ambil",cek_ketersediaan,reservasi,N1,multi_maksud,tanya kosong Standard Room AC: hari ini masih ada atau tidak
+19,"pak saya mau pesen teras house buat long weekend tanggal merah nanti, tanggal 25 sampe 27. langsung dp ya pak",reservasi,-,N6,biasa,booking Teras House: pesan untuk long weekend tanggal merah
+20,"Kak saya mau nanya, untuk pelunasan itu dilakukan kapan ya? Apakah saat check in atau sebelumnya?",tanya_info,-,N2,biasa,pelunasan dilakukan kapan
+21,"mba mau tanya soal jam kantor pos terdekat dari anyer, buka hari sabtu gak ya?",lainnya,-,N2,biasa,tanya jam operasional kantor pos
+22,"assalamualaikum min, saya mau booking kamar AC. langsung transfer DP aja. minta nomor rekening ya min",reservasi,-,N3,biasa,booking Standard Room AC: langsung transfer DP
+23,"teteh mau nanya, kamar kipas buat malam minggu depan sisa berapa unit ya? aku sama sodara mau nginap",cek_ketersediaan,-,N5,typo_singkatan,tanya kosong Standard Room Kipas: tanya sisa unit yang ada
+24,"pak selamat ulang tahun untuk 33homestay semoga tambah sukses dan ramai terus ya",lainnya,-,N2,biasa,ucapan selamat ulang tahun untuk homestay
+25,"halo, saya mau tanya. Kalau mau pesan kamar itu lewat WhatsApp saja ya atau bisa juga langsung ke lokasi? Terima kasih.",tanya_info,-,N2,biasa,apakah pemesanan harus lewat WhatsApp
+26,"mba saya mau booking teras house, ini data saya: nama Budi Santoso, dari Jakarta, tanggal 28 desember. langsung dp ya",reservasi,-,N3,biasa,booking Teras House: kirim data format nama, kota, tanggal
+27,"min ini saya lagi di jalan mau ke homestay, tapi saya belum tau lokasi persisnya. boleh minta share location? saya dari arah serang",hubungi_admin,-,N8,biasa,minta admin menelepon biro perjalanan saya
+28,"pak maaf, saya mau tanya. Kalau saya sudah pesan kamar untuk tanggal tertentu, apakah dp bisa dialihkan ke tanggal lain? Mohon penjelasannya.",hubungi_admin,-,N4,biasa,minta DP dialihkan ke tanggal lain untuk pesanan saya
+29,"halo min, saya mau tanya untuk kamar AC tanggal 5 sampai 7 desember masih ada gak ya? aku sama temen rencana nginap disitu",cek_ketersediaan,-,N1,biasa,tanya kosong Standard Room AC: rentang tanggal tertentu
+30,"Kak, saya mau tanya tarif kamar AC hari biasa berapa ya? Saya rencana mau menginap minggu depan.",tanya_info,-,N2,biasa,tarif Standard Room AC hari biasa
+31,"min ini saya udah sampe di depan homestay, gerbangnya ditutup. tolong dibukain ya",hubungi_admin,-,N8,singkat,minta admin menelepon biro perjalanan saya
+32,"mas, saya mau tanya. Anak saya mau ikut kursus bahasa inggris di dekat anyer, biayanya berapa ya kira-kira?",lainnya,-,N2,biasa,tanya biaya kursus bahasa Inggris
+33,"min, saya mau tanya dong perbedaan lokasi teras house sama bangunan utama, jaraknya jauh ga? soalnya bawa anak kecil",tanya_info,-,N3,biasa,perbedaan lokasi Teras House dengan bangunan utama
+34,"kakkk saya mau pesen kamar kipas buat malam minggu depan, masih ada ga? aku sm temen mau nginap",cek_ketersediaan,-,N1,typo_singkatan,tanya kosong Standard Room Kipas: malam minggu depan
+35,"Halooo min, mau tanya. Untuk pesan kamar harus lewat WhatsApp ya? Atau bisa langsung dateng ke lokasi? Makasih yaa",tanya_info,-,N1,typo_singkatan,apakah pemesanan harus lewat WhatsApp
+36,"bang, kamar kipas buat malam minggu depan masih ada ga? sisa berapa unit? aku mau ngajak sodara nginep",cek_ketersediaan,-,N5,typo_singkatan,tanya kosong Standard Room Kipas: tanya sisa unit yang ada
+37,"mba saya mau tanya pelunasan itu kapan ya? apakah pas check in atau sebelum? makasih",tanya_info,-,N2,biasa,pelunasan dilakukan kapan
+38,"min saya mau booking mezanin. langsung transfer DP ya. tolong kirim nomor rekeningnya",reservasi,-,N3,biasa,booking Mezanin: langsung transfer DP
+39,"kak saya mau nanya, untuk long weekend tanggal merah nanti, teras house masih bisa dipesan ga? rencananya tanggal 24 sampe 26",reservasi,-,N6,biasa,booking Teras House: pesan untuk long weekend tanggal merah
+40,"pak, saya mau pesen kamar kipas 3 sekaligus buat keluarga besar, tanggal 30 desember. bisa dibantu prosesnya? langsung dp",reservasi,-,N6,biasa,booking Standard Room Kipas: tiga kamar sekaligus untuk keluarga besar
+41,"min saya mau tanya tarif kamar AC hari biasa berapa ya? sama fasilitasnya apa aja",tanya_info,-,N2,biasa,tarif Standard Room AC hari biasa
+42,"kak, saya mau booking teras house. ini data saya: nama Siti Aminah, dari Bekasi, tanggal 29 desember. langsung transfer dp ya",reservasi,-,N2,biasa,booking Teras House: kirim data format nama, kota, tanggal
+43,"halo min, saya mau tanya soal kursus bahasa inggris untuk anak saya, biayanya berapa ya? lokasinya di anyer juga",lainnya,-,N2,biasa,tanya biaya kursus bahasa Inggris
+44,"min saya mau nanya kamar AC tanggal 10 sampe 12 desember masih kosong ga? aku sama keluarga mau nginap",cek_ketersediaan,-,N1,biasa,tanya kosong Standard Room AC: rentang tanggal tertentu
+45,"min tolong dong, saya mau tanya rincian tagihan saya. kok totalnya beda sama yang saya hitung ya?",hubungi_admin,-,N3,biasa,minta rincian tagihan karena total terasa berbeda
+46,"kak selamat ulang tahun ya buat 33homestay, semoga makin sukses dan banyak tamu",lainnya,-,N1,biasa,ucapan selamat ulang tahun untuk homestay
+47,"min mau nanya, buat pelunasan itu dilakuin kapan ya? pas check in atau gimana",tanya_info,-,N1,typo_singkatan,pelunasan dilakukan kapan
+48,"halo min, saya lagi nginep di kamar 5. dari tadi malam gak ada satupun staff yang jaga di depan. saya butuh bantuan tapi gak ada yang dateng",hubungi_admin,-,N8,biasa,keluhan tidak ada yang melayani saat menginap
+49,"mas saya mau tanya, ada ga layanan pijat atau spa disana? ibu saya mau relaksasi habis perjalanan jauh",tanya_info,-,N2,biasa,ada layanan pijat atau spa
+50,"pak saya mau minta tolong dicatat ya, saya minta kamar lantai bawah soalnya bawa anak kecil sama orang tua. kamar saya yang mana ya?",hubungi_admin,-,N6,biasa,minta dicatat permintaan khusus lantai bawah dan anak kecil
+51,"min mau tanya, ada rekomendasi saham yang bagus ga buat investasi jangka panjang?",lainnya,-,N1,biasa,rekomendasi saham yang bagus
+52,"saya mau komplain min, fasilitas kamar yang saya dapat gak sesuai sama foto di website. AC nya rusak dan kamar mandi kotor. tolong ada kompensasi",hubungi_admin,-,N8,biasa,minta kompensasi karena fasilitas tidak sesuai foto

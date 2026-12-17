@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Pak mau booking mezanin tgl 18 untuk keluarga 4 orang. Sekalian tanya bank terdekat buka sampai jam berapa ya?",reservasi,lainnya,P3,multi_maksud,booking mezanin keluarga 4 orang
+2,"Min kemarin akhir bulan saya nginep, AC kamar kurang dingin terus. Mohon dicek dulu sebelum ada tamu lain.",hubungi_admin,-,P5,biasa,keluhan pengalaman menginap lalu
+3,"Kak cek status pesanan atas nama Rina dong, udah dp belum ya?",hubungi_admin,-,P4,biasa,status pesanan atas nama tertentu
+4,"Mau booking weekend besok ya kak, ada room?",reservasi,-,P4,biasa,booking weekend/besok
+5,"Dp teras house 4 org ya",reservasi,-,P7,singkat,niat dp untuk tanggal tertentu
+6,"Maaf kak salah kirim, bukan nomor ini yang dituju.",lainnya,-,P2,biasa,salah kirim
+7,"Book 12/12 2org ya",reservasi,-,P4,singkat,booking langsung tipe+tanggal+orang
+8,"Kak mau booking weekend standard kipas buat rombongan 5-6 orang bisa ya?",reservasi,-,P2,biasa,booking weekend/besok
+9,"Bu aturan rokok sama bawa hewan peliharaan bagaimana ya? Kami 2 orang.",tanya_info,-,P2,biasa,aturan rokok/hewan/tamu luar/makanan
+10,"Kmr ac rdy gak kak? Yg kipas jg brp?",cek_ketersediaan,-,P7,typo_singkatan,per tipe
+11,"Min bs minta kontak owner gak? Perlu ngomong drt",hubungi_admin,-,P4,typo_singkatan,minta bicara owner/kontak admin
+12,"Ada kamar ready kak?",cek_ketersediaan,-,P4,biasa,ready saja tanpa detail
+13,"Parkir mobil ok?",tanya_info,-,P7,singkat,parkir
+14,"Mao tnya dulu pak",lainnya,-,P3,typo_singkatan,pembuka 'mau tanya' tanpa isi
+15,"Salah nomor",lainnya,-,P5,singkat,salah nomor
+16,"Min mau sewa smua kmr utk acara, bisa gak?",hubungi_admin,-,P6,typo_singkatan,sewa seluruh kamar/acara
+17,"Makasih banyak kak, semoga selalu sehat dan sukses ya.",lainnya,-,P4,biasa,terima kasih + doa
+18,"Mlmg mnggu ada kosong gak kak?",cek_ketersediaan,-,P1,typo_singkatan,malam minggu
+19,"Minta bukti legalitas dong",hubungi_admin,-,P7,singkat,minta bukti legalitas
+20,"Kak tgl 20-23 ada kosong? Fasilitas wifi bagus gak ya?",cek_ketersediaan,tanya_info,P6,multi_maksud,rentang tanggal
+21,"Apakah besok masih tersedia kamar Bapak?",cek_ketersediaan,-,P8,biasa,besok
+22,"Mau booking teras house ya pak, bs gak?",reservasi,-,P8,typo_singkatan,booking teras house
+23,"Untuk yang 250 itu ada wifi sama smart TV Netflix tidak Pak?",tanya_info,-,P8,biasa,wifi/smart TV/Netflix
+24,"Kak bisa kurang sedikit harganya tidak? Kami rombongan.",hubungi_admin,-,P2,biasa,nego harga
+25,"Terima kasih banyak atas pelayanannya.",lainnya,-,P8,biasa,terima kasih
+26,"Kamar nomor 2 masih kosong tidak kak?",cek_ketersediaan,-,P6,biasa,per nomor kamar
+27,"Budi Jakarta; 14.00; 11.00; mobil; 2 orang",reservasi,-,P1,biasa,formulir terisi tanpa label
+28,"Jam check in sama check out jam berapa kak?",tanya_info,-,P1,biasa,jam check-in/out
+29,"Saya ingin memesan 2 malam untuk pasangan Pak.",reservasi,-,P3,biasa,booking 2 malam pasangan
+30,"Kak kmrn 25 des di yg paling murah, AC nya rusak terus, mohon diperbaiki ya",hubungi_admin,-,P2,typo_singkatan,keluhan pengalaman menginap lalu
+31,"Ada kamar yang muat 4 orang ready tidak?",cek_ketersediaan,-,P5,biasa,per kapasitas 4 orang
+32,"Jarak ke Pantai Sambolo berapa?",tanya_info,-,P3,singkat,jarak ke Pantai Sambolo
+33,"Halo kak",lainnya,-,P4,biasa,sapaan saja
+34,"Lokasi tepatnya di mana kak? Ada patokan?",tanya_info,-,P5,biasa,lokasi/patokan/arah
+35,"Kak mau jualan kue kering, minat?",lainnya,-,P7,biasa,promosi jualan
+36,"Kamar mandinya di dalam atau luar kak? Buat keluarga",tanya_info,-,P4,biasa,kamar mandi
+37,"Pak mohon dikirimkan bukti legalitas untuk standard AC tanggal 31 des-2 jan.",hubungi_admin,-,P8,biasa,minta bukti legalitas
+38,"Cek status pesanan atas nama keluarga akhir bulan dong. Ada kamar kosong lagi gak?",hubungi_admin,cek_ketersediaan,P1,multi_maksud,status pesanan atas nama tertentu
+39,"Apakah tersedia sarapan atau laundry Pak? Antar jemput ke stasiun bagaimana?",tanya_info,-,P8,biasa,sarapan/laundry/antar jemput
+40,"Mau yang 300 ribu saja Pak.",reservasi,-,P3,biasa,booking via harga
+41,"Yg ada ac kosong?",cek_ketersediaan,-,P1,singkat,per fasilitas (ac/kipas)
+42,"Harga weekday dan weekend untuk yang ada ac beda berapa Pak? Kami 4 orang.",tanya_info,-,P3,biasa,harga weekday vs weekend
+43,"Sudah check out ya kak, terima kasih",lainnya,-,P7,biasa,sudah check out
+44,"Siap Pak",lainnya,-,P3,biasa,oke/siap
+45,"Yang 300 sabtu ini ready gak kak? Ada ac atau kipas?",cek_ketersediaan,-,P4,biasa,per fasilitas (ac/kipas)
+46,"Keluhan wifi kemarin udah diperbaiki belum kak? Jam buka SPBU deket situ berapa?",hubungi_admin,lainnya,P1,multi_maksud,tanya keluhan lama sudah diperbaiki
+47,"Selamat pagi kak",lainnya,-,P1,biasa,salam pagi/siang
+48,"Akhir tahun yang 270 untuk 3 orang masih ada?",cek_ketersediaan,-,P5,biasa,akhir tahun
+49,"Extra bed atau tamu lebih bayar berapa kak?",tanya_info,-,P1,biasa,extra bed/tamu lebih
+50,"Mau booking yang 270 buat 2 orang ya",reservasi,-,P6,biasa,booking via harga

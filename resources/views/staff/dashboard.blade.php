@@ -78,7 +78,11 @@
                                 </form>
                             @endif
                             @if ($cutoff)
-                                <form method="POST" action="{{ route('reservations.no-show', $r) }}" onsubmit="return confirm(@js('Tandai '.$r->guest_name.' sebagai NO-SHOW? DP dinyatakan hangus dan kamar dibuka kembali.'))">@csrf
+                                <form method="POST" action="{{ route('reservations.no-show', $r) }}"
+                                      data-confirm-title="Tandai No-Show?"
+                                      data-confirm="Tandai {{ $r->guest_name }} sebagai NO-SHOW? DP dinyatakan hangus dan kamar dibuka kembali."
+                                      data-confirm-button="Ya, Tandai No-Show"
+                                      data-confirm-tone="warning">@csrf
                                     <button class="{{ $btn }} bg-orange-100 text-orange-800 hover:bg-orange-200">No-show</button>
                                 </form>
                             @endif

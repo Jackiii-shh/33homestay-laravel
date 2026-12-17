@@ -1,0 +1,16 @@
+1,"assalamualaikum",lainnya,-,N1,singkat,assalamualaikum saja tanpa pertanyaan\
+2,"kamar ac buat tanggal 31 desember masih ada atau udah penuh semua ya kak",cek_ketersediaan,-,N5,typo_singkatan,tanya kosong Standard Room AC: tanya apakah sudah penuh\
+3,"assalamualaikum kak",lainnya,-,N4,singkat,assalamualaikum saja tanpa pertanyaan\
+4,"saya mau pesan Teras House untuk tanggal 19 desember, langsung saya transfer dp 50 persen ya. boleh minta nomor rekeningnya?",reservasi,-,N6,multi_maksud,booking Teras House: langsung transfer DP\
+5,"kak, pesanan saya untuk tanggal 14 desember bisa dialihkan ke teman saya? nanti dia yang datang dan menginap sebagai pengganti saya",hubungi_admin,-,N7,biasa,alihkan pesanan ke teman sebagai tamu pengganti\
+6,"Kalau kami menginap empat atau lima malam, apakah ada penyesuaian tarif dibandingkan harga per malam biasa?",tanya_info,-,N4,biasa,tarif untuk menginap lebih dari 3 malam\
+7,"di area homestay boleh bawa kompor portable buat masak sendiri nggak kak",tanya_info,-,N1,typo_singkatan,boleh masak sendiri di area homestay\
+8,"Mbak, apakah tersedia dapur atau area memasak yang bisa digunakan bersama oleh tamu?",tanya_info,-,N2,biasa,ada dapur bersama atau tempat masak\
+9,"saya mau reservasi Teras House tanggal 24 januari untuk reuni teman sekolah. kami ada enam orang, mohon dibantu proses bookingnya",reservasi,-,N6,biasa,booking Teras House: reuni teman sekolah\
+10,"cara tanam cabai",lainnya,-,N1,singkat,tanya cara menanam cabai\
+11,"Kami berencana merayakan anniversary pernikahan di Anyer. Saya ingin memesan Standard Room AC untuk tanggal 16 Januari, atas nama Ardi.",reservasi,-,N2,biasa,booking Standard Room AC: pasangan merayakan anniversary\
+12,"kak kalau bawa laptop sama ngecas hp barengan cukup ga colokan di kamar",tanya_info,-,N5,typo_singkatan,colokan listrik di kamar cukup atau tidak\
+13,"min bisa check in jam 12 siang ga ya? ada keperluan jadi pengen masuk lebih awal",hubungi_admin,-,N1,typo_singkatan,minta early check-in sebelum jam 14.00\
+14,"Saya ingin memesan satu Standard Room AC untuk menginap menjelang Lebaran. Mohon dibantu reservasi atas nama Hendra, nanti saya segera melengkapi data tamu.",reservasi,-,N3,biasa,booking Standard Room AC: pesan menjelang lebaran\
+15,"mezanin tanggal 15 januari masih kosong?",cek_ketersediaan,-,N1,singkat,tanya kosong Mezanin: satu tanggal bulan depan\
+16,"kak masih bisa booking mezanin untuk malam ini? saya mau langsung pesan kalau tersedia 🙏",reservasi,-,N5,typo_singkatan,booking Mezanin: pesan mendadak untuk malam ini

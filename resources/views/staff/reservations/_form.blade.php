@@ -11,7 +11,7 @@
 
 <form method="POST" action="{{ $editing ? route('reservations.update', $reservation) : route('reservations.store') }}"
       x-data="roomPicker({
-          ci: @js($ci), checkInTime: @js($ciTime), co: @js($co), guests: @js((int) $guests), room: @js((string) $roomId),
+          ci: @js($ci), checkInTime: @js($ciTime), co: @js($co), guests: @js((int) $guests), extraBeds: @js((int) old('extra_beds', 0)), room: @js((string) $roomId),
           guestName: @js(old('guest_name', $reservation->guest_name ?? '')),
           guestCity: @js(old('guest_city', $reservation->guest_city ?? '')),
           guestPhone: @js(old('guest_phone', $reservation->guest_phone ?? '')),
@@ -84,8 +84,12 @@
                        class="{{ $inp }}">
             </label>
             <label class="block text-sm font-semibold text-slate-700">No. HP / WhatsApp
-                <input type="text" name="guest_phone" x-model="guestPhone" maxlength="25" placeholder="08xxxxxxxxxx" class="{{ $inp }}">
-                <span class="mt-1 block text-xs font-normal text-slate-400">Untuk mengirim invoice via WhatsApp. Jangan isi data identitas sensitif (KTP, dll).</span>
+                <input type="tel" name="guest_phone" x-model="guestPhone"
+                       @input="guestPhone = guestPhone.replace(/[^0-9]/g, '')"
+                       inputmode="numeric" pattern="[0-9]{8,15}" maxlength="15"
+                       title="Masukkan hanya angka (8–15 digit, contoh: 081234567890)"
+                       placeholder="08xxxxxxxxxx" class="{{ $inp }}">
+                <span class="mt-1 block text-xs font-normal text-slate-400">Hanya angka (8–15 digit), untuk mengirim invoice via WhatsApp. Jangan isi data identitas sensitif (KTP, dll).</span>
             </label>
         </div>
 
@@ -140,6 +144,11 @@
                 <input type="number" name="guest_count" x-model="guests" @change="load()" min="1" max="10" required
                        :class="isMissing('guest_count') ? 'ring-2 ring-amber-400 bg-amber-50/40' : ''"
                        class="{{ $inp }}">
+                <span x-show="extraGuestsInfo" x-text="extraGuestsInfo" x-cloak class="mt-1 block text-xs font-normal text-amber-700"></span>
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+                <span>Extra bed (opsional · {{ rupiah(config('homestay.extra_bed_fee')) }}/malam)</span>
+                <input type="number" name="extra_beds" x-model="extraBeds" @change="load()" min="0" max="5" class="{{ $inp }}">
             </label>
         </div>
 
@@ -201,7 +210,7 @@
 <script>
 function roomPicker(cfg) {
     return {
-        ci: cfg.ci, checkInTime: cfg.checkInTime || '', co: cfg.co, guests: cfg.guests, room: cfg.room, locked: cfg.locked,
+        ci: cfg.ci, checkInTime: cfg.checkInTime || '', co: cfg.co, guests: cfg.guests, extraBeds: cfg.extraBeds || 0, room: cfg.room, locked: cfg.locked,
         guestName: cfg.guestName || '', guestCity: cfg.guestCity || '', guestPhone: cfg.guestPhone || '', notes: cfg.notes || '',
         options: cfg.fallback, nights: 0, loading: false, info: '', rentalType: cfg.rentalType || 'harian',
         waRaw: '', extracting: false, extractError: '', extractNotice: '', missingFields: [], missingLabels: [], preferredTypeSlug: null,
@@ -212,6 +221,13 @@ function roomPicker(cfg) {
         get breakdown() {
             const o = this.options.find(x => String(x.id) === String(this.room));
             return o && o.breakdown ? o.breakdown : '';
+        },
+        get extraGuestsInfo() {
+            const o = this.options.find(x => String(x.id) === String(this.room));
+            if (o && o.extra_guests > 0) {
+                return '+' + o.extra_guests + ' tamu tambahan di atas kapasitas standar (' + this.rp(o.extra_guest_fee) + ').';
+            }
+            return '';
         },
         isMissing(field) {
             return this.missingFields.includes(field);
@@ -254,7 +270,7 @@ function roomPicker(cfg) {
             if (this.rentalType === 'harian' && this.co <= this.ci) return;
             this.loading = true;
             try {
-                const q = new URLSearchParams({ check_in: this.ci, check_out: this.co, guests: this.guests || '' });
+                const q = new URLSearchParams({ check_in: this.ci, check_out: this.co, guests: this.guests || '', extra_beds: this.extraBeds || 0 });
                 if (cfg.ignore) q.set('ignore', cfg.ignore);
                 const res = await fetch(cfg.url + '?' + q.toString(), { headers: { 'Accept': 'application/json' } });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -303,7 +319,7 @@ function roomPicker(cfg) {
                 // Isi hanya yang ditemukan; yang tidak disebut dikosongkan (tidak ditebak)
                 this.guestName = ex.guest_name || '';
                 this.guestCity = ex.guest_city || '';
-                if (ex.guest_phone) this.guestPhone = ex.guest_phone;
+                if (ex.guest_phone) this.guestPhone = String(ex.guest_phone).replace(/[^0-9]/g, '').slice(0, 15);
                 if (ex.guest_count) this.guests = ex.guest_count;
                 if (ex.rental_type) this.rentalType = ex.rental_type;
                 if (ex.check_in) this.ci = ex.check_in;

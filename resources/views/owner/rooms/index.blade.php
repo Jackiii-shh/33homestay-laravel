@@ -3,7 +3,7 @@
 @section('heading', 'Unit Kamar')
 @section('content')
 <div class="mb-4 flex items-center justify-between gap-3">
-    <p class="max-w-2xl text-sm text-slate-500">Daftar unit fisik. Jumlah unit contoh hanyalah data awal - sesuaikan dengan kondisi sebenarnya.</p>
+    <p class="max-w-2xl text-sm text-slate-500">Daftar seluruh unit kamar fisik 33HomeStay beserta tipe, kondisi kesiapan, dan jumlah reservasinya.</p>
     <a href="{{ route('owner.rooms.create') }}" class="inline-flex items-center gap-2 rounded-xl bg-forest-800 px-5 py-2.5 text-sm font-bold text-white shadow transition hover:bg-forest-900">
         <x-icon name="plus" class="h-4 w-4" />
         <span>Tambah Unit</span>

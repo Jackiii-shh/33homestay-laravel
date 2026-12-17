@@ -52,6 +52,11 @@ data-science/
 │   ├── calculate_cohens_kappa.py             # Skrip evaluasi kesepakatan antar-anotator
 │   └── cohens_kappa_report.md                # Laporan Cohen's Kappa (Skor: 0.9245 - Almost Perfect)
 │
+├── 5_streamlit_dashboard/                    # [TAMBAHAN] Dasbor Interaktif Streamlit (PIC: Dewa)
+│   ├── app.py                                # Aplikasi Streamlit (5 grafik EDA, KPI, filter, upload CSV)
+│   ├── requirements.txt                      # Dependensi Python untuk Streamlit Community Cloud
+│   └── README.md                             # Panduan menjalankan lokal & deploy ke Streamlit Cloud
+│
 └── database_architecture/                    # [WAJIB] Arsitektur Skema Database & ERD (PIC: Dewa)
     └── README.md                             # Diagram ERD Mermaid, kamus 8 tabel, dan strategi indexing
 ```

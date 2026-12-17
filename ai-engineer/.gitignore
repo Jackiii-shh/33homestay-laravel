@@ -12,3 +12,4 @@ __pycache__/
 # sistem
 .DS_Store
 Thumbs.db
+laporan/set_retrieval/cache_embedding_pertanyaan.json

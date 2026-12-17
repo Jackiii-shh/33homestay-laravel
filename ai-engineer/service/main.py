@@ -94,7 +94,11 @@ def klasifikasi(masukan: Masukan):
     hasil = IC.classify(masukan.text, STATE['artefak'])
     if not hasil.get('ok'):
         raise HTTPException(int(hasil.get('kode_galat', 422)), hasil.get('pesan', 'masukan tidak valid'))
-    return {**hasil, 'entities': _lengkapi_entitas(hasil.get('extracted_entities'), masukan.text)}
+    ent = _lengkapi_entitas(hasil.get('extracted_entities'), masukan.text)
+    print(f"[INTENT] teks={masukan.text!r} -> {hasil.get('intent')} "
+          f"(conf={hasil.get('confidence')}, escalate={hasil.get('escalate')}, "
+          f"alasan={hasil.get('alasan_dialih')}, margin={hasil.get('margin')}) entitas={ent}", flush=True)
+    return {**hasil, 'entities': ent}
 
 
 @app.get('/api/v1/health', summary='Status layanan (tanpa kunci)')
@@ -107,6 +111,9 @@ def kesehatan():
 from datetime import date as _date
 from service.rag import MesinRAG
 from service.ekstrak import ekstrak as _ekstrak
+from service import generasi as GEN
+from service import retrieval as RT
+from service.pahami import pahami as _pahami
 
 STATE['rag'] = None
 
@@ -130,12 +137,46 @@ def _teks(a, b):
     return v
 
 
+RAG_LANGSUNG = float(os.getenv('RAG_LANGSUNG', '0.90'))   # kecocokan setara frasa pemicu: pakai teks owner apa adanya, tanpa Gemini
+
+
 @app.post('/api/v1/rag/answer', dependencies=[Depends(batasi)], summary='Jawab pertanyaan dari dokumen pengetahuan owner')
 def jawab_rag(masukan: MasukanRAG):
     if STATE['rag'] is None:
         STATE['rag'] = MesinRAG()
-    h = STATE['rag'].cari(_teks(masukan.question, masukan.text))
+    pertanyaan = _teks(masukan.question, masukan.text)
+    h = STATE['rag'].cari(pertanyaan)
+    h['answer_source'] = 'extractive'
+    h['retrieval'], h['konteks'] = None, []
+    if not (h.get('found_in_docs') and h.get('skor', 0) >= RAG_LANGSUNG):
+        kb, mode, info = None, 'dokumen_penuh', 'generasi nonaktif'
+        if GEN.aktif():
+            kb, mode, info = RT.pilih_konteks(STATE['rag'], pertanyaan)   # embedding + FAISS + TF-IDF; None bila tidak tersedia
+        konteks = [e['id'] for e in kb] if kb else [e['id'] for e in STATE['rag'].kb if e.get('tampil')]
+        if GEN.aktif():
+            print(f"[RAG] retrieval={mode} konteks={konteks if kb else 'semua'} ket={info if not kb else '-'}", flush=True)
+        g = GEN.jawab(pertanyaan, kb or STATE['rag'].kb)   # None bila Gemini mati, gagal, atau keluarannya ditolak validasi
+        h['retrieval'], h['konteks'] = mode, konteks
+        if g is not None:
+            h = {**h, 'found_in_docs': g['found_in_docs'], 'answer': g['answer'], 'sumber': g['sumber_id'],
+                 'answer_source': g['answer_source'], 'model': g['model'], 'alasan': None if g['found_in_docs'] else 'tidak ada di dokumen'}
     return {'ok': True, **h, 'reply': h['answer']}
+
+
+class MasukanPahami(BaseModel):
+    text: Optional[Any] = None
+    history: Optional[Any] = None   # [{role: user|assistant, content: str}] pesan sebelumnya, tanpa pesan terakhir
+    today: Optional[str] = None     # untuk uji; kosong = tanggal server (WIB)
+
+
+@app.post('/api/v1/chat/understand', dependencies=[Depends(batasi)], summary='Baca pesan lanjutan: tipe kamar dan tanggal; minta yang kurang')
+def pahami_pesan(masukan: MasukanPahami):
+    from datetime import datetime, timedelta, timezone
+    try:
+        hari = _date.fromisoformat(masukan.today) if masukan.today else datetime.now(timezone(timedelta(hours=7))).date()
+    except ValueError:
+        raise HTTPException(422, 'today harus YYYY-MM-DD')
+    return {'ok': True, **_pahami(_teks(masukan.text, None), masukan.history, hari)}
 
 
 @app.post('/api/v1/booking/extract', dependencies=[Depends(batasi)], summary='Ekstrak data reservasi dari pesan WhatsApp (tidak menebak)')
@@ -159,5 +200,5 @@ def _lengkapi_entitas(entitas, teks):
         d = _ekstrak(teks, hari)['extracted']
     except Exception:
         return entitas
-    tambahan = {k: v for k, v in {'check_in': d.get('check_in'), 'check_out': d.get('check_out'), 'guests': d.get('guest_count')}.items() if v}
+    tambahan = {k: v for k, v in {'check_in': d.get('check_in'), 'check_out': d.get('check_out'), 'guests': d.get('guest_count'), 'room_type': d.get('room_type')}.items() if v}
     return {**(entitas or {}), **tambahan} if tambahan else entitas

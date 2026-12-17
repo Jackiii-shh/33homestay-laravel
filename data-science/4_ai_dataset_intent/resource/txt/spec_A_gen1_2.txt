@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Selamat sore, saya mau pesan kamar Mezanin untuk tanggal 18 nanti, kami berempat sekeluarga. Sekalian mau tanya, jadwal kapal feri di pelabuhan Merak malam hari masih beroperasi tidak ya?",reservasi,lainnya,P3,multi_maksud,booking mezanin keluarga 4 orang
+2,"Siang min, kemarin pas saya menginap di sini air kamar mandinya kecil sekali dan agak keruh. Tolong jadi catatan perbaikan ya sebelum akhir bulan.",hubungi_admin,-,P5,biasa,keluhan pengalaman menginap lalu
+3,"Kak mau cek status bookingan atas nama Dimas dong, kemarin temenku yg order buat weekend tapi belum ada update konfirmasi nih",hubungi_admin,-,P4,biasa,status pesanan atas nama tertentu
+4,"Halo min mau book kamar dong buat besok, 2 orang aja, yg penting ada AC nya ya",reservasi,-,P4,biasa,booking weekend/besok
+5,"Mau DP Teras House",reservasi,-,P7,singkat,niat dp untuk tanggal tertentu
+6,"Aduh maaf banget ya mbak saya salah kirim nomor nih, tadinya mau kirim pesan ke grup arisan ibu-ibu komplek eh malah kepencet chat ke sini, maaf ya mbak mengganggu waktunya",lainnya,-,P2,biasa,salah kirim
+7,"Booking AC 12/12 berdua",reservasi,-,P4,singkat,booking langsung tipe+tanggal+orang
+8,"Halo mbak cantik, saya mau pesan kamar buat sabtu besok ya, kami rombongan keluarga berenam jadi mau ambil tiga kamar Standard Kipas aja biar hemat. Nanti tolong dicatat ya mbak",reservasi,-,P2,biasa,booking weekend/besok
+9,"Permisi mbak mau nanya dulu nih sebelum pesan, kalau kami menginap berdua terus bawa kucing peliharaan kecil sama bawa makanan dari luar gitu diperbolehkan gak ya di sana?",tanya_info,-,P2,biasa,aturan rokok/hewan/tamu luar/makanan
+10,"Kak kmr standard ac msh rdy gak buat malem jumat bsk? 😊",cek_ketersediaan,-,P7,typo_singkatan,per tipe
+11,"Min bsa mnta kontak owner nya gak, mau ngobrol lgsg soal rencana acara kampus yg agak gedean nih",hubungi_admin,-,P4,typo_singkatan,minta bicara owner/kontak admin
+12,"Halo kak, ada kamar yg masih ready gak ya?",cek_ketersediaan,-,P4,biasa,ready saja tanpa detail
+13,"Ada parkiran mobil kak?",tanya_info,-,P7,singkat,parkir
+14,"Slmt pagi pak, sy mau tny dlu sblmnya",lainnya,-,P3,typo_singkatan,pembuka 'mau tanya' tanpa isi
+15,"Maaf salah nomor.",lainnya,-,P5,singkat,salah nomor
+16,"Kak mau nnya dong. Kalo sewa smua kmr buat acra arisan kluarga bsa gak ya. Kira2 hrga borongan brp",hubungi_admin,-,P6,typo_singkatan,sewa seluruh kamar/acara
+17,"Makasih banyak ya min infonya, semoga homestay nya makin rame terus berkah selalu!",lainnya,-,P4,biasa,terima kasih + doa
+18,"bang malming bsk msh ad kmr ksng ga",cek_ketersediaan,-,P1,typo_singkatan,malam minggu
+19,"Minta bukti legalitas kak",hubungi_admin,-,P7,singkat,minta bukti legalitas
+20,"Mba tgl 20 smpe 22 ada kamar kosong gak ya. Sama skalian mau tanya jam cekin paling cepet jam brp",cek_ketersediaan,tanya_info,P6,multi_maksud,rentang tanggal
+21,"Selamat siang, Bapak atau Ibu pengelola penginapan. Saya berencana mengajak keluarga beristirahat di Anyer besok, apakah masih tersedia kamar yang kosong untuk kami tempati besok?",cek_ketersediaan,-,P8,biasa,besok
+22,"Slmt sore pak, sy berniat mmbooking Teras House utk menginap tgl 26 nanti bersama istri sy, mohon dibantu pncatatannya ya pak.",reservasi,-,P8,typo_singkatan,booking teras house
+23,"Permisi, saya ingin menanyakan mengenai fasilitas di kamar yang tarifnya dua ratus lima puluh ribu per malam. Apabila saya menginap sendiri di sana, apakah di dalam kamarnya sudah tersedia koneksi wifi dan televisi pintar untuk menonton hiburan?",tanya_info,-,P8,biasa,wifi/smart TV/Netflix
+24,"Halo mbak, saya lihat harga kamarnya lumayan juga ya kalau ambil dua malam. Boleh kurang dikit gak ya mbak harganya, kan saya baru pertama kali nih mau coba nginep di tempat mbak",hubungi_admin,-,P2,biasa,nego harga
+25,"Baik, terima kasih banyak atas segala penjelasan dan informasi yang sudah Bapak berikan kepada saya hari ini. Sangat membantu sekali.",lainnya,-,P8,biasa,terima kasih
+26,"Kak kamar no 3 masih kosong gak. Soalnya temen saya kmren nginep disitu katanya enak.",cek_ketersediaan,-,P6,biasa,per nomor kamar
+27,"rehan; tangerang; 14.00; 12.00; motor; 2 orang",reservasi,-,P1,biasa,formulir terisi tanpa label
+28,"min jam cekin sama cekout jam brp ya",tanya_info,-,P1,biasa,jam check-in/out
+29,"Selamat malam, saya ingin memesan satu kamar Standard AC untuk 2 malam mulai Jumat minggu depan, untuk saya dan istri.",reservasi,-,P3,biasa,booking 2 malam pasangan
+30,"Mbak maaf bgt nih mau nyampein keluhan yg kmrn pas saya nginep di kmr yg paling murah, kipasnya agak seret suaranya berisik bgt, tolong dibenerin ya mbak biar nti pas tgl 25 des kluarga saya balik lg udh nyaman",hubungi_admin,-,P2,typo_singkatan,keluhan pengalaman menginap lalu
+31,"Siang, kamar yang muat 4 orang masih tersedia untuk Jumat depan?",cek_ketersediaan,-,P5,biasa,per kapasitas 4 orang
+32,"Jarak ke Pantai Sambolo?",tanya_info,-,P3,singkat,jarak ke Pantai Sambolo
+33,"Halo kak, permisi",lainnya,-,P4,biasa,sapaan saja
+34,"Min, lokasi homestay patokannya dari Indomaret Tambang Ayam ke arah mana ya?",tanya_info,-,P5,biasa,lokasi/patokan/arah
+35,"Halo kak, izin promo ya 😊 kami jual seprai hotel murah bahan katun jepang lembut banget, siapa tau homestay nya lagi butuh stok baru",lainnya,-,P7,biasa,promosi jualan
+36,"Kak kamar mandinya di dalem semua kan ya? Ada water heater nya gak buat keluarga?",tanya_info,-,P4,biasa,kamar mandi
+37,"Selamat pagi, Bapak atau Ibu pengelola. Sebelum saya memutuskan untuk menginap pada tanggal 31 Desember sampai 2 Januari nanti, apakah saya boleh meminta salinan surat izin usaha atau bukti legalitas penginapan ini agar saya lebih tenang?",hubungi_admin,-,P8,biasa,minta bukti legalitas
+38,"min cek pesanan atas nama fajar dong udh masuk blm trs akhir bulan msh ada kamar kosong buat keluarga ga",hubungi_admin,cek_ketersediaan,P1,multi_maksud,status pesanan atas nama tertentu
+39,"Permisi, saya ingin bertanya sedikit mengenai layanan di penginapan ini. Apakah harga sewa kamarnya sudah termasuk sarapan pagi, serta apakah tersedia jasa cuci pakaian atau antar jemput bagi tamu?",tanya_info,-,P8,biasa,sarapan/laundry/antar jemput
+40,"Selamat siang, saya mau pesan kamar yang harga 300 ribu per malam untuk hari Kamis besok ya, atas nama Hendra.",reservasi,-,P3,biasa,booking via harga
+41,"kamar ac ready ga",cek_ketersediaan,-,P1,singkat,per fasilitas (ac/kipas)
+42,"Selamat sore, mau tanya perbandingan tarif hari biasa dan akhir pekan untuk kamar yang ada AC berapa ya? Kami rencananya berempat.",tanya_info,-,P3,biasa,harga weekday vs weekend
+43,"Makasih banyak ya kak pelayanannya oke banget, kita berdua sudah check out nih, kuncinya udah ditaruh di meja depan ya 😊",lainnya,-,P7,biasa,sudah check out
+44,"Baik, siap, terima kasih.",lainnya,-,P3,biasa,oke/siap
+45,"Kak sabtu ini kamar yg ada AC harga 300 masih available gak?",cek_ketersediaan,-,P4,biasa,per fasilitas (ac/kipas)
+46,"bang shower kamar no 5 yg dulu mampet udh dibenerin blm ya trs spbu buka 24 jam ga",hubungi_admin,lainnya,P1,multi_maksud,tanya keluhan lama sudah diperbaiki
+47,"pagi min",lainnya,-,P1,biasa,salam pagi/siang
+48,"Min, kamar yang 270 ribu masih kosong untuk malam tahun baru? Kami bertiga.",cek_ketersediaan,-,P5,biasa,akhir tahun
+49,"kak klo nambah extra bed kena biaya brp ya",tanya_info,-,P1,biasa,extra bed/tamu lebih
+50,"Mba mau boking kamar yg 270 ya. Buat berdua aja minggu depan.",reservasi,-,P6,biasa,booking via harga

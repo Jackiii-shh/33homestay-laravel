@@ -1,0 +1,9 @@
+1,"mantap bgt",lainnya,-,N5,singkat,mantap kak (komentar singkat)
+2,"ada promo ongkir gratis di tokopedia gak sih bulan ini, mau checkout jam sama tas",lainnya,-,N1,biasa,tanya diskon belanja di toko online
+3,"selamat siang kak",lainnya,-,N3,singkat,selamat siang saja
+4,"permisi",lainnya,-,N6,singkat,permisi saja tanpa isi
+5,"min mau booking kamar kipas 3 biji buat acara kantor tgl 6-7 feb, kita 6 orang. kirim no rek dp nya ya",reservasi,-,N3,biasa,booking Standard Room Kipas: gathering tim kantor
+6,"booking 2 kmr kipas tgl 20 des, 4 org touring dr jakarta pake motor, nyampe sore. dp lsg tf",reservasi,-,N8,typo_singkatan,booking Standard Room Kipas: rombongan motor touring
+7,"ok siap",lainnya,-,N2,singkat,oke nanti kabari lagi
+8,"jam tayang film hari ini di cinema xxi serang apa aja ya",lainnya,-,N7,biasa,tanya jadwal film di bioskop
+9,"👍",lainnya,-,N4,singkat,jempol atau tanda ok saja

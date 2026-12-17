@@ -1,0 +1,53 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Kak, buat akhir pekan ini Sabtu 12 Desember, Standard Room AC masih ada yg kosong ga?",cek_ketersediaan,-,N1,biasa,tanya kosong Standard Room AC: akhir pekan ini
+2,"Ok siap noted min 👍",lainnya,-,N3,singkat,ok siap noted
+3,"Mas tolong dong ini di kamar 6 ada kecoa gede banget keluar dari kamar mandi, istri saya sampe teriak2. Bisa minta tolong disemprot atau dibersihin sekarang gak ya?",hubungi_admin,-,N8,biasa,ada kecoa atau serangga di kamar
+4,"Assalamualaikum Pak, saya mau pesan Teras House buat tanggal 24 Januari nanti. Rencananya mau merayakan anniversary berdua sama istri biar lebih privat dan lega tempatnya. Tolong di-keep ya pak, DP nya saya transfer malam ini.",reservasi,-,N4,biasa,booking Teras House: pasangan merayakan anniversary
+5,"Permisi, kalau setelah menginap nanti bisa dapat invoice resmi dari penginapan nggak ya? Soalnya buat reimburse kantor.",tanya_info,-,N3,biasa,apakah ada invoice resmi setelah menginap
+6,"Halo kak, maaf banget baru sempet bales chatnya ya soalnya dari pagi sibuk di kantor 🙏",lainnya,-,N2,biasa,maaf baru membalas
+7,"Min, tgl 15 Januari bln dpn Standard Room AC msh kosong ga? Klo ada mau lsg book.",cek_ketersediaan,reservasi,N1,multi_maksud,tanya kosong Standard Room AC: satu tanggal bulan depan
+8,"Bang, sy mau booking Standard Room Kipas buat mlm ini juga ya. Mendadak bgt kemaleman di jalan dr Labuan, 1 org aja. Mnt no rek DP nya skrg.",reservasi,-,N5,typo_singkatan,booking Standard Room Kipas: pesan mendadak untuk malam ini
+9,"Siang kak, kalau bawa anak umur 4 tahun itu dihitung bayar tambahan atau masih gratis ya?",tanya_info,-,N2,biasa,anak kecil dihitung bayar atau gratis
+10,"Halo admin, ini saya mau bayar DP pesanan atas nama Gilang tapi dari tadi mobile banking BCA saya error terus gagal transfer. Gimana ya solusinya, apakah bisa pakai QRIS atau transfer lewat dompet digital lain?",hubungi_admin,-,N5,biasa,pembayaran gagal dari mobile banking dan minta jalan keluar
+11,"Mba, mau nanya dong cara daftar kartu prakerja gelombang terbaru gimana ya? Kok saya buka webnya gak bisa login.",lainnya,-,N7,biasa,tanya cara daftar kartu prakerja
+12,"Permisi pak, boleh minta disambungkan langsung ke Pak Taufiq selaku pemilik? Ada hal penting yang mau saya bicarakan langsung terkait kerja sama penginapan.",hubungi_admin,-,N6,biasa,minta disambungkan langsung ke pemilik
+13,"Min, tarif Mezanin kl weekend brp ya?",tanya_info,-,N1,typo_singkatan,tarif akhir pekan Mezanin
+14,"Pagi kak, saya mau tanya untuk libur sekolah satu minggu dari tanggal 21 sampai 27 Juni, Teras House masih kosong gak ya? Kalau kosong sekalian mau tanya apakah ada dapur kecil di dalamnya.",cek_ketersediaan,tanya_info,N2,multi_maksud,tanya kosong Teras House: libur sekolah satu minggu
+15,"Kak, saya mau booking kamar Mezanin 1 malam buat besok tanggal 8 Desember ya. Saya pelancong sendirian lagi transit sebelum nyebrang ke Sumatera besoknya, pengen kamar yg agak luas biar enak istirahat. Tolong kirim rincian DP nya.",reservasi,-,N5,biasa,booking Mezanin: pelancong sendirian yang transit
+16,"Halo min, di kamar 3 gelas kaca di meja tiba-tiba retak dan pecah sendiri pas saya tuang air panas, padahal gak jatuh sama sekali. Saya lapor dulu ya biar nanti pas check out gak disangka saya yg mecahin.",hubungi_admin,-,N8,biasa,melaporkan barang pecah yang bukan salah tamu
+17,"Siang, boleh minta nomor penjaga malam atau satpam di homestay gak? Buat jaga-jaga kalau nanti malam saya pulang agak larut.",hubungi_admin,-,N3,biasa,minta nomor penjaga malam atau satpam
+18,"Kak, aku mau booking Standard Room Kipas dong buat tanggal 19 Desember nanti. Baru dapet rekomendasi dari temenku si Dita yg kemarin nginep di situ katanya bersih dan deket pantai. Atas nama Rara dari Tangerang ya, 2 orang.",reservasi,-,N1,biasa,booking Standard Room Kipas: pesan setelah dapat info dari teman
+19,"Assalamualaikum, mobil saya sudah keluar dari parkiran ya pak. Terima kasih.",lainnya,-,N4,biasa,kabar mobil sudah keluar dari parkiran
+20,"Halo kak, ukuran kasur di kamar Mezanin itu queen size atau single semua ya?",tanya_info,-,N7,biasa,ukuran kasur kamar Mezanin
+21,"Mba, saya mau ganti tanggal menginap nih untuk pesanan atas nama Ibu Santi tanggal 14 Desember besok. Anak saya mendadak sakit tipes jadi gak mungkin berangkat, bisa diundur ke minggu depannya tanggal 21 gak ya? Sekalian mau tanya parkir aman kan ya.",hubungi_admin,tanya_info,N2,multi_maksud,ganti tanggal menginap karena sakit
+22,"Min, jadwal sholat maghrib daerah Anyer hari ini jam berapa ya?",lainnya,-,N4,biasa,tanya jadwal sholat hari ini
+23,"Permisi kak, untuk Teras House yg posisinya di lantai bawah masih kosong gak buat tanggal 20 Desember? Soalnya bawa orang tua yang susah naik tangga.",cek_ketersediaan,-,N6,biasa,tanya kosong Teras House: tanya kamar lantai bawah
+24,"Siang pak, saya mau pesan Teras House sekaligus 3 unit kamar buat rombongan keluarga besar 16 orang tanggal 26-27 Desember nanti. Tolong dikunci semua ya pak, DP 50 persen saya transfer sore ini.",reservasi,-,N6,biasa,booking Teras House: tiga kamar sekaligus untuk keluarga besar
+25,"Di 33HomeStay pembayarannya bisa pakai apa aja ya? Bisa QRIS atau transfer bank aja?",tanya_info,-,N3,biasa,metode pembayaran yang diterima
+26,"Kak, cek kosong dong 2 kamar Standard Room Kipas yg sebelahan buat tgl 18-19 Desember ada gak? Kalau ready mau langsung saya booking nih.",cek_ketersediaan,reservasi,N7,multi_maksud,tanya kosong Standard Room Kipas: dua kamar bersebelahan
+27,"Ok noted kak.",lainnya,-,N1,singkat,ok siap noted
+28,"Halo min, saya butuh pesan Standard Room Kipas mendadak buat malam ini juga bisa gak? Ini saya sudah di sekitar Anyer, estimasi 30 menit lagi sampai. Tolong disiapkan ya, btw check out besok jam 12 siang kan?",reservasi,tanya_info,N8,multi_maksud,booking Standard Room Kipas: pesan mendadak untuk malam ini
+29,"Kak, mnt no HP satpam yg jaga mlm dong, takutnya ntar mlm sy butuh bantuan.",hubungi_admin,-,N5,typo_singkatan,minta nomor penjaga malam atau satpam
+30,"Selamat sore, untuk akhir pekan ini tanggal 12-13 Desember apakah Standard Room AC masih tersedia? Jika ada saya mau tanya sekalian harga akhir pekannya berapa.",cek_ketersediaan,tanya_info,N4,multi_maksud,tanya kosong Standard Room AC: akhir pekan ini
+31,"Mba, di kamar 1 banyak semut merah di deket kasur nih, anak saya sampe kegigit. Tolong bantu dibersihin ya mba sekarang.",hubungi_admin,-,N8,biasa,ada kecoa atau serangga di kamar
+32,"Halo kak, kalau menginap di sana anak kecil umur 5 tahun kena biaya tambahan gak?",tanya_info,-,N7,biasa,anak kecil dihitung bayar atau gratis
+33,"Min, sy mau pesen Teras House buat tgl 10 Feb nanti, mau ngerayain anniversary sm pasangan biar tenang suasananya. Tlg di keep ya, ntar mlm sy tf DP nya.",reservasi,-,N1,typo_singkatan,booking Teras House: pasangan merayakan anniversary
+34,"Maaf kak baru balas 🙏",lainnya,-,N5,singkat,maaf baru membalas
+35,"Permisi, saya mau bicara langsung dengan Pak Taufiq pemilik 33HomeStay bisa? Saya pelanggan lama yg dulu sering nginep rombongan, ada yg mau saya obrolin langsung.",hubungi_admin,-,N7,biasa,minta disambungkan langsung ke pemilik
+36,"Kak, kalau mau daftar kartu prakerja lewat HP itu syarat utamanya apa aja ya? Harus punya rekening bank dulu gak?",lainnya,-,N1,biasa,tanya cara daftar kartu prakerja
+37,"Selamat pagi, saya mau cek ketersediaan Standard Room AC untuk satu malam tanggal 17 Januari bulan depan apakah masih kosong?",cek_ketersediaan,-,N3,biasa,tanya kosong Standard Room AC: satu tanggal bulan depan
+38,"Halo admin, saya mau lapor nih tadi pas masuk kamar 4 ternyata gagang pintu kamar mandinya udah kendor dan lepas pas saya pegang pelan. Bukan saya yg ngerusakin ya kak, tolong dicatat biar gak kena denda.",hubungi_admin,-,N8,biasa,melaporkan barang pecah yang bukan salah tamu
+39,"Siang min, saya mau booking Mezanin buat tanggal 16 Desember 1 malam ya. Saya solo traveler cuma transit istirahat sebelum lanjut perjalanan kerja ke Lampung besok pagi. Tolong info no rekening DP nya.",reservasi,-,N3,biasa,booking Mezanin: pelancong sendirian yang transit
+40,"Bisa dapat invoice resmi setelah menginap?",tanya_info,-,N6,singkat,apakah ada invoice resmi setelah menginap
+41,"Kak, tarif akhir pekan untuk kamar Mezanin sekarang berapa ya per malamnya?",tanya_info,-,N2,biasa,tarif akhir pekan Mezanin
+42,"Halo min, ini saya mau transfer pelunasan pesanan kamar 2 atas nama Dani tapi m-banking Mandiri lagi gangguan terus dari tadi gagal. Ada solusi lain gak ya, bisa bayar cash pas sampai sana aja gak?",hubungi_admin,-,N3,biasa,pembayaran gagal dari mobile banking dan minta jalan keluar
+43,"Assalamualaikum pak, saya mau pesan Teras House 3 kamar sekaligus untuk keluarga besar 15 orang pada tanggal 2-4 Januari nanti. Mohon langsung diblok ya pak kamarnya, nanti saya kirim DP nya hari ini.",reservasi,-,N2,biasa,booking Teras House: tiga kamar sekaligus untuk keluarga besar
+44,"Min, mbl sy udh kluar dr parkiran ya, makasih.",lainnya,-,N5,typo_singkatan,kabar mobil sudah keluar dari parkiran
+45,"Halo kak, buat libur sekolah seminggu penuh tgl 22-28 Juni Teras House msh available ga ya?",cek_ketersediaan,-,N6,typo_singkatan,tanya kosong Teras House: libur sekolah satu minggu
+46,"Permisi kak, saya mau booking Standard Room Kipas untuk tanggal 22 Desember ya. Saya tau 33HomeStay dari temen kantor saya yg pernah nginep di situ dan bilang tempatnya oke. Atas nama Bagus, 2 orang, tolong di-keep ya.",reservasi,-,N3,biasa,booking Standard Room Kipas: pesan setelah dapat info dari teman
+47,"Kak, jadwal sholat ashar hari ini jam berapa ya?",lainnya,-,N2,singkat,tanya jadwal sholat hari ini
+48,"Siang min, Teras House yg lantai bawah kosong gak buat besok lusa tgl 9 Desember? Kalo kosong saya mau langsung booking buat orang tua saya.",cek_ketersediaan,reservasi,N2,multi_maksud,tanya kosong Teras House: tanya kamar lantai bawah
+49,"Kak, sy mau reschedule tgl nginep nih buat bookingan atas nama Reza tgl 11 Des bsk. Sy mendadak demam berdarah jd hrs bedrest, bs pindah ke akhir bln ga ya?",hubungi_admin,-,N1,typo_singkatan,ganti tanggal menginap karena sakit
+50,"Pak, kalau di kamar Mezanin itu ukuran kasurnya berapa kali berapa ya? Muat gak buat 4 orang dewasa?",tanya_info,-,N4,biasa,ukuran kasur kamar Mezanin
+51,"Siang kak, mau tanya apakah ada dua kamar Standard Room Kipas yang bersebelahan masih kosong untuk tanggal 27-28 Desember nanti?",cek_ketersediaan,-,N6,biasa,tanya kosong Standard Room Kipas: dua kamar bersebelahan
+52,"Min, metode pembayaran yg diterima di 33HomeStay apa aja ya? Bisa bayar pakai kartu debit atau harus transfer bank?",tanya_info,-,N5,biasa,metode pembayaran yang diterima

@@ -3,6 +3,10 @@
     $paidUntil = (int) $r->payments->where('id', '<=', $invoice->payment_id)->sum('amount');
     $remaining = max(0, $r->total_price - $paidUntil);
     $statusText = $remaining === 0 ? 'LUNAS' : 'BELUM LUNAS';
+    $logoPath = public_path('images/logo.jpg');
+    $logoSrc = is_file($logoPath)
+        ? 'data:image/jpeg;base64,'.base64_encode(file_get_contents($logoPath))
+        : null;
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -33,9 +37,11 @@
             <td style="width:60%">
                 <table style="width:auto">
                     <tr>
-                        <td style="vertical-align:middle; padding-right:10px; width:46px;">
-                            <img src="{{ public_path('images/logo.jpg') }}" style="width:44px; height:44px; border-radius:22px;">
-                        </td>
+                        @if ($logoSrc)
+                            <td style="vertical-align:middle; padding-right:10px; width:46px;">
+                                <img src="{{ $logoSrc }}" alt="Logo 33HomeStay" style="width:44px; height:44px; border-radius:22px; object-fit:cover;">
+                            </td>
+                        @endif
                         <td style="vertical-align:middle;">
                             <div class="brand">{{ config('homestay.name') }}</div>
                             <div class="muted">{{ config('homestay.address') }}<br>WhatsApp: +{{ config('homestay.whatsapp') }}</div>

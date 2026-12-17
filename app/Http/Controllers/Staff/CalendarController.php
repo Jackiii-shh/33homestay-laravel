@@ -23,8 +23,13 @@ class CalendarController extends Controller
         $days = $start->daysInMonth;
         $endExclusive = $start->copy()->addDays($days);
 
+        $showHistory = $request->boolean('riwayat');
+        $statuses = $showHistory
+            ? array_merge(Reservation::ACTIVE_STATUSES, [Reservation::STATUS_CHECKED_OUT])
+            : Reservation::ACTIVE_STATUSES;
+
         $reservations = Reservation::query()
-            ->whereIn('status', Reservation::ACTIVE_STATUSES)
+            ->whereIn('status', $statuses)
             ->where('check_in', '<', $endExclusive->toDateString())
             ->where('check_out', '>=', $start->toDateString())
             ->get()
@@ -64,6 +69,7 @@ class CalendarController extends Controller
             'rows' => $rows,
             'prev' => $start->copy()->subMonth()->format('Y-m'),
             'next' => $start->copy()->addMonth()->format('Y-m'),
+            'showHistory' => $showHistory,
         ]);
     }
 }

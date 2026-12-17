@@ -1,0 +1,53 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Kak, buat tgl merah akhir bulan ini tgl 30-31 Mei, Standard Room AC msh kosong ga ya? Klo ada mau lsg booking.",cek_ketersediaan,reservasi,N1,multi_maksud,tanya kosong Standard Room AC: tanggal merah akhir bulan
+2,"Eh maaf salah kirim nomor, kirain ini tukang galon 😅",lainnya,-,N2,biasa,salah mengirim pesan ke nomor ini
+3,"Mas tolong banget ini saya baru masuk kamar 5 kok spreinya masih ada noda kuning sama rambut ya? Kayaknya belum diganti dari tamu sebelumnya deh, minta tolong diganti sekarang dong.",hubungi_admin,-,N8,biasa,sprei kotor dan tidak diganti
+4,"Permisi pak, di 33HomeStay ada aturan jam malam atau jam tenang gitu nggak ya? Soalnya kami bawa anak kecil jadi takut berisik atau malah kami yang keganggu tamu lain.",tanya_info,-,N2,biasa,ada jam malam atau jam tenang
+5,"Bang, saya mau booking kamar Mezanin 1 unit buat Sabtu besok tgl 14 Juni. Kami rombongan motor touring 4 orang dari Bandung, nyampe sana sekitar jam 4 sore. Minta no rek buat DP ya.",reservasi,-,N1,biasa,booking Mezanin: rombongan motor touring
+6,"Di sana ada alat barbeque gak?",tanya_info,-,N5,singkat,ada tempat barbeque atau panggangan
+7,"Halo admin, saya mau ubah nama pemesan buat bookingan tgl 22 Juli nanti. Tadinya atas nama Dedi Kurniawan mau diganti jadi atas nama istri saya, Rina Susanti, soalnya saya nyusul belakangan. Sekalian tanya parkir mobil muat berapa ya?",hubungi_admin,tanya_info,N3,multi_maksud,ubah nama pemesan pada pesanan
+8,"Sampai jumpa lagi ya pak, makasih banyak.",lainnya,-,N4,biasa,sampai jumpa dan terima kasih
+9,"Siang kak, mau tanya Standard Room Kipas untuk long weekend tanggal merah 17-19 Agustus masih available kah?",cek_ketersediaan,-,N3,biasa,tanya kosong Standard Room Kipas: long weekend tanggal merah
+10,"Assalamualaikum Pak Taufiq, saya mau minta izin khusus nih. Besok saya kan rencana nginep berdua sama ponakan saya yang umur 17 tapi KTP nya lagi hilang diurus di kelurahan, cuma ada fotokopi KK sama kartu pelajar. Kira-kira boleh tetap menginap nggak ya pak?",hubungi_admin,-,N4,biasa,minta izin menginap tanpa KTP salah satu tamu
+11,"Mba, sy mau booking Teras House buat menjelang lebaran nanti tgl 17-19 Maret ya. Buat 6 org keluarga dr Bekasi, tolong di-keep ya mba, sy tf DP nya mlm ini.",reservasi,-,N6,typo_singkatan,booking Teras House: pesan menjelang lebaran
+12,"Kak, tau nomor telepon RSUD Kota Serang gak ya? Lagi butuh cepet nih buat sodara saya.",lainnya,-,N5,biasa,tanya nomor telepon rumah sakit di kota lain
+13,"Min, di parkiran ada CCTV sama satpam gak?",tanya_info,-,N1,biasa,ada CCTV dan satpam
+14,"Selamat pagi, saya Bu Endang guru dari SMPN 2 Pandeglang. Kami berencana bawa rombongan guru dan panitia studi tur sekitar 15 orang bulan depan, apakah bisa dibantu harga khusus rombongan sekolah ya pak?",hubungi_admin,-,N6,biasa,minta harga khusus rombongan sekolah
+15,"Malam minggu depan tgl 21 Juni kamar Mezanin masih kosong ga min?",cek_ketersediaan,-,N7,biasa,tanya kosong Mezanin: malam minggu depan
+16,"Halo kak, di penginapan sedia kotak P3K gak?",tanya_info,-,N3,biasa,ada P3K atau kotak obat
+17,"Permisi kak, saya mau pesan Standard Room AC untuk 2 malam mulai tanggal 10 Juli ya. Saya dari Yogyakarta naik kereta turun di Stasiun Merak, nanti lanjut ojol ke homestay. Tolong info cara transfer DP nya ya, btw check in jam 2 siang kan?",reservasi,tanya_info,N2,multi_maksud,booking Standard Room AC: tamu luar kota yang naik kereta
+18,"Tarif tol Jakarta Merak berapa sekarang?",lainnya,-,N5,singkat,tarif tol dari Jakarta ke Merak
+19,"Mas tolong ke parkiran sebentar dong! Ini mobil Avanza silver saya mau keluar tapi kehalang sama mobil Fortuner hitam yang parkir paralel dan direm tangan, gak tau punya tamu kamar mana nih.",hubungi_admin,-,N8,biasa,mobil terhalang kendaraan lain di parkiran
+20,"Halo min, saya mau fix booking Mezanin buat H-2 lebaran tanggal 18 sampai 20 Maret ya. Atas nama Irfan dari Tangerang, 4 orang. Nanti DP 50% saya kirim hari ini juga.",reservasi,-,N3,biasa,booking Mezanin: pesan menjelang lebaran
+21,"Kak, cek kosong dong Standard Room Kipas dr tgl 5 sampe 8 Juli ada ga ya? Klo ada mau lsg pesen.",cek_ketersediaan,reservasi,N1,typo_singkatan,tanya kosong Standard Room Kipas: rentang tanggal tertentu
+22,"Halo kak, aku Bagas konten kreator travel di TikTok sama YouTube. Rencana minggu depan mau bikin konten review penginapan di Anyer, kira-kira bisa dapat tarif khusus konten kreator gak ya kalau nginep 2 malam?",hubungi_admin,-,N1,biasa,minta tarif khusus untuk konten kreator
+23,"Assalamualaikum, ini Ibu Dewi yang dulu pernah nginep di kamar 3. Mau booking kamar Mezanin dong buat liburan sekolah anak tanggal 25-27 Juni nanti, buat berempat sama suami dan anak-anak. Tolong dicatat ya.",reservasi,-,N7,biasa,booking Mezanin: pesan untuk liburan sekolah anak
+24,"Kak, aku udah kasih bintang 5 ya di Google Maps tadi, tempatnya nyaman banget kemarin 😊",lainnya,-,N2,biasa,menginformasikan sudah mengisi ulasan
+25,"Pak, mau nanya aturan umum nih. Kalau misalnya tamu datangnya telat lewat dari jam 18.00 sore itu gimana ya kebijakannya? Apakah kamar langsung hangus?",tanya_info,-,N4,biasa,bagaimana jika datang lewat jam 18.00
+26,"Min, ada 2 kamar Standard Room AC yg sebelahan kosong ga buat tgl 12 Juli? Biar gampang ngobrol sama keluarga sebelah, sekalian mau tanya harga hari biasa berapa ya.",cek_ketersediaan,tanya_info,N6,multi_maksud,tanya kosong Standard Room AC: dua kamar bersebelahan
+27,"Pak tolong bantuannya, motor saya di parkiran ketutup sama mobil tamu lain yg parkirnya mepet banget. Saya mau keluar cari makan susah nih.",hubungi_admin,-,N8,biasa,mobil terhalang kendaraan lain di parkiran
+28,"Halo min, di halaman penginapan ada spot atau alat panggangan buat bakar-bakar ikan gak ya? Rencananya malam mau bikin acara barbeque kecil-kecilan.",tanya_info,-,N7,biasa,ada tempat barbeque atau panggangan
+29,"Min, sy mau book Standard Room AC buat tgl 4 Agst 1 mlm. Sy dr Bandung naik kereta trs nyambung angkot ke Anyer, estimasi sampe sore. Kirim rek DP nya ya.",reservasi,-,N5,typo_singkatan,booking Standard Room AC: tamu luar kota yang naik kereta
+30,"Sudah saya isi ulasannya ya kak 🙏",lainnya,-,N3,singkat,menginformasikan sudah mengisi ulasan
+31,"Siang kak, untuk tanggal 19-20 Juli apakah ada dua kamar Standard Room AC yang posisinya bersebelahan masih kosong?",cek_ketersediaan,-,N2,biasa,tanya kosong Standard Room AC: dua kamar bersebelahan
+32,"Min, tmn sy 1 org KTP nya ketinggalan di rmh, cm bawa SIM sm foto KTP di HP. Boleh tetep check in ga ntar sore? Tlg konfirmasi ke admin ya.",hubungi_admin,-,N1,typo_singkatan,minta izin menginap tanpa KTP salah satu tamu
+33,"Kak, di resepsionis ada obat merah sama perban buat P3K gak ya?",tanya_info,-,N8,biasa,ada P3K atau kotak obat
+34,"Permisi, mau tanya untuk malam minggu depan tanggal 21 Juni kamar Mezanin masih tersedia tidak ya? Kalau ada saya mau tanya sekalian maksimal bisa buat berapa orang.",cek_ketersediaan,tanya_info,N4,multi_maksud,tanya kosong Mezanin: malam minggu depan
+35,"Makasih ya min, sampai ketemu lain waktu 👋",lainnya,-,N7,singkat,sampai jumpa dan terima kasih
+36,"Pagi kak, saya mau pesan kamar Mezanin untuk tanggal 29 Juni sampai 1 Juli mumpung anak-anak lagi libur sekolah. Kami berempat, tolong di-keep ya kamarnya, DP nanti saya transfer siang ini.",reservasi,-,N2,biasa,booking Mezanin: pesan untuk liburan sekolah anak
+37,"Siang min, saya mau nego nih, saya youtuber wisata dari Jakarta mau bikin liputan penginapan murah dekat pantai Anyer. Ada rate khusus atau diskon buat konten kreator nggak ya? Sekalian mau tanya kalau check out maksimal jam 12 kan?",hubungi_admin,tanya_info,N3,multi_maksud,minta tarif khusus untuk konten kreator
+38,"Kl dtg lewat jm 6 sore gmn kak aturannya? Hangus ya?",tanya_info,-,N5,typo_singkatan,bagaimana jika datang lewat jam 18.00
+39,"Waduh maaf banget salah kirim chat, harusnya ke grup kantor 🙏",lainnya,-,N3,biasa,salah mengirim pesan ke nomor ini
+40,"Mba, sy mau pesen Mezanin 1 kmr buat tgl 16-18 Maret sblm lebaran. Buat 4 org, mnt rek DP nya dong biar lsg sy tf.",reservasi,-,N5,typo_singkatan,booking Mezanin: pesan menjelang lebaran
+41,"Halo kak, Standard Room Kipas buat long weekend tgl merah 1-3 Mei masih kosong gak ya? Kalau masih ada mau langsung saya booking nih.",cek_ketersediaan,reservasi,N7,multi_maksud,tanya kosong Standard Room Kipas: long weekend tanggal merah
+42,"Halo Pak Taufiq, ini saya Pak Slamet dari SMA Harapan Cilegon. Rencananya akhir bulan ini anak-anak OSIS ada acara rapat kerja sekitar 12 orang, apakah bisa dapat potongan harga khusus rombongan sekolah kalau kita sewa beberapa kamar sekaligus?",hubungi_admin,-,N6,biasa,minta harga khusus rombongan sekolah
+43,"Mba maaf mau tanya, kalau naik mobil dari Jakarta ke Merak lewat tol sekarang tarifnya habis berapa ya kira-kira?",lainnya,-,N4,biasa,tarif tol dari Jakarta ke Merak
+44,"Permisi kak, ini saya baru check in di kamar 2 tapi kok bau apek ya spreinya, terus ada bercak kayak kopi gitu. Tolong dicek dan diganti dong kak, gak nyaman banget buat tidur.",hubungi_admin,-,N8,biasa,sprei kotor dan tidak diganti
+45,"Selamat sore, mau tanya untuk tanggal 14 sampai 16 Agustus apakah kamar Standard Room Kipas masih ada yang kosong?",cek_ketersediaan,-,N4,biasa,tanya kosong Standard Room Kipas: rentang tanggal tertentu
+46,"Min, ada jam malam ga di situ? Takutnya kl pulang dr pantai jam 11 mlm gerbangnya udh dikunci.",tanya_info,-,N1,typo_singkatan,ada jam malam atau jam tenang
+47,"Pagi pak, saya mau booking kamar Mezanin buat tanggal 8 Agustus. Kami rombongan touring motor 4 orang dari Bogor, sudah langganan mampir Anyer. Tolong disiapkan ya, nanti saya transfer DP 50% nya.",reservasi,-,N6,biasa,booking Mezanin: rombongan motor touring
+48,"Permisi, ada yg tau nomor telepon RS Sari Asih Cilegon gak ya? Lagi butuh info ruang IGD.",lainnya,-,N2,biasa,tanya nomor telepon rumah sakit di kota lain
+49,"Kak, tlg ubah nama pemesan buat bookingan bsk tgl 10 atas nama Agus jadi atas nama Bima ya. Agus nya batal ikut mendadak.",hubungi_admin,-,N5,typo_singkatan,ubah nama pemesan pada pesanan
+50,"Halo admin, mau cek ketersediaan Standard Room AC buat tanggal merah akhir bulan tanggal 29-30 Mei masih ada gak ya?",cek_ketersediaan,-,N3,biasa,tanya kosong Standard Room AC: tanggal merah akhir bulan
+51,"Keamanan di sana ada satpam dan CCTV?",tanya_info,-,N4,singkat,ada CCTV dan satpam
+52,"Assalamualaikum kak, saya mau pesan Teras House buat tanggal 17 sampai 19 Maret menjelang lebaran nanti. Kami sekeluarga 6 orang mau mudik sekalian main ke pantai Anyer. Tolong dikunci ya unitnya, nanti sore saya transfer DP nya.",reservasi,-,N2,biasa,booking Teras House: pesan menjelang lebaran

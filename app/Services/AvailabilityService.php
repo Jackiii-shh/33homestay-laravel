@@ -103,19 +103,30 @@ class AvailabilityService
                 $bookable = Room::query()->bookable()->where('room_type_id', $type->id)->pluck('id');
                 $available = $bookable->diff($busyRoomIds)->count();
                 $pricing = $type->calculateStayPricing($in, $out);
+                $effectiveNights = $pricing['nights'] ?: $nights;
+                $extraGuests = $guests !== null ? max(0, $guests - $type->capacity) : 0;
+                $extraGuestRate = (int) config('homestay.extra_guest_fee', 25000);
+                $extraGuestFee = $extraGuests * $extraGuestRate * $effectiveNights;
+                $totalPrice = $pricing['total_price'] + $extraGuestFee;
+                $breakdown = $pricing['breakdown_text'];
+                if ($extraGuests > 0) {
+                    $breakdown .= ' + '.$extraGuests.' tamu tambahan × '.$effectiveNights.' malam × '.rupiah($extraGuestRate);
+                }
 
                 return [
                     'type' => $type,
                     'total_units' => $bookable->count(),
                     'available_units' => $available,
-                    'nights' => $pricing['nights'] ?: $nights,
+                    'nights' => $effectiveNights,
                     'weekday_nights' => $pricing['weekday_nights'],
                     'weekend_nights' => $pricing['weekend_nights'],
                     'weekday_rate' => $pricing['weekday_rate'],
                     'weekend_rate' => $pricing['weekend_rate'],
                     'price_per_night' => $pricing['average_price_per_night'],
-                    'total_price' => $pricing['total_price'],
-                    'price_breakdown' => $pricing['breakdown_text'],
+                    'extra_guests' => $extraGuests,
+                    'extra_guest_fee' => $extraGuestFee,
+                    'total_price' => $totalPrice,
+                    'price_breakdown' => $breakdown,
                     'fits_guests' => $guests === null || $guests <= $type->capacity,
                 ];
             });

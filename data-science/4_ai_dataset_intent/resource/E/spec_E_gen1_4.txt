@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"minta nomor teknisi ac langganan",hubungi_admin,-,P1,singkat,minta nomor teknisi AC atau air yang biasa dipakai homestay
+2,"Assalamualaikum, boleh minta nomor tukang air yang biasa dipanggil homestay karena keran rumah saudara saya dekat sini bocor?",hubungi_admin,-,P2,biasa,minta nomor teknisi AC atau air yang biasa dipakai homestay
+3,"boleh share kontak teknisi ac langganan 33homestay gak btw di sini ada paket transit 6 jam kan",hubungi_admin,tanya_info,P4,multi_maksud,minta nomor teknisi AC atau air yang biasa dipakai homestay
+4,"Apakah saya bisa meminta nomor kontak teknisi AC yang biasa menangani perawatan unit di 33HomeStay?",hubungi_admin,-,P5,biasa,minta nomor teknisi AC atau air yang biasa dipakai homestay
+5,"Selamat pagi, mohon informasi nomor teknisi AC atau saluran air yang biasa bekerja sama dengan pihak homestay.",hubungi_admin,-,P8,biasa,minta nomor teknisi AC atau air yang biasa dipakai homestay
+6,"kcmata sy ktinggalan tlg simpanin ya",hubungi_admin,-,P1,typo_singkatan,kacamata atau charger tertinggal dan minta disimpankan
+7,"Charger laptop saya tertinggal di kamar 2 tadi pagi, tolong disimpankan dulu nanti saya ambil atau kirim kurir.",hubungi_admin,-,P3,biasa,kacamata atau charger tertinggal dan minta disimpankan
+8,"kacamata hitam aku ketinggalan di kamar 5 tolong disimpankan dulu ya bisa dikirim lewat kurir kan btw jam check out jam berapa",hubungi_admin,tanya_info,P4,multi_maksud,kacamata atau charger tertinggal dan minta disimpankan
+9,"kak charger hp aku ketinggalan di dekat kasur kamar 1 tolong bantu simpenin dulu ya nanti aku minta kurir ambil 🙏",hubungi_admin,-,P7,biasa,kacamata atau charger tertinggal dan minta disimpankan
+10,"Saya baru sadar kacamata baca saya tertinggal setelah check-out kemarin, mohon disimpankan sampai saya mengatur pengiriman kurir.",hubungi_admin,-,P8,biasa,kacamata atau charger tertinggal dan minta disimpankan
+11,"sy udh otw siapin kmr ya",hubungi_admin,-,P1,typo_singkatan,kabar otw dan minta kamar disiapkan
+12,"kami sudah otw siapkan kamar",hubungi_admin,-,P3,singkat,kabar otw dan minta kamar disiapkan
+13,"aku udah otw dari tol merak nih tolong kamarnya disiapin ya btw parkir mobil di situ muat berapa",hubungi_admin,tanya_info,P4,multi_maksud,kabar otw dan minta kamar disiapkan
+14,"Rombongan kami sudah berangkat dari Serang menuju 33HomeStay, mohon kamar yang dipesan segera disiapkan sebelum kami tiba.",hubungi_admin,-,P6,biasa,kabar otw dan minta kamar disiapkan
+15,"halo kak aku udah di jalan nih sekitar setengah jam lagi sampai boleh tolong siapin kamarnya ya 😊",hubungi_admin,-,P7,biasa,kabar otw dan minta kamar disiapkan
+16,"biaya extra bed per kasur",tanya_info,-,P1,singkat,biaya extra bed per kasur
+17,"Permisi, kalau tamu ingin menambah extra bed di kamar, biasanya biaya tambahan per kasurnya dihitung bagaimana ya?",tanya_info,-,P2,biasa,biaya extra bed per kasur
+18,"mau nanya tarif extra bed per kasur di sini kena berapa ya btw tau tempat beli token listrik terdekat gak",tanya_info,lainnya,P4,multi_maksud,biaya extra bed per kasur
+19,"Untuk penambahan tempat tidur tambahan di dalam kamar, bagaimana ketentuan biaya extra bed per satu kasur?",tanya_info,-,P5,biasa,biaya extra bed per kasur
+20,"Mohon informasi mengenai tarif tambahan untuk pemesanan extra bed per kasur bagi tamu yang menginap.",tanya_info,-,P8,biasa,biaya extra bed per kasur
+21,"klo homestay bentrok dp balik penuh",tanya_info,-,P1,typo_singkatan,DP kembali penuh bila homestay yang bentrok
+22,"Assalamualaikum, mau tanya aturannya kalau misal dari pihak homestay yang jadwalnya bentrok apa uang DP dikembalikan penuh?",tanya_info,-,P2,biasa,DP kembali penuh bila homestay yang bentrok
+23,"Sesuai kebijakan umum di sini, apabila terjadi jadwal bentrok dari sisi homestay apakah DP tamu akan dikembalikan secara penuh?",tanya_info,-,P5,biasa,DP kembali penuh bila homestay yang bentrok
+24,"Kalau ternyata pihak homestay yang jadwalnya bentrok apakah DP kembali penuh, sekalian mau tanya kantor pajak terdekat di mana?",tanya_info,lainnya,P6,multi_maksud,DP kembali penuh bila homestay yang bentrok
+25,"Mohon konfirmasi mengenai kebijakan pengembalian dana, apakah DP dikembalikan penuh jika pembatalan disebabkan bentrok dari pihak homestay.",tanya_info,-,P8,biasa,DP kembali penuh bila homestay yang bentrok
+26,"almt lgkap sm patokan tambang ayam",tanya_info,-,P1,typo_singkatan,alamat lengkap dan patokan di Kampung Tambang Ayam
+27,"Boleh minta alamat lengkap 33HomeStay beserta patokan jalannya di Kampung Tambang Ayam supaya kami tidak tersesat?",tanya_info,-,P2,biasa,alamat lengkap dan patokan di Kampung Tambang Ayam
+28,"share alamat lengkap sama patokan kampung tambang ayam dong btw jadwal feri merak sore ini jam berapa aja",tanya_info,lainnya,P4,multi_maksud,alamat lengkap dan patokan di Kampung Tambang Ayam
+29,"Tolong kirimkan alamat lengkap 33HomeStay dan patokan terdekat di area Kampung Tambang Ayam untuk panduan sopir rombongan kami.",tanya_info,-,P6,biasa,alamat lengkap dan patokan di Kampung Tambang Ayam
+30,"kak boleh minta alamat lengkap sama patokan gampangnya di kampung tambang ayam gak biar enak nyarinya di maps",tanya_info,-,P7,biasa,alamat lengkap dan patokan di Kampung Tambang Ayam
+31,"rute sm tarif travel k bndara",lainnya,-,P1,typo_singkatan,rute dan tarif travel ke bandara
+32,"Mau tanya rute penjemputan dan kisaran tarif travel dari Banten menuju Bandara Soekarno-Hatta sekarang.",lainnya,-,P3,biasa,rute dan tarif travel ke bandara
+33,"Apakah ada informasi mengenai rute perjalanan serta tarif terbaru layanan travel yang mengantar penumpang ke bandara?",lainnya,-,P5,biasa,rute dan tarif travel ke bandara
+34,"tarif travel ke bandara",lainnya,-,P6,singkat,rute dan tarif travel ke bandara
+35,"Halo kak, tahu info rute sama tarif travel buat ke bandara gak ya buat keberangkatan besok subuh?",lainnya,-,P7,biasa,rute dan tarif travel ke bandara
+36,"Assalamualaikum, saya Bu Yanti yang pernah menginap bulan lalu, mengucapkan selamat hari raya Idul Fitri mohon maaf lahir batin.",lainnya,-,P2,biasa,ucapan selamat hari raya dari pelanggan lama tanpa pertanyaan
+37,"slmt hari raya dr tamu lma",lainnya,-,P3,typo_singkatan,ucapan selamat hari raya dari pelanggan lama tanpa pertanyaan
+38,"happy eid mubarak buat seluruh tim 33homestay dari aku yang sempat nginep akhir tahun kemarin sehat selalu ya",lainnya,-,P4,biasa,ucapan selamat hari raya dari pelanggan lama tanpa pertanyaan
+39,"Saya pelanggan lama yang tahun lalu pernah menginap di sana, sekadar menyampaikan ucapan selamat hari raya untuk keluarga besar 33HomeStay.",lainnya,-,P5,biasa,ucapan selamat hari raya dari pelanggan lama tanpa pertanyaan
+40,"selamat hari raya ya kak 🙏",lainnya,-,P7,singkat,ucapan selamat hari raya dari pelanggan lama tanpa pertanyaan
+41,"minta norek buat byr dp 50%",reservasi,-,P3,typo_singkatan,minta nomor rekening untuk membayar DP 50 persen
+42,"minta nomor rekening bank buat transfer dp 50 persen sekarang ya btw di sini ada fasilitas laundry gak",reservasi,tanya_info,P4,multi_maksud,minta nomor rekening untuk membayar DP 50 persen
+43,"Kami sudah sepakat mengambil kamar untuk akhir pekan ini, tolong kirimkan nomor rekening untuk pembayaran DP 50 persen.",reservasi,-,P6,biasa,minta nomor rekening untuk membayar DP 50 persen
+44,"kak boleh kirim nomor rekeningnya ya aku mau langsung transfer dp 50 persen sekarang biar kamarnya aman 😊",reservasi,-,P7,biasa,minta nomor rekening untuk membayar DP 50 persen
+45,"Selamat siang, mohon dikirimkan nomor rekening tujuan agar saya dapat segera mentransfer DP sebesar 50 persen.",reservasi,-,P8,biasa,minta nomor rekening untuk membayar DP 50 persen
+46,"Permisi, untuk menginap besok kira-kira kamar mana saja ya yang masih kosong di 33HomeStay?",cek_ketersediaan,-,P2,biasa,kamar mana saja yang ready besok tanpa menyebut tipe
+47,"untuk besok malam kamar mana aja yang masih ready ya",cek_ketersediaan,-,P3,biasa,kamar mana saja yang ready besok tanpa menyebut tipe
+48,"Mohon dicek kamar mana saja yang tersedia untuk menginap satu malam mulai besok tanggal 15.",cek_ketersediaan,-,P5,biasa,kamar mana saja yang ready besok tanpa menyebut tipe
+49,"besok kamar mana aja yang masih ready kalau ada yang cocok aku mau langsung booking buat 2 orang",cek_ketersediaan,reservasi,P6,multi_maksud,kamar mana saja yang ready besok tanpa menyebut tipe
+50,"Selamat sore, saya ingin mengetahui kamar mana saja yang masih tersedia untuk check-in besok.",cek_ketersediaan,-,P8,biasa,kamar mana saja yang ready besok tanpa menyebut tipe

@@ -1,0 +1,48 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"assalamualaikum min, saya mau booking kamar AC. langsung transfer DP aja. minta nomor rekeningnya ya",reservasi,-,N3,biasa,booking Standard Room AC: langsung transfer DP
+2,"min tolong dong, saya mau tanya rincian tagihan saya. kok totalnya beda sama yang saya hitung ya?",hubungi_admin,-,N3,biasa,minta rincian tagihan karena total terasa berbeda
+3,"pak saya mau minta tolong dicatat ya, saya minta kamar lantai bawah soalnya bawa anak kecil sama orang tua",hubungi_admin,-,N6,biasa,minta dicatat permintaan khusus lantai bawah dan anak kecil
+4,"selamat siang, mohon maaf mengganggu. Saya ingin menanyakan apakah kamar Standard Room AC masih tersedia untuk besok malam?",cek_ketersediaan,-,N4,biasa,tanya kosong Standard Room AC: besok malam
+5,"pak maaf, saya mau tanya. Kalau saya sudah pesan kamar untuk tanggal tertentu, apakah dp bisa dialihkan ke tanggal lain?",hubungi_admin,-,N4,biasa,minta DP dialihkan ke tanggal lain untuk pesanan saya
+6,"min mau tanya, ada rekomendasi saham yang bagus ga buat investasi jangka panjang?",lainnya,-,N1,biasa,rekomendasi saham yang bagus
+7,"saya mau komplain min, fasilitas kamar yang saya dapat gak sesuai sama foto di website. AC nya rusak dan kamar mandi kotor",hubungi_admin,-,N8,biasa,minta kompensasi karena fasilitas tidak sesuai foto
+8,"bang minta nomor ojek online langganan yang deket anyer dong, buat jemput ke stasiun",lainnya,-,N5,singkat,tanya nomor ojek online langganan
+9,"makasih ya min, nginep disini nyaman banget. kamarnya bersih, pelayanannya ramah. pasti balik lagi",lainnya,-,N2,biasa,komentar positif setelah menginap
+10,"seru banget nginep disini, anak anak seneng. makasih 33homestay 🙏",lainnya,-,N2,biasa,komentar positif setelah menginap
+11,"min kamar saya berbau apek banget, gak nyaman buat tidur. bisa minta diganti ke kamar lain ga?",hubungi_admin,-,N8,biasa,kamar berbau apek dan minta diganti
+12,"min saya mau booking kamar AC. ini data saya: nama Andi Pratama, dari Tangerang, tanggal 22 desember. langsung dp ya",reservasi,-,N3,biasa,booking Standard Room AC: kirim data format nama, kota, tanggal
+13,"assalamualaikum, ini pesan berantai ya. semoga kita semua selalu sehat dan dilimpahi rezeki. aamiin",lainnya,-,N2,biasa,pesan berantai atau broadcast
+14,"min saya tadi transfer dua kali buat dp, kelebihan transfernya bisa dikembalikan ga? tolong dicek ya",hubungi_admin,-,N3,biasa,sudah transfer dua kali dan minta kelebihan dikembalikan
+15,"halo min, teras house buat tanggal merah akhir bulan masih kosong ga? rencananya tanggal 29 sampe 1",cek_ketersediaan,-,N6,biasa,tanya kosong Teras House: tanggal merah akhir bulan
+16,"kak mau tanya kamar kipas buat libur sekolah satu minggu, tanggal 20 sampe 27 desember masih ada ga?",cek_ketersediaan,-,N2,biasa,tanya kosong Standard Room Kipas: libur sekolah satu minggu
+17,"min maaf saya batal datang hari ini, soalnya macet parah dari jakarta. mobil gak gerak dari tadi pagi",hubungi_admin,-,N8,biasa,batal datang hari ini karena macet
+18,"mas mau tanya, kamar kipas tanggal merah akhir bulan masih ada ga? aku sama sodara mau nginap",cek_ketersediaan,-,N5,typo_singkatan,tanya kosong Standard Room Kipas: tanggal merah akhir bulan
+19,"min saya mau pesen teras house buat orang tua saya, mereka dari solo naik kereta. tanggal 18 november. langsung dp ya",reservasi,-,N3,biasa,booking Teras House: tamu luar kota yang naik kereta
+20,"teteh mau nanya, teras house buat tanggal merah akhir bulan masih kosong ga? kalau ada aku mau booking",cek_ketersediaan,reservasi,N5,multi_maksud,tanya kosong Teras House: tanya kosong lalu booking kalau ada (bersyarat)
+21,"min saya mau pesen teras house buat ortu saya, tanggal 21 desember. langsung transfer dp ya. minta no rek",reservasi,-,N3,biasa,booking Teras House: pesan atas nama orang tua
+22,"halo min, saya mau tanya. Apakah homestay ini aman untuk anak kecil? Ada kolam renangnya juga atau tidak?",tanya_info,-,N4,biasa,aman untuk anak kecil atau ada kolam
+23,"min numpang tanya, cara benerin laptop yang lemot gimana ya? punya saya udah 3 tahun soalnya",lainnya,-,N1,biasa,tanya cara memperbaiki laptop
+24,"kemarin nginep di kamar 2, tetangga kamar berisik banget tengah malam. tolong dong min diperhatikan",hubungi_admin,-,N8,biasa,tetangga kamar berisik tengah malam
+25,"sudah sampai rumah min, makasih ya pelayanannya selama nginep kemarin menyenangkan",lainnya,-,N2,biasa,sudah sampai rumah dengan selamat
+26,"kak saya mau pesen teras house buat acara kumpul tim kantor, sekitar 6 orang. tanggal 15 november. langsung dp ya",reservasi,-,N6,biasa,booking Teras House: gathering tim kantor
+27,"teteh, teras house hari ini masih kosong ga? kalau ada aku mau langsung ambil buat malem ini",cek_ketersediaan,reservasi,N5,multi_maksud,tanya kosong Teras House: hari ini masih ada atau tidak
+28,"Permisi, saya mau tanya kapasitas maksimal untuk tiap tipe kamar berapa orang ya? Biar saya bisa sesuaikan dengan jumlah keluarga.",tanya_info,-,N4,biasa,kapasitas maksimal orang tiap tipe kamar
+29,"halo pak, saya mau tanya aturan untuk tamu yang belum menikah, apakah boleh menginap satu kamar?",tanya_info,-,N4,biasa,aturan untuk tamu belum menikah
+30,"kak ramalan zodiak hari ini buat scorpio gimana ya? penasaran aja hehe",lainnya,-,N1,biasa,ramalan zodiak hari ini
+31,"min aku mau tanya ramalan zodiak hari ini buat libra, lagi galau soalnya",lainnya,-,N2,biasa,ramalan zodiak hari ini
+32,"min saya mau booking mezanin buat keluarga besar, 3 kamar sekaligus tanggal 22 desember. boleh minta no rek buat dp?",reservasi,-,N6,biasa,booking Mezanin: minta nomor rekening untuk DP
+33,"min saya mau batalin pesanan kamar tanggal 20, ternyata salah tanggal. harus gimana ya?",hubungi_admin,-,N3,biasa,batalkan pesanan karena salah tanggal
+34,"halo pak taufiq, saya mau tanya nomor bagian keuangan buat urusan tagihan. terima kasih",hubungi_admin,-,N3,biasa,minta nomor bagian keuangan untuk tagihan
+35,"[foto] ini min foto liburan kami kemarin di homestay, seru banget pokoknya",lainnya,-,N2,biasa,foto liburan dikirim tanpa pertanyaan
+36,"kak saya mau pesen kamar kipas buat malam tahun baru, tanggal 31 desember. masih ada ga? langsung dp aja",reservasi,-,N1,typo_singkatan,booking Standard Room Kipas: pesan untuk malam tahun baru
+37,"mba mau tanya mezanin buat minggu depan masih kosong ga? kalau ada aku langsung booking deh",cek_ketersediaan,reservasi,N2,multi_maksud,tanya kosong Mezanin: tanya kosong lalu booking kalau ada (bersyarat)
+38,"bang mezanin minggu depan masih ada ga? kalo kosong lsg ambil",cek_ketersediaan,reservasi,N1,multi_maksud,tanya kosong Mezanin: tanya kosong lalu booking kalau ada (bersyarat)
+39,"min numpang tanya, harga emas hari ini berapa ya? lagi mau beli soalnya",lainnya,-,N1,biasa,harga emas hari ini
+40,"kamar saya no berapa ya min? pesenan atas nama Ahmad Fauzi, yang dp nya udah saya transfer kemarin",hubungi_admin,-,N3,biasa,minta dicarikan nomor kamar pesanan saya
+41,"min saya mau konfirmasi, transfer dp lewat e wallet kemarin udah masuk belum ya? mohon dicek",hubungi_admin,-,N3,biasa,minta konfirmasi bahwa transfer lewat e-wallet sudah masuk
+42,"halo min, mau tanya aktivitas apa aja yang bisa dilakukan di area homestay? ada area buat santai atau gimana?",tanya_info,-,N2,biasa,aktivitas yang bisa dilakukan di area homestay
+43,"min saya mau tanya kontak koordinator acara di homestay, buat rencana gathering kantor bulan depan",hubungi_admin,-,N3,biasa,minta kontak koordinator acara di homestay
+44,"pak, saya mau minta kontak koordinator acara buat konsultasi acara keluarga. terima kasih",hubungi_admin,-,N4,biasa,minta kontak koordinator acara di homestay
+45,"mas mau tanya, jarak dari homestay ke pantai terdekat berapa jauh ya? bisa jalan kaki atau harus naik kendaraan?",tanya_info,-,N2,biasa,jarak ke pantai terdekat dari homestay
+46,"halo kak",lainnya,-,N1,singkat,halo kak saja
+47,"halo min",lainnya,-,N3,singkat,halo kak saja

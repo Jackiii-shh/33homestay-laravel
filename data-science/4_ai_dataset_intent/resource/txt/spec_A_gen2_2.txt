@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Selamat siang Pak, saya mau pesan Mezanin untuk keluarga 4 orang tanggal 18 nanti; oh iya kapal feri Merak ke Bakauheni terakhir berangkat jam berapa ya?",reservasi,lainnya,P3,multi_maksud,booking mezanin keluarga 4 orang
+2,"Saya mau menyampaikan keluhan, AC kamar yang saya tempati akhir bulan lalu kurang dingin dan sempat mengeluarkan suara berisik. Mohon ditindaklanjuti.",hubungi_admin,-,P5,biasa,keluhan pengalaman menginap lalu
+3,"Kak saya mau minta bantuan cek status pesanan atas nama Andi Pratama, apakah datanya sudah masuk di sistem admin?",hubungi_admin,-,P4,biasa,status pesanan atas nama tertentu
+4,"Hi kak mau booking buat weekend besok dua malam ya",reservasi,-,P4,biasa,booking weekend/besok
+5,"DP Teras House buat tanggal 29 ya kak 😊",reservasi,-,P7,singkat,niat dp untuk tanggal tertentu
+6,"Maaf kak, sepertinya saya salah mengirim pesan. Ini bukan nomor yang sedang saya cari.",lainnya,-,P2,biasa,salah kirim
+7,"Mezanin 12/12 4 orang",reservasi,-,P4,singkat,booking langsung tipe+tanggal+orang
+8,"Assalamualaikum kak, kami sekeluarga berencana menginap besok sampai Minggu. Saya mau pesan Standard Kipas untuk rombongan kami, sekitar lima sampai enam orang. Mohon dicatat ya.",reservasi,-,P2,biasa,booking weekend/besok
+9,"Permisi kak, saya mau bertanya mengenai peraturan penginapan. Apakah tamu diperbolehkan membawa makanan dari luar, merokok di area tertentu, atau membawa hewan peliharaan? Kalau ada teman yang berkunjung sebentar apakah diperbolehkan?",tanya_info,-,P2,biasa,aturan rokok/hewan/tamu luar/makanan
+10,"Kak tgl 27 nov kmr AC msh ad yg availlable ga? klo kipas gmn, ada yg ready jg?",cek_ketersediaan,-,P7,typo_singkatan,per tipe
+11,"Kak mau mntak tlng, bs hubungin owner langsung ga? Saya pngn ngobrol soal bbrp hal terkait penginapan. Ada kontak admin yg bs dihubungi jg?",hubungi_admin,-,P4,typo_singkatan,minta bicara owner/kontak admin
+12,"Hi kak, masih ready untuk menginap?",cek_ketersediaan,-,P4,biasa,ready saja tanpa detail
+13,"Parkir mobil aman kak?",tanya_info,-,P7,singkat,parkir
+14,"Permisi pak, sy mau brtanya sdkt mengenai penginapan ini.",lainnya,-,P3,typo_singkatan,pembuka 'mau tanya' tanpa isi
+15,"Maaf salah nomor",lainnya,-,P5,singkat,salah nomor
+16,"Kak. Kami ada rencana acara keluarga. Mau sewa semua kamar sekaligus untuk beberapa hari. Bisa dibicarakan langsung dengan pengelola? Tolong infokan prosedurnya. Acaranya juga kemungkinan menggunakan area bersama.",hubungi_admin,-,P6,typo_singkatan,sewa seluruh kamar/acara
+17,"Thank you kak atas bantuannya, semoga penginapannya semakin ramai dan lancar selalu.",lainnya,-,P4,biasa,terima kasih + doa
+18,"sabtu malam msh ad kamar kosong ga?",cek_ketersediaan,-,P1,typo_singkatan,malam minggu
+19,"Boleh minta dokumen legalitas penginapannya kak? 😊 Saya perlu memastikan tempatnya resmi sebelum memutuskan menginap.",hubungi_admin,-,P7,singkat,minta bukti legalitas
+20,"Kak, untuk tanggal 6 sampai 9 Desember apakah ada kamar yang masih tersedia? Sekalian mau tahu apakah tarifnya berbeda kalau menginap lebih dari dua malam.",cek_ketersediaan,tanya_info,P6,multi_maksud,rentang tanggal
+21,"Selamat malam. Apakah besok, tanggal 24 November, masih tersedia kamar untuk dua orang? Jika tersedia, mohon informasinya.",cek_ketersediaan,-,P8,biasa,besok
+22,"Nama: Budi Santoso; asal: Tangerang; jam check-in: 15.00; jam check-out: 11.00; kendaraan: mobil; jumlah tamu: 2 orang. Saya mau pesan Teras House ya kak.",reservasi,-,P8,typo_singkatan,booking teras house
+23,"Apakah kamar dengan tarif Rp250.000 sudah dilengkapi WiFi dan smart TV? Jika tersedia Netflix, apakah tamu bisa langsung menggunakannya?",tanya_info,-,P8,biasa,wifi/smart TV/Netflix
+24,"Assalamualaikum kak, saya mau tanya apakah harga untuk keluarga bisa diberikan sedikit keringanan? Kami berencana menginap beberapa malam bersama anak-anak, jadi kalau ada harga khusus keluarga tentu akan sangat membantu. Terima kasih sebelumnya.",hubungi_admin,-,P2,biasa,nego harga
+25,"Terima kasih banyak atas informasi yang telah diberikan. Semoga pelayanan penginapannya selalu baik dan usaha ini semakin berkembang.",lainnya,-,P8,biasa,terima kasih
+26,"Kamar no 1 sama no 2 tanggal 3 Desember masih kosong nggak? Terus kamar no 5 juga ada yang bisa dipakai?",cek_ketersediaan,-,P6,biasa,per nomor kamar
+27,"Rina asal Depok check in jam 14.00 check out jam 11.00 naik mobil 2 tamu",reservasi,-,P1,biasa,formulir terisi tanpa label
+28,"Jam check-in sama check-out sampai pukul berapa kak?",tanya_info,-,P1,biasa,jam check-in/out
+29,"Dengan hormat, saya bermaksud memesan kamar untuk dua orang selama dua malam, mulai tanggal 14 Desember hingga 16 Desember. Mohon dicatat sebagai reservasi kami.",reservasi,-,P3,biasa,booking 2 malam pasangan
+30,"Bu, saya mau lapor. Waktu menginap tanggal 25 Desember kemarin di kamar yang paling murah, kamar mandinya bau dan saluran airnya mampet. Sampai sekarang apakah masalah tersebut sudah ditangani? Soalnya cukup mengganggu kenyamanan.",hubungi_admin,-,P2,typo_singkatan,keluhan pengalaman menginap lalu
+31,"Untuk empat orang, apakah ada kamar yang kapasitasnya mencukupi pada tanggal 20 Desember?",cek_ketersediaan,-,P5,biasa,per kapasitas 4 orang
+32,"Ke Pantai Sambolo jauh?",tanya_info,-,P3,singkat,jarak ke Pantai Sambolo
+33,"Halo kak selamat sore",lainnya,-,P4,biasa,sapaan saja
+34,"Mohon info alamat lengkap dan patokan menuju lokasi 33HomeStay. Apakah mudah ditemukan dari jalan utama Anyer?",tanya_info,-,P5,biasa,lokasi/patokan/arah
+35,"Hai kak, saya jualan hampers dan snack box untuk liburan. Kalau butuh konsumsi tamu bisa pesan dari saya ya, tersedia banyak pilihan 😊",lainnya,-,P7,biasa,promosi jualan
+36,"Apakah setiap kamar memiliki kamar mandi pribadi? Kami sekeluarga ingin memastikan tidak perlu berbagi kamar mandi dengan tamu lain.",tanya_info,-,P4,biasa,kamar mandi
+37,"Selamat pagi Bapak/Ibu, sebelum kami menentukan pilihan kamar Standard AC untuk tanggal 31 Desember sampai 2 Januari, apakah pihak penginapan dapat menunjukkan dokumen legalitas atau izin operasional yang dimiliki? Terima kasih.",hubungi_admin,-,P8,biasa,minta bukti legalitas
+38,"Kak, mohon cek status pesanan atas nama keluarga saya untuk akhir bulan ini. Sekalian apakah kamar untuk tanggal tersebut masih tersedia jika kami perlu menambah satu kamar?",hubungi_admin,cek_ketersediaan,P1,multi_maksud,status pesanan atas nama tertentu
+39,"Selamat siang, saya ingin mengetahui apakah penginapan menyediakan sarapan pagi, layanan laundry, serta fasilitas antar jemput dari lokasi tertentu. Apabila layanan tersebut tersedia, bagaimana ketentuannya?",tanya_info,-,P8,biasa,sarapan/laundry/antar jemput
+40,"Saya bermaksud memesan kamar dengan tarif Rp300.000 per malam untuk tanggal 21 November, untuk dua orang.",reservasi,-,P3,biasa,booking via harga
+41,"kamar AC ready?",cek_ketersediaan,-,P1,singkat,per fasilitas (ac/kipas)
+42,"Mohon informasi tarif kamar yang menggunakan AC untuk hari kerja dan akhir pekan. Apakah terdapat perbedaan harga yang cukup signifikan untuk empat orang?",tanya_info,-,P3,biasa,harga weekday vs weekend
+43,"Yeay sudah check out ya kak, makasih banyak! 😊",lainnya,-,P7,biasa,sudah check out
+44,"Baik, siap.",lainnya,-,P3,biasa,oke/siap
+45,"Hi kak, for this Saturday is the 300k room with AC still available?",cek_ketersediaan,-,P4,biasa,per fasilitas (ac/kipas)
+46,"Kak, saya mau menanyakan keluhan mengenai kebersihan kamar mandi yang pernah saya sampaikan. Apakah sudah diperbaiki? Oh iya, kalau naik kereta dari Jakarta, jadwal keberangkatan terakhir biasanya jam berapa?",hubungi_admin,lainnya,P1,multi_maksud,tanya keluhan lama sudah diperbaiki
+47,"Selamat pagi kak",lainnya,-,P1,biasa,salam pagi/siang
+48,"Untuk akhir tahun sekitar tanggal 29 Desember, kamar dengan tarif 270 ribu masih tersedia untuk tiga orang?",cek_ketersediaan,-,P5,biasa,akhir tahun
+49,"Kalau tamu dua orang tapi membawa satu anak kecil, apakah perlu biaya tambahan atau bisa menggunakan fasilitas kamar yang tersedia?",tanya_info,-,P1,biasa,extra bed/tamu lebih
+50,"Saya mau pesan kamar yang tarifnya 270 ribu per malam untuk dua orang ya. Mohon dibantu proses reservasinya.",reservasi,-,P6,biasa,booking via harga

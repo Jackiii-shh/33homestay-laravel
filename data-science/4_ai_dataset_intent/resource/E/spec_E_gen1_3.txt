@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"sampaikan ke pemilik minta ditelpon balik",hubungi_admin,-,P1,singkat,minta pesan diteruskan ke pemilik lalu dibalas lewat telepon
+2,"Assalamualaikum, tolong sampaikan pesan saya ini ke pemilik homestay ya, nanti minta beliau menelepon saya kembali.",hubungi_admin,-,P2,biasa,minta pesan diteruskan ke pemilik lalu dibalas lewat telepon
+3,"tolong forward pesan ini ke owner ya minta beliau call balik ke nomorku btw di sini ada paket transit 6 jam kan",hubungi_admin,tanya_info,P4,multi_maksud,minta pesan diteruskan ke pemilik lalu dibalas lewat telepon
+4,"Mohon bantuan admin untuk meneruskan pesan ini kepada pemilik agar beliau bisa menghubungi saya lewat sambungan telepon.",hubungi_admin,-,P5,biasa,minta pesan diteruskan ke pemilik lalu dibalas lewat telepon
+5,"Selamat pagi, saya perlu berbicara langsung dengan pemilik; mohon pesan ini diteruskan dan dibalas melalui telepon.",hubungi_admin,-,P8,biasa,minta pesan diteruskan ke pemilik lalu dibalas lewat telepon
+6,"charger sy ketinggalan di kmr 2 tlg cek",hubungi_admin,-,P1,typo_singkatan,barang tertinggal di kamar setelah check-out dan minta dicek
+7,"dompet tertinggal di kamar tolong dicek",hubungi_admin,-,P3,singkat,barang tertinggal di kamar setelah check-out dan minta dicek
+8,"barusan habis check out kayaknya kacamata aku ketinggalan di kamar 5 bisa tolong dicek gak btw jam berapa tutup loket pos terdekat",hubungi_admin,lainnya,P4,multi_maksud,barang tertinggal di kamar setelah check-out dan minta dicek
+9,"Halo kak, setelah check-out tadi pagi kayaknya jaket anakku tertinggal di lemari kamar 3, tolong bantu dicek ya 🙏",hubungi_admin,-,P7,biasa,barang tertinggal di kamar setelah check-out dan minta dicek
+10,"Saya baru saja check-out dari kamar 1 dan merasa ada map dokumen tertinggal di meja, mohon dibantu pengecekannya.",hubungi_admin,-,P8,biasa,barang tertinggal di kamar setelah check-out dan minta dicek
+11,"Permisi, kami membawa ibu yang sudah lansia, apa bisa diaturkan kamar yang paling dekat dengan area parkiran?",hubungi_admin,-,P2,biasa,minta kamar paling dekat parkiran untuk orang tua lansia
+12,"minta kmr dkt parkiran buat ortu lansia",hubungi_admin,-,P3,typo_singkatan,minta kamar paling dekat parkiran untuk orang tua lansia
+13,"Karena orang tua saya yang sudah lanjut usia kesulitan berjalan jauh, mohon kiranya kami diberikan kamar yang paling dekat dari parkiran.",hubungi_admin,-,P5,biasa,minta kamar paling dekat parkiran untuk orang tua lansia
+14,"Untuk rombongan kami ada peserta lansia, tolong siapkan satu kamar paling dekat parkiran ya, sekalian tanya di sini parkir mobil muat berapa?",hubungi_admin,tanya_info,P6,multi_maksud,minta kamar paling dekat parkiran untuk orang tua lansia
+15,"kak buat orang tua saya yang lansia boleh minta dipilihin kamar paling dekat parkiran gak biar gampang jalannya 😊",hubungi_admin,-,P7,biasa,minta kamar paling dekat parkiran untuk orang tua lansia
+16,"biaya tambahan tamu per orang",tanya_info,-,P1,singkat,biaya tamu di atas dua orang per orang
+17,"Kalau yang menginap dalam satu kamar lebih dari dua orang, biaya tambahan per orangnya dihitung bagaimana ya?",tanya_info,-,P2,biasa,biaya tamu di atas dua orang per orang
+18,"mau nanya charge extra guest kalau lebih dari 2 orang kena berapa per orang btw tau cara bayar pajak motor online gak",tanya_info,lainnya,P4,multi_maksud,biaya tamu di atas dua orang per orang
+19,"Untuk tamu yang jumlahnya melebihi dua orang dalam satu kamar, bagaimana ketentuan biaya tambahan per kepalanya?",tanya_info,-,P6,biasa,biaya tamu di atas dua orang per orang
+20,"Mohon informasi mengenai tarif tambahan per orang apabila jumlah tamu dalam satu kamar melebihi dua orang.",tanya_info,-,P8,biasa,biaya tamu di atas dua orang per orang
+21,"klo mau boking kirim data apa aja",tanya_info,-,P1,typo_singkatan,data apa saja yang harus dikirim saat booking
+22,"Kalau nanti jadi pesan kamar di sini, data diri apa saja yang biasanya wajib dikirimkan ke admin?",tanya_info,-,P3,biasa,data apa saja yang harus dikirim saat booking
+23,"pas mau booking nanti harus kirim data apa aja ya kak btw ekspedisi jnt sekitar sini bukanya sampai jam berapa",tanya_info,lainnya,P4,multi_maksud,data apa saja yang harus dikirim saat booking
+24,"Sebelum saya memutuskan memesan, boleh dijelaskan kelengkapan data apa saja yang perlu dikirimkan saat proses pemesanan?",tanya_info,-,P5,biasa,data apa saja yang harus dikirim saat booking
+25,"halo kak kalau nanti mau pesan kamar biasanya perlu ngirim data apa aja sih biar aku siapin dulu",tanya_info,-,P7,biasa,data apa saja yang harus dikirim saat booking
+26,"rute ke homestay dr pelabuhan merak gmn",tanya_info,-,P1,typo_singkatan,cara menuju homestay dari Pelabuhan Merak
+27,"Assalamualaikum, kalau kami turun di Pelabuhan Merak, naik kendaraan apa ya supaya paling mudah sampai ke 33HomeStay?",tanya_info,-,P2,biasa,cara menuju homestay dari Pelabuhan Merak
+28,"dari pelabuhan merak ke 33homestay enaknya lewat jalan mana ya btw di dekat sini tempat beli token listrik di mana",tanya_info,lainnya,P4,multi_maksud,cara menuju homestay dari Pelabuhan Merak
+29,"Bagaimana rute tercepat menuju lokasi 33HomeStay di Kampung Tambang Ayam jika rombongan kami berangkat dari Pelabuhan Merak?",tanya_info,-,P6,biasa,cara menuju homestay dari Pelabuhan Merak
+30,"Selamat siang, mohon petunjuk arah atau akses transportasi menuju 33HomeStay dari arah Pelabuhan Merak.",tanya_info,-,P8,biasa,cara menuju homestay dari Pelabuhan Merak
+31,"tarif nyebrang mobil merak bakauheni brp",lainnya,-,P1,typo_singkatan,tarif penyeberangan mobil pribadi Merak ke Bakauheni
+32,"tarif kapal mobil merak bakauheni",lainnya,-,P3,singkat,tarif penyeberangan mobil pribadi Merak ke Bakauheni
+33,"Apakah ada informasi mengenai tarif terbaru penyeberangan mobil pribadi golongan empat dari Pelabuhan Merak ke Bakauheni?",lainnya,-,P5,biasa,tarif penyeberangan mobil pribadi Merak ke Bakauheni
+34,"Saya butuh info tarif resmi penyeberangan kendaraan pribadi rute Merak menuju Bakauheni untuk layanan reguler maupun eksekutif.",lainnya,-,P6,biasa,tarif penyeberangan mobil pribadi Merak ke Bakauheni
+35,"halo kak tau tarif nyebrang mobil pribadi dari merak ke bakauheni sekarang gak ya",lainnya,-,P7,biasa,tarif penyeberangan mobil pribadi Merak ke Bakauheni
+36,"tlg translate ke bhs inggris dong",lainnya,-,P1,typo_singkatan,minta menerjemahkan kalimat ke bahasa Inggris
+37,"Permisi, boleh minta tolong terjemahkan kalimat tugas sekolah anak saya ini ke dalam bahasa Inggris yang benar?",lainnya,-,P2,biasa,minta menerjemahkan kalimat ke bahasa Inggris
+38,"bisa bantu translate kalimat ini ke bahasa inggris gak aku lagi bikin caption tapi ragu sama grammarnya",lainnya,-,P4,biasa,minta menerjemahkan kalimat ke bahasa Inggris
+39,"Mohon bantuan untuk menerjemahkan beberapa kalimat pengumuman resmi berikut ini ke dalam bahasa Inggris yang baku.",lainnya,-,P5,biasa,minta menerjemahkan kalimat ke bahasa Inggris
+40,"Selamat sore, apakah bisa membantu menerjemahkan paragraf surat undangan berikut ini ke dalam bahasa Inggris?",lainnya,-,P8,biasa,minta menerjemahkan kalimat ke bahasa Inggris
+41,"Assalamualaikum, saya mau pesan kamar Mezanin untuk satu keluarga empat orang hari Jumat besok.",reservasi,-,P2,biasa,booking Mezanin untuk empat orang satu keluarga
+42,"booking mezanin 4 orang keluarga",reservasi,-,P3,singkat,booking Mezanin untuk empat orang satu keluarga
+43,"aku mau booking kamar mezanin buat satu keluarga 4 orang tanggal 12 nanti btw di sini bisa pinjam setrika gak",reservasi,tanya_info,P4,multi_maksud,booking Mezanin untuk empat orang satu keluarga
+44,"Kami mau pesan tipe Mezanin untuk satu keluarga berjumlah empat orang akhir pekan ini, minta nomor rekening untuk DP.",reservasi,-,P6,biasa,booking Mezanin untuk empat orang satu keluarga
+45,"halo kak mau booking kamar mezanin dong buat keluarga kami 4 orang hari sabtu besok atas nama pak ridwan 😊",reservasi,-,P7,biasa,booking Mezanin untuk empat orang satu keluarga
+46,"teras house tgl 31 des kosng ga",cek_ketersediaan,-,P3,typo_singkatan,kosong Teras House tanggal 31 Desember
+47,"Apakah unit Teras House masih tersedia untuk menginap pada malam pergantian tahun tanggal 31 Desember mendatang?",cek_ketersediaan,-,P5,biasa,kosong Teras House tanggal 31 Desember
+48,"Mohon dicek apakah kamar Teras House masih kosong untuk tanggal 31 Desember nanti.",cek_ketersediaan,-,P6,biasa,kosong Teras House tanggal 31 Desember
+49,"teras house tanggal 31 desember masih kosong gak kak kalau ada aku mau langsung booking buat 2 orang",cek_ketersediaan,reservasi,P7,multi_maksud,kosong Teras House tanggal 31 Desember
+50,"Selamat pagi, saya ingin menanyakan ketersediaan unit Teras House untuk tanggal 31 Desember.",cek_ketersediaan,-,P8,biasa,kosong Teras House tanggal 31 Desember

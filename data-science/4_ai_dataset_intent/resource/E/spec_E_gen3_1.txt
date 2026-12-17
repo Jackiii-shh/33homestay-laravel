@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Assalamualaikum, saya mau ubah pesanan atas nama Ibu Rini, yang tadinya 2 orang jadi 4 orang ya. Bisa dibantu?",hubungi_admin,-,P2,biasa,ubah jumlah tamu pada pesanan dari 2 menjadi 4 orang
+2,"Selamat siang. Mohon dibantu perubahan jumlah tamu pada reservasi saya atas nama Dedi Kurnia, dari 2 menjadi 4 orang.",hubungi_admin,-,P8,biasa,ubah jumlah tamu pada pesanan dari 2 menjadi 4 orang
+3,"hi min, booking saya tgl 20 mau saya ubah jadi 4 pax dr yg td 2, sekalian extra bed nya gmn ya",hubungi_admin,tanya_info,P4,multi_maksud,ubah jumlah tamu pada pesanan dari 2 menjadi 4 orang
+4,min jmlh tamu pesenan sy ubh dr 2 jd 4 org bs gk,hubungi_admin,-,P1,typo_singkatan,ubah jumlah tamu pada pesanan dari 2 menjadi 4 orang
+5,Ubah tamu jadi 4 orang.,hubungi_admin,-,P3,singkat,ubah jumlah tamu pada pesanan dari 2 menjadi 4 orang
+6,"Selamat pagi, kemarin saya sudah melaporkan AC di kamar 2 bocor dan menetes ke lantai. Sampai sekarang belum ada kabar, apakah sudah ada tindak lanjut dari pihak homestay?",hubungi_admin,-,P5,biasa,tanya tindak lanjut keluhan AC bocor yang dilaporkan kemarin
+7,"kak, ac yang bocor kemarin gimana ya udah ditangani belum? 🙏",hubungi_admin,-,P7,biasa,tanya tindak lanjut keluhan AC bocor yang dilaporkan kemarin
+8,min ac bocor yg kmrn udh dibenerin blm? btw jam feri merak brp ya,hubungi_admin,lainnya,P1,multi_maksud,tanya tindak lanjut keluhan AC bocor yang dilaporkan kemarin
+9,ac kmr 5 yg bocor kmrn sdh sy lapor. rombongan kami minta kepastian kapan diperbaiki,hubungi_admin,-,P6,typo_singkatan,tanya tindak lanjut keluhan AC bocor yang dilaporkan kemarin
+10,Selamat sore. Mohon info perkembangan keluhan AC bocor yang saya sampaikan kemarin.,hubungi_admin,-,P3,biasa,tanya tindak lanjut keluhan AC bocor yang dilaporkan kemarin
+11,min aku telat nih kejebak macet banget. kamarnya tolong ditahan ya jgn dikasih ke orang lain,hubungi_admin,-,P1,biasa,kabar terlambat tiba karena macet dan minta kamar ditahan
+12,"Selamat sore, kami mengabarkan akan tiba lebih lambat dari jadwal karena kemacetan. Mohon kamar kami tetap ditahan.",hubungi_admin,-,P8,biasa,kabar terlambat tiba karena macet dan minta kamar ditahan
+13,"Assalamualaikum, kami kena macet di tol, kemungkinan sampai jam 9 malam. Tolong kamarnya ditahan ya. Oh iya, parkirnya muat buat 1 mobil kan?",hubungi_admin,tanya_info,P2,multi_maksud,kabar terlambat tiba karena macet dan minta kamar ditahan
+14,kak mcet bgt dijln tlg tahan kmr nya ya sampe agak mlm 😅,hubungi_admin,-,P7,typo_singkatan,kabar terlambat tiba karena macet dan minta kamar ditahan
+15,Rombongan kami tertahan macet di Serang. Perkiraan tiba pukul 20.00. Mohon 3 kamar kami jangan dilepas.,hubungi_admin,-,P6,biasa,kabar terlambat tiba karena macet dan minta kamar ditahan
+16,"Selamat siang, saya ingin tahu secara umum, kalau late check-out itu biayanya dihitung per jam atau bagaimana?",tanya_info,-,P5,biasa,biaya late check-out per jam secara umum
+17,hi late check-out charge nya brp per jam ya kalo mau keluar lewat dari jam 11,tanya_info,-,P4,biasa,biaya late check-out per jam secara umum
+18,"Mau tanya, late check-out biayanya berapa per jam? Dan jadwal kereta ke Merak dari Jakarta jam berapa saja?",tanya_info,lainnya,P3,multi_maksud,biaya late check-out per jam secara umum
+19,late cekout brp per jam min,tanya_info,-,P1,typo_singkatan,biaya late check-out per jam secara umum
+20,"Assalamualaikum, mau tanya Bu, kalau kami keluar kamar agak siang dari jam 11 apa ada tambahan biaya per jamnya?",tanya_info,-,P2,biasa,biaya late check-out per jam secara umum
+21,"Selamat pagi, apakah tanggal menginap yang sudah dipesan dapat diubah? Jika bisa, berapa kali perubahan diperbolehkan?",tanya_info,-,P8,biasa,tanggal menginap boleh diubah berapa kali
+22,kalo mau ganti tgl nginap boleh berapa kali sih? bisa berkali2 gak,tanya_info,-,P1,biasa,tanggal menginap boleh diubah berapa kali
+23,"Saya ingin menanyakan kebijakan perubahan tanggal menginap: berapa kali boleh diubah? Selain itu, apakah ada angkot dari terminal Labuan menuju lokasi?",tanya_info,lainnya,P5,multi_maksud,tanggal menginap boleh diubah berapa kali
+24,hai kak reschedule tanggalnya itu boleh brp kali ya 😊,tanya_info,-,P7,biasa,tanggal menginap boleh diubah berapa kali
+25,Ganti tanggal boleh berapa kali?,tanya_info,-,P3,singkat,tanggal menginap boleh diubah berapa kali
+26,"Assalamualaikum, mau tanya, lingkungan sekitar homestay aman gak ya kalau malam hari? Kami bawa anak kecil.",tanya_info,-,P2,biasa,keamanan lingkungan sekitar di malam hari
+27,how's the security around there at night? aman gak buat jalan kaki malem?,tanya_info,-,P4,biasa,keamanan lingkungan sekitar di malam hari
+28,Kami rombongan 12 orang. Apakah area homestay aman di malam hari? Dan ada konter token listrik terdekat?,tanya_info,lainnya,P6,multi_maksud,keamanan lingkungan sekitar di malam hari
+29,"Selamat malam, saya ingin bertanya mengenai situasi lingkungan di sekitar homestay pada malam hari, apakah ada penerangan jalan dan keamanan yang memadai?",tanya_info,-,P5,biasa,keamanan lingkungan sekitar di malam hari
+30,Area aman di malam hari?,tanya_info,-,P6,singkat,keamanan lingkungan sekitar di malam hari
+31,"Mau tanya, paket saya nomor resi JP1234xxxx sampai mana ya posisinya?",lainnya,-,P3,biasa,cek resi paket di ekspedisi
+32,kak paket aku udah sampe mana ya? resinya 00xxxx 😅,lainnya,-,P7,biasa,cek resi paket di ekspedisi
+33,"Selamat siang, mohon bantuan cek status pengiriman paket dengan nomor resi berikut: SPXID0123xxxx.",lainnya,-,P8,biasa,cek resi paket di ekspedisi
+34,tlg cek resi jnt yg ini dong udh 3 hr gk nyampe,lainnya,-,P1,typo_singkatan,cek resi paket di ekspedisi
+35,cek resi paket dong,lainnya,-,P4,singkat,cek resi paket di ekspedisi
+36,"Assalamualaikum, saya Ibu Siti, rencananya bulan depan sekeluarga mau berkunjung ke daerah Banten sana.",lainnya,-,P2,biasa,memperkenalkan diri sebagai calon tamu bulan depan tanpa bertanya
+37,"Selamat sore, perkenalkan nama saya Andika Pratama. Saya calon tamu yang berencana berkunjung ke Banten bulan depan.",lainnya,-,P5,biasa,memperkenalkan diri sebagai calon tamu bulan depan tanpa bertanya
+38,"Halo, saya Pak Hendra dari komunitas sepeda, bulan depan kami berencana berkunjung ke area Sambolo.",lainnya,-,P6,biasa,memperkenalkan diri sebagai calon tamu bulan depan tanpa bertanya
+39,"hi, im budi btw calon tamu bln dpn, salam kenal ya",lainnya,-,P4,typo_singkatan,memperkenalkan diri sebagai calon tamu bulan depan tanpa bertanya
+40,"Salam kenal, calon tamu bulan depan.",lainnya,-,P8,singkat,memperkenalkan diri sebagai calon tamu bulan depan tanpa bertanya
+41,min aku mau booking kamar 2 tanggal 18 sampai 19 ya. dp nya aku transfer sekarang,reservasi,-,P1,biasa,booking lalu bilang akan transfer DP sekarang
+42,Saya booking kamar 3 untuk 24 Desember. DP akan saya transfer sekarang juga.,reservasi,-,P3,biasa,booking lalu bilang akan transfer DP sekarang
+43,kak mau booking kamar AC buat 2 orang tgl 9 ya 😊 dp aku tf abis ini. oh iya ada parkir motor kan?,reservasi,tanya_info,P7,multi_maksud,booking lalu bilang akan transfer DP sekarang
+44,bkg kmr 5 tgl 30 yaa dp otw sy trf skrg,reservasi,-,P4,typo_singkatan,booking lalu bilang akan transfer DP sekarang
+45,"Selamat malam, saya ingin memesan kamar 6 (Teras House) untuk dua orang pada 3–4 Januari atas nama Yuni Lestari. DP akan saya transfer sekarang, mohon ditunggu.",reservasi,-,P5,biasa,booking lalu bilang akan transfer DP sekarang
+46,"Selamat siang, apakah tersedia dua kamar pada tanggal 12 sampai 14 Januari?",cek_ketersediaan,-,P8,biasa,kosong dua kamar tanggal 12 sampai 14 Januari dan kalau ada langsung booking
+47,Kami butuh 2 kamar tgl 12-14 Januari untuk 6 orang. Apakah masih kosong?,cek_ketersediaan,-,P6,biasa,kosong dua kamar tanggal 12 sampai 14 Januari dan kalau ada langsung booking
+48,hi min 2 kamar available gak tgl 12 sampai 14 jan? kalau ada langsung booking aja,cek_ketersediaan,reservasi,P4,multi_maksud,kosong dua kamar tanggal 12 sampai 14 Januari dan kalau ada langsung booking
+49,"Assalamualaikum, apakah ada dua kamar kosong tanggal 12 Januari sampai 14 Januari ya?",cek_ketersediaan,-,P2,biasa,kosong dua kamar tanggal 12 sampai 14 Januari dan kalau ada langsung booking
+50,kak tgl 12-14 jan ada 2 kmr kosong ga? 😊,cek_ketersediaan,-,P7,biasa,kosong dua kamar tanggal 12 sampai 14 Januari dan kalau ada langsung booking

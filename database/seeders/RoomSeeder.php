@@ -14,8 +14,6 @@ use Illuminate\Database\Seeder;
  * - K4 = Standard Room Kipas (kamar mitra — skema bagi hasil)
  * - K5 = Standard Room AC
  *
- * Catatan: Tera House / TH-1 TIDAK termasuk dalam scope proyek ini
- *          (dikecualikan oleh owner Pak Taufiq).
  */
 class RoomSeeder extends Seeder
 {
@@ -27,8 +25,8 @@ class RoomSeeder extends Seeder
             'capacity' => 2,
             'price_per_night' => 270000,
             'weekend_price_per_night' => 300000,
-            'description' => 'Kamar standar ber-AC untuk 2 orang (Unit: K1, K2, K5). Nyaman, sejuk, dan dekat pantai.',
-            'facilities' => ['AC', 'Kamar Mandi Dalam', 'Kapasitas 2 orang', 'WiFi'],
+            'description' => 'Kamar standard room dengan ruangan AC untuk 2 orang.',
+            'facilities' => ['AC', 'Kamar Mandi Dalam', 'Kapasitas 2 orang', 'WiFi', 'Private Kitchen', 'Free Netflix'],
             'is_active' => true,
             'sort_order' => 1,
         ]);
@@ -38,8 +36,8 @@ class RoomSeeder extends Seeder
             'capacity' => 2,
             'price_per_night' => 200000,
             'weekend_price_per_night' => 200000,
-            'description' => 'Kamar standar dengan kipas angin untuk 2 orang (Unit: K4). Ekonomis dan cocok untuk transit / staycation hemat.',
-            'facilities' => ['Kipas Angin', 'Kamar Mandi Dalam', 'Kapasitas 2 orang', 'WiFi'],
+            'description' => 'Kamar standar dengan kipas angin untuk 2 orang.',
+            'facilities' => ['Kipas Angin', 'Kamar Mandi Dalam', 'Kapasitas 2 orang', 'WiFi', 'Private Kitchen', 'Free Netflix'],
             'is_active' => true,
             'sort_order' => 2,
         ]);
@@ -49,7 +47,7 @@ class RoomSeeder extends Seeder
             'capacity' => 4,
             'price_per_night' => 300000,
             'weekend_price_per_night' => 350000,
-            'description' => 'Kamar mezanin dengan ranjang bertingkat (Unit: K3), berkapasitas hingga 4 orang. Favorit keluarga dan grup kecil.',
+            'description' => 'Kamar mezanin dengan ranjang bertingkat, berkapasitas hingga 4 orang.',
             'facilities' => ['AC', 'Model Mezanin Bertingkat', 'Kapasitas hingga 4 orang', 'WiFi'],
             'is_active' => true,
             'sort_order' => 3,
@@ -60,8 +58,8 @@ class RoomSeeder extends Seeder
             'capacity' => 2,
             'price_per_night' => 300000,
             'weekend_price_per_night' => 350000,
-            'description' => 'Unit villa terpisah eksklusif (Unit: TH1) untuk 2 orang dengan ruang keluarga yang nyaman.',
-            'facilities' => ['AC Lengkap', 'Ruang Keluarga Luas', 'Dapur & Kulkas', 'Kapasitas 2 orang', 'Parkir Privat'],
+            'description' => 'Unit villa terpisah eksklusif untuk 2 orang.',
+            'facilities' => ['AC Lengkap', 'Ruang Keluarga Luas', 'Dapur', 'Kapasitas 2 orang', 'Free Netflix'],
             'is_active' => true,
             'sort_order' => 4,
         ]);

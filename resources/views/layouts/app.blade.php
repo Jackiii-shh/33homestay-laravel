@@ -57,8 +57,8 @@
             ['rooms.index', 'Status Kamar', 'door-open', 'rooms.*'],
         ];
 @endphp
-<body class="h-full font-sans text-slate-700 antialiased bg-warm-50" x-data="{ side: false }">
-    <div class="flex min-h-full">
+<body class="h-full overflow-x-clip font-sans text-slate-700 antialiased bg-warm-50" x-data="{ side: false }">
+    <div class="flex min-h-full w-full">
         {{-- Sidebar overlay (mobile) --}}
         <div x-show="side" x-cloak @click="side = false"
              x-transition.opacity
@@ -66,8 +66,8 @@
 
         {{-- Sidebar --}}
         <aside :class="side ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-               class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-forest-950 text-white shadow-2xl transition-transform duration-200 ease-in-out lg:static lg:flex-shrink-0 lg:shadow-none">
-            <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+               class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col overflow-y-auto bg-forest-950 text-white shadow-2xl transition-transform duration-200 ease-in-out lg:shadow-none">
+            <div class="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
                     <img src="{{ asset('images/logo.jpg') }}" alt="{{ config('homestay.name') }}" class="h-10 w-10 rounded-full object-cover ring-2 ring-white/20">
                     <div>
@@ -80,7 +80,7 @@
                 </button>
             </div>
 
-            <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-3 text-sm font-medium">
+            <nav class="flex-1 shrink-0 space-y-1 px-3 py-3 text-sm font-medium">
                 @foreach ($nav as [$route, $label, $icon, $pattern])
                     @php $active = request()->routeIs($pattern); @endphp
                     <a href="{{ route($route) }}"
@@ -98,7 +98,7 @@
                 @endforeach
             </nav>
 
-            <div class="space-y-1 border-t border-white/10 p-3 text-sm font-medium">
+            <div class="shrink-0 space-y-1 border-t border-white/10 p-3 text-sm font-medium">
                 <a href="{{ route('home') }}" target="_blank" class="flex items-center gap-3 rounded-xl px-3 py-2 text-forest-200 hover:bg-white/10 hover:text-white transition">
                     <x-icon name="globe" class="h-4 w-4 text-forest-400" />
                     <span>Lihat Website</span>
@@ -117,7 +117,7 @@
         </aside>
 
         {{-- Main Content --}}
-        <div class="flex min-w-0 flex-1 flex-col">
+        <div class="flex min-w-0 flex-1 flex-col lg:pl-64">
             <header class="sticky top-0 z-20 flex items-center justify-between gap-2 sm:gap-3 border-b border-slate-200/80 bg-white/95 px-3 py-3 backdrop-blur-md sm:px-6">
                 <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
                     <button @click="side = true" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Buka Menu">
@@ -134,18 +134,124 @@
                 </div>
             </header>
 
-            <main class="flex-1 px-3 py-4 sm:px-6 sm:py-6">
+            <main class="min-w-0 max-w-full flex-1 px-3 py-4 sm:px-6 sm:py-6">
                 @include('partials.flash')
                 @yield('content')
             </main>
         </div>
     </div>
+    @include('partials.confirm-modal')
     @stack('scripts')
     <script>
+        (function () {
+            const modal = document.getElementById('appConfirmModal');
+            const card = document.getElementById('appConfirmCard');
+            const titleEl = document.getElementById('appConfirmTitle');
+            const msgEl = document.getElementById('appConfirmMessage');
+            const iconWrap = document.getElementById('appConfirmIconWrap');
+            const iconDanger = document.getElementById('appConfirmIconDanger');
+            const iconPrimary = document.getElementById('appConfirmIconPrimary');
+            const submitBtn = document.getElementById('appConfirmSubmit');
+            const cancelBtn = document.getElementById('appConfirmCancel');
+            const closeBtn = document.getElementById('appConfirmClose');
+
+            const toneStyles = {
+                danger: {
+                    iconWrap: 'grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-rose-100 text-rose-600',
+                    submit: 'inline-flex items-center justify-center rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-1 transition',
+                    primaryIcon: false,
+                },
+                warning: {
+                    iconWrap: 'grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-600',
+                    submit: 'inline-flex items-center justify-center rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-1 transition',
+                    primaryIcon: false,
+                },
+                primary: {
+                    iconWrap: 'grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-forest-100 text-forest-700',
+                    submit: 'inline-flex items-center justify-center rounded-xl bg-forest-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-forest-800 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:ring-offset-1 transition',
+                    primaryIcon: true,
+                },
+            };
+
+            let pendingForm = null;
+            let pendingSubmitter = null;
+
+            function closeModal() {
+                if (!modal) return;
+                card.classList.add('scale-95', 'opacity-0');
+                card.classList.remove('scale-100', 'opacity-100');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 150);
+                pendingForm = null;
+                pendingSubmitter = null;
+            }
+
+            window.__openConfirmModal = function (form, submitter) {
+                if (!modal) return;
+                pendingForm = form;
+                pendingSubmitter = submitter;
+
+                const tone = toneStyles[form.dataset.confirmTone] || toneStyles.danger;
+                titleEl.textContent = form.dataset.confirmTitle || 'Konfirmasi Tindakan';
+                msgEl.textContent = form.dataset.confirm || 'Apakah Anda yakin ingin melanjutkan?';
+                submitBtn.textContent = form.dataset.confirmButton || 'Ya, Lanjutkan';
+                iconWrap.className = tone.iconWrap;
+                submitBtn.className = tone.submit;
+                iconDanger.classList.toggle('hidden', tone.primaryIcon);
+                iconDanger.classList.toggle('inline-flex', !tone.primaryIcon);
+                iconPrimary.classList.toggle('hidden', !tone.primaryIcon);
+                iconPrimary.classList.toggle('inline-flex', tone.primaryIcon);
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                requestAnimationFrame(() => {
+                    card.classList.remove('scale-95', 'opacity-0');
+                    card.classList.add('scale-100', 'opacity-100');
+                    cancelBtn.focus();
+                });
+            };
+
+            submitBtn?.addEventListener('click', function () {
+                const form = pendingForm;
+                const submitter = pendingSubmitter;
+                if (!form) return;
+                form.dataset.confirmed = 'true';
+                closeModal();
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit(submitter && form.contains(submitter) ? submitter : undefined);
+                } else {
+                    form.submit();
+                }
+            });
+
+            cancelBtn?.addEventListener('click', closeModal);
+            closeBtn?.addEventListener('click', closeModal);
+            modal?.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+        })();
+
         // Status loading otomatis pada setiap tombol submit form (mencegah klik ganda & memberi umpan balik proses)
         document.addEventListener('submit', function (e) {
             const form = e.target;
-            if (!form || form.tagName !== 'FORM' || form.dataset.noLoading) return;
+            if (!form || form.tagName !== 'FORM') return;
+
+            if (form.dataset.confirm && form.dataset.confirmed !== 'true') {
+                e.preventDefault();
+                if (window.__openConfirmModal) {
+                    window.__openConfirmModal(form, e.submitter || null);
+                }
+                return;
+            }
+
+            if (form.dataset.noLoading) return;
             const btn = e.submitter || form.querySelector('button[type="submit"], button:not([type])');
             if (btn && !btn.disabled) {
                 btn.disabled = true;

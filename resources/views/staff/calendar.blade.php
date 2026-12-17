@@ -5,24 +5,35 @@
 @section('content')
 @php
     $isStaff = auth()->user()->isPengelola();
+    $showHistory = $showHistory ?? false;
+    $historyParam = $showHistory ? ['riwayat' => 1] : [];
     $colors = [
         'pending_dp' => 'bg-amber-200 text-amber-900 hover:bg-amber-300',
         'confirmed' => 'bg-sky-200 text-sky-900 hover:bg-sky-300',
         'checked_in' => 'bg-emerald-300 text-emerald-950 hover:bg-emerald-400',
+        'checked_out' => 'bg-slate-200 text-slate-700 hover:bg-slate-300',
     ];
 @endphp
 
 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <div class="flex flex-wrap items-center gap-2">
-        <a href="{{ route('calendar', ['bulan' => $prev]) }}" class="rounded-lg bg-white px-3 py-2 text-sm font-bold ring-1 ring-slate-200 hover:bg-slate-50">←</a>
+        <a href="{{ route('calendar', array_merge(['bulan' => $prev], $historyParam)) }}" class="rounded-lg bg-white px-3 py-2 text-sm font-bold ring-1 ring-slate-200 hover:bg-slate-50">←</a>
         <span class="min-w-[7.5rem] sm:min-w-[9rem] text-center text-base sm:text-lg font-extrabold text-slate-900">{{ $month->translatedFormat('F Y') }}</span>
-        <a href="{{ route('calendar', ['bulan' => $next]) }}" class="rounded-lg bg-white px-3 py-2 text-sm font-bold ring-1 ring-slate-200 hover:bg-slate-50">→</a>
-        <a href="{{ route('calendar') }}" class="sm:ml-2 rounded-lg bg-brand-50 px-3 py-2 text-xs sm:text-sm font-bold text-brand-700 hover:bg-brand-100">Bulan ini</a>
+        <a href="{{ route('calendar', array_merge(['bulan' => $next], $historyParam)) }}" class="rounded-lg bg-white px-3 py-2 text-sm font-bold ring-1 ring-slate-200 hover:bg-slate-50">→</a>
+        <a href="{{ route('calendar', $historyParam) }}" class="sm:ml-2 rounded-lg bg-brand-50 px-3 py-2 text-xs sm:text-sm font-bold text-brand-700 hover:bg-brand-100">Bulan ini</a>
+        <a href="{{ route('calendar', array_filter(['bulan' => $month->format('Y-m'), 'riwayat' => $showHistory ? null : 1])) }}"
+           class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold transition {{ $showHistory ? 'bg-slate-800 text-white shadow-sm hover:bg-slate-900' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50' }}">
+            <x-icon name="clipboard-list" class="h-3.5 w-3.5" />
+            <span>{{ $showHistory ? 'Sembunyikan Selesai' : 'Tampilkan Selesai' }}</span>
+        </a>
     </div>
     <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
         <span class="flex items-center gap-1"><i class="inline-block h-3 w-3 rounded bg-amber-200"></i> Menunggu DP</span>
         <span class="flex items-center gap-1"><i class="inline-block h-3 w-3 rounded bg-sky-200"></i> Terkonfirmasi</span>
         <span class="flex items-center gap-1"><i class="inline-block h-3 w-3 rounded bg-emerald-300"></i> Check-in</span>
+        @if ($showHistory)
+            <span class="flex items-center gap-1"><i class="inline-block h-3 w-3 rounded bg-slate-200"></i> Selesai</span>
+        @endif
         <span class="flex items-center gap-1"><i class="inline-block h-3 w-3 rounded bg-white ring-1 ring-slate-300"></i> Kosong</span>
     </div>
 </div>

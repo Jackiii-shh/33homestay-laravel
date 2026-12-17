@@ -128,7 +128,7 @@ class ActualReservationsSeeder extends Seeder
                 $dtIn = Carbon::parse($checkIn);
                 $dtOut = Carbon::parse($checkOut);
                 $checkInTime = ($row[$headerMap['check_in_time'] ?? -1] ?? ($rentalType === 'transit' ? '13:00' : '14:00')) . ':00';
-                $checkOutTime = ($row[$headerMap['check_out_time'] ?? -1] ?? ($rentalType === 'transit' ? '17:00' : '12:00')) . ':00';
+                $checkOutTime = ($row[$headerMap['check_out_time'] ?? -1] ?? ($rentalType === 'transit' ? '17:00' : '11:00')) . ':00';
                 $weekdayNights = isset($headerMap['weekday_nights']) ? (int) $row[$headerMap['weekday_nights']] : null;
                 $weekendNights = isset($headerMap['weekend_nights']) ? (int) $row[$headerMap['weekend_nights']] : null;
                 $weekdayRate = $rentalType === 'transit' ? null : (int) ($room->type->price_per_night ?? $pricePerNight);

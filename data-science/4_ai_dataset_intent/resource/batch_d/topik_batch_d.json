@@ -1,0 +1,1886 @@
+{
+ "tugas": {
+  "gen1": {
+   "1": [
+    {
+     "topik": "booking Standard Room AC: pesan mendadak untuk malam ini",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Teras House: pesan mendadak untuk malam ini",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Mezanin: besok malam",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "ada layanan laundry",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "resepsionis atau admin jaga sampai jam berapa",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: akhir pekan ini",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "ucapan selamat pagi dengan emoji",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: libur sekolah satu minggu",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya apakah pesanan lewat Agoda sudah masuk",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "ada genset kalau listrik padam",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "link undian berhadiah",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tawaran kerja sama endorse jualan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tamu jatuh sakit dan minta bantuan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "minta nomor telepon darurat homestay",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "minta nomor rekening sekaligus bicara dengan admin",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Mezanin: pasangan merayakan anniversary",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Standard Room AC: pesan untuk long weekend tanggal merah",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "batas waktu transfer DP",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "terima kasih sudah dijelaskan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "kebijakan pembatalan secara umum",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "minta video call dengan admin untuk melihat kamar",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "minta dokumen izin usaha untuk instansi",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Teras House: malam tahun baru",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya cara mengurus paspor",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Standard Room Kipas: pesan untuk long weekend tanggal merah",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Teras House: sekitar lebaran",
+     "intent": "cek_ketersediaan"
+    }
+   ],
+   "2": [
+    {
+     "topik": "salah mengirim pesan ke nomor ini",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "minta izin menginap tanpa KTP salah satu tamu",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Mezanin: rombongan motor touring",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Standard Room AC: tamu luar kota yang naik kereta",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta harga khusus rombongan sekolah",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "bagaimana jika datang lewat jam 18.00",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: tanggal merah akhir bulan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "sampai jumpa dan terima kasih",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: rentang tanggal tertentu",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya nomor telepon rumah sakit di kota lain",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "mobil terhalang kendaraan lain di parkiran",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "ada jam malam atau jam tenang",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Mezanin: pesan untuk liburan sekolah anak",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "ada CCTV dan satpam",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: long weekend tanggal merah",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: dua kamar bersebelahan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tarif tol dari Jakarta ke Merak",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "ada tempat barbeque atau panggangan",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "ada P3K atau kotak obat",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Mezanin: pesan menjelang lebaran",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "ubah nama pemesan pada pesanan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "menginformasikan sudah mengisi ulasan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Teras House: pesan menjelang lebaran",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta tarif khusus untuk konten kreator",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Mezanin: malam minggu depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "sprei kotor dan tidak diganti",
+     "intent": "hubungi_admin"
+    }
+   ],
+   "3": [
+    {
+     "topik": "minta nomor penjaga malam atau satpam",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Teras House: libur sekolah satu minggu",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Teras House: tiga kamar sekaligus untuk keluarga besar",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: satu tanggal bulan depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: akhir pekan ini",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "apakah ada invoice resmi setelah menginap",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "anak kecil dihitung bayar atau gratis",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya cara daftar kartu prakerja",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "minta disambungkan langsung ke pemilik",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "maaf baru membalas",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "ukuran kasur kamar Mezanin",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "ok siap noted",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Teras House: tanya kamar lantai bawah",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "ada kecoa atau serangga di kamar",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya jadwal sholat hari ini",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Mezanin: pelancong sendirian yang transit",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: dua kamar bersebelahan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Teras House: pasangan merayakan anniversary",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "kabar mobil sudah keluar dari parkiran",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "ganti tanggal menginap karena sakit",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "metode pembayaran yang diterima",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Standard Room Kipas: pesan setelah dapat info dari teman",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "melaporkan barang pecah yang bukan salah tamu",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Standard Room Kipas: pesan mendadak untuk malam ini",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tarif akhir pekan Mezanin",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "pembayaran gagal dari mobile banking dan minta jalan keluar",
+     "intent": "hubungi_admin"
+    }
+   ],
+   "4": [
+    {
+     "topik": "ada tempat ibadah atau mushola dekat",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "kekuatan sinyal dan kecepatan wifi",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Mezanin: pesan untuk malam tahun baru",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "ada biaya kebersihan atau deposit",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "kebijakan titip tas setelah check-out",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Mezanin: libur sekolah satu minggu",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Teras House: rentang tanggal tertentu",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "jual beli motor bekas",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "TV atau remote rusak",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: long weekend tanggal merah",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Mezanin: dua malam berturut-turut",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "laporan mobil rombongan akan parkir dua hari",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "DP lewat batas dan minta kelonggaran",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: tanya sisa unit yang ada",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "jam buka apotek terdekat dari jalan raya",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tawaran pinjaman online",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Teras House: minta nomor rekening untuk DP",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Standard Room AC: pesan untuk malam tahun baru",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Mezanin: pesan atas nama orang tua",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya hasil ujian atau nilai sekolah",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: malam minggu depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "minta ralat nama pada invoice",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "pindahkan pesanan ke bulan depan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "minta kirim pin lokasi sekaligus konfirmasi pesanan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "skor pertandingan sepak bola tadi malam",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "patokan jalan menuju homestay dari jalan raya",
+     "intent": "tanya_info"
+    }
+   ]
+  },
+  "gen2": {
+   "1": [
+    {
+     "topik": "booking Teras House: pesan untuk malam tahun baru",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Standard Room AC: reuni teman sekolah",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya info bencana atau gempa terbaru",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "pesanan lewat OTA ingin diubah langsung lewat admin",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: malam tahun baru",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "boleh bawa hewan peliharaan kecil",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya penginapan di kota lain",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Mezanin: tanya sisa unit yang ada",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Mezanin: gathering tim kantor",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "assalamualaikum saja tanpa pertanyaan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "kamar yang diberikan berbeda dengan pesanan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "DP minimal berapa persen",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Mezanin: malam tahun baru",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tambah satu malam pada pesanan yang sedang berjalan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Teras House: liburan keluarga akhir pekan",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "sudah dapat info, tidak jadi bertanya",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: tanya apakah sudah penuh",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "apakah bisa bayar di tempat saat tiba",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "lokasi homestay di sisi laut atau sisi jalan",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "izin membawa hewan peliharaan besar",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "minta nomor WhatsApp lain selain bot ini",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Teras House: langsung transfer DP",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "alihkan pesanan ke teman sebagai tamu pengganti",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "selamat menjalankan ibadah puasa",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Teras House: tanya sisa unit yang ada",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "ada spot foto di area homestay",
+     "intent": "tanya_info"
+    }
+   ],
+   "2": [
+    {
+     "topik": "tanya kosong Teras House: malam minggu depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "resep masakan rumahan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "aturan membawa tamu dari luar",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "akses jalan mudah atau menanjak untuk mobil sedan",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tarif untuk menginap lebih dari 3 malam",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Teras House: pesan untuk liburan sekolah anak",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "konfirmasi pesanan lewat Tiket.com",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "lowongan pekerjaan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: untuk rombongan 6 orang",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Standard Room AC: pesan setelah dapat info dari teman",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "salah transfer nominal dan minta dikoreksi",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "boleh masak sendiri di area homestay",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Mezanin: Sabtu dan Minggu bulan depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "minta kirim ulang invoice yang hilang",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Teras House: dua kamar bersebelahan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Standard Room Kipas: pesan untuk liburan sekolah anak",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "semoga usahanya lancar",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "pindah dari kamar AC ke Mezanin pada pesanan saya",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "ada dapur bersama atau tempat masak",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Teras House: reuni teman sekolah",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta bantu menulis surat lamaran",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Mezanin: tanggal merah akhir bulan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya cara menanam cabai",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya apakah ada admin yang online sekarang",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Standard Room AC: gathering tim kantor",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta kontak resepsionis atau customer service",
+     "intent": "hubungi_admin"
+    }
+   ],
+   "3": [
+    {
+     "topik": "booking Mezanin: kirim data format nama, kota, tanggal",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Standard Room AC: pasangan merayakan anniversary",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "kabar rombongan sudah pulang",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "minta late check-out gratis",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Standard Room Kipas: reuni teman sekolah",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "colokan listrik di kamar cukup atau tidak",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Standard Room Kipas: pesan untuk bulan madu",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "kunci kamar macet dan tidak bisa masuk",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "apakah ada penyewaan ban atau alat pantai",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tamu pengganti akan check-in atas nama orang lain",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "sudah check out dan terima kasih",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "minta invoice atas nama perusahaan dengan NPWP",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "jam check-in paling awal",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya arti sebuah kata bahasa asing",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Mezanin: hari ini masih ada atau tidak",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "cara mengetahui pesanan sudah dikonfirmasi (prosedur umum)",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: sekitar lebaran",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: tanya kosong lalu booking kalau ada (bersyarat)",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: untuk lima malam",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Mezanin: dua kamar bersebelahan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya apakah pesanan atas nama saya sudah tercatat",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "prank atau iseng",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "selamat tahun baru untuk pengelola",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Standard Room Kipas: minta nomor rekening untuk DP",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minimarket atau warung terdekat",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "ingin bicara langsung soal hal pribadi dengan pengelola",
+     "intent": "hubungi_admin"
+    }
+   ],
+   "4": [
+    {
+     "topik": "minta ditelepon balik oleh admin",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Standard Room AC: pesan untuk liburan sekolah anak",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Standard Room Kipas: pesan menjelang lebaran",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "kabar bahwa teman akan menyusul tanpa permintaan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: besok malam",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "kurs dolar hari ini",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "minta early check-in sebelum jam 14.00",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Standard Room AC: pesan menjelang lebaran",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "waktu terbaik menikmati sunset dari homestay",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: sekitar lebaran",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "minta izin mencicil pelunasan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya jadwal kereta dari Jakarta ke daerah lain",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Teras House: pesan setelah dapat info dari teman",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "izin mengadakan ulang tahun kecil di halaman",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Mezanin: sekitar lebaran",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Mezanin: satu tanggal bulan depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "harga tiket masuk wisata di daerah lain",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "minta tambahan kasur tanpa biaya",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "boleh mengundang fotografer sendiri",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Mezanin: pesan mendadak untuk malam ini",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: untuk rombongan 6 orang",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "dari pintu tol mana paling dekat",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "lupa tanggal pesanan dan minta dicek",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "bagaimana prosedur memesan lewat website",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "pantai yang bisa dicapai jalan kaki",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya cara membuat KTP",
+     "intent": "lainnya"
+    }
+   ]
+  },
+  "gen3": {
+   "1": [
+    {
+     "topik": "booking Standard Room Kipas: pasangan merayakan anniversary",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "biaya tambahan kasur untuk satu orang",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "ada petugas kebersihan setiap hari",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "DP sudah ditransfer tapi belum ada konfirmasi",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya rekomendasi laptop murah",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Standard Room Kipas: dua malam berturut-turut",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "wah keren tempatnya (komentar tanpa pertanyaan)",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "kirim stiker tertawa",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya apakah ini nomor toko tertentu",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Mezanin: rentang tanggal tertentu",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "majukan tanggal check-in pesanan saya",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Standard Room Kipas: kirim data format nama, kota, tanggal",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: hari biasa minggu depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Teras House: untuk rombongan 6 orang",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "minta email atau kontak resmi untuk keperluan kantor",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "handuk dan sabun disediakan atau bawa sendiri",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Standard Room AC: pesan untuk bulan madu",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta nomor orang yang bisa menjemput di stasiun",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "ada sarapan atau tidak",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "ada water heater atau air hangat",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "akan tiba lewat tengah malam dan minta ditunggu",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: satu tanggal bulan depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: tanya kamar lantai bawah",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Standard Room AC: rombongan motor touring",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "baik kak mengerti",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "listrik padam di kamar saat ini",
+     "intent": "hubungi_admin"
+    }
+   ],
+   "2": [
+    {
+     "topik": "tanya kosong Teras House: tanya apakah sudah penuh",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Teras House: untuk lima malam",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "mantap kak (komentar singkat)",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Standard Room Kipas: langsung transfer DP",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "transfer bank mana yang tersedia",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Mezanin: long weekend tanggal merah",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "ada tempat jemur pakaian",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "kebijakan refund secara umum",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "minta admin menghubungi anggota rombongan lain",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Teras House: pesan untuk bulan madu",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta dihubungi lewat telepon karena chat tidak dibalas",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Mezanin: pesan untuk long weekend tanggal merah",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya diskon belanja di toko online",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya harga sembako di pasar",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Mezanin: untuk rombongan 6 orang",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "kurangi jumlah kamar pada pesanan rombongan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "sudah dekat lokasi dan minta dibukakan gerbang",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "ada promo atau paket yang sedang berlaku",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "minta nomor WhatsApp pengelola yang aktif 24 jam",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "jumlah bantal dan selimut per kamar",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Standard Room Kipas: pelancong sendirian yang transit",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "selamat siang saja",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "liburan kemarin menyenangkan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya siapa dan nomor orang yang memegang kunci",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Mezanin: tanya apakah sudah penuh",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Standard Room AC: pelancong sendirian yang transit",
+     "intent": "reservasi"
+    }
+   ],
+   "3": [
+    {
+     "topik": "ada kursi atau meja kerja di kamar",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "jarak ke stasiun atau terminal terdekat",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: untuk lima malam",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "titip barang sebelum waktu check-in",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "minta nomor admin lapangan untuk koordinasi kedatangan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: tanya kosong lalu booking kalau ada (bersyarat)",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "dompet hilang di area homestay",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "syarat reschedule secara umum",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "permisi saja tanpa isi",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Standard Room Kipas: gathering tim kantor",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "pesanan tercatat dobel dan minta satu dibatalkan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya bengkel motor yang buka malam",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "minta cerita lucu",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: tanya apakah sudah penuh",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "minta nomor pengelola untuk orang tua yang kurang paham chat",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "ada biaya tambahan jika bayar pakai e-wallet",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: malam tahun baru",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "boleh merokok di kamar atau tidak",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Teras House: dua malam berturut-turut",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Standard Room Kipas: rombongan motor touring",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Mezanin: tamu luar kota yang naik kereta",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "oke nanti kabari lagi",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: Sabtu dan Minggu bulan depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya jadwal film di bioskop",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "air panas tidak keluar saat menginap",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Standard Room AC: tiga kamar sekaligus untuk keluarga besar",
+     "intent": "reservasi"
+    }
+   ],
+   "4": [
+    {
+     "topik": "ada tempat parkir bus kecil atau elf",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Mezanin: pesan untuk bulan madu",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Mezanin: akhir pekan ini",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Teras House: hari biasa minggu depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "ada toilet umum untuk tamu yang hanya berkunjung",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya sewa gedung pernikahan di kota lain",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Mezanin: reuni teman sekolah",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta penawaran resmi tertulis untuk kantor",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Standard Room Kipas: tamu luar kota yang naik kereta",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "apakah kamar kedap suara",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tawaran investasi",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Standard Room Kipas: liburan keluarga akhir pekan",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Mezanin: pesan setelah dapat info dari teman",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Teras House: satu tanggal bulan depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tes apakah bot aktif",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Mezanin: untuk lima malam",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "jempol atau tanda ok saja",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "izin memasang dekorasi lamaran di kamar",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "harga kamar Kipas dan perbedaannya dengan AC",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "pindah kamar karena ada anak sakit",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "harga Teras House per malam",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "atap bocor saat hujan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: hari biasa minggu depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "minta data pesanan untuk klaim kantor",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "terima kasih untuk bantuan kemarin",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "kirim bukti pelunasan dan minta konfirmasi",
+     "intent": "hubungi_admin"
+    }
+   ]
+  },
+  "gen4": {
+   "1": [
+    {
+     "topik": "ya sudah makasih",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Standard Room AC: langsung transfer DP",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Mezanin: langsung transfer DP",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "booking Standard Room Kipas: tiga kamar sekaligus untuk keluarga besar",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta rincian tagihan karena total terasa berbeda",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "apakah pemesanan harus lewat WhatsApp",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "ucapan selamat ulang tahun untuk homestay",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tarif Standard Room AC hari biasa",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: hari ini masih ada atau tidak",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "keluhan tidak ada yang melayani saat menginap",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "ada layanan pijat atau spa",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya jam operasional kantor pos",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "minta admin menelepon biro perjalanan saya",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "minta dicatat permintaan khusus lantai bawah dan anak kecil",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: besok malam",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya biaya kursus bahasa Inggris",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Teras House: kirim data format nama, kota, tanggal",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "perbedaan lokasi Teras House dengan bangunan utama",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Teras House: pesan untuk long weekend tanggal merah",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta DP dialihkan ke tanggal lain untuk pesanan saya",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: rentang tanggal tertentu",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: malam minggu depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "pelunasan dilakukan kapan",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "rekomendasi saham yang bagus",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "minta kompensasi karena fasilitas tidak sesuai foto",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: tanya sisa unit yang ada",
+     "intent": "cek_ketersediaan"
+    }
+   ],
+   "2": [
+    {
+     "topik": "terima kasih atas balasannya",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "rombongan datang bertahap dan minta dicatat",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "DP hangus jika tidak datang sampai jam berapa",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Standard Room AC: pesan atas nama orang tua",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Teras House: long weekend tanggal merah",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya harga tiket pesawat",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "ada kamar ramah lansia tanpa tangga",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Mezanin: tiga kamar sekaligus untuk keluarga besar",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya nomor ojek online langganan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "ada halaman atau gazebo untuk bersantai",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Standard Room AC: liburan keluarga akhir pekan",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta harga paket untuk tiga kamar",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "komentar positif setelah menginap",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "ingin bicara langsung dengan Pak Taufiq",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "kamar berbau apek dan minta diganti",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Teras House: Sabtu dan Minggu bulan depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "aturan membawa speaker atau karaoke",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Standard Room AC: kirim data format nama, kota, tanggal",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Mezanin: tanya kamar lantai bawah",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Standard Room Kipas: pesan atas nama orang tua",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "jam check-out paling akhir",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "pesan berantai atau broadcast",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "sudah transfer dua kali dan minta kelebihan dikembalikan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Teras House: tanggal merah akhir bulan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: libur sekolah satu minggu",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "batal datang hari ini karena macet",
+     "intent": "hubungi_admin"
+    }
+   ],
+   "3": [
+    {
+     "topik": "tanya kosong Standard Room Kipas: Sabtu dan Minggu bulan depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: tanggal merah akhir bulan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Teras House: tamu luar kota yang naik kereta",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Teras House: tanya kosong lalu booking kalau ada (bersyarat)",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Teras House: pesan atas nama orang tua",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "aman untuk anak kecil atau ada kolam",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tanya cara memperbaiki laptop",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tetangga kamar berisik tengah malam",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "sudah sampai rumah dengan selamat",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Teras House: gathering tim kantor",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Teras House: hari ini masih ada atau tidak",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "kapasitas maksimal orang tiap tipe kamar",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "aturan untuk tamu belum menikah",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "ramalan zodiak hari ini",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Mezanin: minta nomor rekening untuk DP",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "batalkan pesanan karena salah tanggal",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "minta nomor bagian keuangan untuk tagihan",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "foto liburan dikirim tanpa pertanyaan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Standard Room Kipas: pesan untuk malam tahun baru",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Mezanin: tanya kosong lalu booking kalau ada (bersyarat)",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "harga emas hari ini",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "minta dicarikan nomor kamar pesanan saya",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "minta konfirmasi bahwa transfer lewat e-wallet sudah masuk",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "aktivitas yang bisa dilakukan di area homestay",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "minta kontak koordinator acara di homestay",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "jarak ke pantai terdekat dari homestay",
+     "intent": "tanya_info"
+    }
+   ],
+   "4": [
+    {
+     "topik": "kondisi saat musim hujan",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "halo kak saja",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "ada layanan antar jemput atau tidak",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "minta potongan harga sebagai pelanggan lama",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "konfirmasi pesanan untuk besok pagi",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "suasana tenang atau ramai saat akhir pekan",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "batal karena cuaca buruk dan minta DP kembali",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "booking Teras House: pelancong sendirian yang transit",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Mezanin: hari biasa minggu depan",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "tanya kosong Standard Room AC: tanya kamar lantai bawah",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "minta maaf salah ketik lalu menutup",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "nego tarif malam tahun baru",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "pindah dari chat web ke WhatsApp pengelola",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "tanya kosong Standard Room Kipas: hari ini masih ada atau tidak",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Mezanin: liburan keluarga akhir pekan",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "tanya kosong Teras House: akhir pekan ini",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "booking Standard Room AC: minta nomor rekening untuk DP",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta admin segera membalas nomor saya",
+     "intent": "hubungi_admin"
+    },
+    {
+     "topik": "ada kulkas atau dispenser di kamar",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "tawaran jasa SEO dan iklan",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "salam dari teman yang pernah menginap",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "booking Teras House: rombongan motor touring",
+     "intent": "reservasi"
+    },
+    {
+     "topik": "minta dibantu mengerjakan PR matematika",
+     "intent": "lainnya"
+    },
+    {
+     "topik": "tanya kosong Teras House: besok malam",
+     "intent": "cek_ketersediaan"
+    },
+    {
+     "topik": "syarat identitas saat check-in",
+     "intent": "tanya_info"
+    },
+    {
+     "topik": "booking Standard Room AC: dua malam berturut-turut",
+     "intent": "reservasi"
+    }
+   ]
+  }
+ },
+ "kategori": {
+  "minta nomor WhatsApp pengelola yang aktif 24 jam": "admin_kontak_eksplisit",
+  "minta ditelepon balik oleh admin": "admin_kontak_eksplisit",
+  "minta nomor penjaga malam atau satpam": "admin_kontak_eksplisit",
+  "minta nomor WhatsApp lain selain bot ini": "admin_kontak_eksplisit",
+  "minta disambungkan langsung ke pemilik": "admin_kontak_eksplisit",
+  "tanya siapa dan nomor orang yang memegang kunci": "admin_kontak_eksplisit",
+  "minta nomor admin lapangan untuk koordinasi kedatangan": "admin_kontak_eksplisit",
+  "ingin bicara langsung soal hal pribadi dengan pengelola": "admin_kontak_eksplisit",
+  "minta kontak resepsionis atau customer service": "admin_kontak_eksplisit",
+  "minta video call dengan admin untuk melihat kamar": "admin_kontak_eksplisit",
+  "ingin bicara langsung dengan Pak Taufiq": "admin_kontak_eksplisit",
+  "minta email atau kontak resmi untuk keperluan kantor": "admin_kontak_eksplisit",
+  "minta nomor telepon darurat homestay": "admin_kontak_eksplisit",
+  "minta admin menghubungi anggota rombongan lain": "admin_kontak_eksplisit",
+  "minta dihubungi lewat telepon karena chat tidak dibalas": "admin_kontak_eksplisit",
+  "minta nomor pengelola untuk orang tua yang kurang paham chat": "admin_kontak_eksplisit",
+  "pindah dari chat web ke WhatsApp pengelola": "admin_kontak_eksplisit",
+  "minta admin segera membalas nomor saya": "admin_kontak_eksplisit",
+  "tanya apakah ada admin yang online sekarang": "admin_kontak_eksplisit",
+  "minta nomor rekening sekaligus bicara dengan admin": "admin_kontak_eksplisit",
+  "minta kontak koordinator acara di homestay": "admin_kontak_eksplisit",
+  "minta nomor orang yang bisa menjemput di stasiun": "admin_kontak_eksplisit",
+  "minta admin menelepon biro perjalanan saya": "admin_kontak_eksplisit",
+  "minta nomor bagian keuangan untuk tagihan": "admin_kontak_eksplisit",
+  "ganti tanggal menginap karena sakit": "admin_urusan",
+  "pindah dari kamar AC ke Mezanin pada pesanan saya": "admin_urusan",
+  "majukan tanggal check-in pesanan saya": "admin_urusan",
+  "batal karena cuaca buruk dan minta DP kembali": "admin_urusan",
+  "tambah satu malam pada pesanan yang sedang berjalan": "admin_urusan",
+  "kurangi jumlah kamar pada pesanan rombongan": "admin_urusan",
+  "pindahkan pesanan ke bulan depan": "admin_urusan",
+  "ubah nama pemesan pada pesanan": "admin_urusan",
+  "alihkan pesanan ke teman sebagai tamu pengganti": "admin_urusan",
+  "minta DP dialihkan ke tanggal lain untuk pesanan saya": "admin_urusan",
+  "batalkan pesanan karena salah tanggal": "admin_urusan",
+  "pesanan tercatat dobel dan minta satu dibatalkan": "admin_urusan",
+  "pindah kamar karena ada anak sakit": "admin_urusan",
+  "pesanan lewat OTA ingin diubah langsung lewat admin": "admin_urusan",
+  "salah transfer nominal dan minta dikoreksi": "admin_urusan",
+  "sudah transfer dua kali dan minta kelebihan dikembalikan": "admin_urusan",
+  "minta kirim ulang invoice yang hilang": "admin_urusan",
+  "kirim bukti pelunasan dan minta konfirmasi": "admin_urusan",
+  "DP sudah ditransfer tapi belum ada konfirmasi": "admin_urusan",
+  "minta invoice atas nama perusahaan dengan NPWP": "admin_urusan",
+  "minta rincian tagihan karena total terasa berbeda": "admin_urusan",
+  "pembayaran gagal dari mobile banking dan minta jalan keluar": "admin_urusan",
+  "minta izin mencicil pelunasan": "admin_urusan",
+  "minta ralat nama pada invoice": "admin_urusan",
+  "DP lewat batas dan minta kelonggaran": "admin_urusan",
+  "minta konfirmasi bahwa transfer lewat e-wallet sudah masuk": "admin_urusan",
+  "listrik padam di kamar saat ini": "admin_urusan",
+  "kunci kamar macet dan tidak bisa masuk": "admin_urusan",
+  "air panas tidak keluar saat menginap": "admin_urusan",
+  "kamar berbau apek dan minta diganti": "admin_urusan",
+  "tetangga kamar berisik tengah malam": "admin_urusan",
+  "ada kecoa atau serangga di kamar": "admin_urusan",
+  "dompet hilang di area homestay": "admin_urusan",
+  "mobil terhalang kendaraan lain di parkiran": "admin_urusan",
+  "sprei kotor dan tidak diganti": "admin_urusan",
+  "keluhan tidak ada yang melayani saat menginap": "admin_urusan",
+  "tamu jatuh sakit dan minta bantuan": "admin_urusan",
+  "atap bocor saat hujan": "admin_urusan",
+  "TV atau remote rusak": "admin_urusan",
+  "minta kompensasi karena fasilitas tidak sesuai foto": "admin_urusan",
+  "melaporkan barang pecah yang bukan salah tamu": "admin_urusan",
+  "kamar yang diberikan berbeda dengan pesanan": "admin_urusan",
+  "minta potongan harga sebagai pelanggan lama": "admin_urusan",
+  "nego tarif malam tahun baru": "admin_urusan",
+  "minta harga paket untuk tiga kamar": "admin_urusan",
+  "minta tambahan kasur tanpa biaya": "admin_urusan",
+  "minta late check-out gratis": "admin_urusan",
+  "minta early check-in sebelum jam 14.00": "admin_urusan",
+  "izin membawa hewan peliharaan besar": "admin_urusan",
+  "izin mengadakan ulang tahun kecil di halaman": "admin_urusan",
+  "izin memasang dekorasi lamaran di kamar": "admin_urusan",
+  "minta dokumen izin usaha untuk instansi": "admin_urusan",
+  "minta penawaran resmi tertulis untuk kantor": "admin_urusan",
+  "minta harga khusus rombongan sekolah": "admin_urusan",
+  "minta izin menginap tanpa KTP salah satu tamu": "admin_urusan",
+  "minta tarif khusus untuk konten kreator": "admin_urusan",
+  "tanya apakah pesanan atas nama saya sudah tercatat": "admin_urusan",
+  "lupa tanggal pesanan dan minta dicek": "admin_urusan",
+  "konfirmasi pesanan untuk besok pagi": "admin_urusan",
+  "sudah dekat lokasi dan minta dibukakan gerbang": "admin_urusan",
+  "minta dicarikan nomor kamar pesanan saya": "admin_urusan",
+  "akan tiba lewat tengah malam dan minta ditunggu": "admin_urusan",
+  "batal datang hari ini karena macet": "admin_urusan",
+  "rombongan datang bertahap dan minta dicatat": "admin_urusan",
+  "titip barang sebelum waktu check-in": "admin_urusan",
+  "minta kirim pin lokasi sekaligus konfirmasi pesanan": "admin_urusan",
+  "tamu pengganti akan check-in atas nama orang lain": "admin_urusan",
+  "minta data pesanan untuk klaim kantor": "admin_urusan",
+  "tanya apakah pesanan lewat Agoda sudah masuk": "admin_urusan",
+  "konfirmasi pesanan lewat Tiket.com": "admin_urusan",
+  "minta dicatat permintaan khusus lantai bawah dan anak kecil": "admin_urusan",
+  "laporan mobil rombongan akan parkir dua hari": "admin_urusan",
+  "harga tiket masuk wisata di daerah lain": "lainnya_luar_konteks",
+  "jam buka apotek terdekat dari jalan raya": "lainnya_luar_konteks",
+  "tarif tol dari Jakarta ke Merak": "lainnya_luar_konteks",
+  "kurs dolar hari ini": "lainnya_luar_konteks",
+  "resep masakan rumahan": "lainnya_luar_konteks",
+  "minta dibantu mengerjakan PR matematika": "lainnya_luar_konteks",
+  "harga emas hari ini": "lainnya_luar_konteks",
+  "jual beli motor bekas": "lainnya_luar_konteks",
+  "lowongan pekerjaan": "lainnya_luar_konteks",
+  "rekomendasi saham yang bagus": "lainnya_luar_konteks",
+  "ramalan zodiak hari ini": "lainnya_luar_konteks",
+  "minta cerita lucu": "lainnya_luar_konteks",
+  "skor pertandingan sepak bola tadi malam": "lainnya_luar_konteks",
+  "tanya jadwal film di bioskop": "lainnya_luar_konteks",
+  "tanya cara membuat KTP": "lainnya_luar_konteks",
+  "tanya nomor telepon rumah sakit di kota lain": "lainnya_luar_konteks",
+  "tanya jadwal kereta dari Jakarta ke daerah lain": "lainnya_luar_konteks",
+  "tanya harga tiket pesawat": "lainnya_luar_konteks",
+  "tanya bengkel motor yang buka malam": "lainnya_luar_konteks",
+  "tanya cara mengurus paspor": "lainnya_luar_konteks",
+  "tanya jam operasional kantor pos": "lainnya_luar_konteks",
+  "tanya biaya kursus bahasa Inggris": "lainnya_luar_konteks",
+  "tanya penginapan di kota lain": "lainnya_luar_konteks",
+  "tanya cara menanam cabai": "lainnya_luar_konteks",
+  "tanya cara memperbaiki laptop": "lainnya_luar_konteks",
+  "tanya nomor ojek online langganan": "lainnya_luar_konteks",
+  "tanya diskon belanja di toko online": "lainnya_luar_konteks",
+  "tanya hasil ujian atau nilai sekolah": "lainnya_luar_konteks",
+  "tanya sewa gedung pernikahan di kota lain": "lainnya_luar_konteks",
+  "tanya jadwal sholat hari ini": "lainnya_luar_konteks",
+  "tanya arti sebuah kata bahasa asing": "lainnya_luar_konteks",
+  "tanya cara daftar kartu prakerja": "lainnya_luar_konteks",
+  "tanya harga sembako di pasar": "lainnya_luar_konteks",
+  "tanya info bencana atau gempa terbaru": "lainnya_luar_konteks",
+  "tanya rekomendasi laptop murah": "lainnya_luar_konteks",
+  "minta bantu menulis surat lamaran": "lainnya_luar_konteks",
+  "assalamualaikum saja tanpa pertanyaan": "lainnya_lain",
+  "selamat siang saja": "lainnya_lain",
+  "halo kak saja": "lainnya_lain",
+  "permisi saja tanpa isi": "lainnya_lain",
+  "terima kasih atas balasannya": "lainnya_lain",
+  "terima kasih sudah dijelaskan": "lainnya_lain",
+  "ok siap noted": "lainnya_lain",
+  "baik kak mengerti": "lainnya_lain",
+  "sampai jumpa dan terima kasih": "lainnya_lain",
+  "selamat menjalankan ibadah puasa": "lainnya_lain",
+  "selamat tahun baru untuk pengelola": "lainnya_lain",
+  "semoga usahanya lancar": "lainnya_lain",
+  "minta maaf salah ketik lalu menutup": "lainnya_lain",
+  "sudah dapat info, tidak jadi bertanya": "lainnya_lain",
+  "maaf baru membalas": "lainnya_lain",
+  "salam dari teman yang pernah menginap": "lainnya_lain",
+  "terima kasih untuk bantuan kemarin": "lainnya_lain",
+  "ucapan selamat pagi dengan emoji": "lainnya_lain",
+  "jempol atau tanda ok saja": "lainnya_lain",
+  "kirim stiker tertawa": "lainnya_lain",
+  "wah keren tempatnya (komentar tanpa pertanyaan)": "lainnya_lain",
+  "mantap kak (komentar singkat)": "lainnya_lain",
+  "oke nanti kabari lagi": "lainnya_lain",
+  "ya sudah makasih": "lainnya_lain",
+  "tes apakah bot aktif": "lainnya_lain",
+  "salah mengirim pesan ke nomor ini": "lainnya_lain",
+  "tanya apakah ini nomor toko tertentu": "lainnya_lain",
+  "pesan berantai atau broadcast": "lainnya_lain",
+  "tawaran pinjaman online": "lainnya_lain",
+  "tawaran kerja sama endorse jualan": "lainnya_lain",
+  "tawaran jasa SEO dan iklan": "lainnya_lain",
+  "link undian berhadiah": "lainnya_lain",
+  "tawaran investasi": "lainnya_lain",
+  "prank atau iseng": "lainnya_lain",
+  "sudah check out dan terima kasih": "lainnya_lain",
+  "sudah sampai rumah dengan selamat": "lainnya_lain",
+  "liburan kemarin menyenangkan": "lainnya_lain",
+  "foto liburan dikirim tanpa pertanyaan": "lainnya_lain",
+  "komentar positif setelah menginap": "lainnya_lain",
+  "kabar bahwa teman akan menyusul tanpa permintaan": "lainnya_lain",
+  "ucapan selamat ulang tahun untuk homestay": "lainnya_lain",
+  "kabar rombongan sudah pulang": "lainnya_lain",
+  "menginformasikan sudah mengisi ulasan": "lainnya_lain",
+  "kabar mobil sudah keluar dari parkiran": "lainnya_lain"
+ }
+}

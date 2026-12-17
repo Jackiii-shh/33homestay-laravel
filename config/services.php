@@ -14,7 +14,7 @@ return [
         'url' => rtrim((string) env('FASTAPI_URL', ''), '/'),
         'key' => env('FASTAPI_KEY', ''),
         'timeout' => (int) env('FASTAPI_TIMEOUT', 15),
-        'confidence_threshold' => (float) env('FASTAPI_CONFIDENCE_THRESHOLD', 0.60),
+        'confidence_threshold' => (float) env('FASTAPI_CONFIDENCE_THRESHOLD', 0.50),
     ],
 
     // Dasbor Interaktif Pemantauan Bisnis Tim Data Science (Embed Streamlit)

@@ -1,0 +1,754 @@
+[
+{
+"q": "dp nya berapa ya kak",
+"ok": [
+"dp"
+]
+},
+{
+"q": "harus bayar dp dulu ga",
+"ok": [
+"dp"
+]
+},
+{
+"q": "dp berapa persen dari total",
+"ok": [
+"dp"
+]
+},
+{
+"q": "bayar dp nya sampe kapan",
+"ok": [
+"dp"
+]
+},
+{
+"q": "kalo telat bayar dp gimana",
+"ok": [
+"dp"
+]
+},
+{
+"q": "dpnya sama ga buat semua kamar",
+"ok": [
+"dp"
+]
+},
+{
+"q": "bayarnya lewat apa aja",
+"ok": [
+"bayar"
+]
+},
+{
+"q": "bisa bayar pake qris ga",
+"ok": [
+"bayar"
+]
+},
+{
+"q": "bayar cash bisa",
+"ok": [
+"bayar"
+]
+},
+{
+"q": "pelunasan kapan bayarnya",
+"ok": [
+"bayar",
+"NONE"
+]
+},
+{
+"q": "minta no rek nya dong",
+"ok": [
+"rekening"
+]
+},
+{
+"q": "transfer ke rekening mana",
+"ok": [
+"rekening"
+]
+},
+{
+"q": "ada qris nya ga",
+"ok": [
+"bayar",
+"rekening"
+]
+},
+{
+"q": "bukti tf kirim kemana",
+"ok": [
+"bukti"
+]
+},
+{
+"q": "abis bayar dp ngapain lagi",
+"ok": [
+"bukti"
+]
+},
+{
+"q": "siapa yang konfirmasi pembayaran",
+"ok": [
+"bukti"
+]
+},
+{
+"q": "gimana cara pesennya",
+"ok": [
+"data_reservasi"
+]
+},
+{
+"q": "mau booking harus kirim apa aja",
+"ok": [
+"data_reservasi"
+]
+},
+{
+"q": "pesan kamar dimana",
+"ok": [
+"data_reservasi"
+]
+},
+{
+"q": "reservasi lewat apa",
+"ok": [
+"data_reservasi"
+]
+},
+{
+"q": "bisa booking lewat web ga",
+"ok": [
+"data_reservasi",
+"NONE"
+]
+},
+{
+"q": "kamarnya ada berapa",
+"ok": [
+"kamar"
+]
+},
+{
+"q": "ada tipe apa aja",
+"ok": [
+"kamar"
+]
+},
+{
+"q": "kamar ac itu nomor berapa",
+"ok": [
+"kamar"
+]
+},
+{
+"q": "tera house itu apa sih",
+"ok": [
+"kamar"
+]
+},
+{
+"q": "mezanin itu kamar yang mana",
+"ok": [
+"kamar"
+]
+},
+{
+"q": "kamarnya ada berapa jenis",
+"ok": [
+"kamar"
+]
+},
+{
+"q": "satu kamar muat berapa orang",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "bisa bawa 3 orang ga di kamar ac",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "kalo lebih dari 2 orang kena charge ga",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "extra bed berapaan",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "buat 6 orang kamar apa",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "tera house bisa berapa orang",
+"ok": [
+"kapasitas"
+]
+},
+{
+"q": "kamarnya ada tv ga",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "wifinya ada ga",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "ada dapur ga",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "kamar mandi di dalam atau luar",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "kamar kipas pake ac ga",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "ada apa aja di kamar",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "apa fasilitas penginapan",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "fasilitas homestay nya apa aja",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "ada kulkas ga",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada handuk ga",
+"ok": [
+"NONE",
+"fasilitas"
+]
+},
+{
+"q": "ada air panas",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada sabun sama sampo",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "bisa masak di kamar",
+"ok": [
+"fasilitas"
+]
+},
+{
+"q": "harga kamarnya berapa",
+"ok": [
+"harga"
+]
+},
+{
+"q": "weekend brp",
+"ok": [
+"harga"
+]
+},
+{
+"q": "tarif per malam",
+"ok": [
+"harga"
+]
+},
+{
+"q": "kamar paling murah berapa",
+"ok": [
+"harga"
+]
+},
+{
+"q": "berapa semalam kamar ac",
+"ok": [
+"harga"
+]
+},
+{
+"q": "harga tera house hari biasa",
+"ok": [
+"harga"
+]
+},
+{
+"q": "mezanin berapaan",
+"ok": [
+"harga"
+]
+},
+{
+"q": "bisa sewa 3 jam",
+"ok": [
+"transit"
+]
+},
+{
+"q": "ada paket transit",
+"ok": [
+"transit"
+]
+},
+{
+"q": "booking buat siang aja bisa",
+"ok": [
+"transit"
+]
+},
+{
+"q": "harga sewa jam jam an",
+"ok": [
+"transit"
+]
+},
+{
+"q": "check in jam berapa",
+"ok": [
+"jam"
+]
+},
+{
+"q": "jam checkout nya kapan",
+"ok": [
+"jam"
+]
+},
+{
+"q": "bisa early check in",
+"ok": [
+"jam"
+]
+},
+{
+"q": "boleh telat checkout",
+"ok": [
+"jam"
+]
+},
+{
+"q": "datang pagi boleh masuk dulu ga",
+"ok": [
+"jam"
+]
+},
+{
+"q": "nanti ketemu siapa pas sampe",
+"ok": [
+"jam"
+]
+},
+{
+"q": "kuncinya ambil dimana",
+"ok": [
+"jam"
+]
+},
+{
+"q": "mau nambah semalam lagi bisa",
+"ok": [
+"perpanjang"
+]
+},
+{
+"q": "bisa extend ga",
+"ok": [
+"perpanjang"
+]
+},
+{
+"q": "kalo mau lanjut nginap sehari lagi",
+"ok": [
+"perpanjang"
+]
+},
+{
+"q": "kamar kosong ga",
+"ok": [
+"ketersediaan"
+]
+},
+{
+"q": "masih ada kamar ga",
+"ok": [
+"ketersediaan"
+]
+},
+{
+"q": "boleh merokok ga",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "harus pakai ktp ga",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "boleh bawa kucing",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "pasangan yg belum nikah boleh nginap",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "umur minimal berapa",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "kalo ada yg rusak gimana",
+"ok": [
+"aturan"
+]
+},
+{
+"q": "boleh bawa anak kecil",
+"ok": [
+"aturan",
+"NONE"
+]
+},
+{
+"q": "kalo batal dp hilang ga",
+"ok": [
+"batal"
+]
+},
+{
+"q": "bisa refund dp ga",
+"ok": [
+"batal",
+"NONE"
+]
+},
+{
+"q": "bisa reschedule berapa kali",
+"ok": [
+"batal"
+]
+},
+{
+"q": "telat datang gimana",
+"ok": [
+"batal"
+]
+},
+{
+"q": "kalo homestay yg batalin gimana",
+"ok": [
+"batal"
+]
+},
+{
+"q": "alamatnya dimana",
+"ok": [
+"lokasi"
+]
+},
+{
+"q": "minta link maps",
+"ok": [
+"lokasi"
+]
+},
+{
+"q": "dari pertigaan kemana",
+"ok": [
+"lokasi"
+]
+},
+{
+"q": "lokasi 33homestay di anyer mana",
+"ok": [
+"lokasi"
+]
+},
+{
+"q": "tera house lokasinya sama ga",
+"ok": [
+"lokasi",
+"kamar"
+]
+},
+{
+"q": "aman ga daerahnya",
+"ok": [
+"aman"
+]
+},
+{
+"q": "parkirnya luas ga",
+"ok": [
+"parkir"
+]
+},
+{
+"q": "bisa bawa mobil",
+"ok": [
+"parkir"
+]
+},
+{
+"q": "parkir motor ada",
+"ok": [
+"parkir"
+]
+},
+{
+"q": "bayar parkir ga",
+"ok": [
+"parkir"
+]
+},
+{
+"q": "ada sarapan ga",
+"ok": [
+"layanan"
+]
+},
+{
+"q": "ada antar jemput ga",
+"ok": [
+"layanan"
+]
+},
+{
+"q": "ada kolam renang",
+"ok": [
+"layanan"
+]
+},
+{
+"q": "bisa beli makanan disitu",
+"ok": [
+"layanan"
+]
+},
+{
+"q": "ada laundry",
+"ok": [
+"layanan"
+]
+},
+{
+"q": "ada mushola",
+"ok": [
+"layanan"
+]
+},
+{
+"q": "deket pantai ga",
+"ok": [
+"sekitar"
+]
+},
+{
+"q": "dimana tempat makan terdekat",
+"ok": [
+"sekitar"
+]
+},
+{
+"q": "ada indomaret deket situ",
+"ok": [
+"sekitar"
+]
+},
+{
+"q": "bisa naik angkot ga",
+"ok": [
+"sekitar"
+]
+},
+{
+"q": "ada wisata apa disekitar",
+"ok": [
+"sekitar"
+]
+},
+{
+"q": "minta nomor wa admin",
+"ok": [
+"kontak"
+]
+},
+{
+"q": "ada instagram nya ga",
+"ok": [
+"kontak"
+]
+},
+{
+"q": "admin bisa dihubungi jam berapa",
+"ok": [
+"kontak"
+]
+},
+{
+"q": "nomor yang bisa ditelpon",
+"ok": [
+"kontak"
+]
+},
+{
+"q": "bisa kurang harganya ga",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "mau komplain",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "bisa dapet diskon ga",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada promo ga",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "harga bisa ditawar",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada bbq ga",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "jarak ke pantai berapa meter",
+"ok": [
+"NONE",
+"sekitar"
+]
+},
+{
+"q": "tiket masuk pantai berapa",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "bisa pesan lewat traveloka",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "ada cctv ga",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "boleh pakai speaker keras",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "jam malam ada ga",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "cara membuat nasi goreng",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "siapa presiden indonesia",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "berapa kurs dolar hari ini",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "rekomendasi film bagus",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "tolong terjemahkan ke bahasa inggris",
+"ok": [
+"NONE"
+]
+},
+{
+"q": "cuaca di anyer besok",
+"ok": [
+"NONE"
+]
+}
+]

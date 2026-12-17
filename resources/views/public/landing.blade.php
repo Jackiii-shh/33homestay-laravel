@@ -69,7 +69,7 @@
 <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-forest-950 pt-24 pb-16 lg:py-32">
     {{-- Background image --}}
     <div class="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1920&q=80"
+        <img src="{{ asset('images/hero-bg.jpg') }}"
              alt="33 Homestay Anyer" class="h-full w-full object-cover" loading="eager">
         <div class="hero-overlay absolute inset-0"></div>
     </div>
@@ -121,24 +121,26 @@
 </section>
 
 {{-- ============================ INFO STRIP ============================ --}}
-<section class="border-b border-slate-200/80 bg-white">
-    <div class="mx-auto grid max-w-6xl divide-y sm:divide-y-0 sm:divide-x divide-slate-100 sm:grid-cols-2 lg:grid-cols-4">
-        @foreach ([
-            ['info', 'bg-forest-50 text-forest-700', 'Info saja', 'Website ini hanya menampilkan informasi kamar & ketersediaan.'],
-            ['bot', 'bg-emerald-50 text-emerald-700', 'Asisten virtual', 'Tanyakan apapun ke asisten di pojok kanan bawah.'],
-            ['message-circle', 'bg-emerald-50 text-emerald-700', 'Pesan via WA', 'Pengelola memandu pemesanan lewat WhatsApp Business.'],
-            ['file-check', 'bg-forest-50 text-forest-700', 'Invoice resmi', 'Setiap pembayaran mendapat invoice PDF terverifikasi.'],
-        ] as [$icon, $iconStyle, $title, $desc])
-            <div class="flex items-start gap-4 p-5 sm:p-6">
-                <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl {{ $iconStyle }} border border-current/15">
-                    <x-icon name="{{ $icon }}" class="h-5 w-5" />
+<section class="border-b border-slate-200/80 bg-white py-8 sm:py-10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            @foreach ([
+                ['info', 'bg-forest-50 text-forest-700', 'Info saja', 'Website ini hanya menampilkan informasi kamar & ketersediaan.'],
+                ['bot', 'bg-emerald-50 text-emerald-700', 'Asisten virtual', 'Tanyakan apapun ke asisten di pojok kanan bawah.'],
+                ['message-circle', 'bg-emerald-50 text-emerald-700', 'Pesan via WA', 'Pengelola memandu pemesanan lewat WhatsApp Business.'],
+                ['file-check', 'bg-forest-50 text-forest-700', 'Invoice resmi', 'Setiap pembayaran mendapat invoice PDF terverifikasi.'],
+            ] as [$icon, $iconStyle, $title, $desc])
+                <div class="flex items-start gap-3.5 rounded-2xl border border-slate-200/70 bg-slate-50/50 p-4 sm:p-5 transition hover:border-slate-300 hover:bg-white">
+                    <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl {{ $iconStyle }} border border-current/15">
+                        <x-icon name="{{ $icon }}" class="h-5 w-5" />
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-slate-900">{{ $title }}</p>
+                        <p class="mt-1 text-xs leading-relaxed text-slate-500">{{ $desc }}</p>
+                    </div>
                 </div>
-                <div>
-                    <p class="text-sm font-bold text-slate-900">{{ $title }}</p>
-                    <p class="mt-1 text-xs leading-relaxed text-slate-500">{{ $desc }}</p>
-                </div>
-            </div>
-        @endforeach
+            @endforeach
+        </div>
     </div>
 </section>
 
@@ -214,7 +216,10 @@
                 </p>
                 <div class="grid gap-5 md:grid-cols-2">
                     @foreach ($results as $row)
-                        @php $ok = $row['available_units'] > 0 && $row['fits_guests']; @endphp
+                        @php
+                            $ok = $row['available_units'] > 0;
+                            $extraGuests = $row['extra_guests'] ?? max(0, ((int) ($input['guests'] ?? 0)) - $row['type']->capacity);
+                        @endphp
                         <div class="flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 {{ $ok ? 'ring-forest-200' : 'ring-slate-200' }}">
                             <div class="flex items-start justify-between gap-2">
                                 <h3 class="font-serif text-lg font-bold text-slate-900">{{ $row['type']->name }}</h3>
@@ -234,12 +239,12 @@
                             <p class="mt-4 font-serif text-2xl font-bold text-slate-900">{{ rupiah($row['total_price']) }}</p>
                             <p class="text-xs text-slate-500">{{ $row['price_breakdown'] }}</p>
 
-                            @unless ($row['fits_guests'])
-                                <p class="mt-3 flex items-center gap-2 rounded-lg bg-amber-50 p-2.5 text-xs text-amber-800">
-                                    <x-icon name="alert-triangle" class="h-4 w-4 flex-shrink-0" />
-                                    <span>Kapasitas tidak cukup untuk {{ $input['guests'] }} tamu.</span>
+                            @if ($extraGuests > 0)
+                                <p class="mt-3 flex items-start gap-2 rounded-lg bg-amber-50 p-2.5 text-xs text-amber-800">
+                                    <x-icon name="info" class="mt-0.5 h-4 w-4 flex-shrink-0" />
+                                    <span>Melebihi kapasitas standar ({{ $row['type']->capacity }} org): +{{ $extraGuests }} tamu tambahan ({{ rupiah(config('homestay.extra_guest_fee')) }}/org/malam). Tersedia opsi extra bed {{ rupiah(config('homestay.extra_bed_fee')) }}/malam via WhatsApp.</span>
                                 </p>
-                            @endunless
+                            @endif
 
                             <div class="mt-auto pt-5">
                                 @if ($ok)
@@ -287,10 +292,10 @@
             <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-forest-700">
                 <span class="h-px w-8 bg-forest-400"></span> Tentang Kami
             </p>
-            <h2 class="mt-3 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">Hunian nyaman<br>di pesisir Anyer</h2>
+            <h2 class="mt-3 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">Hunian nyaman dan aman<br>di pesisir Anyer</h2>
             <p class="mt-4 leading-relaxed text-slate-600">
-                {{ $name }} berlokasi di Kp. Tambang Ayam, Desa Tambang Ayam, Anyer — dekat dengan Pantai Sambolo 2 Anyer dan berdekatan dengan Hotel Patra Jasa Anyer.
-                Pilihan tepat untuk liburan keluarga, istirahat bersama pasangan, atau santai bersama grup kecil.
+                {{ $name }} berlokasi di Kp. Tambang Ayam, Desa Tambang Ayam, berdekatan dengan Pantai Sambolo 2 Anyer dan Hotel Patra Jasa Anyer.
+                Pilihan tepat dengan pasangan, istirahat dengan pasangan, atau dengan teman.
             </p>
             <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
                 <div class="rounded-2xl border border-slate-100 bg-warm-50 p-4 text-center">
@@ -308,10 +313,10 @@
             </div>
         </div>
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
-            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80"
-                 alt="Eksterior villa" class="h-60 sm:h-72 w-full rounded-2xl object-cover shadow-md" loading="lazy">
-            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80"
-                 alt="Interior homestay" class="mt-6 sm:mt-8 h-60 sm:h-72 w-full rounded-2xl object-cover shadow-md" loading="lazy">
+            <img src="{{ asset('images/about/about-1.jpg') }}"
+                 alt="Standard Room AC {{ $name }}" class="h-60 sm:h-72 w-full rounded-2xl object-cover shadow-md" loading="lazy">
+            <img src="{{ asset('images/about/about-2.jpg') }}"
+                 alt="Tera House {{ $name }}" class="mt-6 sm:mt-8 h-60 sm:h-72 w-full rounded-2xl object-cover shadow-md" loading="lazy">
         </div>
     </div>
 </section>
@@ -330,11 +335,11 @@
                 @php
                     $photoUrl = $t->photoUrl();
                 @endphp
-                <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80 transition hover:shadow-lg">
-                    <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+                <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+                    <div class="relative w-full overflow-hidden bg-slate-100">
                         <img src="{{ $photoUrl }}" alt="{{ $t->name }}"
                              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80';"
-                             class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy">
+                             class="block h-auto w-full transition duration-500 hover:scale-105" loading="lazy">
                         <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow backdrop-blur">
                             <x-icon name="users" class="h-3.5 w-3.5 text-forest-700" />
                             <span>Maks. {{ $t->capacity }} orang</span>
@@ -343,35 +348,55 @@
 
                     <div class="flex flex-1 flex-col p-5">
                         <h3 class="font-serif text-lg font-bold text-slate-900">{{ $t->name }}</h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-slate-500 line-clamp-2">{{ $t->description }}</p>
+                        <p class="mt-2 text-xs leading-relaxed text-slate-500">{{ $t->description }}</p>
 
                         @if (!empty($t->facilities))
-                            <ul class="mt-3 flex flex-wrap gap-1.5">
+                            <ul class="mt-4 mb-5 flex flex-wrap gap-1.5">
                                 @foreach ($t->facilities as $f)
-                                    <li class="rounded-full bg-forest-50 px-2.5 py-0.5 text-[11px] font-semibold text-forest-800">{{ $f }}</li>
+                                    <li class="flex-grow rounded-lg bg-forest-50/90 px-2.5 py-1 text-center text-[11px] font-medium text-forest-800 ring-1 ring-forest-200/60 whitespace-nowrap">{{ $f }}</li>
                                 @endforeach
                             </ul>
                         @endif
 
-                        <div class="mt-auto pt-5 border-t border-slate-100">
+                        <div class="mt-auto border-t border-slate-100 pt-4">
                             @if ($t->hasDifferentWeekendPrice())
-                                <div class="space-y-1">
-                                    <div class="flex items-baseline justify-between gap-2">
-                                        <span class="text-[11px] font-medium text-slate-500">Weekday <span class="text-slate-400">(Sen–Jum)</span></span>
-                                        <span class="font-serif text-lg font-bold text-slate-900">{{ rupiah($t->price_per_night) }}<span class="text-[11px] font-normal text-slate-400"> /malam</span></span>
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2">
+                                        <div class="leading-tight">
+                                            <p class="text-[11px] font-semibold text-slate-700">Weekday</p>
+                                            <p class="text-[10px] text-slate-400">Sen–Jum</p>
+                                        </div>
+                                        <div class="text-right whitespace-nowrap">
+                                            <span class="font-serif text-base font-bold text-slate-900">{{ rupiah($t->price_per_night) }}</span>
+                                            <span class="text-[10px] text-slate-400">/malam</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-baseline justify-between gap-2">
-                                        <span class="text-[11px] font-medium text-amber-700">Weekend <span class="text-amber-600/80">(Sab–Min)</span></span>
-                                        <span class="font-serif text-base font-bold text-amber-700">{{ rupiah($t->effectiveWeekendPrice()) }}<span class="text-[11px] font-normal text-amber-600/80"> /malam</span></span>
+                                    <div class="flex items-center justify-between gap-2 rounded-xl bg-amber-50/80 px-3 py-2 ring-1 ring-amber-200/60">
+                                        <div class="leading-tight">
+                                            <p class="text-[11px] font-semibold text-amber-800">Weekend</p>
+                                            <p class="text-[10px] text-amber-600">Sab–Min</p>
+                                        </div>
+                                        <div class="text-right whitespace-nowrap">
+                                            <span class="font-serif text-base font-bold text-amber-800">{{ rupiah($t->effectiveWeekendPrice()) }}</span>
+                                            <span class="text-[10px] text-amber-700/80">/malam</span>
+                                        </div>
                                     </div>
                                 </div>
                             @else
-                                <p class="text-[11px] text-slate-400">Weekday &amp; Weekend (Sen–Min)</p>
-                                <p class="font-serif text-xl font-bold text-slate-900">{{ rupiah($t->price_per_night) }}<span class="text-xs font-normal text-slate-400"> /malam</span></p>
+                                <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5">
+                                    <div class="leading-tight">
+                                        <p class="text-[11px] font-semibold text-slate-700">Semua Hari</p>
+                                        <p class="text-[10px] text-slate-400">Sen–Min</p>
+                                    </div>
+                                    <div class="text-right whitespace-nowrap">
+                                        <span class="font-serif text-base font-bold text-slate-900">{{ rupiah($t->price_per_night) }}</span>
+                                        <span class="text-[10px] text-slate-400">/malam</span>
+                                    </div>
+                                </div>
                             @endif
 
                             <a href="{{ \App\Services\WhatsAppLink::inquiry(['room_type' => $t->name]) }}" target="_blank" rel="noopener"
-                               class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-800 py-2.5 text-xs sm:text-sm font-bold text-white shadow transition hover:bg-forest-900">
+                               class="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-800 py-2.5 text-xs sm:text-sm font-bold text-white shadow transition hover:bg-forest-900">
                                 <x-icon name="message-circle" class="h-4 w-4" />
                                 <span>Tanya via WhatsApp</span>
                             </a>
@@ -463,7 +488,7 @@
                 ['timer', 'Batas waktu DP', 'Bila DP belum masuk sampai batas waktu, pemesanan dibatalkan otomatis dan tanggal dibuka kembali untuk tamu lain.'],
                 ['user-x', 'Tidak datang (no-show)', 'Bila tamu tidak datang melewati batas check-in tanpa kabar, DP dinyatakan hangus dan kamar dibuka kembali.'],
                 ['calendar-range', 'Perubahan jadwal', 'Ubah tanggal, perpanjang inap, atau pembatalan diajukan melalui WhatsApp dan bergantung pada ketersediaan kamar.'],
-                ['users', 'Kapasitas', 'Jumlah tamu tidak boleh melebihi kapasitas tipe kamar yang dipesan.'],
+                ['users', 'Kapasitas & tamu tambahan', 'Kapasitas standar sesuai tipe kamar. Tamu tambahan dikenakan biaya '.rupiah(config('homestay.extra_guest_fee')).'/orang/malam (opsional extra bed '.rupiah(config('homestay.extra_bed_fee')).'/malam).'],
             ] as [$icon, $title, $desc])
                 <div class="flex gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
                     <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-forest-50 text-forest-700">
@@ -503,7 +528,10 @@
                             <span x-show="open === {{ $i + 1 }}" x-cloak><x-icon name="minus" class="h-4 w-4" /></span>
                         </span>
                     </button>
-                    <div x-show="open === {{ $i + 1 }}" x-cloak>
+                    <div x-show="open === {{ $i + 1 }}" x-cloak
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 -translate-y-1"
+                         x-transition:enter-end="opacity-100 translate-y-0">
                         <p class="pb-4 text-xs sm:text-sm leading-relaxed text-slate-600">{{ $a }}</p>
                     </div>
                 </div>
@@ -564,7 +592,7 @@
 </section>
 </main>
 
-<footer class="border-t border-forest-900 bg-forest-950 py-10 text-center text-xs sm:text-sm text-forest-400">
+<footer class="border-t border-forest-900 bg-forest-950 px-4 pt-10 pb-24 sm:pb-12 text-center text-xs sm:text-sm text-forest-400">
     <div class="mx-auto flex flex-col items-center justify-center">
         <img src="{{ asset('images/logo.jpg') }}" alt="{{ $name }}" class="h-14 w-14 rounded-full object-cover shadow-lg ring-2 ring-white/20 mb-3">
         <p class="font-bold text-white text-base">{{ $name }}</p>

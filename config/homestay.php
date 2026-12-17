@@ -10,14 +10,18 @@
 return [
     'name' => env('HOMESTAY_NAME', '33HomeStay'),
     'tagline' => 'Penginapan nyaman untuk keluarga, pasangan, dan grup kecil',
-    'whatsapp' => preg_replace('/\D+/', '', (string) env('HOMESTAY_WHATSAPP', '6281234567890')),
+    'whatsapp' => preg_replace('/\D+/', '', (string) env('HOMESTAY_WHATSAPP', '6283851517910')),
     'instagram' => env('HOMESTAY_INSTAGRAM', 'villadianyer'),
     'tiktok' => env('HOMESTAY_TIKTOK', 'villadianyer'),
     'address' => env('HOMESTAY_ADDRESS', 'Kp. Tambang Ayam, Desa Tambang Ayam, Kec. Anyar, Kab. Serang, Banten (dekat Pantai Sambolo 2 Anyer & Hotel Patra Jasa Anyer)'),
     'maps_url' => env('HOMESTAY_MAPS_URL', 'https://maps.google.com'),
 
     'checkin_time' => '14:00',
-    'checkout_time' => '12:00',
+    'checkout_time' => '11:00',
+
+    // Biaya tamu tambahan & extra bed per malam (konfirmasi Owner)
+    'extra_guest_fee' => (int) env('HOMESTAY_EXTRA_GUEST_FEE', 25000),
+    'extra_bed_fee' => (int) env('HOMESTAY_EXTRA_BED_FEE', 50000),
 
     // Persentase DP minimum dari total tagihan (konfirmasi Owner: 50%)
     'dp_percentage' => (int) env('HOMESTAY_DP_PERCENTAGE', 50),

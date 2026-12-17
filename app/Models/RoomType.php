@@ -12,10 +12,10 @@ class RoomType extends Model
     public const DEFAULT_PHOTO_FALLBACK = 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80';
 
     public const DEFAULT_PHOTOS = [
-        'standard-room-ac' => 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80',
-        'standard-room-kipas' => 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80',
-        'mezanin' => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
-        'tera-house' => 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+        'standard-room-ac' => 'images/rooms/standard-room-ac.jpg',
+        'standard-room-kipas' => 'images/rooms/standard-room-kipas.jpg',
+        'mezanin' => 'images/rooms/mezanin.jpg',
+        'tera-house' => 'images/rooms/tera-house.jpg',
     ];
 
     protected $fillable = [
@@ -55,7 +55,9 @@ class RoomType extends Model
             ]);
         }
 
-        return self::DEFAULT_PHOTOS[$this->slug] ?? self::DEFAULT_PHOTO_FALLBACK;
+        $default = self::DEFAULT_PHOTOS[$this->slug] ?? self::DEFAULT_PHOTO_FALLBACK;
+
+        return str_starts_with($default, 'http') ? $default : asset($default);
     }
 
     /** Harga weekend efektif (Sabtu & Minggu malam); fallback ke harga weekday bila null. */

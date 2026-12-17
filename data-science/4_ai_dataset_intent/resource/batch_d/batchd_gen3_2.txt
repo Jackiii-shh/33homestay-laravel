@@ -1,0 +1,53 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"mantap kak 👍",lainnya,-,N3,singkat,mantap kak (komentar singkat)
+2,"Kak yg pegang kunci kamar 3 siapa ya? Saya butuh nomornya, kuncinya gak ada di tempat biasanya dan saya udah kedinginan di luar",hubungi_admin,-,N8,biasa,tanya siapa dan nomor orang yang memegang kunci
+3,"Halo kak, saya mau booking Teras House 2 malam mulai tgl 10 Januari, kami pengantin baru. Boleh minta no rekening buat DP? Sama check in nya jam berapa ya",reservasi,tanya_info,N2,multi_maksud,booking Teras House: pesan untuk bulan madu
+4,"min saya udh di depan pagar, tolong dibukain gerbangnya ya",hubungi_admin,-,N8,typo_singkatan,sudah dekat lokasi dan minta dibukakan gerbang
+5,"Siang kak, Mezanin kosong tidak pada long weekend tanggal merah 25 sampai 27 Desember? Kami 4 orang dewasa.",cek_ketersediaan,-,N3,biasa,tanya kosong Mezanin: long weekend tanggal merah
+6,"Selamat siang",lainnya,-,N3,singkat,selamat siang saja
+7,"Min tolong kabari temen rombongan saya, Pak Anwar, kalau saya yg ngurus pembayaran. Dia lagi di kamar 3, nomornya 081234567801",hubungi_admin,-,N6,biasa,minta admin menghubungi anggota rombongan lain
+8,"min kmr nya dpt brp bantal sm selimut? kita ber4 di mezanin",tanya_info,-,N7,typo_singkatan,jumlah bantal dan selimut per kamar
+9,"Kamar kipas 15 Des 1 malam atas nama Bima, sendiri aja. Booking ya",reservasi,-,N5,biasa,booking Standard Room Kipas: pelancong sendirian yang transit
+10,"harga beras 5kg skrg brp ya di pasar",lainnya,-,N5,typo_singkatan,tanya harga sembako di pasar
+11,"Mohon informasi bagaimana kebijakan pengembalian dana apabila tamu membatalkan reservasi. Terima kasih.",tanya_info,-,N4,biasa,kebijakan refund secara umum
+12,"Mezanin kosong gak tgl 9-10 Jan? Total kami 6 orang, kalau ada mau ambil 2 unit. Mohon info jumlah unit yg masih kosong ya",cek_ketersediaan,reservasi,N6,multi_maksud,tanya kosong Mezanin: untuk rombongan 6 orang
+13,"Halo min, mau booking kamar kipas tgl 13 Des 1 malam atas nama Dewi. Ini aku langsung transfer DP 100rb ya",reservasi,-,N1,biasa,booking Standard Room Kipas: langsung transfer DP
+14,"Assalamualaikum kak, selamat siang. Semoga kakak sehat selalu dan usahanya lancar ya",lainnya,-,N2,biasa,selamat siang saja
+15,"Kak Mezanin udah full blm tgl 20 Des? Kalo masih ada langsung aku booking",cek_ketersediaan,reservasi,N7,multi_maksud,tanya kosong Mezanin: tanya apakah sudah penuh
+16,"min dari kemarin chat gak dibales2, bisa telpon saya aja? 087700112233",hubungi_admin,-,N8,biasa,minta dihubungi lewat telepon karena chat tidak dibalas
+17,"Kak kalau nginep di sini ada tempat jemur baju gak? Kami 3 hari, bawa baju basah bekas main di pantai",tanya_info,-,N2,biasa,ada tempat jemur pakaian
+18,"ada jemuran ga",tanya_info,-,N5,singkat,ada tempat jemur pakaian
+19,"Booking Mezanin 25-27 Des ya kak, 4 org. a.n Bu Retno. tlg kirim no rek utk DP",reservasi,-,N6,typo_singkatan,booking Mezanin: pesan untuk long weekend tanggal merah
+20,"Permisi, bisa transfer DP ke bank apa saja ya? Saya pakai BCA, apakah bisa?",tanya_info,-,N4,biasa,transfer bank mana yang tersedia
+21,"min long weekend natal mezanin available ga? kalo ada aku lsg dp",cek_ketersediaan,reservasi,N1,multi_maksud,tanya kosong Mezanin: long weekend tanggal merah
+22,"Tolong kamar yg saya pesan dikurangi 1 ya kak, dari 3 jadi 2 kamar. Yang gak jadi ikut itu keluarga adik saya",hubungi_admin,-,N2,biasa,kurangi jumlah kamar pada pesanan rombongan
+23,"Teras House kosong tidak untuk 5 malam, tanggal 26 sampai 31 Desember? Kami 6 orang dari Bandung, naik 2 mobil.",cek_ketersediaan,-,N6,biasa,tanya kosong Teras House: untuk lima malam
+24,"Mohon info jumlah bantal dan selimut per kamar.",tanya_info,-,N3,biasa,jumlah bantal dan selimut per kamar
+25,"Permisi, kalau nanti kami tiba terlambat, siapa yang memegang kunci dan boleh minta nomornya? Terima kasih",hubungi_admin,-,N4,biasa,tanya siapa dan nomor orang yang memegang kunci
+26,"kak tau gak kapan ada diskon gede2an di shopee? mau beli sepatu",lainnya,-,N1,biasa,tanya diskon belanja di toko online
+27,"min kami komunitas, nginepnya udh sering di sini. ada promo gak buat weekdays? atau paket 2 malem gitu 😄",tanya_info,-,N7,biasa,ada promo atau paket yang sedang berlaku
+28,"Assalamualaikum, kami sudah dekat tinggal belok kanan. Mohon dibukakan gerbangnya ya Pak",hubungi_admin,-,N4,biasa,sudah dekat lokasi dan minta dibukakan gerbang
+29,"bisa tf dr bank mandiri gak? atau harus bca? sm bs qris ga",tanya_info,-,N1,typo_singkatan,transfer bank mana yang tersedia
+30,"Selamat pagi, apakah saat ini ada paket atau promo menginap yang sedang berlaku?",tanya_info,-,N3,biasa,ada promo atau paket yang sedang berlaku
+31,"Teras House udah penuh belum ya kak buat tgl 24 Des? Mau ajak keluarga besar. Sekalian tarif per malamnya berapa",cek_ketersediaan,tanya_info,N2,multi_maksud,tanya kosong Teras House: tanya apakah sudah penuh
+32,"mezanin penuh gak tgl 8?",cek_ketersediaan,-,N5,singkat,tanya kosong Mezanin: tanya apakah sudah penuh
+33,"Halo kak, sudah 2 hari saya WA tidak dibalas. Mohon dihubungi lewat telepon saja ya, saya tunggu",hubungi_admin,-,N4,biasa,minta dihubungi lewat telepon karena chat tidak dibalas
+34,"kak tolong hubungi temen sy yg di kmr 5, dia blm tau kita check out jam brp. sy lg di luar",hubungi_admin,-,N8,typo_singkatan,minta admin menghubungi anggota rombongan lain
+35,"Mau nginep semalam di kamar AC, sendirian, lagi transit dari Merak. Tgl 21 Des. Booking atas nama Doni ya. Parkir mobil ada gak?",reservasi,tanya_info,N3,multi_maksud,booking Standard Room AC: pelancong sendirian yang transit
+36,"Pengantin baru ni, Teras House tgl 2-3 Jan ya. Honeymoon. Bookingkan",reservasi,-,N5,biasa,booking Teras House: pesan untuk bulan madu
+37,"Boleh minta nomor WA pengelola yang aktif 24 jam? Soalnya kami biasa sampai larut malam",hubungi_admin,-,N6,biasa,minta nomor WhatsApp pengelola yang aktif 24 jam
+38,"min ada wa yg standby 24 jam ga? kalo darurat gmn hubunginnya",hubungi_admin,-,N8,biasa,minta nomor WhatsApp pengelola yang aktif 24 jam
+39,"Min, pesanan rombongan atas nama Pak Joko tgl 19 Des awalnya 4 kamar, mau dikurangi jadi 3 kamar aja ya, ada yang batal ikut",hubungi_admin,-,N6,biasa,kurangi jumlah kamar pada pesanan rombongan
+40,"Harga cabai rawit di pasar Anyer skrg berapa ya kak per kilo? Mau masak buat acara",lainnya,-,N7,biasa,tanya harga sembako di pasar
+41,"Makasih ya kak, liburan kemarin menyenangkan banget, anak2 betah di sana. Nanti kapan-kapan kami main lagi 😊",lainnya,-,N2,biasa,liburan kemarin menyenangkan
+42,"mantap kakkk",lainnya,-,N1,singkat,mantap kak (komentar singkat)
+43,"Kalau misalnya batal mendadak, DP nya bisa dikembalikan gak kak? Cuma nanya kebijakannya aja dulu",tanya_info,-,N2,biasa,kebijakan refund secara umum
+44,"min teras house ada kosong 5 mlm gak awal jan? gue sekeluarga mau workation sambil liburan",cek_ketersediaan,-,N1,typo_singkatan,tanya kosong Teras House: untuk lima malam
+45,"Solo traveler lg transit, nginep semalam di kamar AC tgl 12 Des, mohon dibooking",reservasi,-,N5,biasa,booking Standard Room AC: pelancong sendirian yang transit
+46,"Assalamualaikum, saya seorang diri sedang melakukan perjalanan dan transit, ingin memesan satu kamar AC untuk malam tanggal 17 Desember. Mohon dibantu pemesanannya",reservasi,-,N4,biasa,booking Standard Room AC: pelancong sendirian yang transit
+47,"Halo kak, saya lagi transit perjalanan Jakarta ke Lampung, mau nginep semalam sendirian di kamar kipas tgl 11 Des. Tolong dibooking, nama Fajar",reservasi,-,N8,biasa,booking Standard Room Kipas: pelancong sendirian yang transit
+48,"kak mezanin kosong gak 17 jan, kita rame 6 org",cek_ketersediaan,-,N1,typo_singkatan,tanya kosong Mezanin: untuk rombongan 6 orang
+49,"Kamar kipas tgl 8 Januari, 2 orang, atas nama Hasan. Saya langsung transfer DP sekarang ke rekening yang tertera di website",reservasi,-,N3,biasa,booking Standard Room Kipas: langsung transfer DP
+50,"Mezanin long weekend natal fix ambil ya min, 3 malam, kami berempat. DP nya berapa persen ya",reservasi,tanya_info,N7,multi_maksud,booking Mezanin: pesan untuk long weekend tanggal merah
+51,"liburan kmrn seru bgt sih, sampai ketemu lagi min",lainnya,-,N7,typo_singkatan,liburan kemarin menyenangkan
+52,"Teras House masih kosong ga tgl 31 Des? kalo masih, rombongan kami 6 orang mau ambil",cek_ketersediaan,-,N5,biasa,tanya kosong Teras House: tanya apakah sudah penuh

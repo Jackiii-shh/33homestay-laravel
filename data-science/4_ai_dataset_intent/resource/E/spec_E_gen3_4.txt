@@ -1,0 +1,51 @@
+no,text,intent,intent_sekunder,persona,jenis_pesan,topik
+1,"Selamat siang, ini bukti pelunasan lewat QRIS untuk pesanan saya atas nama Teguh, tgl 19. Mohon dikonfirmasi ya.",hubungi_admin,-,P8,biasa,kirim bukti QRIS pelunasan dan minta konfirmasi
+2,min udh lunas via qris nih buktinya ya tolong dicek,hubungi_admin,-,P1,typo_singkatan,kirim bukti QRIS pelunasan dan minta konfirmasi
+3,"Assalamualaikum Bu, ini saya kirimkan screenshot pembayaran QRIS pelunasan kamar 3. Alhamdulillah sudah masuk, mohon konfirmasinya. Oh iya, besok kami boleh check-in lebih awal?",hubungi_admin,tanya_info,P2,multi_maksud,kirim bukti QRIS pelunasan dan minta konfirmasi
+4,"Bukti QRIS pelunasan terlampir, tolong konfirmasi.",hubungi_admin,-,P3,singkat,kirim bukti QRIS pelunasan dan minta konfirmasi
+5,"kak pelunasannya sudah aku bayar pakai QRIS ya 😊 ini bukti bayarnya, udah masuk belum?",hubungi_admin,-,P7,biasa,kirim bukti QRIS pelunasan dan minta konfirmasi
+6,"Selamat pagi, kami keluarga besar sekitar 25 orang ingin menyewa seluruh kamar untuk acara keluarga tanggal 14 Februari. Mohon dikirimkan penawarannya.",hubungi_admin,-,P6,biasa,sewa seluruh kamar untuk acara keluarga besar dan minta penawaran
+7,min bisa gak sewa semua kamar buat acara kluarga? tolong kasih penawaran ya,hubungi_admin,-,P1,typo_singkatan,sewa seluruh kamar untuk acara keluarga besar dan minta penawaran
+8,"Assalamualaikum, kami ada acara syukuran keluarga besar dan ingin sewa semua kamar sekaligus. Bisa minta penawaran harganya Bu? Kalau boleh sekalian tanya, di sana ada tempat parkir luas atau tidak?",hubungi_admin,tanya_info,P2,multi_maksud,sewa seluruh kamar untuk acara keluarga besar dan minta penawaran
+9,"hi min, we're planning family gathering, mau sewa seluruh kamar 2 malam. Could you send the quotation?",hubungi_admin,-,P4,biasa,sewa seluruh kamar untuk acara keluarga besar dan minta penawaran
+10,Sewa seluruh kamar acara keluarga. Minta penawaran.,hubungi_admin,-,P3,singkat,sewa seluruh kamar untuk acara keluarga besar dan minta penawaran
+11,"min rombongan kami nambah jadi 9 orang, awalnya 6. sekarang masih di jalan, tolong disiapkan ya",hubungi_admin,-,P6,biasa,kabar jumlah rombongan bertambah saat masih di perjalanan
+12,"Selamat sore, mohon informasi bahwa jumlah tamu kami bertambah dua orang. Kami masih dalam perjalanan menuju lokasi.",hubungi_admin,-,P8,biasa,kabar jumlah rombongan bertambah saat masih di perjalanan
+13,kak sorry tmn ku ikut 2 org lg jd nambah. otw nih,hubungi_admin,-,P1,typo_singkatan,kabar jumlah rombongan bertambah saat masih di perjalanan
+14,"Assalamualaikum, kami sedang di jalan, ternyata saudara ikut jadi rombongan bertambah 3 orang. Mohon disiapkan kamarnya. Terus nanti ada yang jual makanan malam di dekat sana?",hubungi_admin,tanya_info,P2,multi_maksud,kabar jumlah rombongan bertambah saat masih di perjalanan
+15,"Kabar dari kami, peserta bertambah satu orang, masih otw. Mohon dicatat.",hubungi_admin,-,P3,biasa,kabar jumlah rombongan bertambah saat masih di perjalanan
+16,"Selamat siang, apakah pembayaran di 33HomeStay bisa menggunakan QRIS dan tunai, atau hanya transfer bank saja?",tanya_info,-,P5,biasa,apakah menerima QRIS dan tunai selain transfer
+17,bisa bayar pake qris gak kak atau cash doang 😊,tanya_info,-,P7,biasa,apakah menerima QRIS dan tunai selain transfer
+18,"hi, payment nya terima QRIS sama cash gak selain transfer?",tanya_info,-,P4,biasa,apakah menerima QRIS dan tunai selain transfer
+19,"Mau tanya, bisa bayar tunai langsung di tempat atau QRIS? Dan tarif tamu tambahan per orang berapa?",tanya_info,-,P3,multi_maksud,apakah menerima QRIS dan tunai selain transfer
+20,min terima qris sm tunai ga,tanya_info,-,P1,typo_singkatan,apakah menerima QRIS dan tunai selain transfer
+21,"Selamat pagi, saya ingin menanyakan apakah dapur pribadi tersedia di dalam kamar, atau hanya ada dapur di area umum yang dipakai bersama?",tanya_info,-,P5,biasa,dapur pribadi ada di kamar atau hanya area umum
+22,"Assalamualaikum, mau tanya Bu, kamarnya ada dapurnya sendiri gak ya? Kami bawa bayi jadi perlu masak sendiri.",tanya_info,-,P2,biasa,dapur pribadi ada di kamar atau hanya area umum
+23,dapur di tiap kmr ada gak atau cuma dapur umum,tanya_info,-,P1,typo_singkatan,dapur pribadi ada di kamar atau hanya area umum
+24,"Mohon info, dapur ada di kamar atau umum? Selain itu, apakah tersedia kulkas dan dispenser?",tanya_info,-,P8,multi_maksud,dapur pribadi ada di kamar atau hanya area umum
+25,Ada dapur pribadi?,tanya_info,-,P6,singkat,dapur pribadi ada di kamar atau hanya area umum
+26,"Selamat siang, kira-kira kapan musim ramai di daerah Sambolo dalam setahun, supaya kami bisa menyesuaikan jadwal liburan?",tanya_info,-,P5,biasa,kapan musim ramai dalam setahun
+27,kapan sih high season nya di sana? biar ga kehabisan kamar,tanya_info,-,P4,biasa,kapan musim ramai dalam setahun
+28,kak bulan apa aja yg biasanya rame pengunjung? 😊,tanya_info,-,P7,biasa,kapan musim ramai dalam setahun
+29,"Assalamualaikum, mau tanya musim ramainya bulan berapa saja ya Bu? Kalau ramai biasanya harga ikut naik gak?",tanya_info,-,P2,multi_maksud,kapan musim ramai dalam setahun
+30,musim rame bln brp aja min,tanya_info,-,P1,typo_singkatan,kapan musim ramai dalam setahun
+31,"Selamat sore, mau tanya cara mengisi token listrik lewat aplikasi bagaimana ya?",lainnya,-,P8,biasa,cara mengisi token listrik
+32,cara isi token listrik gmn sih,lainnya,-,P1,typo_singkatan,cara mengisi token listrik
+33,"Assalamualaikum, mohon maaf Bu, kalau beli token listrik yang 50 ribu lewat mana ya biar gak kena biaya admin?",lainnya,-,P2,biasa,cara mengisi token listrik
+34,Cara isi token PLN?,lainnya,-,P3,singkat,cara mengisi token listrik
+35,"hi, how do i top up token listrik pake m-banking? bingung nih nomor meterannya masukin dimana",lainnya,-,P4,biasa,cara mengisi token listrik
+36,"Hello, good morning!",lainnya,-,P4,biasa,sapaan bahasa Inggris umum tanpa isi
+37,hi there,lainnya,-,P1,singkat,sapaan bahasa Inggris umum tanpa isi
+38,"Good afternoon, hope you're doing well.",lainnya,-,P8,biasa,sapaan bahasa Inggris umum tanpa isi
+39,hello 😊 happy weekend!,lainnya,-,P7,typo_singkatan,sapaan bahasa Inggris umum tanpa isi
+40,"Good evening. Greetings from our team, have a nice day.",lainnya,-,P6,biasa,sapaan bahasa Inggris umum tanpa isi
+41,"Selamat siang, saya kirim data pemesanan: Nama Ardi Wijaya, asal Jakarta, check-in 14.00 tanggal 10 Januari, check-out 11.00 tanggal 11 Januari, bawa 1 mobil, 3 orang.",reservasi,-,P5,biasa,"kirim data pemesanan: nama, asal, jam check-in dan check-out, kendaraan, jumlah tamu"
+42,nama: sinta | asal: bandung | cekin jam 2 siang cekout jam 11 | motor 2 | 4 org,reservasi,-,P1,typo_singkatan,"kirim data pemesanan: nama, asal, jam check-in dan check-out, kendaraan, jumlah tamu"
+43,"Assalamualaikum, data kami ya Bu: Ibu Nurul, dari Tangerang, check-in jam 14.00, check-out jam 11.00, kendaraan mobil, 5 orang.",reservasi,-,P2,biasa,"kirim data pemesanan: nama, asal, jam check-in dan check-out, kendaraan, jumlah tamu"
+44,"Nama Pak Agus, asal Cilegon, 2 tamu, 1 motor, masuk 14.00 keluar 11.00.",reservasi,-,P3,biasa,"kirim data pemesanan: nama, asal, jam check-in dan check-out, kendaraan, jumlah tamu"
+45,"hi min, ini data booking nya: Kevin, from Jakarta, check-in jam 2, check-out jam 11, pakai 1 mobil, 4 pax. Dan kamar 3 masih bisa kan?",reservasi,cek_ketersediaan,P4,multi_maksud,"kirim data pemesanan: nama, asal, jam check-in dan check-out, kendaraan, jumlah tamu"
+46,"Selamat pagi, apakah ada satu kamar kosong untuk dua malam? Tanggalnya fleksibel antara 16 sampai 22 Januari.",cek_ketersediaan,-,P8,biasa,kosong satu kamar dua malam dengan tanggal fleksibel
+47,kak ada kamar kosong 2 malem gak? tgl nya bebas sih asal weekend 😊,cek_ketersediaan,-,P7,biasa,kosong satu kamar dua malam dengan tanggal fleksibel
+48,min 1 kmr 2 mlm kosong gak tgl nya fleksibel bgt,cek_ketersediaan,-,P1,typo_singkatan,kosong satu kamar dua malam dengan tanggal fleksibel
+49,"Kami butuh 1 kamar untuk 2 malam, tanggal bisa digeser antara akhir Januari. Mana yang kosong? Kalau ada kami langsung booking.",cek_ketersediaan,reservasi,P6,multi_maksud,kosong satu kamar dua malam dengan tanggal fleksibel
+50,Ada kamar kosong 2 malam?,cek_ketersediaan,-,P3,singkat,kosong satu kamar dua malam dengan tanggal fleksibel
