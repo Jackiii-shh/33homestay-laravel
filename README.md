@@ -95,3 +95,7 @@ tests/Feature                             # pengujian bentrok tanggal, tarif, al
 
 ## Catatan keamanan
 Set `APP_DEBUG=false` di produksi · gunakan HTTPS · isi `APP_URL` dengan domain asli (dipakai untuk tautan invoice bertanda tangan) · batasi akses file `.env` · jangan menyimpan KTP atau data identitas sensitif tamu.
+
+## Sudah di Hosting
+https://settled-lightgoldenrodyellow-pheasant-82.hostingersite.com/
+ 
